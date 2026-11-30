@@ -512,7 +512,112 @@
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .admin-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .upload-single-box {
+      background: #f8f9fb;
+      border: 1px dashed #b9c2cf;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .upload-preview-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .upload-thumb-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-thumb-item img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .upload-thumb-del {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: var(--peligro);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .color-picker-panel {
+      background: #f8f9fb;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+
+    .color-search-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .color-search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .color-search-input {
+      width: 100%;
+      padding: 7px 10px 7px 30px !important;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+
+    .color-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    .color-choice-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      color: var(--texto);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .color-choice-btn.selected {
+      background: var(--oscuro);
+      color: #ffffff;
+      border-color: var(--oscuro);
+    }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -669,7 +774,7 @@
     </div>
   </div>
 
-  <!-- Modal Carrito / Checkout -->
+  <!-- Modal Carrito / Checkout (Aquí sí va el check cuando el comprador selecciona Express Shipping) -->
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
     <div class="modal-box">
       <div class="modal-head">
@@ -770,10 +875,6 @@
           <div class="express-notice-box">
             <strong>Express Shipping Note:</strong> Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.
           </div>
-          <label class="terms-check-row">
-            <input type="checkbox" id="chkAdminExpressTerms" checked />
-            <span>I accept the terms and conditions regarding the additional Express Shipping cost.</span>
-          </label>
         </div>
 
         <div class="pills-section">
@@ -797,7 +898,7 @@
           </div>
           <div class="field">
             <label>Category</label>
-            <select id="prodCategoria">
+            <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin()">
               <option value="Watch">Watch</option>
               <option value="Stock">Stock</option>
               <option value="Movement">Movement</option>
@@ -812,10 +913,6 @@
             <input type="text" id="prodNombre" value="Daytona Oystersteel Chronograph" />
           </div>
           <div class="field">
-            <label>Exact colors (Stock / Movement)</label>
-            <input type="text" id="prodColores" value="Cognac, Matte Black" />
-          </div>
-          <div class="field">
             <label>Price (USD)</label>
             <input type="number" step="0.01" id="prodPrecioUsd" value="147.00" />
           </div>
@@ -823,28 +920,33 @@
             <label>Stock (units)</label>
             <input type="number" step="1" id="prodStock" value="1" />
           </div>
-          <div class="field">
-            <label>Variant / specs note</label>
-            <input type="text" id="prodDetalle" value="Unique model" />
+        </div>
+
+        <div class="field" id="bloqueDetalleVariante">
+          <label>Variant / specs note</label>
+          <input type="text" id="prodDetalle" value="Unique model" />
+        </div>
+
+        <div class="field" id="bloqueColoresStock">
+          <label>Colors string (comma-separated, e.g. red, blue, pink)</label>
+          <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa()" />
+          <div class="color-picker-panel">
+            <div class="color-search-wrap">
+              <span class="color-search-icon">🔍</span>
+              <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Search colors to add/remove..." oninput="renderOpcionesColorLupa()" />
+            </div>
+            <div class="color-suggestions" id="listaColoresLupa"></div>
           </div>
         </div>
 
-        <div class="admin-grid-3">
-          <div class="field">
-            <label>Cover Photo (Photo 1)</label>
-            <input type="file" accept="image/*" onchange="subirFotoProducto(this, 'prodImagenUrl')" />
-            <input type="text" id="prodImagenUrl" value="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" style="margin-top:6px;" />
+        <!-- Subida de fotos en una sola parte con límite máximo de 3 imágenes -->
+        <div class="upload-single-box">
+          <div class="field" style="margin-bottom:8px;">
+            <label>Photos (Max 3 images per item — upload files or enter up to 3 URLs separated by commas)</label>
+            <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
           </div>
-          <div class="field">
-            <label>Additional Photo 2</label>
-            <input type="file" accept="image/*" onchange="subirFotoProducto(this, 'prodImagenUrl2')" />
-            <input type="text" id="prodImagenUrl2" placeholder="Second distinct photo URL" style="margin-top:6px;" />
-          </div>
-          <div class="field">
-            <label>Additional Photo 3</label>
-            <input type="file" accept="image/*" onchange="subirFotoProducto(this, 'prodImagenUrl3')" />
-            <input type="text" id="prodImagenUrl3" placeholder="Third distinct photo URL" style="margin-top:6px;" />
-          </div>
+          <input type="text" id="prodImagenesUrls" placeholder="https://url1.jpg, https://url2.jpg, https://url3.jpg" oninput="renderPreviaFotosAdmin()" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
+          <div class="upload-preview-row" id="adminFotosPreview"></div>
         </div>
 
         <div class="field">
@@ -881,6 +983,13 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
     const ADMIN_PIN = "JC.2027";
     const STORAGE_KEY_PAYMENTS = "tdr_jc_payment_methods_v1";
+    const MAX_FOTOS_PRODUCTO = 3;
+
+    const CATALOGO_COLORES = [
+      "red", "blue", "pink", "black", "white", "silver", "gold", "rose gold",
+      "green", "navy blue", "cognac", "matte black", "brushed steel", "brown",
+      "grey", "beige", "burgundy", "orange", "yellow", "purple"
+    ];
 
     const DATOS_INICIALES = [
       {
@@ -895,35 +1004,35 @@
         imagen_url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
         imagen_url_2: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
         imagen_url_3: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Unique piece with tachymeter bezel and stainless steel case. Inspect specifications and availability before ordering."
+        descripcion: "Unique piece with tachymeter bezel and stainless steel case."
       },
       {
         id: "STK-1",
         categoria: "Stock",
         marca: "Band & Clasp",
-        nombre: "Cognac Leather Strap with Clasp",
-        colores: "Cognac, Matte Black, Navy Blue",
+        nombre: "Leather Strap with Clasp",
+        colores: "cognac, matte black, navy blue",
         detalle_variante: "20mm • Steel clasp",
         precio_usd: 66.00,
         stock: 8,
         imagen_url: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
         imagen_url_2: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
         imagen_url_3: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Exact colors available in stock with quick-release hardware and brushed buckle."
+        descripcion: "Exact colors available in stock with quick-release hardware."
       },
       {
         id: "MOV-1",
         categoria: "Movement",
         marca: "Swiss Caliber",
         nombre: "Automatic Skeleton Movement 2824",
-        colores: "Brushed Steel, Rose Gold",
+        colores: "brushed steel, rose gold",
         detalle_variante: "28,800 vph • 25 jewels",
         precio_usd: 75.00,
         stock: 1,
         imagen_url: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
         imagen_url_2: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
         imagen_url_3: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Calibrated automatic movement inspected and ready for custom watch assembly."
+        descripcion: "Calibrated automatic movement inspected and ready for assembly."
       },
       {
         id: "WTC-2",
@@ -937,7 +1046,7 @@
         imagen_url: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
         imagen_url_2: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
         imagen_url_3: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Unique watch model in great condition with ceramic bezel styling and luminous markers."
+        descripcion: "Unique watch model in great condition with ceramic bezel styling."
       }
     ];
 
@@ -1006,7 +1115,7 @@
         .filter(Boolean);
       const unicas = [];
       candidatos.forEach(url => {
-        if (!unicas.includes(url)) unicas.push(url);
+        if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
       });
       return unicas.length ? unicas : ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"];
     }
@@ -1019,6 +1128,7 @@
       const imgs = obtenerImagenesProducto(p);
       const precio = Number(p.precio_usd || 0).toFixed(2);
       const stock = Number(p.stock || 0);
+      const esWatch = catLabel === "Watch";
 
       state.detalle.productoId = p.id;
       state.detalle.imagenes = imgs;
@@ -1026,15 +1136,17 @@
       state.detalle.cantidad = stock > 0 ? 1 : 0;
 
       $("detNombre").textContent = p.nombre;
-      $("detSubtitulo").textContent = [catLabel, p.detalle_variante, p.marca].filter(Boolean).join(" • ");
+      $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique model" : p.detalle_variante, p.marca].filter(Boolean).join(" • ");
       $("detPrecio").textContent = `$${precio}`;
       $("detStock").textContent = `Available inventory: ${stock} units`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
 
       const lineasFicha = [
         p.marca ? `<div><strong>Brand:</strong> ${escHtml(p.marca)}</div>` : "",
-        p.colores ? `<div><strong>Exact colors:</strong> ${escHtml(p.colores)}</div>` : "",
-        p.detalle_variante ? `<div><strong>Specifications:</strong> ${escHtml(p.detalle_variante)}</div>` : "",
+        esWatch
+          ? `<div><strong>Edition:</strong> Unique model</div>`
+          : (p.colores ? `<div><strong>Colors:</strong> ${escHtml(p.colores)}</div>` : ""),
+        (!esWatch && p.detalle_variante) ? `<div><strong>Specifications:</strong> ${escHtml(p.detalle_variante)}</div>` : "",
         `<p>${escHtml(p.descripcion || "Consult specifications and availability for this item.")}</p>`
       ].filter(Boolean);
       $("detFicha").innerHTML = lineasFicha.join("");
@@ -1113,10 +1225,14 @@
 
       grid.innerHTML = lista.map(p => {
         const catLabel = normalizarCategoriaIngles(p.categoria);
+        const esWatch = catLabel === "Watch";
         const precio = Number(p.precio_usd || 0).toFixed(2);
         const stock = Number(p.stock || 0);
         const mainImg = obtenerImagenesProducto(p)[0];
-        const subInfo = [p.marca, p.colores ? `Colors: ${p.colores}` : p.detalle_variante].filter(Boolean).join(" • ");
+        const subInfo = [
+          p.marca,
+          esWatch ? "Unique model" : (p.colores || p.detalle_variante)
+        ].filter(Boolean).join(" • ");
 
         return `
           <article class="card">
@@ -1215,10 +1331,6 @@
     }
 
     async function guardarMetodosPagoEnSheet(silencioso) {
-      if ($("chkAdminExpressTerms") && !$("chkAdminExpressTerms").checked) {
-        mostrarMsg($("msgAdminPagos"), "Please accept the Express Shipping terms and conditions.", false);
-        return;
-      }
       guardarMetodosLocal(state.metodosPago);
       const unidos = state.metodosPago.join("|");
       try {
@@ -1375,6 +1487,136 @@
         btnEl.classList.remove("btn-silver");
         btnEl.classList.add("btn-primary");
       }
+      if (tabId === "tabArticulos") {
+        aplicarReglasCategoriaAdmin();
+        renderPreviaFotosAdmin();
+      }
+    }
+
+    function aplicarReglasCategoriaAdmin() {
+      const cat = $("prodCategoria")?.value || "Watch";
+      const esWatch = cat === "Watch";
+      $("bloqueColoresStock").style.display = esWatch ? "none" : "block";
+      $("bloqueDetalleVariante").style.display = esWatch ? "none" : "block";
+      if (esWatch) {
+        $("prodDetalle").value = "Unique model";
+        $("prodColores").value = "";
+      } else {
+        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique model") {
+          $("prodDetalle").value = cat === "Stock" ? "Exact colors in stock" : "Calibrated movement";
+        }
+        renderOpcionesColorLupa();
+      }
+    }
+
+    function parsearListaColores(raw) {
+      return String(raw || "")
+        .split(",")
+        .map(c => c.trim())
+        .filter(Boolean);
+    }
+
+    function alternarColorEnCadena(color) {
+      const actuales = parsearListaColores($("prodColores").value);
+      const idx = actuales.findIndex(c => c.toLowerCase() === color.toLowerCase());
+      if (idx >= 0) {
+        actuales.splice(idx, 1);
+      } else {
+        actuales.push(color);
+      }
+      $("prodColores").value = actuales.join(", ");
+      renderOpcionesColorLupa();
+    }
+
+    function renderOpcionesColorLupa() {
+      const box = $("listaColoresLupa");
+      if (!box) return;
+      const filtro = ($("buscarColorLupa")?.value || "").trim().toLowerCase();
+      const seleccionados = parsearListaColores($("prodColores").value).map(c => c.toLowerCase());
+
+      const candidatos = CATALOGO_COLORES.filter(c => !filtro || c.toLowerCase().includes(filtro));
+      box.innerHTML = candidatos.map(c => {
+        const activa = seleccionados.includes(c.toLowerCase());
+        return `<button type="button" class="color-choice-btn ${activa ? "selected" : ""}" onclick="alternarColorEnCadena('${escHtml(c)}')">${escHtml(c)}</button>`;
+      }).join("");
+    }
+
+    function obtenerUrlsAdmin() {
+      const raw = String($("prodImagenesUrls")?.value || "");
+      const partes = raw.split(/[,|\n]/).map(u => u.trim()).filter(Boolean);
+      const unicas = [];
+      partes.forEach(u => {
+        if (!unicas.includes(u) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(u);
+      });
+      return unicas;
+    }
+
+    function setUrlsAdmin(arr) {
+      $("prodImagenesUrls").value = arr.slice(0, MAX_FOTOS_PRODUCTO).join(", ");
+      renderPreviaFotosAdmin();
+    }
+
+    function renderPreviaFotosAdmin() {
+      const box = $("adminFotosPreview");
+      if (!box) return;
+      const urls = obtenerUrlsAdmin();
+      box.innerHTML = urls.map((u, idx) => `
+        <div class="upload-thumb-item">
+          <button type="button" class="upload-thumb-del" title="Remove photo" onclick="quitarFotoAdmin(${idx})">✕</button>
+          <img src="${escHtml(u)}" alt="Photo ${idx + 1}" />
+        </div>
+      `).join("");
+    }
+
+    function quitarFotoAdmin(idx) {
+      const urls = obtenerUrlsAdmin();
+      urls.splice(idx, 1);
+      setUrlsAdmin(urls);
+    }
+
+    async function subirFotosMultiplesAdmin(input) {
+      const archivos = Array.from(input.files || []);
+      if (!archivos.length) return;
+
+      const actuales = obtenerUrlsAdmin();
+      const cupoDisponible = MAX_FOTOS_PRODUCTO - actuales.length;
+
+      if (cupoDisponible <= 0) {
+        input.value = "";
+        mostrarMsg($("msgAdminProd"), `Maximum of ${MAX_FOTOS_PRODUCTO} images allowed per item.`, false);
+        return;
+      }
+
+      if (archivos.length > cupoDisponible) {
+        mostrarMsg($("msgAdminProd"), `Only ${cupoDisponible} more photo(s) allowed (max ${MAX_FOTOS_PRODUCTO}).`, false);
+      }
+
+      const lote = archivos.slice(0, cupoDisponible);
+      for (const file of lote) {
+        const dataUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.readAsDataURL(file);
+        });
+        const base64 = dataUrl.split(",")[1] || "";
+        let urlFinal = dataUrl;
+        try {
+          const data = await postApi({
+            action: "uploadMedia",
+            fileName: file.name,
+            mimeType: file.type || "image/jpeg",
+            base64
+          });
+          if (data?.ok && data.url) urlFinal = data.url;
+        } catch (_) {}
+        if (!actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
+          actuales.push(urlFinal);
+        }
+      }
+
+      setUrlsAdmin(actuales);
+      input.value = "";
+      mostrarMsg($("msgAdminProd"), `Photos updated (${actuales.length}/${MAX_FOTOS_PRODUCTO}).`, true);
     }
 
     function esNombreEnEspanol(val) {
@@ -1407,6 +1649,8 @@
     window.refrescarAdminData = async function () {
       renderMetodosPagoAdmin();
       renderAdminTablas();
+      aplicarReglasCategoriaAdmin();
+      renderPreviaFotosAdmin();
       try {
         const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
         const data = await res.json();
@@ -1449,18 +1693,18 @@
     function cargarEnFormulario(id) {
       const p = (state.adminData?.productos || state.productos).find(x => String(x.id) === String(id));
       if (!p) return;
+      const cat = normalizarCategoriaIngles(p.categoria) || "Watch";
       $("prodId").value = p.id || "";
-      $("prodCategoria").value = normalizarCategoriaIngles(p.categoria) || "Watch";
+      $("prodCategoria").value = cat;
       $("prodMarca").value = p.marca || "";
       $("prodNombre").value = p.nombre || "";
-      $("prodColores").value = p.colores || "";
       $("prodPrecioUsd").value = p.precio_usd || 0;
       $("prodStock").value = p.stock || 1;
-      $("prodDetalle").value = p.detalle_variante || "";
-      $("prodImagenUrl").value = p.imagen_url || "";
-      $("prodImagenUrl2").value = p.imagen_url_2 || "";
-      $("prodImagenUrl3").value = p.imagen_url_3 || "";
+      $("prodDetalle").value = cat === "Watch" ? "Unique model" : (p.detalle_variante || "");
+      $("prodColores").value = cat === "Watch" ? "" : (p.colores || "");
+      setUrlsAdmin(obtenerImagenesProducto(p));
       $("prodDescripcion").value = p.descripcion || "";
+      aplicarReglasCategoriaAdmin();
     }
 
     async function guardarConfigAdmin() {
@@ -1482,44 +1726,23 @@
       mostrarMsg($("msgAdminCfg"), "Settings saved.", true);
     }
 
-    async function subirFotoProducto(input, targetInputId) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64 = String(reader.result || "").split(",")[1] || "";
-        try {
-          const data = await postApi({
-            action: "uploadMedia",
-            fileName: file.name,
-            mimeType: file.type || "image/jpeg",
-            base64
-          });
-          if (data?.ok && data.url) {
-            $(targetInputId).value = data.url;
-            mostrarMsg($("msgAdminProd"), "Photo uploaded to Google Drive.", true);
-            return;
-          }
-        } catch (_) {}
-        $(targetInputId).value = String(reader.result || "");
-        mostrarMsg($("msgAdminProd"), "Photo preview attached.", true);
-      };
-      reader.readAsDataURL(file);
-    }
-
     async function guardarProductoAdmin() {
+      const categoria = $("prodCategoria").value;
+      const esWatch = categoria === "Watch";
+      const urls = obtenerUrlsAdmin();
+
       const prod = {
         id: $("prodId").value.trim() || ("WTC-" + (state.productos.length + 1)),
-        categoria: $("prodCategoria").value,
+        categoria,
         marca: $("prodMarca").value.trim(),
         nombre: $("prodNombre").value.trim(),
-        colores: $("prodColores").value.trim(),
-        detalle_variante: $("prodDetalle").value.trim(),
+        colores: esWatch ? "" : $("prodColores").value.trim(),
+        detalle_variante: esWatch ? "Unique model" : $("prodDetalle").value.trim(),
         precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
         stock: parseInt($("prodStock").value, 10) || 0,
-        imagen_url: $("prodImagenUrl").value.trim(),
-        imagen_url_2: $("prodImagenUrl2").value.trim(),
-        imagen_url_3: $("prodImagenUrl3").value.trim(),
+        imagen_url: urls[0] || "",
+        imagen_url_2: urls[1] || "",
+        imagen_url_3: urls[2] || "",
         descripcion: $("prodDescripcion").value.trim(),
         activo: "SI"
       };
@@ -1537,6 +1760,8 @@
     document.addEventListener("DOMContentLoaded", () => {
       renderMetodosPagoAdmin();
       renderSelectorMetodosPagoCheckout();
+      aplicarReglasCategoriaAdmin();
+      renderPreviaFotosAdmin();
       renderCatalogo();
       actualizarBadgeCarrito();
       renderAdminTablas();
