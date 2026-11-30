@@ -81,7 +81,9 @@
       color: #FFFFFF;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
       cursor: pointer;
+      display: inline-block;
     }
+    .brand-title:hover { text-decoration: underline; }
     .brand-sub { font-size: 12.5px; color: #F1F4F8; margin-top: 2px; }
     .brand-delivery { font-size: 11.5px; color: #E2E8F0; margin-top: 4px; line-height: 1.35; }
 
@@ -166,7 +168,7 @@
     }
     .cat-showcase-track {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
       gap: 10px;
     }
     .cat-visual-card {
@@ -194,7 +196,7 @@
       overflow: hidden;
     }
     .cat-visual-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cat-visual-fallback { font-family: var(--font-titulos); font-weight: 700; font-size: 16px; color: var(--primario); }
+    .cat-visual-fallback { font-family: var(--font-titulos); font-weight: 700; font-size: 15px; color: var(--primario); }
     .cat-visual-label {
       padding: 8px 10px;
       font-family: var(--font-cat);
@@ -208,7 +210,7 @@
 
     .cats-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .cat-chip {
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--borde);
       background: linear-gradient(180deg, #FFFFFF 0%, #E4E9EE 100%);
@@ -688,7 +690,7 @@
           <div class="brand-logo" id="brandLogo"></div>
         </div>
         <div>
-          <div class="brand-title" id="brandTitle" role="button" tabindex="0" onclick="abrirModalPin()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalPin();}">Tienda del Reloj - JC</div>
+          <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Ir al menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Tienda del Reloj - JC</div>
           <div class="brand-sub" id="brandSub">Curated Watches, Straps &amp; Movements • USA (USD)</div>
           <div class="brand-delivery">
             <div>US shipping &amp; local pickup by arrangement</div>
@@ -715,10 +717,10 @@
       <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, colors, movements, brand, model..." oninput="renderCatalogo()" />
     </section>
 
-    <section class="cat-showcase" id="catShowcase" aria-label="Categorías" style="display:none;">
+    <section class="cat-showcase" id="catShowcase" aria-label="Categorías">
       <div class="cat-showcase-head">
-        <h2 class="cat-showcase-title">Categories</h2>
-        <button class="btn btn-silver btn-sm" type="button" onclick="seleccionarCategoria('TODAS')">All</button>
+        <h2 class="cat-showcase-title">Categorías</h2>
+        <button class="btn btn-silver btn-sm" type="button" onclick="seleccionarCategoria('TODAS')">Total</button>
       </div>
       <div class="cat-showcase-track" id="catShowcaseTrack" style="margin-bottom:12px;"></div>
       <div class="cats-row" id="catsRow"></div>
@@ -830,17 +832,6 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="modalPin" onclick="cerrarBackdrop(event,'modalPin')">
-    <div class="modal-box" style="max-width:380px;">
-      <div class="modal-head"><h3>PIN</h3><button class="btn btn-soft" type="button" onclick="cerrarModal('modalPin')">✕</button></div>
-      <form onsubmit="loginAdmin(event)">
-        <div class="field"><input type="password" id="adminPinInput" required placeholder="PIN" aria-label="PIN" /></div>
-        <button class="btn btn-primary" style="width:100%;" type="submit" id="btnLoginPin">Enter</button>
-        <div class="status-msg" id="msgPin"></div>
-      </form>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="modalAdmin">
     <div class="modal-box wide">
       <div class="modal-head">
@@ -890,7 +881,7 @@
         <div class="typo-admin-box">
           <div class="typo-admin-head">
             <div>
-              <div style="font-size:14px;font-weight:700;color:#111315;">Tipografía y Tamaños de Letra (Estilo Plateado Rolex)</div>
+              <div style="font-size:14px;font-weight:700;color:#111315;">Tipografía y Tamaños de Letra</div>
               <small style="color:#111315;">Elige tipo de letra y tamaño (px) para títulos, descripciones y categorías.</small>
             </div>
             <button class="btn btn-silver btn-sm" type="button" onclick="restaurarTipografiaDefault()">Restaurar tipografía</button>
@@ -939,7 +930,7 @@
                   <input type="number" id="cfgSizeCat" min="10" max="20" step="0.5" value="12.5" oninput="previsualizarTipografiaAdmin()" />
                 </div>
               </div>
-              <div class="typo-preview-pill" id="previewTypoCat" style="font-weight:500;">Reloj • Stock • Maquinaria</div>
+              <div class="typo-preview-pill" id="previewTypoCat" style="font-weight:500;">Total • Reloj • Stock • Maquinaria</div>
             </div>
           </div>
         </div>
@@ -1021,4 +1012,1591 @@
               <div class="field"><label>Precio (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" placeholder="Ej. 250.00" /></div>
               <div class="field" id="fieldStockUnidades">
                 <label>Stock (unidades)</label>
-                <input type="number" step="1" id="prodStock" value
+                <input type="number" step="1" id="prodStock" value="1" />
+              </div>
+              <div class="field" id="fieldStockSiempre" style="display:flex;align-items:flex-end;">
+                <label class="check-inline" style="width:100%;">
+                  <input type="checkbox" id="prodStockSiempre" />
+                  <span>Stock permanente</span>
+                </label>
+              </div>
+              <div class="field" style="grid-column:1 / -1;"><label>Descripción / Notas</label><textarea id="prodDescripcion" rows="2" placeholder="Detalles técnicos, estado o indicaciones del modelo..."></textarea></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Guardar Artículo</button>
+              <button class="btn btn-silver" type="button" onclick="limpiarFormProducto()">Limpiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="status-msg" id="msgAdminProd"></div>
+
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead><tr><th>ID</th><th>Categoría</th><th>Marca / Modelo</th><th>Colores / Detalle</th><th>USD</th><th>Stock</th><th>Acciones</th></tr></thead>
+            <tbody id="adminProdBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="tabPedidos">
+        <div class="admin-quick-search">
+          <svg width="18" height="18" style="color:#111315;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
+          <input type="search" id="pedidosSearchInput" placeholder="Buscar pedido por ID, cliente, teléfono, dirección, artículo, color, estado..." oninput="filtrarPedidosAdmin()" />
+          <button class="btn btn-silver btn-sm" type="button" id="btnLimpiarPedidosSearch" onclick="limpiarBusquedaPedidos()" style="display:none;">Limpiar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp</th><th>Total USD</th><th>Detalle</th><th>Estado</th></tr></thead>
+            <tbody id="adminPedidosBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="tabMovs">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>Ref</th><th>Artículo (ID)</th><th>Tipo</th><th>Cant.</th><th>Stock Ant. → Nuevo</th><th>Motivo</th></tr></thead>
+            <tbody id="adminMovsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_FOTOS_PRODUCTO = 3;
+    const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
+    const DEV_WA_URL = "https://wa.me/573000000000?text=Hola%20Kevin%2C%20vi%20Tienda%20del%20Reloj%20-%20JC%20y%20quiero%20cotizar%20una%20web%20para%20mi%20negocio.";
+    const ADMIN_PIN_PRUEBAS = "JC.2027";
+    const STORAGE_CATS_KEY = "tdr_jc_categorias_v1";
+
+    const CATEGORIAS_TRES_PRINCIPALES = [
+      { categoria: "Reloj", orden: 1, oculta: "NO", prefijo_id: "REL", imagen_url: "", control_cantidad: "SI" },
+      { categoria: "Stock", orden: 2, oculta: "NO", prefijo_id: "STK", imagen_url: "", control_cantidad: "SI" },
+      { categoria: "Maquinaria", orden: 3, oculta: "NO", prefijo_id: "MAQ", imagen_url: "", control_cantidad: "SI" }
+    ];
+
+    const FUENTES_DISPONIBLES = [
+      { key: "INTER", label: "Inter (Moderna / Precisa)", css: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif' },
+      { key: "MONTSERRAT", label: "Montserrat (Geométrica)", css: '"Montserrat", sans-serif' },
+      { key: "POPPINS", label: "Poppins (Suave / Comercial)", css: '"Poppins", sans-serif' },
+      { key: "ROBOTO", label: "Roboto (Clásica / Neutra)", css: '"Roboto", Arial, sans-serif' },
+      { key: "CORMORANT", label: "Cormorant Garamond (Relojería)", css: '"Cormorant Garamond", Georgia, serif' },
+      { key: "PLAYFAIR", label: "Playfair Display (Editorial)", css: '"Playfair Display", Georgia, serif' },
+      { key: "LORA", label: "Lora (Serif Elegante)", css: '"Lora", Georgia, serif' }
+    ];
+
+    const PAISES = [
+      ["1","+1 (US/CA)"],["58","+58 (VE)"],["57","+57 (CO)"],["34","+34 (ES)"],["52","+52 (MX)"],["54","+54 (AR)"],
+      ["56","+56 (CL)"],["51","+51 (PE)"],["593","+593 (EC)"],["507","+507 (PA)"],["598","+598 (UY)"],["595","+595 (PY)"],
+      ["591","+591 (BO)"],["506","+506 (CR)"],["502","+502 (GT)"],["503","+503 (SV)"],["504","+504 (HN)"],["505","+505 (NI)"],
+      ["53","+53 (CU)"],["1809","+1-809 (DO)"],["44","+44 (UK)"],["33","+33 (FR)"],["49","+49 (DE)"],["39","+39 (IT)"],
+      ["351","+351 (PT)"],["55","+55 (BR)"]
+    ];
+
+    const PROD_FIELDS = [
+      ["prodId","id",""],["prodCategoria","categoria","Reloj"],["prodMarca","marca",""],
+      ["prodNombre","nombre",""],["prodColores","colores",""],["prodDetalle","detalle_variante",""],
+      ["prodPrecioUsd","precio_usd",0],["prodStock","stock",1],["prodImagenUrl","imagen_url",""],
+      ["prodDescripcion","descripcion",""]
+    ];
+
+    const TYPO_CONFIGS = [
+      { fontId: "cfgFontTitulos", sizeId: "cfgSizeTitulos", previewId: "previewTypoTitulos", fontKey: "font_titulos", sizeKey: "size_titulos", defFont: "INTER", defSize: 16, min: 12, max: 32, prevMin: 12, prevMax: 28 },
+      { fontId: "cfgFontDesc", sizeId: "cfgSizeDesc", previewId: "previewTypoDesc", fontKey: "font_desc", sizeKey: "size_desc", defFont: "INTER", defSize: 13, min: 10, max: 22, prevMin: 10, prevMax: 20 },
+      { fontId: "cfgFontCat", sizeId: "cfgSizeCat", previewId: "previewTypoCat", fontKey: "font_cat", sizeKey: "size_cat", defFont: "INTER", defSize: 12.5, min: 10, max: 20, prevMin: 10, prevMax: 19 }
+    ];
+
+    function cargarCategoriasGuardadasHtml() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CATS_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function guardarCategoriasEnHtml(lista) {
+      try {
+        localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(asegurarCategoriasPrincipales(lista)));
+      } catch (_) {}
+    }
+
+    const state = {
+      config: {
+        estado_servicio: "ACTIVO",
+        nombre_tienda: "Tienda del Reloj - JC",
+        subtitulo_tienda: "Curated Watches, Straps & Movements • USA (USD)",
+        whatsapp: "",
+        instagram: "",
+        metodos_pago: "Zelle|PayPal|Cash App|Venmo",
+        paypal_comision_pct: 5.4,
+        paypal_comision_fija: 0.30,
+        logo_url: "",
+        portada_url: "",
+        font_titulos: "INTER",
+        size_titulos: 16,
+        font_desc: "INTER",
+        size_desc: 13,
+        font_cat: "INTER",
+        size_cat: 12.5
+      },
+      categorias: asegurarCategoriasPrincipales(cargarCategoriasGuardadasHtml() || CATEGORIAS_TRES_PRINCIPALES),
+      productos: [],
+      prodMap: new Map(),
+      categoriaActiva: "TODAS",
+      carrito: [],
+      lightboxProdId: null,
+      lightboxQty: 1,
+      lightboxColor: "",
+      lightboxFotos: [],
+      lightboxFotoIdx: 0,
+      adminFotosDraft: [],
+      catEditandoNombre: "",
+      adminPin: ADMIN_PIN_PRUEBAS,
+      adminData: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const escAttr = (s) => escHtml(s).replace(/'/g,"&#39;");
+    const cerrarModal = (id) => $(id)?.classList.remove("open");
+    const mostrarMsg = (el, txt, ok) => {
+      if (!el) return;
+      el.textContent = txt;
+      el.className = `status-msg ${ok ? "ok" : "err"}`;
+      el.style.display = "block";
+    };
+
+    const esCategoriaRelojUnico = (catName) => String(catName || "").trim().toLowerCase() === "reloj";
+
+    function renombrarTituloLegacyCategoria(nombre) {
+      const clean = String(nombre || "").trim();
+      const low = clean.toLowerCase();
+      if (low === "existencias") return "Stock";
+      if (low === "maquina" || low === "máquina") return "Maquinaria";
+      return clean;
+    }
+
+    function deduplicarUrls(lista, maxCount = MAX_FOTOS_PRODUCTO) {
+      const seen = new Set();
+      const out = [];
+      for (const item of (Array.isArray(lista) ? lista : [])) {
+        const clean = String(item || "").trim();
+        if (!clean || seen.has(clean)) continue;
+        seen.add(clean);
+        out.push(clean);
+        if (out.length >= maxCount) break;
+      }
+      return out;
+    }
+
+    function parseImagenesProducto(raw) {
+      if (Array.isArray(raw)) return deduplicarUrls(raw, MAX_FOTOS_PRODUCTO);
+      const str = String(raw || "").trim();
+      if (!str) return [];
+      const matches = str.match(/(?:https?:\/\/|data:image\/[^;\s]+;base64,)[^\s|,]+/gi);
+      if (matches && matches.length) {
+        return deduplicarUrls(matches.map(s => s.replace(/[|,]+$/g, "").trim()), MAX_FOTOS_PRODUCTO);
+      }
+      return deduplicarUrls(str.split(/\s*\|\s*|\s*,\s*/), MAX_FOTOS_PRODUCTO);
+    }
+
+    const parseColoresExactos = (raw) => String(raw || "").split(/[,|/;]+/).map(s => s.trim()).filter(Boolean);
+
+    function resolverCssFuente(keyOrCss) {
+      const val = String(keyOrCss || "").trim();
+      if (!val) return FUENTES_DISPONIBLES[0].css;
+      const found = FUENTES_DISPONIBLES.find(f => f.key.toUpperCase() === val.toUpperCase() || f.label.toLowerCase() === val.toLowerCase());
+      return found ? found.css : (val.includes(",") || val.includes('"') ? val : FUENTES_DISPONIBLES[0].css);
+    }
+
+    function normalizarKeyFuente(keyOrCss) {
+      const val = String(keyOrCss || "").trim();
+      const found = FUENTES_DISPONIBLES.find(f => f.key.toUpperCase() === val.toUpperCase() || f.css === val);
+      return found ? found.key : "INTER";
+    }
+
+    function aplicarTipografiaGlobal(override) {
+      const cfg = { ...state.config, ...(override || {}) };
+      const root = document.documentElement.style;
+      const sizeCard = Math.min(32, Math.max(12, parseFloat(cfg.size_titulos) || 16));
+      const sizeDesc = Math.min(22, Math.max(10, parseFloat(cfg.size_desc) || 13));
+      const sizeCat = Math.min(20, Math.max(10, parseFloat(cfg.size_cat) || 12.5));
+
+      root.setProperty("--font-titulos", resolverCssFuente(cfg.font_titulos));
+      root.setProperty("--size-titulo-card", `${sizeCard}px`);
+      root.setProperty("--size-titulo-tienda", `${Math.round(sizeCard * 1.62)}px`);
+      root.setProperty("--size-titulo-seccion", `${Math.round(sizeCard * 1.25)}px`);
+      root.setProperty("--font-desc", resolverCssFuente(cfg.font_desc));
+      root.setProperty("--size-desc", `${sizeDesc}px`);
+      root.setProperty("--font-cat", resolverCssFuente(cfg.font_cat));
+      root.setProperty("--size-cat", `${sizeCat}px`);
+    }
+
+    function poblarSelectoresTipografiaAdmin() {
+      const optionsHtml = FUENTES_DISPONIBLES.map(f => `<option value="${escAttr(f.key)}">${escHtml(f.label)}</option>`).join("");
+      TYPO_CONFIGS.forEach(({ fontId }) => {
+        const el = $(fontId);
+        if (el) el.innerHTML = optionsHtml;
+      });
+    }
+
+    function previsualizarTipografiaAdmin() {
+      const patch = {};
+      TYPO_CONFIGS.forEach(({ fontId, sizeId, previewId, fontKey, sizeKey, defFont, defSize, prevMin, prevMax }) => {
+        const f = $(fontId)?.value || defFont;
+        const s = parseFloat($(sizeId)?.value) || defSize;
+        patch[fontKey] = f;
+        patch[sizeKey] = s;
+        const prev = $(previewId);
+        if (prev) {
+          prev.style.fontFamily = resolverCssFuente(f);
+          prev.style.fontSize = `${Math.min(prevMax, Math.max(prevMin, s))}px`;
+        }
+      });
+      aplicarTipografiaGlobal(patch);
+    }
+
+    function restaurarTipografiaDefault() {
+      TYPO_CONFIGS.forEach(({ fontId, sizeId, defFont, defSize }) => {
+        if ($(fontId)) $(fontId).value = defFont;
+        if ($(sizeId)) $(sizeId).value = defSize;
+      });
+      previsualizarTipografiaAdmin();
+    }
+
+    function deduplicarBloquesPrincipales() {
+      ["header.topbar", "main.container", ".portada-box", ".dev-watermark", ".fab-cart"].forEach(sel => {
+        document.querySelectorAll(sel).forEach((el, idx) => { if (idx > 0) el.remove(); });
+      });
+    }
+
+    function limpiarDatosLocalesViejos() {
+      try {
+        Object.keys(localStorage).forEach(k => { if (/samurai|paos_world/i.test(k)) localStorage.removeItem(k); });
+        sessionStorage.clear();
+      } catch (_) {}
+    }
+
+    const obtenerImagenCategoria = (catObj) => catObj ? String(catObj.imagen_url ?? catObj.imagen ?? catObj.foto_url ?? catObj.foto ?? catObj.url_imagen ?? "").trim() : "";
+
+    function normalizarCategoriaSheet(c) {
+      if (!c) return c;
+      const url = obtenerImagenCategoria(c);
+      const rawNombre = String(c.categoria ?? c.nombre ?? "").trim();
+      return {
+        ...c,
+        categoria: renombrarTituloLegacyCategoria(rawNombre),
+        imagen_url: url,
+        imagen: url,
+        oculta: String(c.oculta || "NO").trim().toUpperCase()
+      };
+    }
+
+    function asegurarCategoriasPrincipales(lista) {
+      const base = (Array.isArray(lista) ? lista : []).map(normalizarCategoriaSheet).filter(c => c.categoria);
+      const porNombre = new Map();
+      for (const item of base) {
+        const key = item.categoria.toLowerCase();
+        if (!porNombre.has(key)) {
+          porNombre.set(key, item);
+        } else {
+          const prev = porNombre.get(key);
+          porNombre.set(key, {
+            ...prev,
+            imagen_url: prev.imagen_url || item.imagen_url || "",
+            imagen: prev.imagen || item.imagen || "",
+            oculta: item.oculta === "NO" ? "NO" : prev.oculta
+          });
+        }
+      }
+      for (const def of CATEGORIAS_TRES_PRINCIPALES) {
+        const key = def.categoria.toLowerCase();
+        if (!porNombre.has(key)) {
+          porNombre.set(key, { ...def });
+        }
+      }
+      return Array.from(porNombre.values()).sort((a, b) => (Number(a.orden) || 99) - (Number(b.orden) || 99));
+    }
+
+    function fusionarCategoriasRemotasYLocales(remotas) {
+      const locales = asegurarCategoriasPrincipales(cargarCategoriasGuardadasHtml() || state.categorias || []);
+      const combinadas = asegurarCategoriasPrincipales([...(remotas || []), ...locales]);
+      guardarCategoriasEnHtml(combinadas);
+      return combinadas;
+    }
+
+    function normalizarRelojSheet(p) {
+      if (!p) return p;
+      const precioUsd = Number(p.precio_usd ?? p.precio_bcv_usd) || 0;
+      const marca = String(p.marca ?? p.editorial ?? "").trim();
+      const categoria = renombrarTituloLegacyCategoria(String(p.categoria || "Reloj").trim() || "Reloj");
+      const esRelojUnico = esCategoriaRelojUnico(categoria);
+      let colores = esRelojUnico ? "" : String(p.colores ?? p.colores_disponibles ?? "").trim();
+      let detalle = esRelojUnico ? "" : String(p.detalle_variante ?? p.caracteristicas ?? "").trim();
+
+      if (!esRelojUnico) {
+        const matchCol = detalle.match(/(?:^|\|\s*)Colores:\s*([^|]+)/i);
+        if (matchCol) {
+          if (!colores) colores = matchCol[1].trim();
+          detalle = detalle.replace(/(?:^|\|\s*)Colores:\s*[^|]+/i, "").replace(/^\s*\|\s*|\s*\|\s*$/g, "").trim();
+        }
+      }
+
+      const rawFotos = Array.isArray(p.fotos) && p.fotos.length
+        ? p.fotos.join(" | ")
+        : [p.imagen_url, p.imagen, p.foto_url, p.imagenes, p.fotos, p.galeria].filter(Boolean).join(" | ");
+      const fotos = parseImagenesProducto(rawFotos);
+
+      return {
+        ...p,
+        categoria,
+        precio_usd: precioUsd,
+        marca,
+        editorial: marca,
+        colores,
+        detalle_variante: detalle,
+        descripcion: String(p.descripcion ?? "").trim(),
+        fotos,
+        imagen_url: fotos[0] || ""
+      };
+    }
+
+    const isOffFlag = (v) => ["NO","DESACTIVADA","OFF","FALSE","0","SIEMPRE"].includes(String(v ?? "").trim().toUpperCase());
+    const esCantidadDesactivadaCategoria = (catObj) => isOffFlag(catObj?.control_cantidad ?? catObj?.cantidad_activa);
+
+    function esCantidadDesactivadaProducto(prodObj, cats) {
+      const vp = String(prodObj?.control_cantidad ?? prodObj?.cantidad_activa ?? "").trim();
+      if (vp) return isOffFlag(vp);
+      const ck = String(prodObj?.categoria || "").trim().toLowerCase();
+      const found = (cats || state.categorias || []).find(c => String(c.categoria || "").trim().toLowerCase() === ck);
+      return found ? esCantidadDesactivadaCategoria(found) : false;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      deduplicarBloquesPrincipales();
+      limpiarDatosLocalesViejos();
+      poblarSelectoresTipografiaAdmin();
+      aplicarTipografiaGlobal();
+      iniciarSecuenciaMarcaAgua();
+      $("cliCodigoPais").innerHTML = PAISES.map(([c, l]) => `<option value="${c}" ${c === "1" ? "selected" : ""}>${l}</option>`).join("");
+      poblarSelectorMetodosPago();
+      renderCategorias();
+      renderCatalogo();
+      actualizarPreviewLibro();
+      sincronizarModoCategoriaForm();
+      cargarCatalogo();
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") cerrarModal("modalLightbox");
+      });
+    });
+
+    function sincronizarModoCategoriaForm() {
+      const catActual = String($("prodCategoria")?.value || "Reloj").trim();
+      const esReloj = esCategoriaRelojUnico(catActual);
+
+      if ($("lblProdMarca")) $("lblProdMarca").textContent = esReloj ? "Marca *" : "Marca / Fabricante *";
+      if ($("lblProdNombre")) $("lblProdNombre").textContent = esReloj ? "Modelo único *" : "Nombre / Referencia *";
+      if ($("prodNombre")) $("prodNombre").placeholder = esReloj ? "Ej. Submariner Date 126610LN (Modelo único)" : "Ej. Oysterflex / Jubilee / Calibre 3135";
+
+      if ($("fieldColoresExactos")) $("fieldColoresExactos").style.display = esReloj ? "none" : "block";
+      if ($("fieldDetalleStockMaquina")) $("fieldDetalleStockMaquina").style.display = esReloj ? "none" : "block";
+      if ($("fieldStockSiempre")) $("fieldStockSiempre").style.display = esReloj ? "none" : "flex";
+
+      if (esReloj) {
+        if ($("prodColores")) $("prodColores").value = "";
+        if ($("prodDetalle")) $("prodDetalle").value = "";
+        if ($("prodStockSiempre")) $("prodStockSiempre").checked = false;
+        if ($("prodStock") && (parseInt($("prodStock").value, 10) || 0) < 1) $("prodStock").value = "1";
+      } else {
+        if ($("lblProdColores")) $("lblProdColores").textContent = catActual.toLowerCase() === "stock"
+          ? "Colores exactos (el cliente elige el color exacto)"
+          : "Colores / Acabados exactos";
+        if ($("lblProdDetalle")) $("lblProdDetalle").textContent = catActual.toLowerCase() === "maquinaria"
+          ? "Calibre / Especificación de maquinaria"
+          : "Medida / Compatibilidad (ej. 20mm)";
+      }
+    }
+
+    function sincronizarFotosAdmin(urls) {
+      state.adminFotosDraft = deduplicarUrls(urls, MAX_FOTOS_PRODUCTO);
+      const ta = $("prodImagenUrl");
+      if (ta) ta.value = state.adminFotosDraft.join(" | ");
+      renderListaFotosAdmin(state.adminFotosDraft);
+      const img = $("prodPreviewImg"), ph = $("prodPreviewPlaceholder");
+      if (!img || !ph) return;
+      const first = state.adminFotosDraft[0] || "";
+      img.src = first;
+      img.style.display = first ? "block" : "none";
+      ph.style.display = first ? "none" : "block";
+      ph.textContent = first ? "" : "Portada (hasta 3 fotos sin duplicar)";
+    }
+
+    function renderListaFotosAdmin(urls) {
+      const box = $("adminFotosLista");
+      if (!box) return;
+      box.innerHTML = urls.length ? urls.map((u, idx) => `
+        <div class="admin-photo-chip" title="${idx === 0 ? "Portada (Foto 1)" : `Foto ${idx + 1}`}">
+          <img src="${escAttr(u)}" alt="Foto ${idx + 1}" />
+          <button type="button" class="admin-photo-del" title="Quitar foto ${idx + 1}" onclick="quitarFotoAdmin(${idx})">✕</button>
+        </div>
+      `).join("") : "";
+    }
+
+    function quitarFotoAdmin(idx) {
+      const current = state.adminFotosDraft.length ? state.adminFotosDraft.slice() : parseImagenesProducto($("prodImagenUrl")?.value || "");
+      if (idx < 0 || idx >= current.length) return;
+      current.splice(idx, 1);
+      sincronizarFotosAdmin(current);
+    }
+
+    function actualizarPreviewLibro() {
+      const urls = parseImagenesProducto($("prodImagenUrl")?.value || "");
+      sincronizarFotosAdmin(urls);
+    }
+
+    function iniciarSecuenciaMarcaAgua() {
+      const box = $("devWatermarkType"), cursor = $("devWatermarkCursor");
+      if (!box) return;
+      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+      const write = async (t, d) => { for (let i = 1; i <= t.length; i++) { box.textContent = t.slice(0, i); await sleep(d); } };
+      const erase = async (d) => { let cur = box.textContent || ""; while (cur.length > 0) { cur = cur.slice(0, -1); box.textContent = cur; await sleep(d); } };
+      (async () => {
+        await write("Diseño · Kevin Santolo · Tienda del Reloj - JC", 24); await sleep(650); await erase(12);
+        await write("Diseño · Kevin Santolo", 28); await sleep(320);
+        box.textContent = "";
+        box.appendChild(document.createTextNode("Diseño · "));
+        const a = document.createElement("a");
+        a.href = DEV_WA_URL; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.title = "Contactar a Kevin Santolo por WhatsApp"; a.textContent = "Kevin Santolo";
+        box.appendChild(a);
+        if (cursor) cursor.style.display = "none";
+      })();
+    }
+
+    const parseMetodos = (raw) => { const a = String(raw || "").split("|").map(s => s.trim()).filter(Boolean); return a.length ? a : ["Zelle"]; };
+    function renderListaMetodosPagoAdmin(lista) {
+      const metodos = parseMetodos(Array.isArray(lista) ? lista.join("|") : lista);
+      if ($("cfgMetodosPago")) $("cfgMetodosPago").value = metodos.join("|");
+      const box = $("adminMetodosPagoList");
+      if (box) box.innerHTML = metodos.map((m, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:#E2E8EE;color:#111315;border:1px solid var(--borde);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500;"><span>${escHtml(m)}</span><button type="button" title="Quitar método" style="border:none;background:transparent;color:var(--peligro);font-weight:700;cursor:pointer;padding:0 2px;" onclick="quitarMetodoPagoAdmin(${i})">✕</button></span>`).join("");
+    }
+    function agregarMetodoPagoAdmin() {
+      const inp = $("nuevoMetodoPagoInput"), nombre = String(inp?.value || "").trim();
+      if (!nombre) return;
+      const cur = parseMetodos($("cfgMetodosPago")?.value);
+      if (!cur.some(x => x.toLowerCase() === nombre.toLowerCase())) { cur.push(nombre); renderListaMetodosPagoAdmin(cur); }
+      inp.value = "";
+    }
+    function quitarMetodoPagoAdmin(idx) {
+      const cur = parseMetodos($("cfgMetodosPago")?.value);
+      if (cur.length <= 1) return alert("Debe quedar al menos un método de pago activo.");
+      cur.splice(idx, 1); renderListaMetodosPagoAdmin(cur);
+    }
+    function poblarSelectorMetodosPago() {
+      const sel = $("cliPago");
+      if (!sel) return;
+      const metodos = parseMetodos(state.config.metodos_pago), prev = sel.value;
+      sel.innerHTML = metodos.map(m => `<option value="${escAttr(m)}">${escHtml(m)}</option>`).join("");
+      if (prev && metodos.includes(prev)) sel.value = prev;
+      renderModalCarrito();
+    }
+
+    const esMetodoPayPal = (m) => /paypal/i.test(String(m || "").trim());
+    function calcularComisionPayPal(netoUsd) {
+      const neto = Number(netoUsd) || 0;
+      if (neto <= 0) return { comisionUsd: 0, totalEnviarUsd: 0, pct: 5.4, fija: 0.30 };
+      const pRaw = parseFloat(state.config.paypal_comision_pct), fRaw = parseFloat(state.config.paypal_comision_fija);
+      const pct = (!isNaN(pRaw) && pRaw >= 0 && pRaw < 100) ? pRaw : 5.4;
+      const fija = (!isNaN(fRaw) && fRaw >= 0) ? fRaw : 0.30;
+      const totalEnviarUsd = Number(((neto + fija) / (1 - pct / 100)).toFixed(2));
+      return { comisionUsd: Number(Math.max(0, totalEnviarUsd - neto).toFixed(2)), totalEnviarUsd, pct, fija };
+    }
+
+    function obtenerCategoriasOcultasSet() {
+      const hidden = new Set();
+      [...(state.categorias || []), ...(state.adminData?.categorias || [])].forEach(c => {
+        if (String(c.oculta || "NO").toUpperCase() === "SI") hidden.add(String(c.categoria || "").trim().toLowerCase());
+      });
+      return hidden;
+    }
+
+    function aplicarDatosCatalogo(data) {
+      const cleanCfg = { ...(data.config || {}) };
+      delete cleanCfg.horas_expiracion_carrito;
+      delete cleanCfg.tasa_bcv;
+      delete cleanCfg.bcv_ultima_actualizacion;
+      Object.assign(state.config, cleanCfg);
+      const catsFusionadas = fusionarCategoriasRemotasYLocales(data.categorias || []);
+      state.categorias = catsFusionadas.filter(c => c.oculta !== "SI");
+      state.productos = (data.productos || []).map(normalizarRelojSheet);
+      state.prodMap = new Map(state.productos.map(p => [String(p.id), p]));
+      if (state.categoriaActiva !== "TODAS" && !state.categorias.some(c => c.categoria === state.categoriaActiva)) state.categoriaActiva = "TODAS";
+      aplicarTemaYMarca(); renderCategorias(); renderCatalogo(); actualizarBadgeCarrito();
+    }
+
+    async function cargarCatalogo() {
+      try {
+        const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Error al cargar catálogo");
+        aplicarDatosCatalogo(data);
+      } catch (err) {
+        if (!state.productos.length) $("gridProductos").innerHTML = `<p style="color:var(--texto-suave);">Could not load catalog: ${escHtml(err.message)}</p>`;
+      }
+    }
+
+    function formatearTelefonoVisible(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      return (d.length === 10) ? `+1 (${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : `+${d}`;
+    }
+    const normalizarHandleInstagram = (raw) => { const l = String(raw || "").trim().replace(/^@+/, ""); return l ? `@${l}` : ""; };
+
+    function aplicarTemaYMarca() {
+      deduplicarBloquesPrincipales();
+      const c = state.config;
+      aplicarTipografiaGlobal(c);
+
+      const nombreTienda = String(c.nombre_tienda || "").trim() || "Tienda del Reloj - JC";
+      const subtituloTienda = String(c.subtitulo_tienda || "").trim() || "Curated Watches, Straps & Movements • USA (USD)";
+
+      $("brandTitle").textContent = nombreTienda;
+      $("brandSub").textContent = subtituloTienda;
+      document.title = nombreTienda;
+
+      const igHandle = normalizarHandleInstagram(c.instagram), igClean = igHandle.replace(/^@+/, "");
+      if (igClean) {
+        const igUrl = `https://www.instagram.com/${encodeURIComponent(igClean)}/`;
+        $("headerInstagram").href = igUrl; $("headerInstagram").style.display = "inline-flex";
+        $("fabInstagram").href = igUrl; $("fabInstagram").style.display = "flex";
+        $("headerIgText").textContent = igHandle;
+      } else {
+        $("headerInstagram").style.display = "none";
+        $("fabInstagram").style.display = "none";
+      }
+
+      const waNum = String(c.whatsapp || "").replace(/\D/g, "");
+      if (waNum) {
+        const waVisible = formatearTelefonoVisible(waNum), waUrl = `https://wa.me/${waNum}`;
+        $("headerWhatsApp").href = waUrl; $("headerWhatsApp").style.display = "inline-flex";
+        $("headerWhatsApp").title = `WhatsApp: ${waVisible}`;
+        $("fabWhatsApp").href = waUrl; $("fabWhatsApp").style.display = "flex";
+        $("fabWhatsApp").title = `WhatsApp: ${waVisible}`;
+        $("headerWaText").textContent = waVisible;
+      } else {
+        $("headerWhatsApp").style.display = "none";
+        $("fabWhatsApp").style.display = "none";
+      }
+
+      $("bannerPausa").style.display = String(c.estado_servicio).toUpperCase() === "ACTIVO" ? "none" : "block";
+
+      const logoUrl = String(c.logo_url || "").trim(), logoWrap = $("brandLogoWrap"), logoBox = $("brandLogo");
+      if (logoUrl) {
+        logoBox.innerHTML = `<img src="${escAttr(logoUrl)}" alt="Logo ${escAttr(nombreTienda)}" />`;
+        logoWrap?.classList.add("has-logo");
+      } else {
+        logoBox.innerHTML = "";
+        logoWrap?.classList.remove("has-logo");
+      }
+
+      const portadaUrl = String(c.portada_url || "").trim();
+      const portadaBoxes = Array.from(document.querySelectorAll(".portada-box"));
+      portadaBoxes.forEach((box, idx) => {
+        const img = box.querySelector("img");
+        if (idx > 0 || !portadaUrl) {
+          box.style.display = "none";
+          if (img) img.removeAttribute("src");
+        } else {
+          if (img && img.getAttribute("src") !== portadaUrl) img.setAttribute("src", portadaUrl);
+          box.style.display = "block";
+        }
+      });
+      poblarSelectorMetodosPago();
+    }
+
+    function obtenerCategoriasVisiblesTres() {
+      const hidden = obtenerCategoriasOcultasSet();
+      const todas = asegurarCategoriasPrincipales(state.categorias).filter(
+        c => c.oculta !== "SI" && !hidden.has(String(c.categoria || "").trim().toLowerCase())
+      );
+      const principales = ["reloj", "stock", "maquinaria"]
+        .map(nombre => todas.find(c => c.categoria.toLowerCase() === nombre))
+        .filter(Boolean);
+      return principales.length ? principales : CATEGORIAS_TRES_PRINCIPALES;
+    }
+
+    function renderCategorias() {
+      const hidden = obtenerCategoriasOcultasSet();
+      const catsVis = obtenerCategoriasVisiblesTres();
+      const prodsVis = (state.productos || []).filter(p => !hidden.has(String(p.categoria || "").trim().toLowerCase()));
+
+      $("catsRow").innerHTML = [
+        `<button class="cat-chip ${state.categoriaActiva === "TODAS" ? "active" : ""}" onclick="seleccionarCategoria('TODAS')">Total (${prodsVis.length})</button>`,
+        ...catsVis.map(cat => `<button class="cat-chip ${state.categoriaActiva === cat.categoria ? "active" : ""}" onclick="seleccionarCategoria('${escAttr(cat.categoria)}')">${escHtml(cat.categoria)}</button>`)
+      ].join("");
+
+      const showcase = $("catShowcase"), track = $("catShowcaseTrack");
+      if (!showcase || !track) return;
+      showcase.style.display = "block";
+
+      const totalCard = `
+        <button type="button" class="cat-visual-card ${state.categoriaActiva === "TODAS" ? "active" : ""}" onclick="seleccionarCategoria('TODAS')">
+          <div class="cat-visual-thumb"><span class="cat-visual-fallback">TOTAL</span></div>
+          <div class="cat-visual-label"><span>Total (${prodsVis.length})</span><span>→</span></div>
+        </button>
+      `;
+
+      const catCards = catsVis.map(cat => {
+        const imgUrl = obtenerImagenCategoria(cat), active = state.categoriaActiva === cat.categoria ? "active" : "";
+        const init = escHtml((cat.categoria || "CAT").trim().slice(0, 3).toUpperCase());
+        const thumb = imgUrl
+          ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(cat.categoria)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" /><span class="cat-visual-fallback" style="display:none;">${init}</span>`
+          : `<span class="cat-visual-fallback">${init}</span>`;
+        return `<button type="button" class="cat-visual-card ${active}" onclick="seleccionarCategoria('${escAttr(cat.categoria)}')"><div class="cat-visual-thumb">${thumb}</div><div class="cat-visual-label"><span>${escHtml(cat.categoria)}</span><span>→</span></div></button>`;
+      }).join("");
+
+      track.innerHTML = totalCard + catCards;
+    }
+
+    function seleccionarCategoria(cat) { state.categoriaActiva = cat; renderCategorias(); renderCatalogo(); }
+
+    function renderCatalogo() {
+      const q = ($("searchInput").value || "").trim().toLowerCase();
+      const hidden = obtenerCategoriasOcultasSet();
+      const filtrados = state.productos.filter(p => {
+        if (hidden.has(String(p.categoria || "").trim().toLowerCase())) return false;
+        return (state.categoriaActiva === "TODAS" || p.categoria.toLowerCase() === state.categoriaActiva.toLowerCase()) &&
+          (!q || `${p.marca || ""} ${p.nombre} ${p.colores || ""} ${p.detalle_variante || ""} ${p.descripcion || ""} ${p.categoria}`.toLowerCase().includes(q));
+      });
+
+      const grid = $("gridProductos");
+      if (!filtrados.length) { grid.innerHTML = `<p style="color:var(--texto-suave);">No matching items found.</p>`; return; }
+
+      grid.innerHTML = filtrados.map(p => {
+        const esRelojUnico = esCategoriaRelojUnico(p.categoria);
+        const usd = Number(p.precio_usd) || 0;
+        const stock = esRelojUnico ? Math.max(0, Number(p.stock) || 0) : (Number(p.stock) || 0);
+        const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(p, state.categorias);
+        const sinStock = !stockSiempre && stock <= 0;
+        const stockTxt = esRelojUnico
+          ? (sinStock ? "Sold" : "Unique model • 1 available")
+          : (stockSiempre ? "In stock" : (sinStock ? "Out of stock" : `In stock: ${stock}`));
+        const coloresArr = esRelojUnico ? [] : parseColoresExactos(p.colores);
+        const tieneColores = coloresArr.length > 0;
+        const fotosArr = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO);
+        const imgPrincipal = fotosArr[0] || "";
+        const btnTexto = sinStock ? "Unavailable" : (tieneColores ? "Select exact color" : "Add to cart");
+        const btnAction = tieneColores ? `abrirLightbox('${escAttr(p.id)}')` : `agregarAlCarrito('${escAttr(p.id)}', 1, '')`;
+
+        return `
+          <article class="card">
+            <div class="card-img clickable" onclick="abrirLightbox('${escAttr(p.id)}')" title="View gallery & details">
+              <img src="${escAttr(imgPrincipal)}" alt="${escAttr(p.nombre)}" style="${imgPrincipal ? "" : "display:none;"}" loading="lazy" decoding="async" />
+              ${!imgPrincipal ? `<span style="font-family:var(--font-titulos);font-size:24px;font-weight:700;color:var(--plata-oscuro);">${escHtml(p.categoria.slice(0,2).toUpperCase())}</span>` : ""}
+              <span class="card-badge">${escHtml(p.categoria)}</span>
+            </div>
+            <div class="card-body">
+              ${p.marca ? `<div class="card-brand">${escHtml(p.marca)}</div>` : ""}
+              <div class="card-title">${escHtml(p.nombre)}</div>
+              <div class="card-var">${escHtml(esRelojUnico ? "Unique watch model" : (p.detalle_variante || ""))}</div>
+              ${coloresArr.length ? `<div class="card-colors-row">${coloresArr.map(c => `<span class="color-pill-mini">${escHtml(c)}</span>`).join("")}</div>` : ""}
+              <div class="price-box">
+                <div class="price-usd">$${usd.toFixed(2)}</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="stock-txt ${stockSiempre ? "stock-siempre" : (sinStock ? "stock-out" : "")}">${stockTxt}</div>
+              <button class="btn btn-primary" style="width:100%;" type="button" ${sinStock ? "disabled" : ""} onclick="${btnAction}">${btnTexto}</button>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function renderGaleriaLightbox() {
+      const fotos = deduplicarUrls(state.lightboxFotos || [], MAX_FOTOS_PRODUCTO);
+      state.lightboxFotos = fotos;
+      const imgEl = $("lbImg"), prevBtn = $("btnGalleryPrev"), nextBtn = $("btnGalleryNext"), strip = $("lbThumbsStrip");
+      if (!fotos.length) {
+        if (imgEl) { imgEl.src = ""; imgEl.style.display = "none"; }
+        prevBtn?.classList.remove("visible"); nextBtn?.classList.remove("visible");
+        if (strip) strip.innerHTML = "";
+        return;
+      }
+      const idx = Math.max(0, Math.min(fotos.length - 1, state.lightboxFotoIdx || 0));
+      state.lightboxFotoIdx = idx;
+      if (imgEl) { imgEl.src = fotos[idx]; imgEl.alt = `${$("lbTitulo")?.textContent || "Item"} — Photo ${idx + 1}`; imgEl.style.display = "block"; }
+      const multi = fotos.length > 1;
+      prevBtn?.classList.toggle("visible", multi); nextBtn?.classList.toggle("visible", multi);
+      if (strip) {
+        strip.innerHTML = multi ? fotos.map((u, i) => `
+          <button type="button" class="gallery-thumb-btn ${i === idx ? "active" : ""}" onclick="seleccionarFotoLightbox(${i})" title="${i === 0 ? "Cover photo" : `Photo ${i + 1}`}">
+            <img src="${escAttr(u)}" alt="Photo ${i + 1}" />
+          </button>
+        `).join("") : "";
+      }
+    }
+
+    function seleccionarFotoLightbox(idx) {
+      if (!state.lightboxFotos.length) return;
+      state.lightboxFotoIdx = (idx + state.lightboxFotos.length) % state.lightboxFotos.length;
+      renderGaleriaLightbox();
+    }
+
+    const navegarFotoLightbox = (delta) => seleccionarFotoLightbox((state.lightboxFotoIdx || 0) + delta);
+
+    function seleccionarColorLightbox(color) {
+      state.lightboxColor = String(color || "").trim();
+      document.querySelectorAll("#lbColorsOptions .color-choice-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.color === state.lightboxColor));
+    }
+
+    function abrirLightbox(prodId) {
+      const prod = normalizarRelojSheet(state.prodMap.get(String(prodId)));
+      if (!prod) return;
+      const esRelojUnico = esCategoriaRelojUnico(prod.categoria);
+      state.lightboxProdId = String(prod.id);
+      state.lightboxQty = 1;
+      const coloresArr = esRelojUnico ? [] : parseColoresExactos(prod.colores);
+      state.lightboxColor = coloresArr.length === 1 ? coloresArr[0] : "";
+      state.lightboxFotos = deduplicarUrls(prod.fotos?.length ? prod.fotos : parseImagenesProducto(prod.imagen_url), MAX_FOTOS_PRODUCTO);
+      state.lightboxFotoIdx = 0;
+
+      const usd = Number(prod.precio_usd) || 0;
+      const stock = Number(prod.stock) || 0;
+      const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(prod, state.categorias);
+      const sinStock = !stockSiempre && stock <= 0;
+
+      $("lbTitulo").textContent = prod.nombre || "";
+      $("lbDetalle").textContent = [prod.categoria, prod.marca, esRelojUnico ? "Unique Model" : ""].filter(Boolean).join(" • ");
+      renderGaleriaLightbox();
+
+      $("lbMarca").textContent = prod.marca || "Tienda del Reloj - JC";
+
+      const specsEl = $("lbCaracteristicas");
+      if (!esRelojUnico && prod.detalle_variante) { specsEl.textContent = `Details: ${prod.detalle_variante}`; specsEl.style.display = "block"; }
+      else specsEl.style.display = "none";
+
+      $("lbDescripcion").textContent = prod.descripcion || (esRelojUnico ? "Unique watch model." : "Specify exact color when ordering.");
+
+      const colorsBox = $("lbColorsBox"), colorsOpts = $("lbColorsOptions");
+      if (coloresArr.length) {
+        colorsBox.style.display = "flex";
+        $("lbColorsLabel").textContent = "Select exact color *";
+        colorsOpts.innerHTML = coloresArr.map(c => `<button type="button" class="color-choice-btn ${state.lightboxColor === c ? "active" : ""}" data-color="${escAttr(c)}" onclick="seleccionarColorLightbox('${escAttr(c)}')">${escHtml(c)}</button>`).join("");
+      } else {
+        colorsBox.style.display = "none";
+        colorsOpts.innerHTML = "";
+      }
+
+      $("lbPrecioUsd").textContent = `$${usd.toFixed(2)}`;
+      $("lbQtyValue").textContent = "1";
+      $("lbQtyBox").style.display = esRelojUnico ? "none" : "inline-flex";
+
+      const stockEl = $("lbStockTxt");
+      stockEl.className = `stock-txt ${stockSiempre ? "stock-siempre" : (sinStock ? "stock-out" : "")}`;
+      stockEl.textContent = esRelojUnico
+        ? (sinStock ? "Sold" : "Unique model")
+        : (stockSiempre ? "In stock" : (sinStock ? "Out of stock" : `Available: ${stock}`));
+
+      const btnAdd = $("lbBtnAgregar"), btnBuy = $("lbBtnComprar");
+      btnAdd.disabled = btnBuy.disabled = sinStock;
+      btnAdd.textContent = sinStock ? "Unavailable" : "Add to cart";
+      btnBuy.textContent = sinStock ? "Unavailable" : "Buy now";
+
+      const validarYAgregar = (irAlCarrito) => {
+        if (coloresArr.length > 0 && !state.lightboxColor) {
+          return alert("Please select the exact color before continuing.");
+        }
+        if (agregarAlCarrito(prod.id, state.lightboxQty, state.lightboxColor)) {
+          cerrarModal("modalLightbox");
+          if (irAlCarrito) abrirCarrito();
+        }
+      };
+
+      btnAdd.onclick = () => validarYAgregar(false);
+      btnBuy.onclick = () => validarYAgregar(true);
+      $("modalLightbox").classList.add("open");
+    }
+
+    function ajustarCantidadLightbox(delta) {
+      const prod = state.prodMap.get(String(state.lightboxProdId));
+      if (!prod || esCategoriaRelojUnico(prod.categoria)) return;
+      const maxQty = esCantidadDesactivadaProducto(prod, state.categorias) ? 99 : Math.max(1, Number(prod.stock) || 1);
+      const next = (state.lightboxQty || 1) + delta;
+      if (next >= 1 && next <= maxQty) { state.lightboxQty = next; $("lbQtyValue").textContent = String(next); }
+    }
+
+    function calcularTotalesCarrito(metodoPago) {
+      let subtotalUsd = 0, totalUnidades = 0;
+      for (const it of state.carrito) {
+        const unit = Number(it.precio_usd) || 0;
+        totalUnidades += it.cantidad;
+        subtotalUsd += it.cantidad * unit;
+      }
+      const usaPayPal = esMetodoPayPal(metodoPago) && subtotalUsd > 0;
+      const pp = usaPayPal ? calcularComisionPayPal(subtotalUsd) : { comisionUsd: 0, totalEnviarUsd: subtotalUsd, pct: 5.4, fija: 0.30 };
+      return {
+        subtotalUsd: Number(subtotalUsd.toFixed(2)),
+        comisionPayPalUsd: pp.comisionUsd,
+        totalUsd: usaPayPal ? pp.totalEnviarUsd : Number(subtotalUsd.toFixed(2)),
+        paypalPct: pp.pct,
+        paypalFija: pp.fija,
+        usaPayPal,
+        totalUnidades
+      };
+    }
+
+    function agregarAlCarrito(prodId, cantidadSolicitada = 1, colorElegido = "") {
+      const prod = state.prodMap.get(String(prodId));
+      const esRelojUnico = prod ? esCategoriaRelojUnico(prod.categoria) : false;
+      const stock = Number(prod?.stock) || 0;
+      const stockSiempre = !esRelojUnico && prod ? esCantidadDesactivadaProducto(prod, state.categorias) : false;
+      if (!prod || (!stockSiempre && stock <= 0)) return false;
+
+      const color = esRelojUnico ? "" : String(colorElegido || "").trim();
+      const cartKey = `${prod.id}::${color.toLowerCase()}`;
+      const cant = esRelojUnico ? 1 : Math.max(1, parseInt(cantidadSolicitada, 10) || 1);
+      const totalMismoProd = state.carrito.filter(x => String(x.id) === String(prod.id)).reduce((acc, x) => acc + x.cantidad, 0);
+
+      if (esRelojUnico && totalMismoProd >= 1) {
+        alert(`"${prod.nombre}" is a unique model and is already in your cart.`);
+        return false;
+      }
+      if (!stockSiempre && totalMismoProd + cant > stock) {
+        alert(`Only ${stock} units available for "${prod.nombre}".`);
+        return false;
+      }
+
+      const ex = state.carrito.find(x => x.cartKey === cartKey);
+      if (ex) {
+        if (esRelojUnico) return false;
+        ex.qtySinControl = stockSiempre;
+        ex.maxStock = stockSiempre ? Infinity : stock;
+        ex.cantidad += cant;
+      } else {
+        const nombreEtiqueta = [prod.marca, prod.nombre].filter(Boolean).join(" ") + (color ? ` [Color: ${color}]` : "");
+        state.carrito.push({
+          cartKey,
+          id: prod.id,
+          nombre: nombreEtiqueta,
+          color,
+          unico: esRelojUnico,
+          precio_usd: Number(prod.precio_usd) || 0,
+          cantidad: cant,
+          qtySinControl: stockSiempre,
+          maxStock: esRelojUnico ? 1 : (stockSiempre ? Infinity : stock)
+        });
+      }
+      actualizarBadgeCarrito();
+      return true;
+    }
+
+    function cambiarCantidadCarrito(cartKey, delta) {
+      const idx = state.carrito.findIndex(x => x.cartKey === cartKey);
+      if (idx === -1) return;
+      const item = state.carrito[idx];
+      if (item.unico && delta > 0) return;
+      const next = item.cantidad + delta;
+      if (next <= 0) state.carrito.splice(idx, 1);
+      else if (delta > 0 && !item.qtySinControl) {
+        const totalMismoProd = state.carrito.filter(x => String(x.id) === String(item.id)).reduce((acc, x) => acc + x.cantidad, 0);
+        if (totalMismoProd + delta <= item.maxStock) item.cantidad = next;
+      } else item.cantidad = next;
+      actualizarBadgeCarrito(); renderModalCarrito();
+    }
+
+    function actualizarBadgeCarrito() {
+      const { totalUsd, totalUnidades } = calcularTotalesCarrito($("cliPago")?.value || "Zelle");
+      $("cartCountBadge").textContent = `(${totalUnidades})`; $("cartTotalUsdBadge").textContent = `$${totalUsd.toFixed(2)}`;
+    }
+    function abrirCarrito() { renderModalCarrito(); $("modalCarrito").classList.add("open"); }
+
+    function renderModalCarrito() {
+      const list = $("cartItemsList"), descBox = $("orderDescriptionBox"), paypalAviso = $("paypalAvisoBox");
+      const metodoPago = $("cliPago")?.value || "Zelle";
+      if (!state.carrito.length) {
+        list.innerHTML = `<p style="color:var(--texto-suave);padding:12px 0;">Your cart is empty.</p>`;
+        if (paypalAviso) paypalAviso.style.display = "none";
+        descBox.innerHTML = "";
+        actualizarBadgeCarrito();
+        return;
+      }
+      list.innerHTML = state.carrito.map(it => {
+        const unit = Number(it.precio_usd) || 0;
+        return `<div class="cart-item"><div><div style="font-weight:700;">${escHtml(it.nombre)}</div><div style="font-size:12px;color:var(--texto-suave);">$${unit.toFixed(2)} USD each</div></div><div class="qty-controls"><button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',-1)">-</button><span style="font-weight:700;min-width:20px;text-align:center;">${it.cantidad}</span>${it.unico ? "" : `<button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',1)">+</button>`}</div></div>`;
+      }).join("");
+
+      const { subtotalUsd, comisionPayPalUsd, totalUsd, paypalPct, paypalFija, usaPayPal } = calcularTotalesCarrito(metodoPago);
+      if (paypalAviso) {
+        if (esMetodoPayPal(metodoPago)) {
+          paypalAviso.textContent = `PayPal estimate (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD.`;
+          paypalAviso.style.display = "block";
+        } else {
+          paypalAviso.style.display = "none";
+        }
+      }
+      const itemsHtml = state.carrito.map(it => {
+        const u = Number(it.precio_usd) || 0;
+        return `<li>• ${it.cantidad}x ${escHtml(it.nombre)} — $${u.toFixed(2)} each (<b>$${(u * it.cantidad).toFixed(2)}</b>)</li>`;
+      }).join("");
+      descBox.innerHTML = `<div class="order-desc-box"><div class="order-desc-title">Order summary (USD)</div><ul class="order-desc-list">${itemsHtml}</ul><div class="order-desc-total">${usaPayPal ? `<div class="order-desc-sub">Items subtotal: $${subtotalUsd.toFixed(2)} USD</div><div class="order-desc-sub">PayPal fee (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD</div>` : ""}Total: $${totalUsd.toFixed(2)} USD</div></div>`;
+      actualizarBadgeCarrito();
+    }
+
+    function construirTelefonoCompleto(codPais, numLocal) {
+      const c = String(codPais || "").replace(/\D/g, "");
+      let n = String(numLocal || "").replace(/\D/g, "");
+      if (!n) return "";
+      if (c === "58" && n.startsWith("0")) n = n.slice(1);
+      return `${c}${n}`;
+    }
+
+    async function enviarPedido(ev) {
+      ev.preventDefault();
+      const msg = $("msgPedido"); msg.className = "status-msg"; msg.style.display = "none";
+      if (!state.carrito.length) return mostrarMsg(msg, "Please add at least one item to your cart.", false);
+      const tel = construirTelefonoCompleto($("cliCodigoPais").value, $("cliTelefono").value.trim());
+      if (!tel || tel.length < 8) return mostrarMsg(msg, "Please enter a valid phone / WhatsApp number.", false);
+      const direccion = String($("cliDireccion")?.value || "").trim();
+      if (!direccion) return mostrarMsg(msg, "Please enter a shipping or delivery address.", false);
+
+      const metodoPago = $("cliPago").value;
+      const { totalUsd, comisionPayPalUsd, usaPayPal } = calcularTotalesCarrito(metodoPago);
+      const items = state.carrito.map(it => ({
+        id: it.id, nombre: it.nombre, color: it.color || "", cantidad: it.cantidad,
+        precio_usd: Number((Number(it.precio_usd) || 0).toFixed(2)), sin_control_cantidad: Boolean(it.qtySinControl)
+      }));
+      if (usaPayPal && comisionPayPalUsd > 0) items.push({ id: "COM-PAYPAL", nombre: `PayPal fee (${state.config.paypal_comision_pct || 5.4}% + $${Number(state.config.paypal_comision_fija || 0.30).toFixed(2)})`, cantidad: 1, precio_usd: Number(comisionPayPalUsd.toFixed(2)) });
+
+      const btn = $("btnConfirmarPedido"); btn.disabled = true; btn.textContent = "Submitting order...";
+      try {
+        const data = await postAdmin({
+          action: "createOrder", cliente: $("cliNombre").value.trim(), telefono: `+${tel}`,
+          modalidad_entrega: `${$("cliEntrega").value} • Address: ${direccion}`, direccion_entrega: direccion,
+          metodo_pago: metodoPago, total_usd: Number(totalUsd.toFixed(2)), items
+        });
+        if (!data.ok) throw new Error(data.error || "Could not submit order");
+        state.carrito = []; actualizarBadgeCarrito(); renderModalCarrito(); $("formPedido").reset(); $("cliCodigoPais").value = "1";
+        await cargarCatalogo();
+        mostrarMsg(msg, `Order ${data.pedido_id} reserved successfully.`, true);
+      } catch (err) { mostrarMsg(msg, err.message, false); }
+      finally { btn.disabled = false; btn.textContent = "Confirm & Reserve Order"; }
+    }
+
+    const normalizarWhatsAppAdmin = (t) => String(t || "").replace(/\D/g, "");
+    const construirDatosAdminLocales = () => ({
+      config: { ...state.config },
+      categorias: asegurarCategoriasPrincipales(state.categorias),
+      productos: state.productos.map(normalizarRelojSheet),
+      pedidos: state.adminData?.pedidos || [],
+      movimientos: state.adminData?.movimientos || []
+    });
+
+    function aplicarDatosAdmin(data, pin) {
+      data.categorias = fusionarCategoriasRemotasYLocales(data.categorias || []);
+      data.productos = (data.productos || []).map(normalizarRelojSheet);
+      state.adminPin = pin || state.adminPin || ADMIN_PIN_PRUEBAS;
+      state.adminData = data;
+      poblarPanelAdmin();
+    }
+
+    async function abrirAccesoAdminDirecto() {
+      const pin = state.adminPin || ADMIN_PIN_PRUEBAS;
+      if (!state.adminData) {
+        aplicarDatosAdmin(construirDatosAdminLocales(), pin);
+      }
+      $("modalAdmin").classList.add("open");
+
+      try {
+        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
+        const data = await res.json();
+        if (data?.ok) {
+          aplicarDatosAdmin(data, pin);
+        }
+      } catch (_) {}
+    }
+
+    async function refrescarAdminData() {
+      try {
+        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(state.adminPin)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
+        const data = await res.json();
+        if (data?.ok) aplicarDatosAdmin(data, state.adminPin);
+      } catch (_) {}
+      await cargarCatalogo();
+    }
+
+    const obtenerFiltroAdmin = () => String($("adminSearchInput")?.value || "").trim().toLowerCase();
+    function filtrarAdminCatalogo() {
+      const q = obtenerFiltroAdmin();
+      if ($("btnLimpiarAdminSearch")) $("btnLimpiarAdminSearch").style.display = q ? "inline-flex" : "none";
+      if (!state.adminData) return;
+      renderListaCategoriasAdmin(state.adminData.categorias || []); renderTablaProductosAdmin(state.adminData.productos || []);
+    }
+    const limpiarBusquedaAdmin = () => { if ($("adminSearchInput")) $("adminSearchInput").value = ""; filtrarAdminCatalogo(); };
+    const obtenerFiltroPedidos = () => String($("pedidosSearchInput")?.value || "").trim().toLowerCase();
+    function filtrarPedidosAdmin() {
+      const q = obtenerFiltroPedidos();
+      if ($("btnLimpiarPedidosSearch")) $("btnLimpiarPedidosSearch").style.display = q ? "inline-flex" : "none";
+      if (!state.adminData) return;
+      renderTablaPedidosAdmin(state.adminData.pedidos || [], state.adminData.config || {});
+    }
+    const limpiarBusquedaPedidos = () => { if ($("pedidosSearchInput")) $("pedidosSearchInput").value = ""; filtrarPedidosAdmin(); };
+
+    function renderMovimientoBadge(m) {
+      const t = String(m.tipo || "").trim().toUpperCase(), ref = String(m.referencia || "").trim().toUpperCase(), mot = String(m.motivo || "").trim().toLowerCase();
+      const ant = Number(m.stock_anterior), nue = Number(m.stock_nuevo);
+      let inc = null;
+      if (t === "DEBE") inc = true; else if (t === "HABER") inc = false;
+      else if (!isNaN(ant) && !isNaN(nue) && ant !== nue) inc = nue > ant;
+      else if (ref.startsWith("ORD-") || ref.startsWith("PED-") || mot.includes("venta") || mot.includes("reserva")) inc = false;
+      else if (ref.startsWith("ALTA") || mot.includes("aumento") || mot.includes("inventario inicial")) inc = true;
+      if (inc === true) return `<span class="mov-badge mov-in"><span aria-hidden="true">←</span><span>${escHtml(m.tipo || "DEBE")}</span></span>`;
+      if (inc === false) return `<span class="mov-badge mov-out"><span>${escHtml(m.tipo || "HABER")}</span><span aria-hidden="true">→</span></span>`;
+      return `<b style="color:#111315;">${escHtml(m.tipo || "")}</b>`;
+    }
+
+    function renderTablaPedidosAdmin(pedidos, cfg) {
+      const q = obtenerFiltroPedidos();
+      const list = q ? (pedidos || []).filter(p => [p.pedido_id,p.fecha,p.cliente,p.telefono,p.modalidad_entrega,p.metodo_pago,p.total_usd,p.detalle_items,p.estado].join(" ").toLowerCase().includes(q)) : (pedidos || []);
+      if (!list.length) { $("adminPedidosBody").innerHTML = `<tr><td colspan="6" style="color:#111315;">${q ? "No se encontraron pedidos con ese filtro." : "No hay pedidos registrados."}</td></tr>`; return; }
+
+      $("adminPedidosBody").innerHTML = list.map(ped => {
+        const wa = normalizarWhatsAppAdmin(ped.telefono), usd = Number(ped.total_usd || 0), met = String(ped.metodo_pago || "").trim();
+        const cli = String(ped.cliente || "").trim(), tienda = String(cfg?.nombre_tienda || "Tienda del Reloj - JC").trim();
+        const detLines = String(ped.detalle_items || "").split(/\s*(?:\||;|\n)\s*/).map(s => s.replace(/^\s*\[[^\]]+\]\s*/g, "").replace(/\s*\[[^\]]+\]\s*/g, " ").trim()).filter(Boolean).map(s => `- ${s}`).join("\n");
+        const cab = [cli ? `Hola ${cli}, te escribimos de ${tienda}` : `Te escribimos de ${tienda}`, ped.pedido_id ? `respecto a tu orden ${ped.pedido_id}.` : ".", `Total: $${usd.toFixed(2)} USD`, met ? `Método de pago: ${met}.` : "", ped.modalidad_entrega ? `Entrega: ${ped.modalidad_entrega}.` : ""].filter(Boolean).join(" ").replace(" .", ".");
+        const cuerpo = [cab, "", "Detalle de la orden", detLines].join("\n").trim();
+        return `
+          <tr>
+            <td><b>${escHtml(ped.pedido_id)}</b></td>
+            <td>${escHtml(ped.fecha)}</td>
+            <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${wa ? `<br><a class="btn-wa-mini" href="https://wa.me/${wa}?text=${encodeURIComponent(cuerpo)}" target="_blank" rel="noopener noreferrer">WhatsApp (+${wa})</a>` : ""}</td>
+            <td><b>$${usd.toFixed(2)} USD</b></td>
+            <td><small>${escHtml(ped.modalidad_entrega ? `${ped.modalidad_entrega} | ` : "")}${escHtml(ped.detalle_items)}</small></td>
+            <td><select style="color:#111315;background:var(--blanco);border:1px solid var(--plata-fuerte);border-radius:6px;padding:5px 8px;" onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}',this.value)">${["EN_PROCESO","APROBADO","COMPLETADO","CANCELADO"].map(st => `<option value="${st}" ${ped.estado === st ? "selected" : ""}>${st}</option>`).join("")}</select></td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function renombrarCategoriaAdmin(categoriaActual) {
+      const msg = $("msgAdminCat"), actual = String(categoriaActual || "").trim();
+      if (!actual) return;
+      const sugerido = prompt(`Editar nombre de la categoría "${actual}":`, actual);
+      if (sugerido === null) return;
+      const nuevo = String(sugerido || "").trim();
+      if (!nuevo) return mostrarMsg(msg, "El nombre de la categoría no puede quedar vacío.", false);
+      if (nuevo === actual) return;
+
+      const catObj = (state.adminData?.categorias || []).find(c => String(c.categoria || "").trim().toLowerCase() === actual.toLowerCase());
+      const imgUrl = obtenerImagenCategoria(catObj);
+
+      const actualizadaLocal = asegurarCategoriasPrincipales(
+        (state.adminData?.categorias || state.categorias || []).map(c =>
+          String(c.categoria || "").trim().toLowerCase() === actual.toLowerCase()
+            ? { ...c, categoria: nuevo, imagen_url: imgUrl || c.imagen_url || "", imagen: imgUrl || c.imagen || "" }
+            : c
+        )
+      );
+      guardarCategoriasEnHtml(actualizadaLocal);
+      state.categorias = actualizadaLocal.filter(c => c.oculta !== "SI");
+      if (state.adminData) state.adminData.categorias = actualizadaLocal;
+      renderCategorias();
+      renderListaCategoriasAdmin(actualizadaLocal, nuevo);
+
+      try {
+        const data = await postAdmin({ action: "renameCategory", old_categoria: actual, new_categoria: nuevo, imagen_url: imgUrl, imagen: imgUrl });
+        if (data && data.ok === false) return mostrarMsg(msg, `Guardada en HTML; Sheet indicó: ${data.error || "revisa Apps Script"}.`, true);
+        mostrarMsg(msg, `Categoría "${actual}" → "${nuevo}" guardada en HTML y Sheet.`, true);
+        await refrescarAdminData();
+      } catch (err) { mostrarMsg(msg, `Guardada en HTML. Error al sincronizar Sheet: ${err.message}`, true); }
+    }
+
+    function abrirEditorImagenCategoria(categoria) {
+      const catObj = asegurarCategoriasPrincipales([...(state.adminData?.categorias || []), ...(state.categorias || [])])
+        .find(c => String(c.categoria || "").trim().toLowerCase() === String(categoria || "").trim().toLowerCase()) || { categoria };
+      state.catEditandoNombre = catObj.categoria;
+      $("catMediaNombreLbl").textContent = catObj.categoria;
+      $("catMediaUrlInput").value = obtenerImagenCategoria(catObj);
+      $("catMediaEditor").style.display = "flex";
+      actualizarPreviewCategoriaAdmin();
+      $("catMediaUrlInput")?.focus();
+    }
+
+    function cerrarEditorImagenCategoria() { state.catEditandoNombre = ""; $("catMediaEditor").style.display = "none"; }
+
+    function actualizarPreviewCategoriaAdmin() {
+      const box = $("catMediaPreview"); if (!box) return;
+      const url = String($("catMediaUrlInput")?.value || "").trim(), init = escHtml((state.catEditandoNombre || "CAT").trim().slice(0, 3).toUpperCase());
+      box.innerHTML = url ? `<img src="${escAttr(url)}" alt="Vista categoría" onerror="this.parentElement.textContent='${init}'" />` : init;
+    }
+
+    async function subirFotoCategoriaAdmin(input) {
+      const file = input.files?.[0]; if (!file) return;
+      const cat = state.catEditandoNombre, msg = $("msgAdminCat"); if (!cat) return;
+      mostrarMsg(msg, `Subiendo foto de "${cat}" a Google Drive...`, true);
+      const subida = await subirBase64Drive(file);
+      input.value = "";
+      if (!subida.url) return mostrarMsg(msg, `No se pudo subir a Drive${subida.error ? `: ${subida.error}` : ""}.`, false);
+      $("catMediaUrlInput").value = subida.url;
+      actualizarPreviewCategoriaAdmin();
+      await aplicarYGuardarImagenCategoria(cat, subida.url, true);
+    }
+
+    async function aplicarYGuardarImagenCategoria(categoria, url, desdeAdjunto = false) {
+      const msg = $("msgAdminCat"), limpio = String(url || "").trim();
+      const baseCats = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
+      const actualizada = baseCats.map(c =>
+        String(c.categoria || "").trim().toLowerCase() === String(categoria || "").trim().toLowerCase()
+          ? { ...c, imagen_url: limpio, imagen: limpio }
+          : c
+      );
+      guardarCategoriasEnHtml(actualizada);
+      state.categorias = actualizada.filter(c => c.oculta !== "SI");
+      if (state.adminData) state.adminData.categorias = actualizada;
+      renderCategorias();
+      renderListaCategoriasAdmin(actualizada, categoria);
+
+      mostrarMsg(msg, `Guardando foto de "${categoria}" en HTML y Google Sheets...`, true);
+      try {
+        const data = await postAdmin({ action: "updateCategoryImage", categoria, imagen_url: limpio, imagen: limpio, foto_url: limpio });
+        if (data && data.ok === false) return mostrarMsg(msg, `Guardada en HTML; Sheet indicó: ${data.error || "revisa Apps Script"}.`, true);
+        await refrescarAdminData();
+        mostrarMsg(msg, limpio ? (desdeAdjunto ? `Foto subida a Drive y guardada en HTML y Sheet para "${categoria}".` : `Imagen guardada en HTML y Sheet para "${categoria}".`) : `Foto eliminada para "${categoria}".`, true);
+      } catch (err) { mostrarMsg(msg, `Guardada en HTML. Error al sincronizar Sheet: ${err.message}`, true); }
+    }
+
+    const guardarImagenCategoriaAdmin = () => state.catEditandoNombre && aplicarYGuardarImagenCategoria(state.catEditandoNombre, String($("catMediaUrlInput")?.value || "").trim(), false);
+    const quitarImagenCategoriaAdmin = () => {
+      if (!state.catEditandoNombre) return;
+      if ($("catMediaUrlInput")) $("catMediaUrlInput").value = "";
+      actualizarPreviewCategoriaAdmin();
+      return aplicarYGuardarImagenCategoria(state.catEditandoNombre, "", false);
+    };
+
+    function renderListaCategoriasAdmin(categorias, selActual) {
+      const todas = asegurarCategoriasPrincipales(categorias);
+      const sel = $("prodCategoria");
+      if (sel) {
+        const prev = selActual || sel.value;
+        sel.innerHTML = todas.map(c => `<option value="${escAttr(c.categoria)}">${escHtml(c.categoria)}</option>`).join("");
+        if (prev && todas.some(c => c.categoria === prev)) sel.value = prev;
+        else sel.value = "Reloj";
+        sincronizarModoCategoriaForm();
+      }
+      const listEl = $("adminCatOrderList"); if (!listEl) return;
+      const q = obtenerFiltroAdmin(), vis = q ? todas.filter(c => `${c.categoria} ${c.prefijo_id || ""}`.toLowerCase().includes(q)) : todas;
+      if (!vis.length) { listEl.innerHTML = `<p style="color:#111315;font-size:12.5px;">${q ? "No hay categorías que coincidan con la búsqueda." : "No hay categorías registradas aún."}</p>`; return; }
+
+      listEl.innerHTML = vis.map(c => {
+        const idx = todas.findIndex(x => x.categoria === c.categoria), oculta = c.oculta === "SI";
+        const esReloj = esCategoriaRelojUnico(c.categoria);
+        const stockSiempre = !esReloj && esCantidadDesactivadaCategoria(c), imgUrl = obtenerImagenCategoria(c);
+        return `
+          <div class="cat-order-item ${oculta ? "is-hidden" : ""}">
+            <span class="cat-order-name">${imgUrl ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(c.categoria)}" style="width:24px;height:30px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);" />` : ""}<span>${idx + 1}. ${escHtml(c.categoria)}</span>${esReloj ? `<span class="badge-tag cat-badge-hidden">MODELO ÚNICO</span>` : ""}${imgUrl ? `<span class="badge-tag cat-badge-img">FOTO OK</span>` : ""}${stockSiempre ? `<span class="badge-tag cat-badge-qty-off">STOCK ∞</span>` : ""}${oculta ? `<span class="badge-tag cat-badge-hidden">OCULTA</span>` : ""}</span>
+            <div class="cat-order-actions">
+              <button class="btn btn-silver btn-sm" type="button" title="Editar nombre de categoría" onclick="renombrarCategoriaAdmin('${escAttr(c.categoria)}')"><svg width="13" height="13" aria-hidden="true"><use href="#ico-edit"></use></svg><span>Editar</span></button>
+              <button class="btn btn-silver btn-sm" type="button" title="Imagen de categoría (Drive + Sheet)" onclick="abrirEditorImagenCategoria('${escAttr(c.categoria)}')"><svg width="14" height="14" aria-hidden="true"><use href="#ico-img"></use></svg><span>Foto</span></button>
+              <button class="btn btn-silver btn-sm" type="button" title="Ascender categoría" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','up')">↑</button>
+              <button class="btn btn-silver btn-sm" type="button" title="Descender categoría" ${idx >= todas.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','down')">↓</button>
+              ${!esReloj ? `<button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Volver a stock limitado" : "Marcar categoría con stock permanente"}" onclick="toggleCantidadAdmin('cat','${escAttr(c.categoria)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>` : ""}
+              <button class="btn btn-silver btn-sm" type="button" title="${oculta ? "Mostrar categoría en catálogo" : "Ocultar categoría en catálogo"}" onclick="toggleOcultarAdmin('cat','${escAttr(c.categoria)}',${!oculta})"><svg width="14" height="14" aria-hidden="true"><use href="${oculta ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
+              <button class="btn btn-danger btn-sm" type="button" title="Eliminar categoría" onclick="eliminarItemAdmin('cat','${escAttr(c.categoria)}')">✕</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderTablaProductosAdmin(productos) {
+      const todos = (Array.isArray(productos) ? productos : []).map(normalizarRelojSheet), q = obtenerFiltroAdmin();
+      const filtrados = q ? todos.filter(p => `${p.id} ${p.categoria} ${p.marca || ""} ${p.nombre} ${p.colores || ""} ${p.detalle_variante || ""}`.toLowerCase().includes(q)) : todos;
+      if (!filtrados.length) { $("adminProdBody").innerHTML = `<tr><td colspan="7" style="color:#111315;">${q ? "No se encontraron artículos con ese filtro." : "No hay artículos registrados."}</td></tr>`; return; }
+      const catsRef = state.adminData?.categorias || state.categorias || [];
+
+      $("adminProdBody").innerHTML = filtrados.map(p => {
+        const idx = todos.findIndex(x => String(x.id) === String(p.id)), oculto = String(p.activo || "SI").toUpperCase() !== "SI";
+        const esRelojUnico = esCategoriaRelojUnico(p.categoria);
+        const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(p, catsRef);
+        const nFotos = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO).length;
+        const detalleCols = esRelojUnico ? "Modelo único" : ([p.colores, p.detalle_variante].filter(Boolean).join(" • ") || "-");
+        return `
+          <tr class="${oculto ? "prod-row-hidden" : ""}">
+            <td><b>${escHtml(p.id)}</b></td>
+            <td>${escHtml(p.categoria)}</td>
+            <td>${p.marca ? `<b>${escHtml(p.marca)}</b> — ` : ""}${escHtml(p.nombre)}${nFotos ? ` <span class="badge-tag cat-badge-img">${nFotos}/3 FOTOS</span>` : ""}${stockSiempre ? ` <span class="badge-tag cat-badge-qty-off">STOCK ∞</span>` : ""}${oculto ? ` <span class="badge-tag cat-badge-hidden">OCULTO</span>` : ""}</td>
+            <td><small>${escHtml(detalleCols)}</small></td>
+            <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
+            <td>${esRelojUnico ? `Único (${Number(p.stock || 1)})` : (stockSiempre ? `Siempre (${Number(p.stock || 0)})` : Number(p.stock || 0))}</td>
+            <td>
+              <div class="prod-actions-cell">
+                <button class="btn btn-silver btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar</button>
+                <button class="btn btn-silver btn-sm" type="button" title="Ascender artículo" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','up')">↑</button>
+                <button class="btn btn-silver btn-sm" type="button" title="Descender artículo" ${idx >= todos.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','down')">↓</button>
+                ${!esRelojUnico ? `<button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Cambiar a stock limitado" : "Marcar con stock permanente"}" onclick="toggleCantidadAdmin('prod','${escAttr(p.id)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>` : ""}
+                <button class="btn btn-silver btn-sm" type="button" title="${oculto ? "Mostrar en catálogo" : "Ocultar en catálogo"}" onclick="toggleOcultarAdmin('prod','${escAttr(p.id)}',${!oculto})"><svg width="14" height="14" aria-hidden="true"><use href="${oculto ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
+                <button class="btn btn-danger btn-sm" type="button" title="Eliminar artículo" onclick="eliminarItemAdmin('prod','${escAttr(p.id)}','${escAttr(p.nombre)}')">✕</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function toggleCantidadAdmin(kind, target, activarStockSiempre) {
+      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
+      const baseCats = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
+      if (esCat) {
+        const act = baseCats.map(c => c.categoria.toLowerCase() === String(target).toLowerCase() ? { ...c, control_cantidad: activarStockSiempre ? "NO" : "SI" } : c);
+        guardarCategoriasEnHtml(act);
+        state.categorias = act.filter(c => c.oculta !== "SI");
+        if (state.adminData) state.adminData.categorias = act;
+        renderListaCategoriasAdmin(act, target);
+      }
+      try {
+        const data = await postAdmin(esCat
+          ? { action: "toggleCategoryQtyControl", categoria: target, control_cantidad: activarStockSiempre ? "NO" : "SI", desactivar_cantidad: Boolean(activarStockSiempre) }
+          : { action: "toggleProductQtyControl", id: target, control_cantidad: activarStockSiempre ? "NO" : "SI", desactivar_cantidad: Boolean(activarStockSiempre) });
+        if (data && data.ok === false) return mostrarMsg(msg, data.error || "No se pudo guardar en Sheet.", false);
+        mostrarMsg(msg, activarStockSiempre ? `Stock permanente activado en "${target}".` : `Stock limitado activado en "${target}".`, true);
+        await refrescarAdminData();
+      } catch (err) { mostrarMsg(msg, `Error al guardar en Sheet: ${err.message}`, true); }
+    }
+
+    async function crearCategoriaAdmin() {
+      const inp = $("nuevaCategoriaInput"), msg = $("msgAdminCat"), btn = $("btnCrearCategoria"), nombre = String(inp?.value || "").trim();
+      if (!nombre) return mostrarMsg(msg, "Escribe un nombre para la nueva categoría.", false);
+      btn.disabled = true;
+
+      const baseCats = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
+      const existe = baseCats.find(c => c.categoria.toLowerCase() === nombre.toLowerCase());
+      const catFinal = existe ? existe.categoria : nombre;
+      const listaActualizada = existe ? baseCats : asegurarCategoriasPrincipales([
+        ...baseCats,
+        { categoria: catFinal, orden: baseCats.length + 1, oculta: "NO", prefijo_id: catFinal.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase() || "CAT", imagen_url: "", control_cantidad: "SI" }
+      ]);
+
+      guardarCategoriasEnHtml(listaActualizada);
+      state.categorias = listaActualizada.filter(c => c.oculta !== "SI");
+      if (state.adminData) state.adminData.categorias = listaActualizada;
+      renderCategorias();
+      renderListaCategoriasAdmin(listaActualizada, catFinal);
+      if ($("prodCategoria")) { $("prodCategoria").value = catFinal; sincronizarModoCategoriaForm(); }
+      inp.value = "";
+
+      try {
+        const data = await postAdmin({ action: "addCategory", categoria: catFinal });
+        if (data && data.ok === false) {
+          mostrarMsg(msg, `Categoría "${catFinal}" guardada en HTML. Sheet respondió: ${data.error || "revisa Apps Script"}.`, true);
+        } else {
+          mostrarMsg(msg, `Categoría "${catFinal}" guardada en el HTML y en la Sheet.`, true);
+          await refrescarAdminData();
+        }
+      } catch (err) {
+        mostrarMsg(msg, `Categoría "${catFinal}" guardada en el HTML. Sin conexión a Sheet: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function moverItemAdmin(kind, target, direction) {
+      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
+      if (esCat) {
+        const list = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
+        const idx = list.findIndex(c => c.categoria.toLowerCase() === String(target).toLowerCase());
+        const swap = direction === "up" ? idx - 1 : idx + 1;
+        if (idx >= 0 && swap >= 0 && swap < list.length) {
+          const tmp = list[idx]; list[idx] = list[swap]; list[swap] = tmp;
+          const reord = list.map((c, i) => ({ ...c, orden: i + 1 }));
+          guardarCategoriasEnHtml(reord);
+          state.categorias = reord.filter(c => c.oculta !== "SI");
+          if (state.adminData) state.adminData.categorias = reord;
+          renderCategorias();
+          renderListaCategoriasAdmin(reord, target);
+        }
+      }
+      try {
+        const data = await postAdmin(esCat ? { action: "reorderCategory", categoria: target, direction } : { action: "reorderProduct", id: target, direction });
+        if (!data?.ok) return mostrarMsg(msg, data?.error || "No se pudo cambiar el orden.", false);
+        mostrarMsg(msg, data.moved === false ? `"${target}" ya está en el límite del orden.` : `"${target}" ${direction === "up" ? "ascendió" : "descendió"} en el orden.`, true);
+        await refrescarAdminData();
+      } catch (err) { mostrarMsg(msg, err.message || "Error al reordenar.", false); }
+    }
+
+    async function toggleOcultarAdmin(kind, target, ocultar) {
+      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
+      if (esCat) {
+        const list = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []).map(c =>
+          c.categoria.toLowerCase() === String(target).toLowerCase() ? { ...c, oculta: ocultar ? "SI" : "NO" } : c
+        );
+        guardarCategoriasEnHtml(list);
+        state.categorias = list.filter(c => c.oculta !== "SI");
+        if (state.adminData) state.adminData.categorias = list;
+        renderCategorias();
+        renderListaCategoriasAdmin(list, target);
+      }
+      try {
+        const data = await postAdmin(esCat ? { action: "toggleCategoryHidden", categoria: target, oculta: ocultar ? "SI" : "NO" } : { action: "toggleProductHidden", id: target, activo: ocultar ? "NO" : "SI", oculta: ocultar ? "SI" : "NO" });
+        if (!data?.ok) return mostrarMsg(msg, data?.error || "No se pudo cambiar la visibilidad en la Sheet.", false);
+        mostrarMsg(msg, ocultar ? `"${target}" oculto/a en el catálogo público.` : `"${target}" visible nuevamente en el catálogo público.`, true);
+        await refrescarAdminData();
+      } catch (err) { mostrarMsg(msg, err.message || "Error al actualizar visibilidad.", false); }
+    }
+
+    async function eliminarItemAdmin(kind, target, nombreExtra) {
+      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
+      if (!confirm(esCat ? `¿Eliminar la categoría "${target}"?` : `¿Eliminar "${nombreExtra || target}" (${target})?`)) return;
+      if (esCat) {
+        const filtradas = asegurarCategoriasPrincipales((state.adminData?.categorias || state.categorias || []).filter(c => c.categoria.toLowerCase() !== String(target).toLowerCase()));
+        guardarCategoriasEnHtml(filtradas);
+        state.categorias = filtradas.filter(c => c.oculta !== "SI");
+        if (state.adminData) state.adminData.categorias = filtradas;
+        renderCategorias();
+        renderListaCategoriasAdmin(filtradas);
+      }
+      try {
+        const data = await postAdmin(esCat ? { action: "deleteCategory", categoria: target } : { action: "deleteProduct", id: target });
+        if (!data?.ok) return mostrarMsg(msg, data?.error || "No se pudo eliminar.", false);
+        mostrarMsg(msg, `"${target}" eliminado.`, true);
+        await refrescarAdminData();
+      } catch (err) { mostrarMsg(msg, err.message || "Error al eliminar.", false); }
+    }
+
+    function poblarPanelAdmin() {
+      const d = state.adminData || construirDatosAdminLocales(), cfg = d.config || {};
+      $("cfgNombreTienda").value = String(cfg.nombre_tienda || "").trim() || "Tienda del Reloj - JC";
+      $("cfgSubtituloTienda").value = String(cfg.subtitulo_tienda || "").trim() || "Curated Watches, Straps & Movements • USA (USD)";
+      $("cfgWhatsapp").value = cfg.whatsapp || "";
+      $("cfgInstagram").value = cfg.instagram || "";
+      $("cfgPaypalPct").value = cfg.paypal_comision_pct ?? state.config.paypal_comision_pct ?? "5.4";
+      $("cfgPaypalFija").value = cfg.paypal_comision_fija ?? state.config.paypal_comision_fija ?? "0.30";
+      $("cfgLogoUrl").value = cfg.logo_url || ""; $("cfgPortadaUrl").value = cfg.portada_url || "";
+      renderListaMetodosPagoAdmin(cfg.metodos_pago || state.config.metodos_pago);
+      $("btnEstadoTienda").textContent = `Estado: ${String(cfg.estado_servicio || "ACTIVO").toUpperCase()}`;
+
+      TYPO_CONFIGS.forEach(({ fontId, sizeId, fontKey, sizeKey, defSize }) => {
+        if ($(fontId)) $(fontId).value = normalizarKeyFuente(cfg[fontKey] || state.config[fontKey]);
+        if ($(sizeId)) $(sizeId).value = cfg[sizeKey] ?? state.config[sizeKey] ?? defSize;
+      });
+      previsualizarTipografiaAdmin();
+
+      renderListaCategoriasAdmin(asegurarCategoriasPrincipales(d.categorias || []));
+      renderTablaProductosAdmin((d.productos || []).map(normalizarRelojSheet));
+      renderTablaPedidosAdmin(d.pedidos || [], cfg);
+      $("adminMovsBody").innerHTML = (d.movimientos || []).map(m => `<tr><td>${escHtml(m.fecha)}</td><td>${escHtml(m.referencia)}</td><td><b>${escHtml(m.producto_id)}</b></td><td>${renderMovimientoBadge(m)}</td><td>${escHtml(m.cantidad)}</td><td>${escHtml(m.stock_anterior)} → ${escHtml(m.stock_nuevo)}</td><td>${escHtml(m.motivo)}</td></tr>`).join("");
+    }
+
+    const postAdmin = async (payload) => {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        redirect: "follow",
+        body: JSON.stringify({ pin: state.adminPin || ADMIN_PIN_PRUEBAS, ...payload })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    };
+
+    async function guardarConfigAdmin() {
+      const patch = {
+        nombre_tienda: $("cfgNombreTienda").value.trim() || "Tienda del Reloj - JC",
+        subtitulo_tienda: $("cfgSubtituloTienda").value.trim() || "Curated Watches, Straps & Movements • USA (USD)",
+        whatsapp: $("cfgWhatsapp").value.trim(),
+        instagram: $("cfgInstagram").value.trim(),
+        paypal_comision_pct: $("cfgPaypalPct")?.value.trim() || "5.4",
+        paypal_comision_fija: $("cfgPaypalFija")?.value.trim() || "0.30",
+        logo_url: $("cfgLogoUrl").value.trim(),
+        portada_url: $("cfgPortadaUrl").value.trim(),
+        metodos_pago: $("cfgMetodosPago")?.value || "Zelle",
+        font_titulos: $("cfgFontTitulos")?.value || "INTER",
+        size_titulos: String(parseFloat($("cfgSizeTitulos")?.value) || 16),
+        font_desc: $("cfgFontDesc")?.value || "INTER",
+        size_desc: String(parseFloat($("cfgSizeDesc")?.value) || 13),
+        font_cat: $("cfgFontCat")?.value || "INTER",
+        size_cat: String(parseFloat($("cfgSizeCat")?.value) || 12.5)
+      };
+
+      const data = await postAdmin({ action: "updateConfig", patch });
+      if (data.ok) {
+        Object.assign(state.config, patch);
+        aplicarTipografiaGlobal(patch);
+        mostrarMsg($("msgAdminCfg"), "Configuración guardada en la Sheet.", true);
+        await refrescarAdminData();
+      } else {
+        mostrarMsg($("msgAdminCfg"), data.error || "Error al guardar", false);
+      }
+    }
+
+    async function toggleEstadoTiendaAdmin() {
+      const act = String(state.adminData?.config?.estado_servicio || "ACTIVO").toUpperCase();
+      const data = await postAdmin({ action: "toggleService", estado: act === "ACTIVO" ? "PAUSADO" : "ACTIVO" });
+      if (data.ok) await refrescarAdminData();
+    }
+
+    function editarProductoPorId(prodId) {
+      const p = normalizarRelojSheet((state.adminData?.productos || []).find(x => String(x.id) === String(prodId)));
+      if (!p) return;
+      const fotosLimpias = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO);
+      for (const [elId, prop, def] of PROD_FIELDS) {
+        $(elId).value = prop === "imagen_url" ? fotosLimpias.join(" | ") : (p[prop] ?? def);
+      }
+      sincronizarModoCategoriaForm();
+      if (!esCategoriaRelojUnico(p.categoria) && $("prodStockSiempre")) {
+        $("prodStockSiempre").checked = isOffFlag(p.control_cantidad ?? p.cantidad_activa);
+      }
+      if ($("prodFotoFile")) $("prodFotoFile").value = "";
+      sincronizarFotosAdmin(fotosLimpias);
+    }
+
+    function limpiarFormProducto() {
+      for (const [elId, , def] of PROD_FIELDS) $(elId).value = def;
+      $("prodCategoria").value = "Reloj";
+      if ($("prodStockSiempre")) $("prodStockSiempre").checked = false;
+      if ($("prodFotoFile")) $("prodFotoFile").value = "";
+      $("prodStock").value = "1";
+      sincronizarModoCategoriaForm();
+      sincronizarFotosAdmin([]);
+    }
+
+    async function guardarProductoAdmin() {
+      const msg = $("msgAdminProd"), idActual = $("prodId").value.trim();
+      const catVal = $("prodCategoria")?.value || "Reloj";
+      const esRelojUnico = esCategoriaRelojUnico(catVal);
+      const marcaVal = $("prodMarca")?.value.trim() || "", nombreVal = $("prodNombre")?.value.trim() || "";
+      const coloresVal = esRelojUnico ? "" : ($("prodColores")?.value.trim() || "");
+      const detalleVal = esRelojUnico ? "" : ($("prodDetalle")?.value.trim() || "");
+      const descVal = $("prodDescripcion")?.value.trim() || "", precioNum = parseFloat($("prodPrecioUsd").value);
+      const stockSiempre = !esRelojUnico && Boolean($("prodStockSiempre")?.checked);
+      const stockNum = esRelojUnico ? Math.max(1, parseInt($("prodStock").value, 10) || 1) : (parseInt($("prodStock").value, 10) || 0);
+      const fotosArr = deduplicarUrls(parseImagenesProducto($("prodImagenUrl").value), MAX_FOTOS_PRODUCTO);
+      const imagenSerializada = fotosArr.join(" | ");
+
+      if (!nombreVal) { $("prodNombre")?.focus(); return mostrarMsg(msg, "Completa el campo Modelo antes de guardar.", false); }
+      if (!marcaVal) { $("prodMarca")?.focus(); return mostrarMsg(msg, "Completa el campo Marca antes de guardar.", false); }
+      if (isNaN(precioNum) || precioNum <= 0) { $("prodPrecioUsd")?.focus(); return mostrarMsg(msg, "Ingresa un Precio (USD) mayor a 0.", false); }
+
+      const detalleCombinado = esRelojUnico ? "" : [detalleVal, coloresVal ? `Colores: ${coloresVal}` : ""].filter(Boolean).join(" | ");
+      const ex = idActual ? (state.adminData?.productos || []).find(x => String(x.id) === idActual) : null;
+
+      const data = await postAdmin({
+        action: "saveProduct",
+        product: {
+          id: idActual, categoria: catVal, nombre: nombreVal, marca: marcaVal, editorial: marcaVal,
+          colores: coloresVal, descripcion: descVal, detalle_variante: detalleCombinado,
+          precio_usd: precioNum, stock: stockNum, control_cantidad: stockSiempre ? "NO" : "SI",
+          imagen_url: imagenSerializada, imagenes: imagenSerializada, activo: ex ? String(ex.activo || "SI") : "SI"
+        }
+      });
+      if (data.ok) {
+        const savedId = data.id || idActual;
+        if (savedId && !esRelojUnico) {
+          await postAdmin({ action: "toggleProductQtyControl", id: savedId, control_cantidad: stockSiempre ? "NO" : "SI", desactivar_cantidad: stockSiempre }).catch(() => {});
+        }
+        mostrarMsg(msg, `Guardado en Sheet (${savedId || "OK"}) con ${fotosArr.length}/${MAX_FOTOS_PRODUCTO} foto(s) sin duplicados.`, true);
+        limpiarFormProducto(); await refrescarAdminData();
+      } else mostrarMsg(msg, data.error || "Error al guardar artículo", false);
+    }
+
+    async function cambiarEstadoPedido(pedidoId, estado) { const d = await postAdmin({ action: "updateOrderStatus", pedido_id: pedidoId, estado }); if (d.ok) await refrescarAdminData(); }
+
+    async function subirArchivoConfig(inp, dest) {
+      const f = inp.files?.[0]; if (!f) return;
+      const r = await subirBase64Drive(f);
+      inp.value = "";
+      if (r.url) {
+        const targetEl = $(dest === "logo_url" ? "cfgLogoUrl" : "cfgPortadaUrl");
+        if (targetEl) targetEl.value = r.url;
+        if (dest === "logo_url") { state.config.logo_url = r.url; aplicarTemaYMarca(); }
+        else { state.config.portada_url = r.url; aplicarTemaYMarca(); }
+      }
+    }
+
+    async function subirFotoProducto(inp) {
+      const files = Array.from(inp.files || []);
+      if (!files.length) return;
+      const msg = $("msgAdminProd");
+      const actuales = deduplicarUrls(state.adminFotosDraft.length ? state.adminFotosDraft.slice() : parseImagenesProducto($("prodImagenUrl")?.value || ""), MAX_FOTOS_PRODUCTO);
+      const cupoRestante = MAX_FOTOS_PRODUCTO - actuales.length;
+
+      if (cupoRestante <= 0) {
+        inp.value = "";
+        return mostrarMsg(msg, `Ya tienes el máximo de ${MAX_FOTOS_PRODUCTO} fotos para este producto. Elimina alguna para agregar otra.`, false);
+      }
+
+      const filesAProcesar = files.slice(0, cupoRestante);
+      mostrarMsg(msg, `Subiendo ${filesAProcesar.length} foto(s) a Google Drive (máx. ${MAX_FOTOS_PRODUCTO})...`, true);
+      let agregadas = 0;
+      let ultimoError = "";
+
+      for (const f of filesAProcesar) {
+        const r = await subirBase64Drive(f);
+        if (r.url && !actuales.includes(r.url) && actuales.length < MAX_FOTOS_PRODUCTO) {
+          actuales.push(r.url);
+          agregadas++;
+        } else if (r.error) {
+          ultimoError = r.error;
+        }
+      }
+
+      inp.value = "";
+      sincronizarFotosAdmin(actuales);
+      const avisoLimite = files.length > cupoRestante ? ` Se limitó a ${MAX_FOTOS_PRODUCTO} fotos máximo.` : "";
+      mostrarMsg(
+        msg,
+        agregadas > 0
+          ? `${agregadas} foto(s) agregada(s) (${actuales.length}/${MAX_FOTOS_PRODUCTO}).${avisoLimite} Pulsa "Guardar Artículo".`
+          : `No se pudieron subir las fotos a Drive${ultimoError ? `: ${ultimoError}` : ""}.`,
+        agregadas > 0
+      );
+    }
+
+    function prepararImagenParaSubida(file, maxDim = 900, quality = 0.72) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || ""), origB64 = dataUrl.split(",")[1] || "", origName = file.name || `imagen_${Date.now()}.jpg`;
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width || maxDim, h = img.height || maxDim;
+            if (w > maxDim || h > maxDim) { if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; } else { w = Math.round((w * maxDim) / h); h = maxDim; } }
+            const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return resolve({ base64: origB64, mimeType: file.type || "image/jpeg", fileName: origName });
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve({ base64: canvas.toDataURL("image/jpeg", quality).split(",")[1] || origB64, mimeType: "image/jpeg", fileName: origName.replace(/\.[^.]+$/, "") + ".jpg" });
+          };
+          img.onerror = () => resolve({ base64: origB64, mimeType: file.type || "image/jpeg", fileName: origName });
+          img.src = dataUrl;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function subirBase64Drive(file) {
+      const prep = await prepararImagenParaSubida(file);
+      if (!prep?.base64) return { url: "", error: "No se pudo leer el archivo" };
+      const payload = { action: "uploadMedia", fileName: prep.fileName, mimeType: prep.mimeType, base64: prep.base64 };
+      let errMsg = "Error de red";
+      for (let i = 1; i <= 3; i++) {
+        try {
+          const data = await postAdmin(payload);
+          if (data?.ok && (data.url || data.imagen_url)) return { url: data.url || data.imagen_url, error: "" };
+          errMsg = data?.error || "Respuesta sin URL desde Apps Script"; break;
+        } catch (err) {
+          errMsg = err.message || "Failed to fetch";
+          if (i < 3) await new Promise(r => setTimeout(r, i * 1000));
+        }
+      }
+      return { url: "", error: errMsg };
+    }
+
+    function cambiarTabAdmin(tabId, btnEl) {
+      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active")); $(tabId).classList.add("active");
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-primary"); b.classList.add("btn-silver"); });
+      if (btnEl) { btnEl.classList.remove("btn-silver"); btnEl.classList.add("btn-primary"); }
+    }
+  </script>
+</body>
+</html>
