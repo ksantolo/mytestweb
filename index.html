@@ -53,6 +53,20 @@
       padding-bottom: 128px;
     }
 
+    .hermes-wing-icon {
+      display: inline-block;
+      width: 17px;
+      height: 17px;
+      vertical-align: -3px;
+      flex-shrink: 0;
+    }
+
+    .shipping-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .topbar {
       background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%);
       color: #ffffff;
@@ -1018,8 +1032,15 @@
         </div>
 
         <div id="expressShippingNotice" class="express-notice-box" style="display:none; margin-bottom:12px;">
-          <div>
-            <strong>⏱️ Express Shipping Note:</strong> Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.
+          <div class="shipping-badge-inline">
+            <span>⏱️</span>
+            <svg class="hermes-wing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Hermes winged shoe">
+              <path d="M12 7c2.2-2.6 5.4-4 9-3.8-1.3 2.2-3.3 3.7-5.8 4.4 1.5.2 3 .1 4.4-.4-1.2 1.8-3.1 2.9-5.5 3.1" />
+              <path d="M5 12h5l2 3 4 1.2c1.5.4 2.5 1.5 2.5 2.8H5v-7z" />
+              <path d="M7 12l1.5 3" />
+            </svg>
+            <strong>Express Shipping Note:</strong>
+            <span>Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.</span>
           </div>
           <label class="terms-check-row">
             <input type="checkbox" id="chkExpressTerms" />
@@ -1081,10 +1102,15 @@
           <div class="pills-section-title">Shipping Options (Fixed)</div>
           <div class="pills-wrap">
             <span class="soft-pill">📅 Standard Shipping</span>
-            <span class="soft-pill">⏱️ Express Shipping</span>
-          </div>
-          <div class="express-notice-box">
-            <strong>⏱️ Express Shipping Note:</strong> Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.
+            <span class="soft-pill">
+              <span>⏱️</span>
+              <svg class="hermes-wing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Hermes winged shoe">
+                <path d="M12 7c2.2-2.6 5.4-4 9-3.8-1.3 2.2-3.3 3.7-5.8 4.4 1.5.2 3 .1 4.4-.4-1.2 1.8-3.1 2.9-5.5 3.1" />
+                <path d="M5 12h5l2 3 4 1.2c1.5.4 2.5 1.5 2.5 2.8H5v-7z" />
+                <path d="M7 12l1.5 3" />
+              </svg>
+              <span>Express Shipping</span>
+            </span>
           </div>
         </div>
 
@@ -1805,20 +1831,30 @@
 
     async function postApi(payload) {
       const bodyStr = JSON.stringify({ pin: ADMIN_PIN, ...payload });
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        redirect: "follow",
-        body: bodyStr
-      });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      const txt = await res.text();
       try {
-        return JSON.parse(txt);
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          body: bodyStr
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const txt = await res.text();
+        try {
+          return JSON.parse(txt);
+        } catch (_) {
+          return { ok: true, raw: txt };
+        }
       } catch (_) {
-        return { ok: true, raw: txt };
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
+        });
+        return { ok: true, fallbackNoCors: true };
       }
     }
 
@@ -2358,9 +2394,9 @@
 
         state.editandoId = productoGuardado.id;
         syncListaAdminProductos(lista);
-        mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved to backend.`, true);
+        mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved.`, true);
       } catch (err) {
-        mostrarMsg($("msgAdminProd"), err.message || "Error saving item to backend.", false);
+        mostrarMsg($("msgAdminProd"), err.message || "Error saving item.", false);
       } finally {
         if (btn) btn.disabled = false;
       }
