@@ -87,6 +87,7 @@
     .modal-head h3 { font-size: 19px; font-weight: 700; }
     .detail-subtitle { font-size: 12.5px; color: var(--texto-suave); margin-top: 3px; }
     .detail-stage { position: relative; background: #ffffff; border: 1px solid var(--borde); border-radius: 12px; height: 290px; display: flex; align-items: center; justify-content: center; padding: 16px 46px; }
+    .detail-stage.compact { height: 215px; padding: 12px 40px; }
     .detail-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .detail-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--borde); background: #ffffff; color: var(--texto); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
     .detail-nav-btn.prev { left: 10px; }
@@ -94,6 +95,7 @@
     .detail-counter { font-size: 11.5px; font-weight: 600; color: var(--texto-suave); margin-top: 8px; }
     .detail-thumbs { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
     .detail-thumb-btn { width: 68px; height: 68px; border-radius: 10px; border: 2px solid var(--borde); background: #f9fafb; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .detail-thumb-btn.compact { width: 56px; height: 56px; }
     .detail-thumb-btn.active { border-color: var(--acento-rojo); }
     .detail-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
@@ -118,7 +120,12 @@
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); }
-    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .admin-split-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    @media (max-width: 860px) {
+      .admin-split-layout { grid-template-columns: 1fr; }
+    }
+    .admin-left-col, .admin-right-col { min-width: 0; }
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .always-stock-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
     .always-stock-row input { width: auto; margin: 0; }
     .upload-single-box { background: #f8f9fb; border: 1px dashed #b9c2cf; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
@@ -394,77 +401,96 @@
         </div>
         <div class="status-msg" id="msgAdminProd" style="margin-top:0; margin-bottom:12px;"></div>
 
-        <div class="admin-grid-2">
-          <div class="field">
-            <label>Category</label>
-            <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin(); actualizarVistaPreviaLobby();">
-              <option value="Watch">Watch</option>
-              <option value="Stock">Stock</option>
-              <option value="Movement">Movement</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Brand</label>
-            <input type="text" id="prodMarca" value="" oninput="actualizarVistaPreviaLobby()" />
-          </div>
-          <div class="field">
-            <label>Name / Model</label>
-            <input type="text" id="prodNombre" value="" oninput="actualizarVistaPreviaLobby()" />
-          </div>
-          <div class="field">
-            <label>Price (USD)</label>
-            <input type="number" step="0.01" id="prodPrecioUsd" value="0.00" oninput="actualizarVistaPreviaLobby()" />
-          </div>
-          <div class="field">
-            <label>Stock (units)</label>
-            <input type="number" step="1" id="prodStock" value="1" oninput="actualizarVistaPreviaLobby()" />
-            <label class="always-stock-row">
-              <input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito(); actualizarVistaPreviaLobby();" />
-              <span>Always in stock (unlimited store accessory)</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="field" id="bloqueDetalleVariante">
-          <label>Variant / specs note</label>
-          <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
-        </div>
-
-        <div class="field" id="bloqueColoresStock">
-          <label>Colors string (comma-separated, e.g. red, blue, pink)</label>
-          <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa(); actualizarVistaPreviaLobby();" />
-          <div class="color-picker-panel">
-            <div class="color-search-wrap">
-              <span class="color-search-icon">🔍</span>
-              <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Search colors to add/remove..." oninput="renderOpcionesColorLupa()" />
+        <div class="admin-split-layout">
+          <div class="admin-left-col">
+            <div class="admin-grid-2">
+              <div class="field">
+                <label>Category</label>
+                <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin(); actualizarVistaPreviaLobby();">
+                  <option value="Watch">Watch</option>
+                  <option value="Stock">Stock</option>
+                  <option value="Movement">Movement</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Brand</label>
+                <input type="text" id="prodMarca" value="" oninput="actualizarVistaPreviaLobby()" />
+              </div>
+              <div class="field">
+                <label>Name / Model</label>
+                <input type="text" id="prodNombre" value="" oninput="actualizarVistaPreviaLobby()" />
+              </div>
+              <div class="field">
+                <label>Price (USD)</label>
+                <input type="number" step="0.01" id="prodPrecioUsd" value="0.00" oninput="actualizarVistaPreviaLobby()" />
+              </div>
+              <div class="field">
+                <label>Stock (units)</label>
+                <input type="number" step="1" id="prodStock" value="1" oninput="actualizarVistaPreviaLobby()" />
+                <label class="always-stock-row">
+                  <input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito(); actualizarVistaPreviaLobby();" />
+                  <span>Always in stock (unlimited store accessory)</span>
+                </label>
+              </div>
             </div>
-            <div class="color-suggestions" id="listaColoresLupa"></div>
-          </div>
-        </div>
 
-        <div class="upload-single-box">
-          <div class="field" style="margin-bottom:8px;">
-            <label>Photos (0 required, up to 3 max — upload files or paste URLs separated by commas)</label>
-            <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
-          </div>
-          <input type="text" id="prodImagenesUrls" placeholder="Optional: https://photo1.jpg, https://photo2.jpg, https://photo3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
-          <div class="upload-preview-row" id="adminFotosPreview"></div>
-          <div class="progress-wrap" id="fotoProgressWrap">
-            <div class="progress-bar-fill" id="fotoProgressBar"></div>
-          </div>
-          <div class="progress-label" id="fotoProgressLabel"></div>
-        </div>
+            <div class="field" id="bloqueDetalleVariante">
+              <label>Variant / specs note</label>
+              <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
+            </div>
 
-        <div class="lobby-preview-box">
-          <div class="lobby-preview-header">
-            <span>Lobby Preview (How it will look in the catalog)</span>
-          </div>
-          <div class="lobby-preview-card-wrap" id="lobbyCardPreview"></div>
-        </div>
+            <div class="field" id="bloqueColoresStock">
+              <label>Colors string (comma-separated, e.g. red, blue, pink)</label>
+              <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa(); actualizarVistaPreviaLobby();" />
+              <div class="color-picker-panel">
+                <div class="color-search-wrap">
+                  <span class="color-search-icon">🔍</span>
+                  <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Search colors to add/remove..." oninput="renderOpcionesColorLupa()" />
+                </div>
+                <div class="color-suggestions" id="listaColoresLupa"></div>
+              </div>
+            </div>
 
-        <div class="field">
-          <label>Description</label>
-          <textarea id="prodDescripcion" rows="2"></textarea>
+            <div class="upload-single-box">
+              <div class="field" style="margin-bottom:8px;">
+                <label>Photos (0 required, up to 3 max — upload files or paste URLs separated by commas)</label>
+                <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
+              </div>
+              <input type="text" id="prodImagenesUrls" placeholder="Optional: https://photo1.jpg, https://photo2.jpg, https://photo3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
+              <div class="upload-preview-row" id="adminFotosPreview"></div>
+              <div class="progress-wrap" id="fotoProgressWrap">
+                <div class="progress-bar-fill" id="fotoProgressBar"></div>
+              </div>
+              <div class="progress-label" id="fotoProgressLabel"></div>
+            </div>
+
+            <div class="field">
+              <label>Description</label>
+              <textarea id="prodDescripcion" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="admin-right-col">
+            <div class="lobby-preview-box">
+              <div class="lobby-preview-header">
+                <span>Product Photos Preview (How it will look in detail)</span>
+              </div>
+              <div class="detail-stage compact" id="adminDetStage">
+                <button type="button" class="detail-nav-btn prev" id="adminDetBtnPrev" onclick="navegarFotoPreviewAdmin(-1)" aria-label="Previous preview photo">‹</button>
+                <img id="adminDetImagenPrincipal" src="" alt="" />
+                <button type="button" class="detail-nav-btn next" id="adminDetBtnNext" onclick="navegarFotoPreviewAdmin(1)" aria-label="Next preview photo">›</button>
+              </div>
+              <div class="detail-counter" id="adminDetContador"></div>
+              <div class="detail-thumbs" id="adminDetMiniaturas"></div>
+            </div>
+
+            <div class="lobby-preview-box">
+              <div class="lobby-preview-header">
+                <span>Lobby Preview (How it will look in the catalog)</span>
+              </div>
+              <div class="lobby-preview-card-wrap" id="lobbyCardPreview"></div>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -598,6 +624,7 @@
       },
       editandoId: "",
       fotosTemporalesDataUrl: {},
+      adminPreviewFotoIdx: 0,
       detalle: {
         productoId: null,
         imagenes: [],
@@ -977,7 +1004,60 @@
       grid.innerHTML = lista.map(p => construirHtmlTarjetaLobby(p, false)).join("");
     }
 
+    function renderPreviewFotosDerechaAdmin() {
+      const urls = obtenerUrlsAdmin();
+      const imgEl = $("adminDetImagenPrincipal");
+      const btnPrev = $("adminDetBtnPrev");
+      const btnNext = $("adminDetBtnNext");
+      const contadorEl = $("adminDetContador");
+      const thumbsEl = $("adminDetMiniaturas");
+      if (!imgEl || !btnPrev || !btnNext || !contadorEl || !thumbsEl) return;
+
+      if (!urls.length) {
+        state.adminPreviewFotoIdx = 0;
+        imgEl.style.display = "none";
+        btnPrev.style.display = "none";
+        btnNext.style.display = "none";
+        contadorEl.textContent = "No photos selected yet (up to 3 photos).";
+        thumbsEl.innerHTML = `<div class="no-photo-box" style="height:56px;">No photos</div>`;
+        return;
+      }
+
+      const idxSeguro = ((state.adminPreviewFotoIdx % urls.length) + urls.length) % urls.length;
+      state.adminPreviewFotoIdx = idxSeguro;
+
+      imgEl.style.display = "block";
+      imgEl.src = urls[idxSeguro] || urls[0];
+      const mostrarFlechas = urls.length > 1;
+      btnPrev.style.display = mostrarFlechas ? "inline-flex" : "none";
+      btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
+
+      contadorEl.textContent = mostrarFlechas
+        ? `Photo ${idxSeguro + 1} of ${urls.length} (click › or thumbnail to preview)`
+        : `Photo 1 of 1`;
+
+      thumbsEl.innerHTML = urls.map((u, idx) => `
+        <button type="button" class="detail-thumb-btn compact ${idx === idxSeguro ? "active" : ""}" onclick="seleccionarFotoPreviewAdmin(${idx})" aria-label="Preview photo ${idx + 1}">
+          <img src="${escHtml(u)}" alt="Photo ${idx + 1}" />
+        </button>
+      `).join("");
+    }
+
+    function seleccionarFotoPreviewAdmin(idx) {
+      const total = obtenerUrlsAdmin().length;
+      if (!total) return;
+      state.adminPreviewFotoIdx = ((idx % total) + total) % total;
+      renderPreviewFotosDerechaAdmin();
+    }
+
+    function navegarFotoPreviewAdmin(delta) {
+      const total = obtenerUrlsAdmin().length;
+      if (total <= 1) return;
+      seleccionarFotoPreviewAdmin(state.adminPreviewFotoIdx + delta);
+    }
+
     function actualizarVistaPreviaLobby() {
+      renderPreviewFotosDerechaAdmin();
       const box = $("lobbyCardPreview");
       if (!box) return;
       const categoria = $("prodCategoria")?.value || "Watch";
@@ -1766,6 +1846,7 @@
 
     function limpiarFormularioProducto() {
       state.editandoId = "";
+      state.adminPreviewFotoIdx = 0;
       $("prodCategoria").value = "Watch";
       $("prodMarca").value = "";
       $("prodNombre").value = "";
@@ -1788,6 +1869,7 @@
       const infinito = esStockInfinito(stockVal);
 
       state.editandoId = p.id;
+      state.adminPreviewFotoIdx = 0;
       $("prodCategoria").value = cat;
       $("prodMarca").value = p.marca || "";
       $("prodNombre").value = p.nombre || "";
