@@ -852,4 +852,173 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Ajustes, Tipografía
+        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Ajustes, Tipografía y Pagos (USD)</button>
+        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabProductos', this)">Reloj, Stock y Maquinaria</button>
+        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
+        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
+      </div>
+
+      <div class="admin-panel active" id="tabTasa">
+        <div class="admin-grid-2">
+          <div class="field"><label>Nombre de la Tienda</label><input type="text" id="cfgNombreTienda" /></div>
+          <div class="field"><label>Subtítulo de la Tienda</label><input type="text" id="cfgSubtituloTienda" /></div>
+          <div class="field"><label>WhatsApp Oficial (ej. 13055550199)</label><input type="text" id="cfgWhatsapp" /></div>
+          <div class="field"><label>Instagram (ej. @tiendadelreloj.jc)</label><input type="text" id="cfgInstagram" /></div>
+          <div class="field"><label>Comisión PayPal (%)</label><input type="number" step="0.01" min="0" id="cfgPaypalPct" /></div>
+          <div class="field"><label>Comisión PayPal Fija (USD)</label><input type="number" step="0.01" min="0" id="cfgPaypalFija" /></div>
+          <div class="field">
+            <label>Adjuntar Logo (Google Drive + Sheet)</label>
+            <input type="file" accept="image/*" onchange="subirArchivoConfig(this,'logo_url')" />
+            <input type="text" id="cfgLogoUrl" placeholder="URL del logo" style="margin-top:6px;" oninput="aplicarTemaYMarca()" />
+          </div>
+          <div class="field">
+            <label>Adjuntar Portada (Google Drive + Sheet)</label>
+            <input type="file" accept="image/*" onchange="subirArchivoConfig(this,'portada_url')" />
+            <input type="text" id="cfgPortadaUrl" placeholder="URL de portada" style="margin-top:6px;" oninput="aplicarTemaYMarca()" />
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label>Métodos de Pago en USD (Añadir o Quitar — base: Zelle)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <input type="text" id="nuevoMetodoPagoInput" placeholder="Ej. Zelle, PayPal, Cash App, Venmo..." style="flex:1;min-width:200px;" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarMetodoPagoAdmin();}" />
+              <button class="btn btn-silver btn-sm" type="button" onclick="agregarMetodoPagoAdmin()">+ Añadir método</button>
+            </div>
+            <div id="adminMetodosPagoList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            <input type="hidden" id="cfgMetodosPago" />
+          </div>
+        </div>
+
+        <div class="typo-admin-box">
+          <div class="typo-admin-head">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#111315;">Tipografía y Tamaños de Letra (Estilo Plateado Rolex)</div>
+              <small style="color:#111315;">Elige tipo de letra y tamaño (px) para títulos, descripciones y categorías.</small>
+            </div>
+            <button class="btn btn-silver btn-sm" type="button" onclick="restaurarTipografiaDefault()">Restaurar tipografía</button>
+          </div>
+
+          <div class="typo-admin-grid">
+            <div class="typo-card">
+              <div class="typo-card-title">1. Títulos</div>
+              <div class="typo-row-pair">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="cfgFontTitulos">Tipo de letra</label>
+                  <select id="cfgFontTitulos" onchange="previsualizarTipografiaAdmin()"></select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="cfgSizeTitulos">Tamaño (px)</label>
+                  <input type="number" id="cfgSizeTitulos" min="12" max="32" step="0.5" value="16" oninput="previsualizarTipografiaAdmin()" />
+                </div>
+              </div>
+              <div class="typo-preview-pill" id="previewTypoTitulos" style="font-weight:600;">Datejust Silver Oyster</div>
+            </div>
+
+            <div class="typo-card">
+              <div class="typo-card-title">2. Descripciones y Detalles</div>
+              <div class="typo-row-pair">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="cfgFontDesc">Tipo de letra</label>
+                  <select id="cfgFontDesc" onchange="previsualizarTipografiaAdmin()"></select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="cfgSizeDesc">Tamaño (px)</label>
+                  <input type="number" id="cfgSizeDesc" min="10" max="22" step="0.5" value="13" oninput="previsualizarTipografiaAdmin()" />
+                </div>
+              </div>
+              <div class="typo-preview-pill" id="previewTypoDesc">Brushed steel • Exact color selection in Stock</div>
+            </div>
+
+            <div class="typo-card">
+              <div class="typo-card-title">3. Categorías</div>
+              <div class="typo-row-pair">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="cfgFontCat">Tipo de letra</label>
+                  <select id="cfgFontCat" onchange="previsualizarTipografiaAdmin()"></select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="cfgSizeCat">Tamaño (px)</label>
+                  <input type="number" id="cfgSizeCat" min="10" max="20" step="0.5" value="12.5" oninput="previsualizarTipografiaAdmin()" />
+                </div>
+              </div>
+              <div class="typo-preview-pill" id="previewTypoCat" style="font-weight:500;">Reloj • Stock • Maquinaria</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Guardar Configuración</button>
+        <div class="status-msg" id="msgAdminCfg"></div>
+      </div>
+
+      <div class="admin-panel" id="tabProductos">
+        <div class="admin-quick-search">
+          <svg width="18" height="18" style="color:#111315;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
+          <input type="search" id="adminSearchInput" placeholder="Buscar por categoría (Reloj, Stock, Maquinaria), marca, modelo, color exacto o ID..." oninput="filtrarAdminCatalogo()" />
+          <button class="btn btn-silver btn-sm" type="button" id="btnLimpiarAdminSearch" onclick="limpiarBusquedaAdmin()" style="display:none;">Limpiar</button>
+        </div>
+
+        <div class="cat-manager-box">
+          <div class="cat-manager-head">
+            <div class="cat-manager-title">Categorías (Reloj, Stock, Maquinaria — HTML + Drive + Sheet)</div>
+            <div class="cat-create-row">
+              <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría (se guarda en HTML y Sheet)..." onkeydown="if(event.key==='Enter'){event.preventDefault();crearCategoriaAdmin();}" />
+              <button class="btn btn-primary btn-sm" type="button" id="btnCrearCategoria" onclick="crearCategoriaAdmin()">+ Crear</button>
+            </div>
+          </div>
+
+          <div class="cat-media-editor" id="catMediaEditor" style="display:none;">
+            <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:240px;">
+              <div class="cat-media-preview" id="catMediaPreview">CAT</div>
+              <div style="flex:1;min-width:180px;">
+                <div style="font-size:12.5px;font-weight:700;color:#111315;margin-bottom:4px;">Foto en Drive y Sheet para: <span id="catMediaNombreLbl"></span></div>
+                <input type="text" id="catMediaUrlInput" placeholder="Se llena al subir foto a Drive o pega una URL" style="padding:6px 9px;font-size:12px;" oninput="actualizarPreviewCategoriaAdmin()" />
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <label class="btn btn-silver btn-sm" style="cursor:pointer;margin:0;">Subir foto a Drive<input type="file" accept="image/*" style="display:none;" onchange="subirFotoCategoriaAdmin(this)" /></label>
+              <button class="btn btn-primary btn-sm" type="button" onclick="guardarImagenCategoriaAdmin()">Guardar en Sheet</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="quitarImagenCategoriaAdmin()">Quitar foto</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="cerrarEditorImagenCategoria()">Listo</button>
+            </div>
+          </div>
+
+          <div class="cat-order-list" id="adminCatOrderList"></div>
+          <div class="status-msg" id="msgAdminCat"></div>
+        </div>
+
+        <div class="book-form-card">
+          <div class="book-photo-panel">
+            <div class="book-photo-preview" id="prodPreviewBox">
+              <span id="prodPreviewPlaceholder">Portada (hasta 3 fotos sin duplicar)</span>
+              <img id="prodPreviewImg" src="" alt="Vista previa" style="display:none;" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="prodFotoFile">Subir fotos a Drive (máx. 3)</label>
+              <input id="prodFotoFile" type="file" accept="image/*" multiple onchange="subirFotoProducto(this)" style="padding:6px;font-size:12px;" />
+            </div>
+            <div id="adminFotosLista" class="admin-photos-list"></div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="prodImagenUrl">URLs (máx. 3, separadas por | o coma)</label>
+              <textarea id="prodImagenUrl" rows="2" placeholder="https://foto1.jpg | https://foto2.jpg | https://foto3.jpg" oninput="actualizarPreviewLibro()" style="padding:7px 9px;font-size:11.5px;"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <div class="book-fields-grid">
+              <div class="field"><label>ID (vacío para crear nuevo)</label><input type="text" id="prodId" placeholder="Ej. REL-1, STK-1, MAQ-1" /></div>
+              <div class="field">
+                <label>Categoría *</label>
+                <select id="prodCategoria" onchange="sincronizarModoCategoriaForm()"></select>
+              </div>
+              <div class="field"><label id="lblProdMarca">Marca *</label><input type="text" id="prodMarca" placeholder="Ej. Rolex, Seiko, Omega..." /></div>
+              <div class="field"><label id="lblProdNombre">Modelo único *</label><input type="text" id="prodNombre" placeholder="Ej. Datejust 36 Referencia 16234" /></div>
+              <div class="field" id="fieldColoresExactos">
+                <label id="lblProdColores">Colores exactos (separados por coma)</label>
+                <input type="text" id="prodColores" placeholder="Ej. Silver Steel, Matte Black, Navy Blue" />
+              </div>
+              <div class="field" id="fieldDetalleStockMaquina">
+                <label id="lblProdDetalle">Detalle / Medida (correa o maquinaria)</label>
+                <input type="text" id="prodDetalle" placeholder="Ej. 20mm strap / Calibre ETA 2824-2" />
+              </div>
+              <div class="field"><label>Precio (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" placeholder="Ej. 250.00" /></div>
+              <div class="field" id="fieldStockUnidades">
+                <label>Stock (unidades)</label>
+                <input type="number" step="1" id="prodStock" value
