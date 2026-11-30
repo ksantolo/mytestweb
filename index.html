@@ -65,6 +65,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      flex-wrap: wrap;
     }
 
     .topbar {
@@ -1229,6 +1230,8 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
     const ADMIN_PIN = "JC.2027";
     const STORAGE_KEY_PAYMENTS = "tdr_jc_payment_methods_v1";
+    const STORAGE_KEY_PRODUCTS = "tdr_jc_products_cache_v1";
+    const STORAGE_KEY_DELETED = "tdr_jc_deleted_ids_v1";
     const MAX_FOTOS_PRODUCTO = 3;
     const STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
@@ -1303,9 +1306,78 @@
       } catch (_) {}
     }
 
+    function leerEliminadosLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DELETED);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed.map(x => String(x).toUpperCase());
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    function guardarEliminadosLocal(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(arr));
+      } catch (_) {}
+    }
+
+    function leerProductosLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return DATOS_INICIALES.slice();
+    }
+
+    function guardarProductosLocal(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(arr));
+      } catch (_) {}
+    }
+
+    function mezclarProductosBackendYLocal(backendList) {
+      const deletedSet = new Set(leerEliminadosLocal());
+      const localList = leerProductosLocal().filter(p => !deletedSet.has(String(p.id || "").toUpperCase()));
+      const remoteList = Array.isArray(backendList)
+        ? backendList.filter(p => !deletedSet.has(String(p.id || "").toUpperCase()))
+        : [];
+
+      if (!remoteList.length) {
+        return localList.length ? localList : DATOS_INICIALES.slice();
+      }
+
+      const merged = remoteList.slice();
+      const mapIdx = new Map();
+      merged.forEach((p, idx) => mapIdx.set(String(p.id || "").toLowerCase(), idx));
+
+      localList.forEach(lp => {
+        const key = String(lp.id || "").toLowerCase();
+        if (mapIdx.has(key)) {
+          const idx = mapIdx.get(key);
+          const rp = merged[idx];
+          merged[idx] = {
+            ...rp,
+            ...lp,
+            imagen_url: lp.imagen_url || rp.imagen_url,
+            imagen_url_2: lp.imagen_url_2 || rp.imagen_url_2,
+            imagen_url_3: lp.imagen_url_3 || rp.imagen_url_3
+          };
+        } else {
+          merged.push(lp);
+        }
+      });
+
+      return merged;
+    }
+
     const state = {
       categoriaActiva: "ALL",
-      productos: DATOS_INICIALES.slice(),
+      productos: leerProductosLocal(),
       metodosPago: leerMetodosGuardadosLocal(),
       carrito: [],
       adminData: null,
@@ -2159,7 +2231,8 @@
         const data = await res.json();
         if (data?.ok) {
           if (Array.isArray(data.productos)) {
-            state.productos = data.productos;
+            state.productos = mezclarProductosBackendYLocal(data.productos);
+            guardarProductosLocal(state.productos);
             state.productos.forEach(p => {
               const firstImg = obtenerImagenesProducto(p)[0];
               if (firstImg) precargarImagen(firstImg, 3500);
@@ -2176,8 +2249,11 @@
             sincronizarMetodosPago(data.config.metodos_pago);
           }
         }
-      } catch (_) {}
+      } catch (_) {
+        state.productos = mezclarProductosBackendYLocal([]);
+      }
       renderCatalogo();
+      renderAdminTablas();
     }
 
     window.refrescarAdminData = async function () {
@@ -2190,8 +2266,15 @@
         const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
         const data = await res.json();
         if (data?.ok) {
-          state.adminData = data;
-          if (Array.isArray(data.productos)) state.productos = data.productos;
+          const mergedProds = Array.isArray(data.productos)
+            ? mezclarProductosBackendYLocal(data.productos)
+            : state.productos;
+          state.productos = mergedProds;
+          guardarProductosLocal(mergedProds);
+          state.adminData = {
+            ...data,
+            productos: mergedProds
+          };
           if (data.config?.metodos_pago) sincronizarMetodosPago(data.config.metodos_pago);
           renderCatalogo();
           renderAdminTablas();
@@ -2205,6 +2288,7 @@
 
     function syncListaAdminProductos(nuevaLista) {
       state.productos = nuevaLista;
+      guardarProductosLocal(nuevaLista);
       if (state.adminData) {
         state.adminData.productos = nuevaLista;
       }
@@ -2262,6 +2346,10 @@
         if (res && res.ok === false) {
           throw new Error(res.error || "Could not delete item in backend.");
         }
+        const delSet = new Set(leerEliminadosLocal());
+        delSet.add(String(id || "").toUpperCase());
+        guardarEliminadosLocal(Array.from(delSet));
+
         const lista = getListaAdminProductos().filter(x => String(x.id) !== String(id));
         syncListaAdminProductos(lista);
         if (String(state.editandoId) === String(id)) {
@@ -2374,6 +2462,10 @@
       };
 
       try {
+        const delSet = new Set(leerEliminadosLocal());
+        delSet.delete(String(prod.id || "").toUpperCase());
+        guardarEliminadosLocal(Array.from(delSet));
+
         const data = await postApi({ action: "saveProduct", product: prod });
         if (data && data.ok === false) {
           throw new Error(data.error || data.message || "Backend rejected product save.");
