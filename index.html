@@ -701,10 +701,10 @@
     <div class="topbar-inner">
       <div>
         <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Open Admin Menu" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Watch Store - JC</div>
-        <div class="brand-sub" id="brandSub">Curated watches, straps &amp; movements • USA (USD)</div>
+        <div class="brand-sub" id="brandSub">Exclusive catalog of watches, straps &amp; movements • USA (USD)</div>
         <div class="brand-delivery">
-          <div>Standard &amp; Express US shipping available.</div>
-          <div>-Watch (unique model) • Stock (exact colors) • Movement-</div>
+          <div>Standard &amp; Express shipping across the USA • 24/7 Support</div>
+          <div>Unique piece • Colors in stock • Spare parts</div>
         </div>
       </div>
     </div>
@@ -774,7 +774,7 @@
     </div>
   </div>
 
-  <!-- Modal Carrito / Checkout (Aquí sí va el check cuando el comprador selecciona Express Shipping) -->
+  <!-- Modal Carrito / Checkout -->
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
     <div class="modal-box">
       <div class="modal-head">
@@ -850,7 +850,7 @@
           </div>
           <div class="field">
             <label>Subtitle</label>
-            <input type="text" id="cfgSubtituloTienda" value="Curated watches, straps & movements • USA (USD)" />
+            <input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, straps & movements • USA (USD)" />
           </div>
           <div class="field">
             <label>WhatsApp</label>
@@ -939,7 +939,6 @@
           </div>
         </div>
 
-        <!-- Subida de fotos en una sola parte con límite máximo de 3 imágenes -->
         <div class="upload-single-box">
           <div class="field" style="margin-bottom:8px;">
             <label>Photos (Max 3 images per item — upload files or enter up to 3 URLs separated by commas)</label>
@@ -1136,7 +1135,7 @@
       state.detalle.cantidad = stock > 0 ? 1 : 0;
 
       $("detNombre").textContent = p.nombre;
-      $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique model" : p.detalle_variante, p.marca].filter(Boolean).join(" • ");
+      $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique piece" : p.detalle_variante, p.marca].filter(Boolean).join(" • ");
       $("detPrecio").textContent = `$${precio}`;
       $("detStock").textContent = `Available inventory: ${stock} units`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
@@ -1144,7 +1143,7 @@
       const lineasFicha = [
         p.marca ? `<div><strong>Brand:</strong> ${escHtml(p.marca)}</div>` : "",
         esWatch
-          ? `<div><strong>Edition:</strong> Unique model</div>`
+          ? `<div><strong>Edition:</strong> Unique piece</div>`
           : (p.colores ? `<div><strong>Colors:</strong> ${escHtml(p.colores)}</div>` : ""),
         (!esWatch && p.detalle_variante) ? `<div><strong>Specifications:</strong> ${escHtml(p.detalle_variante)}</div>` : "",
         `<p>${escHtml(p.descripcion || "Consult specifications and availability for this item.")}</p>`
@@ -1231,7 +1230,7 @@
         const mainImg = obtenerImagenesProducto(p)[0];
         const subInfo = [
           p.marca,
-          esWatch ? "Unique model" : (p.colores || p.detalle_variante)
+          esWatch ? "Unique piece" : (p.colores || p.detalle_variante)
         ].filter(Boolean).join(" • ");
 
         return `
@@ -1499,11 +1498,11 @@
       $("bloqueColoresStock").style.display = esWatch ? "none" : "block";
       $("bloqueDetalleVariante").style.display = esWatch ? "none" : "block";
       if (esWatch) {
-        $("prodDetalle").value = "Unique model";
+        $("prodDetalle").value = "Unique piece";
         $("prodColores").value = "";
       } else {
-        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique model") {
-          $("prodDetalle").value = cat === "Stock" ? "Exact colors in stock" : "Calibrated movement";
+        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece" || $("prodDetalle").value === "Unique model") {
+          $("prodDetalle").value = cat === "Stock" ? "Colors in stock" : "Spare parts";
         }
         renderOpcionesColorLupa();
       }
@@ -1635,7 +1634,7 @@
             $("brandTitle").textContent = data.config.nombre_tienda;
             document.title = data.config.nombre_tienda;
           }
-          if (data.config?.subtitulo_tienda) {
+          if (data.config?.subtitulo_tienda && !/curated\s+watches/i.test(data.config.subtitulo_tienda)) {
             $("brandSub").textContent = data.config.subtitulo_tienda;
           }
           if (data.config?.metodos_pago) {
@@ -1700,7 +1699,7 @@
       $("prodNombre").value = p.nombre || "";
       $("prodPrecioUsd").value = p.precio_usd || 0;
       $("prodStock").value = p.stock || 1;
-      $("prodDetalle").value = cat === "Watch" ? "Unique model" : (p.detalle_variante || "");
+      $("prodDetalle").value = cat === "Watch" ? "Unique piece" : (p.detalle_variante || "");
       $("prodColores").value = cat === "Watch" ? "" : (p.colores || "");
       setUrlsAdmin(obtenerImagenesProducto(p));
       $("prodDescripcion").value = p.descripcion || "";
@@ -1719,7 +1718,7 @@
       $("cfgNombreTienda").value = nombreLimpio;
       $("brandTitle").textContent = nombreLimpio;
       document.title = nombreLimpio;
-      $("brandSub").textContent = patch.subtitulo_tienda || "Curated watches, straps & movements • USA (USD)";
+      $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, straps & movements • USA (USD)";
       try {
         await postApi({ action: "updateConfig", patch });
       } catch (_) {}
@@ -1737,7 +1736,7 @@
         marca: $("prodMarca").value.trim(),
         nombre: $("prodNombre").value.trim(),
         colores: esWatch ? "" : $("prodColores").value.trim(),
-        detalle_variante: esWatch ? "Unique model" : $("prodDetalle").value.trim(),
+        detalle_variante: esWatch ? "Unique piece" : $("prodDetalle").value.trim(),
         precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
         stock: parseInt($("prodStock").value, 10) || 0,
         imagen_url: urls[0] || "",
