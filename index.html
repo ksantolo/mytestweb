@@ -3,572 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JC Watch Supply — Relojes, Correas y Repuestos (USA)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>Tienda del Reloj - JC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primario: #1A1A1A;
-      --fondo: #FAF8F3;
-      --superficie: #FFFFFF;
-      --acento: #C5A059;
-      --acento-oscuro: #A3803D;
-      --acento-suave: #F3ECE0;
-      --texto: #0F1111;
-      --texto-suave: #565959;
+      --primario: #17191C;
+      --plata-claro: #F4F6F8;
+      --plata-base: #E2E7EC;
+      --plata-fuerte: #B8C2CC;
+      --plata-oscuro: #5A626A;
+      --fondo: #ECEFF2;
       --blanco: #FFFFFF;
-      --borde: #E6DFD3;
-      --exito: #007600;
-      --peligro: #B12704;
-
-      --font-amazon: "Amazon Ember", "Helvetica Neue", Helvetica, Arial, "Inter", sans-serif;
-      --font-titulos: var(--font-amazon);
+      --texto: #14171A;
+      --texto-suave: #555E68;
+      --borde: #CFD6DE;
+      --peligro: #A62626;
+      --exito: #1E6B3B;
+      --font-titulos: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-desc: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-cat: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --size-titulo-card: 16px;
       --size-titulo-tienda: 26px;
       --size-titulo-seccion: 20px;
-      --size-titulo-card: 16px;
-
-      --font-desc: var(--font-amazon);
       --size-desc: 13px;
-
-      --font-cat: var(--font-amazon);
       --size-cat: 12.5px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-desc);
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--fondo);
+      font-family: var(--font-desc);
+      font-size: var(--size-desc);
+      background: linear-gradient(180deg, #E3E7EB 0%, #F2F4F7 32%, #E6EAEE 100%);
       color: var(--texto);
       min-height: 100vh;
-      padding-bottom: 255px;
-      font-size: 14px;
-      line-height: 1.4;
-      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
     }
 
     .topbar {
-      background: var(--blanco);
-      color: var(--texto);
-      padding: 14px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      border-bottom: 1px solid var(--borde);
-      box-shadow: 0 4px 20px rgba(26, 26, 26, 0.04);
+      background: linear-gradient(135deg, #23272C 0%, #3E454D 35%, #C8D0D8 70%, #2B3036 100%);
+      color: var(--blanco);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--plata-fuerte);
+      box-shadow: 0 4px 16px rgba(23, 25, 28, 0.14);
     }
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .brand-logo-wrap {
-      width: 84px;
-      height: 74px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: visible;
-    }
-    .brand-logo-wrap.has-logo { display: flex; }
-    .brand-logo {
       width: 54px;
-      height: 46px;
-      transform: scale(1.55);
-      transform-origin: center;
-      border-radius: 6px;
-      background: var(--blanco);
-      border: 1px solid var(--acento);
-      box-shadow: 0 4px 12px rgba(26, 26, 26, 0.08);
+      height: 54px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #D5DCE2 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-titulos);
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--primario);
       overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 8px rgba(0,0,0,0.22);
     }
-    .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-logo-wrap:not(.has-logo) { display: none; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-title {
       font-family: var(--font-titulos);
       font-size: var(--size-titulo-tienda);
       font-weight: 700;
-      letter-spacing: -0.2px;
-      color: var(--primario);
+      letter-spacing: 0.3px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
       cursor: pointer;
-      line-height: 1.1;
     }
-    .brand-sub {
-      font-family: var(--font-desc);
-      font-size: calc(var(--size-desc) - 1px);
-      font-weight: 500;
-      color: var(--acento-oscuro);
-      margin-top: 2px;
-    }
-    .brand-delivery {
-      margin-top: 5px;
-      font-family: var(--font-desc);
-      font-size: calc(var(--size-desc) - 1px);
-      line-height: 1.4;
-      color: var(--texto-suave);
-    }
-    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-sub { font-size: 12.5px; color: #F1F4F8; margin-top: 2px; }
+    .brand-delivery { font-size: 11.5px; color: #E2E8F0; margin-top: 4px; line-height: 1.35; }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .top-pill {
-      background: var(--fondo);
-      border: 1px solid var(--borde);
-      color: var(--texto);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 500;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.18s ease;
-    }
-    a.top-pill:hover {
-      background: var(--acento);
-      border-color: var(--acento);
-      color: var(--blanco);
-    }
-
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCE2E8 100%);
+      color: #14171A;
+      border: 1px solid #9AA5B1;
       text-decoration: none;
-    }
-    .btn:active { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
-    .btn-primary {
-      background: var(--acento);
-      color: var(--blanco);
-      border: 1px solid var(--acento);
+      font-size: 12px;
       font-weight: 600;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.14);
     }
-    .btn-primary:hover {
-      background: var(--acento-oscuro);
-      border-color: var(--acento-oscuro);
-    }
-    .btn-outline {
-      background: var(--blanco);
-      color: var(--primario);
-      border: 1px solid var(--primario);
-    }
-    .btn-outline:hover {
-      background: var(--primario);
-      color: var(--blanco);
-    }
-    .btn-soft {
-      background: #F2EDE4;
-      color: var(--texto);
-      border: 1px solid var(--borde);
-    }
-    .btn-soft:hover {
-      background: #E8E0D2;
-      border-color: var(--acento);
-    }
-    .btn-qty-off { background: #E9F5EF; color: var(--exito); border: 1px solid #B5DEC9; }
-    .btn-qty-on { background: #F5F1E9; color: var(--texto-suave); border: 1px solid var(--borde); }
-    .btn-danger { background: #FBEAEA; color: var(--peligro); border: 1px solid #EBC3C3; }
-    .btn-wa-mini {
-      background: #25D366;
-      color: var(--blanco);
-      padding: 5px 10px;
-      font-size: 11.5px;
-      border-radius: 6px;
-      margin-top: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .btn-wa-mini:hover { background: #1ebe5d; }
+    .top-pill:hover { filter: brightness(1.03); }
 
-    .container { max-width: 1180px; margin: 22px auto; padding: 0 16px; }
+    .container { max-width: 1240px; margin: 20px auto 0; padding: 0 18px; }
     .banner-pausa {
-      background: #FDF8EB;
-      border: 1px solid var(--acento);
-      color: #6B5322;
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-      font-size: 13.5px;
-      font-weight: 500;
       display: none;
+      background: #FFF4E5;
+      color: #663C00;
+      border: 1px solid #F3C677;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
     }
     .portada-box {
+      display: none;
       width: 100%;
-      border-radius: 8px;
+      max-height: 290px;
+      border-radius: 12px;
       overflow: hidden;
       margin-bottom: 18px;
-      border: 1px solid var(--borde);
-      background: var(--blanco);
-      display: none;
+      border: 1px solid var(--plata-fuerte);
+      background: var(--plata-claro);
+      box-shadow: 0 6px 18px rgba(23, 25, 28, 0.08);
     }
-    .portada-box img { width: 100%; max-height: 280px; object-fit: contain; display: block; margin: 0 auto; }
+    .portada-box img { width: 100%; height: 100%; max-height: 290px; object-fit: cover; display: block; }
 
-    .controls-bar, .cat-showcase {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 12px rgba(26, 26, 26, 0.03);
-    }
-    .controls-bar { display: flex; flex-direction: column; gap: 12px; }
+    .controls-bar { margin-bottom: 16px; }
     .search-input {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #888C8C;
-      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--plata-fuerte);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);
       color: var(--texto);
-      background: var(--blanco);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-size: 14px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
     }
     .search-input:focus {
-      border-color: var(--acento-oscuro);
-      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.25);
-    }
-    .type-filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .type-pill {
-      padding: 7px 15px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: var(--fondo);
-      color: var(--texto-suave);
-      font-family: var(--font-cat);
-      font-size: var(--size-cat);
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .type-pill:hover { border-color: var(--acento); color: var(--texto); }
-    .type-pill.active {
-      background: var(--acento);
-      color: var(--blanco);
-      border-color: var(--acento);
-      font-weight: 600;
+      outline: none;
+      border-color: var(--plata-oscuro);
+      box-shadow: 0 0 0 3px rgba(154, 165, 177, 0.25);
     }
 
-    .cats-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-    .cat-chip {
-      padding: 7px 14px;
-      border-radius: 8px;
+    .cat-showcase {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F5 100%);
       border: 1px solid var(--borde);
-      background: var(--fondo);
-      color: var(--texto-suave);
-      font-family: var(--font-cat);
-      font-size: var(--size-cat);
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(23, 25, 28, 0.05);
     }
-    .cat-chip:hover { border-color: var(--acento); color: var(--texto); }
-    .cat-chip.active {
-      background: var(--primario);
-      color: var(--blanco);
-      border-color: var(--primario);
-      font-weight: 600;
-      box-shadow: inset 0 -2px 0 var(--acento);
+    .cat-showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
     }
-
-    .cat-showcase-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
     .cat-showcase-title {
       font-family: var(--font-titulos);
       font-size: var(--size-titulo-seccion);
       font-weight: 700;
       color: var(--texto);
-      letter-spacing: -0.2px;
     }
-    .cat-showcase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(135px, 165px); gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .cat-showcase-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+    }
     .cat-visual-card {
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      background: var(--blanco);
-      overflow: hidden;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E5EBEF 100%);
+      overflow: hidden;
+      cursor: pointer;
       text-align: left;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .cat-visual-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--acento);
-      box-shadow: 0 6px 16px rgba(197, 160, 89, 0.18);
-    }
+    .cat-visual-card:hover { transform: translateY(-2px); border-color: var(--plata-oscuro); }
     .cat-visual-card.active {
-      border-color: var(--acento);
-      box-shadow: 0 0 0 1.5px var(--acento);
+      border-color: var(--primario);
+      box-shadow: 0 0 0 2px rgba(23, 25, 28, 0.22);
     }
     .cat-visual-thumb {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: linear-gradient(155deg, #24221E 0%, #3A3224 65%, #8E6F35 100%);
+      height: 82px;
+      background: linear-gradient(135deg, #D5DCE2 0%, #F5F7F9 55%, #B8C2CC 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
     .cat-visual-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cat-visual-fallback {
-      font-family: var(--font-titulos);
-      color: var(--blanco);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 8px 12px;
-      border-radius: 6px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-    }
+    .cat-visual-fallback { font-family: var(--font-titulos); font-weight: 700; font-size: 16px; color: var(--primario); }
     .cat-visual-label {
-      padding: 9px 10px;
+      padding: 8px 10px;
       font-family: var(--font-cat);
       font-size: var(--size-cat);
-      font-weight: 500;
+      font-weight: 600;
       color: var(--texto);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      background: var(--blanco);
-      border-top: 1px solid var(--borde);
     }
-    .cat-visual-label span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cat-visual-label span:last-child { color: var(--acento-oscuro); font-weight: 700; }
 
-    .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--blanco);
+    .cats-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
       border: 1px solid var(--borde);
-      border-radius: 8px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E4E9EE 100%);
+      color: var(--texto);
+      font-family: var(--font-cat);
+      font-size: var(--size-cat);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-chip.active {
+      background: linear-gradient(180deg, #2D3238 0%, #14171A 100%);
+      color: #FFFFFF;
+      border-color: #14171A;
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(26, 26, 26, 0.03);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--acento);
-      box-shadow: 0 10px 24px rgba(26, 26, 26, 0.07);
+      box-shadow: 0 4px 12px rgba(23, 25, 28, 0.06);
     }
     .card-img {
-      height: 245px;
-      padding: 16px;
-      background: var(--blanco);
-      border-bottom: 1px solid #F0EAE0;
+      position: relative;
+      height: 185px;
+      background: linear-gradient(145deg, #DCE2E8 0%, #F4F6F8 50%, #C5CED7 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       overflow: hidden;
     }
-    .card-img.clickable { cursor: zoom-in; }
-    .card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: transform 0.25s ease;
-    }
-    .card-img.clickable:hover img { transform: scale(1.04); }
+    .card-img.clickable { cursor: pointer; }
+    .card-img img { width: 100%; height: 100%; object-fit: contain; padding: 8px; display: block; }
     .card-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--fondo);
-      border: 1px solid var(--borde);
-      color: var(--texto-suave);
+      top: 8px;
+      left: 8px;
+      background: rgba(23, 25, 28, 0.85);
+      color: #FFFFFF;
       font-family: var(--font-cat);
-      font-size: calc(var(--size-cat) - 1.5px);
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 4px;
-      pointer-events: none;
-    }
-    .card-type-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--acento);
-      color: var(--blanco);
       font-size: 11px;
       font-weight: 600;
       padding: 3px 8px;
-      border-radius: 4px;
-      pointer-events: none;
+      border-radius: 999px;
     }
-    .card-body { padding: 14px 15px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .card-brand {
-      font-family: var(--font-desc);
-      font-size: calc(var(--size-desc) - 1.5px);
-      font-weight: 500;
-      color: var(--texto-suave);
-    }
-    .card-title {
-      font-family: var(--font-titulos);
-      font-size: var(--size-titulo-card);
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--texto);
-    }
-    .card-var {
-      font-family: var(--font-desc);
-      font-size: calc(var(--size-desc) - 1px);
-      color: var(--texto-suave);
-      min-height: 16px;
-      line-height: 1.35;
-    }
-    .card-colors-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+    .card-brand { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--plata-oscuro); }
+    .card-title { font-family: var(--font-titulos); font-size: var(--size-titulo-card); font-weight: 700; color: var(--texto); line-height: 1.25; }
+    .card-var { font-size: 12px; color: var(--texto-suave); }
+    .card-colors-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
     .color-pill-mini {
       font-size: 11px;
-      font-weight: 400;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--fondo);
-      border: 1px solid var(--borde);
-      color: var(--texto);
-    }
-    .price-box { margin-top: auto; padding-top: 10px; }
-    .price-usd {
-      font-family: var(--font-titulos);
-      font-size: 21px;
       font-weight: 600;
-      color: var(--texto);
-      line-height: 1.2;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #E8EDF2;
+      border: 1px solid #C6CFD8;
+      color: #17191C;
     }
-    .price-promo { font-size: 12px; font-weight: 500; color: var(--exito); margin-top: 2px; }
-    .card-footer { padding: 0 15px 15px; }
-    .stock-txt { font-size: 12px; margin-bottom: 8px; font-weight: 400; color: var(--texto-suave); }
-    .stock-siempre { color: var(--exito); }
-    .stock-out { color: var(--peligro); }
+    .price-box { margin-top: 6px; }
+    .price-usd { font-size: 17px; font-weight: 700; color: var(--primario); }
+    .card-footer { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .stock-txt { font-size: 12px; font-weight: 600; color: var(--exito); }
+    .stock-txt.stock-siempre { color: var(--plata-oscuro); }
+    .stock-txt.stock-out { color: var(--peligro); }
 
-    .dev-watermark {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 44;
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-size: 11.5px;
-      color: var(--texto-suave);
-      box-shadow: 0 4px 14px rgba(26, 26, 26, 0.06);
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      max-width: calc(100vw - 180px);
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-    .dev-watermark:hover {
-      background: var(--blanco);
-      border-color: var(--acento);
-      transform: translateY(-1px);
-    }
-    .dev-watermark .type-text { display: inline-flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dev-watermark .type-cursor { display: inline-block; width: 1px; height: 12px; background: var(--acento); margin-left: 2px; flex-shrink: 0; animation: blinkCursor 0.75s infinite; }
-    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .dev-watermark a { color: var(--acento-oscuro); font-weight: 600; text-decoration: none; white-space: nowrap; }
-    .dev-watermark a:hover { text-decoration: underline; }
-    @media (max-width: 560px) {
-      .dev-watermark { left: 12px; bottom: 20px; padding: 6px 10px; font-size: 11px; max-width: calc(100vw - 165px); }
-    }
-
-    .fab-social { position: fixed; right: 20px; width: 50px; height: 50px; border-radius: 50%; color: var(--blanco); display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 45; transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease; }
-    .fab-social:hover { transform: scale(1.05); }
-    .fab-ig { bottom: 142px; background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); box-shadow: 0 8px 20px rgba(129, 52, 175, 0.28); }
-    .fab-ig:hover { filter: brightness(1.06); }
-    .fab-wa { bottom: 80px; background-color: #25D366; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28); }
-    .fab-wa:hover { background-color: #1ebe5d; }
-    .fab-cart {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--primario);
-      color: var(--blanco);
-      border: 1px solid var(--acento);
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
       border-radius: 8px;
-      padding: 12px 18px;
+      border: 1px solid transparent;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 8px 24px rgba(26, 26, 26, 0.24);
       cursor: pointer;
-      z-index: 45;
-      display: flex;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-primary {
+      background: linear-gradient(180deg, #2E333A 0%, #14171A 100%);
+      color: #FFFFFF;
+      border-color: #14171A;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-silver {
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCE2E8 100%);
+      color: #14171A;
+      border-color: #A8B3BE;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+    }
+    .btn-silver:hover:not(:disabled) { background: linear-gradient(180deg, #FFFFFF 0%, #CFD6DE 100%); }
+    .btn-outline {
+      background: #FFFFFF;
+      color: #14171A;
+      border-color: #8E99A4;
+    }
+    .btn-outline:hover:not(:disabled) { background: #EEF2F5; }
+    .btn-soft {
+      background: #E8EDF2;
+      color: #14171A;
+      border-color: var(--borde);
+    }
+    .btn-danger {
+      background: #F9E6E6;
+      color: var(--peligro);
+      border-color: #E2B4B4;
+    }
+    .btn-qty-on { background: #E6F3EB; color: #14171A; border-color: #B4DBC3; }
+    .btn-qty-off { background: #E4E9EE; color: #14171A; border-color: #AAB4BF; }
+    .btn-wa-mini {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--exito);
+      text-decoration: underline;
+    }
+
+    .fab-cart {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid #9AA5B1;
+      background: linear-gradient(180deg, #2C3137 0%, #121518 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     }
-    .fab-cart:hover { background: var(--acento-oscuro); border-color: var(--acento-oscuro); }
+    .fab-social {
+      position: fixed;
+      left: 18px;
+      z-index: 40;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D5DCE2 100%);
+      color: #14171A;
+      border: 1px solid #9AA5B1;
+      text-decoration: none;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+    }
+    .fab-wa { bottom: 18px; }
+    .fab-ig { bottom: 74px; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 18, 16, 0.56); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; overflow-y: auto; }
+    .dev-watermark {
+      max-width: 1240px;
+      margin: 28px auto 0;
+      padding: 0 18px;
+      font-size: 12px;
+      color: var(--texto-suave);
+    }
+    .dev-watermark a { color: var(--primario); font-weight: 600; }
+    .type-cursor { display: inline-block; width: 7px; height: 13px; background: var(--plata-oscuro); margin-left: 2px; animation: blink 1s infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 22, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
       width: 100%;
-      max-width: 540px;
+      max-width: 620px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 18px 40px rgba(20, 18, 16, 0.24);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F8 100%);
+      border: 1px solid var(--plata-fuerte);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.28);
     }
-    .modal-box.wide { width: 92vw; max-width: 92vw; }
-    @media (max-width: 640px) {
-      .modal-backdrop { padding: 10px 4vw; }
-      .modal-box.wide { width: 92vw; max-width: 92vw; padding: 14px; }
-    }
-
-    .lightbox-box { max-width: 820px; text-align: left; }
-    .book-sheet-body { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
-
+    .modal-box.wide { max-width: 1020px; }
+    .lightbox-box { max-width: 780px; }
+    .book-sheet-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
     .gallery-column { display: flex; flex-direction: column; gap: 10px; }
     .lightbox-img-wrap {
-      width: 100%;
-      min-height: 250px;
-      padding: 14px;
-      background: var(--blanco);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--borde);
-      display: flex;
-      justify-content: center;
-      align-items: center;
       position: relative;
+      min-height: 250px;
+      background: linear-gradient(145deg, #DCE2E8 0%, #F5F7F9 55%, #C5CED7 100%);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
-    .lightbox-img-wrap img { max-width: 100%; max-height: 270px; object-fit: contain; display: block; }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 260px; object-fit: contain; display: block; }
     .gallery-nav-btn {
+      display: none;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
@@ -576,73 +436,56 @@
       height: 32px;
       border-radius: 50%;
       border: 1px solid var(--borde);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primario);
-      font-size: 16px;
+      background: rgba(255,255,255,0.9);
+      color: var(--texto);
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    .gallery-nav-btn.visible { display: flex; }
+    .gallery-nav-btn.visible { display: flex; align-items: center; justify-content: center; }
     .gallery-nav-prev { left: 8px; }
     .gallery-nav-next { right: 8px; }
-
-    .gallery-thumbs-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: thin;
-    }
+    .gallery-thumbs-strip { display: flex; gap: 8px; flex-wrap: wrap; }
     .gallery-thumb-btn {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       padding: 3px;
-      border-radius: 6px;
-      border: 1.5px solid var(--borde);
-      background: var(--blanco);
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: #FFFFFF;
       cursor: pointer;
-      flex-shrink: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
     }
     .gallery-thumb-btn.active {
-      border-color: var(--acento);
-      box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.25);
+      border-color: var(--primario);
+      box-shadow: 0 0 0 2px rgba(26, 29, 32, 0.20);
     }
     .gallery-thumb-btn img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
 
     .book-sheet-info { display: flex; flex-direction: column; gap: 12px; }
     .lb-meta-below { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; }
     .lb-editorial-row { font-size: 13px; font-weight: 600; color: var(--primario); }
-    .lb-editorial-row span { color: var(--acento-oscuro); }
+    .lb-editorial-row span.val { color: var(--plata-oscuro); }
     .lb-specs-row { font-family: var(--font-desc); font-size: calc(var(--size-desc) - 0.5px); font-weight: 500; color: var(--texto); }
     .lb-desc-text { font-family: var(--font-desc); font-size: var(--size-desc); line-height: 1.45; color: var(--texto-suave); white-space: pre-line; max-height: 125px; overflow-y: auto; }
-    .lb-colors-box { display: flex; flex-direction: column; gap: 8px; padding: 11px 13px; border-radius: 8px; background: var(--blanco); border: 1px solid var(--borde); }
+    .lb-colors-box { display: none; flex-direction: column; gap: 8px; padding: 11px 13px; border-radius: 8px; background: var(--blanco); border: 1px solid var(--borde); }
     .lb-colors-label { font-size: 12.5px; font-weight: 700; color: var(--texto); }
     .lb-colors-options { display: flex; flex-wrap: wrap; gap: 7px; }
     .color-choice-btn {
       padding: 6px 13px;
       border-radius: 8px;
       border: 1px solid var(--borde);
-      background: var(--fondo);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E7ECF1 100%);
       color: var(--texto);
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.14s ease;
     }
-    .color-choice-btn:hover { border-color: var(--acento); }
+    .color-choice-btn:hover { border-color: var(--plata-fuerte); }
     .color-choice-btn.active {
-      background: var(--acento);
+      background: linear-gradient(180deg, #2B3036 0%, #17191C 100%);
       color: var(--blanco);
-      border-color: var(--acento);
+      border-color: #17191C;
       font-weight: 600;
     }
     .lb-purchase-bar { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
@@ -658,21 +501,21 @@
     @media (max-width: 480px) { .lb-actions-row { grid-template-columns: 1fr; } }
 
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); gap: 10px; text-align: left; flex-wrap: wrap; }
-    .modal-head h3 { font-family: var(--font-titulos); font-size: 20px; font-weight: 700; color: #0F1111; }
+    .modal-head h3 { font-family: var(--font-titulos); font-size: 20px; font-weight: 700; color: #111315; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--texto); }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 8px 12px;
       border-radius: 8px;
-      border: 1px solid #888C8C;
+      border: 1px solid var(--plata-fuerte);
       font-size: 13.5px;
       color: var(--texto);
       background: var(--blanco);
     }
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--acento-oscuro);
-      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.22);
+      border-color: var(--plata-oscuro);
+      box-shadow: 0 0 0 3px rgba(154, 165, 177, 0.25);
       outline: none;
     }
     .phone-split { display: flex; gap: 8px; align-items: stretch; }
@@ -682,8 +525,7 @@
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13.5px; }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: var(--fondo); font-weight: 700; cursor: pointer; }
-    .promo-note { font-size: 12.5px; color: var(--exito); font-weight: 500; margin-top: 6px; }
-    .paypal-note { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: #FDF8EB; border: 1px solid var(--acento); color: #6B5322; font-size: 12.5px; font-weight: 500; line-height: 1.4; display: none; }
+    .paypal-note { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: #F1F4F7; border: 1px solid var(--plata-fuerte); color: var(--primario); font-size: 12.5px; font-weight: 500; line-height: 1.4; display: none; }
     .order-desc-box { margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--fondo); border: 1px solid var(--borde); font-size: 13px; }
     .order-desc-title { font-family: var(--font-titulos); font-size: 15px; font-weight: 700; color: var(--texto); margin-bottom: 8px; }
     .order-desc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--texto-suave); margin-bottom: 8px; }
@@ -691,13 +533,13 @@
     .order-desc-sub { font-size: 12.5px; color: var(--texto-suave); font-weight: 400; }
 
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .admin-panel { display: none; color: #0F1111; }
+    .admin-panel { display: none; color: #111315; }
     .admin-panel.active { display: block; }
     .admin-panel label,
     .admin-panel th,
     .admin-panel td,
     .admin-panel small,
-    .admin-panel p { color: #0F1111; }
+    .admin-panel p { color: #111315; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .typo-admin-box {
       background: var(--fondo);
@@ -733,7 +575,7 @@
     .typo-card-title {
       font-size: 12.5px;
       font-weight: 700;
-      color: #0F1111;
+      color: #111315;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
@@ -748,74 +590,16 @@
       border-radius: 6px;
       background: var(--fondo);
       border: 1px dashed var(--borde);
-      color: #0F1111;
+      color: #111315;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .color-hex-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .color-hex-card {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .color-hex-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .color-picker-native {
-      width: 40px;
-      height: 36px;
-      padding: 2px;
-      border: 1px solid #888C8C;
-      border-radius: 6px;
-      background: var(--blanco);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .color-hex-input {
-      flex: 1;
-      min-width: 0;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid #888C8C;
-      font-family: monospace;
-      font-size: 13px;
-      font-weight: 600;
-      color: #0F1111;
-      background: var(--blanco);
-      text-transform: uppercase;
-    }
-    .color-hex-input:focus {
-      border-color: var(--acento-oscuro);
-      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.22);
-      outline: none;
-    }
-    .color-hex-swatch {
-      height: 22px;
-      border-radius: 5px;
-      border: 1px solid var(--borde);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
     .book-form-card { background: var(--fondo); padding: 14px; border-radius: 8px; border: 1px solid var(--borde); margin-bottom: 14px; display: grid; grid-template-columns: minmax(190px, 235px) 1fr; gap: 16px; align-items: start; }
     @media (max-width: 720px) { .book-form-card { grid-template-columns: 1fr; } }
     .book-photo-panel { display: flex; flex-direction: column; gap: 8px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 8px; padding: 10px; }
-    .book-photo-preview { width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--fondo); border: 1px dashed var(--borde); display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; padding: 6px; color: #0F1111; font-size: 12px; font-weight: 500; }
+    .book-photo-preview { width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--fondo); border: 1px dashed var(--borde); display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; padding: 6px; color: #111315; font-size: 12px; font-weight: 500; }
     .book-photo-preview img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .admin-photos-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .admin-photo-chip {
@@ -836,7 +620,7 @@
       height: 18px;
       border: none;
       border-radius: 4px;
-      background: rgba(177, 39, 4, 0.92);
+      background: rgba(166, 38, 38, 0.92);
       color: #fff;
       font-size: 10px;
       font-weight: 700;
@@ -848,41 +632,40 @@
     }
 
     .book-fields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .check-inline { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #0F1111; background: var(--blanco); border: 1px solid var(--borde); padding: 9px 11px; border-radius: 8px; cursor: pointer; }
-    .check-inline input { width: 16px; height: 16px; accent-color: var(--acento); cursor: pointer; }
+    .check-inline { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #111315; background: var(--blanco); border: 1px solid var(--borde); padding: 9px 11px; border-radius: 8px; cursor: pointer; }
+    .check-inline input { width: 16px; height: 16px; accent-color: var(--primario); cursor: pointer; }
 
-    .admin-quick-search { display: flex; align-items: center; gap: 8px; background: var(--blanco); border: 1px solid #888C8C; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; }
-    .admin-quick-search:focus-within { border-color: var(--acento-oscuro); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.22); }
-    .admin-quick-search input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; color: #0F1111; }
+    .admin-quick-search { display: flex; align-items: center; gap: 8px; background: var(--blanco); border: 1px solid var(--plata-fuerte); border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; }
+    .admin-quick-search:focus-within { border-color: var(--plata-oscuro); box-shadow: 0 0 0 3px rgba(154, 165, 177, 0.25); }
+    .admin-quick-search input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; color: #111315; }
     .cat-manager-box { background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
     .cat-manager-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .cat-manager-title { font-size: 13.5px; font-weight: 700; color: #0F1111; }
+    .cat-manager-title { font-size: 13.5px; font-weight: 700; color: #111315; }
     .cat-create-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cat-create-row input { flex: 1; min-width: 190px; padding: 8px 11px; border-radius: 8px; border: 1px solid #888C8C; font-size: 13px; color: #0F1111; background: var(--blanco); }
-    .cat-media-editor { background: var(--blanco); border: 1px solid var(--acento); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .cat-media-preview { width: 54px; height: 70px; border-radius: 6px; border: 1px solid var(--borde); background: var(--fondo); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-family: var(--font-titulos); font-size: 13px; font-weight: 700; color: #0F1111; }
+    .cat-create-row input { flex: 1; min-width: 190px; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--plata-fuerte); font-size: 13px; color: #111315; background: var(--blanco); }
+    .cat-media-editor { background: var(--blanco); border: 1px solid var(--plata-fuerte); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .cat-media-preview { width: 54px; height: 70px; border-radius: 6px; border: 1px solid var(--borde); background: var(--fondo); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-family: var(--font-titulos); font-size: 13px; font-weight: 700; color: #111315; }
     .cat-media-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cat-order-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 240px; overflow-y: auto; }
     .cat-order-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
     .cat-order-item.is-hidden, .prod-row-hidden { opacity: 0.72; background: var(--fondo); }
-    .cat-order-name { font-weight: 500; color: #0F1111; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .cat-order-name { font-weight: 500; color: #111315; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .badge-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
-    .cat-badge-hidden { background: #FDF8EB; color: #0F1111; border: 1px solid var(--acento); }
-    .cat-badge-qty-off { background: #E9F5EF; color: #0F1111; border: 1px solid #B5DEC9; }
-    .cat-badge-acc { background: #F3ECE0; color: #0F1111; border: 1px solid var(--acento); }
-    .cat-badge-img { background: #E9F5EF; color: #0F1111; border: 1px solid #B5DEC9; }
+    .cat-badge-hidden { background: #EEF1F4; color: #111315; border: 1px solid var(--plata-fuerte); }
+    .cat-badge-qty-off { background: #E6F3EB; color: #111315; border: 1px solid #B4DBC3; }
+    .cat-badge-img { background: #E6F3EB; color: #111315; border: 1px solid #B4DBC3; }
     .cat-order-actions, .prod-actions-cell { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 
-    .mov-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; padding: 3px 8px; border-radius: 4px; font-size: 12px; color: #0F1111; }
-    .mov-in { color: #0F1111; background: #E9F5EF; }
-    .mov-out { color: #0F1111; background: #FBEAEA; }
+    .mov-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; padding: 3px 8px; border-radius: 4px; font-size: 12px; color: #111315; }
+    .mov-in { color: #111315; background: #E6F3EB; }
+    .mov-out { color: #111315; background: #F9E6E6; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--borde); color: #0F1111; }
-    th { background: #F3ECE0; font-weight: 700; color: #0F1111; font-size: 12px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--borde); color: #111315; }
+    th { background: #E4E9EE; font-weight: 700; color: #111315; font-size: 12px; }
     .status-msg { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; margin-top: 10px; display: none; }
-    .status-msg.ok { display: block; background: #E9F5EF; color: #0F1111; border: 1px solid #B5DEC9; }
-    .status-msg.err { display: block; background: #FBEAEA; color: #0F1111; border: 1px solid #EBC3C3; }
+    .status-msg.ok { display: block; background: #E6F3EB; color: #111315; border: 1px solid #B4DBC3; }
+    .status-msg.err { display: block; background: #F9E6E6; color: #111315; border: 1px solid #E5BDBD; }
   </style>
 </head>
 <body>
@@ -905,12 +688,11 @@
           <div class="brand-logo" id="brandLogo"></div>
         </div>
         <div>
-          <div class="brand-title" id="brandTitle" role="button" tabindex="0" onclick="abrirModalPin()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalPin();}">JC Watch Supply</div>
-          <div class="brand-sub" id="brandSub">Curated Timepieces, Straps &amp; Watch Parts • USA</div>
+          <div class="brand-title" id="brandTitle" role="button" tabindex="0" onclick="abrirModalPin()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalPin();}">Tienda del Reloj - JC</div>
+          <div class="brand-sub" id="brandSub">Curated Watches, Straps &amp; Movements • USA (USD)</div>
           <div class="brand-delivery">
             <div>US shipping &amp; local pickup by arrangement</div>
-            <div>-Pre-owned / Curated Selection • Straps &amp; Parts-</div>
-            <div>Daily support</div>
+            <div>-Reloj (modelo único) • Stock (colores exactos) • Maquina-</div>
           </div>
         </div>
       </div>
@@ -926,28 +708,23 @@
   </header>
 
   <main class="container">
-    <div class="banner-pausa" id="bannerPausa">The store is temporarily paused. You can still browse timepieces, straps, and parts or message us.</div>
-    <div class="portada-box" id="portadaBox"><img id="portadaImg" src="" alt="JC Watch Supply Banner" /></div>
+    <div class="banner-pausa" id="bannerPausa">The store is temporarily paused. You can still browse watches, stock items, and movements.</div>
+    <div class="portada-box" id="portadaBox"><img id="portadaImg" src="" alt="Tienda del Reloj - JC" /></div>
 
     <section class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, bands, watch parts, brand, model, color..." oninput="renderCatalogo()" />
-      <div class="type-filter-row" role="group" aria-label="Filtrar por tipo de artículo">
-        <button type="button" class="type-pill active" id="typeBtnTODOS" onclick="seleccionarTipoArticulo('TODOS')">All</button>
-        <button type="button" class="type-pill" id="typeBtnRELOJ" onclick="seleccionarTipoArticulo('RELOJ')">Watches</button>
-        <button type="button" class="type-pill" id="typeBtnACCESORIO" onclick="seleccionarTipoArticulo('ACCESORIO')">Straps &amp; Parts</button>
-      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, colors, movements, brand, model..." oninput="renderCatalogo()" />
     </section>
 
-    <section class="cat-showcase" id="catShowcase" aria-label="Categorías destacadas" style="display:none;">
+    <section class="cat-showcase" id="catShowcase" aria-label="Categorías" style="display:none;">
       <div class="cat-showcase-head">
         <h2 class="cat-showcase-title">Categories</h2>
-        <button class="btn btn-soft btn-sm" type="button" onclick="seleccionarCategoria('TODAS')">Show all</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="seleccionarCategoria('TODAS')">All</button>
       </div>
       <div class="cat-showcase-track" id="catShowcaseTrack" style="margin-bottom:12px;"></div>
       <div class="cats-row" id="catsRow"></div>
     </section>
 
-    <section class="grid-productos" id="gridProductos"><p style="color: var(--texto-suave);">Loading JC catalog...</p></section>
+    <section class="grid-productos" id="gridProductos"><p style="color: var(--texto-suave);">Loading Tienda del Reloj - JC...</p></section>
   </main>
 
   <div class="dev-watermark" aria-label="Créditos de desarrollo">
@@ -981,12 +758,12 @@
         </div>
         <div class="book-sheet-info">
           <div class="lb-meta-below">
-            <div class="lb-editorial-row"><span id="lbMarcaLbl" style="color:var(--primario);">Brand:</span> <span id="lbMarca"></span></div>
+            <div class="lb-editorial-row"><span>Brand / Origin:</span> <span class="val" id="lbMarca"></span></div>
             <div class="lb-specs-row" id="lbCaracteristicas" style="display:none;"></div>
             <div class="lb-desc-text" id="lbDescripcion"></div>
           </div>
           <div class="lb-colors-box" id="lbColorsBox">
-            <div class="lb-colors-label" id="lbColorsLabel">Select color / size *</div>
+            <div class="lb-colors-label" id="lbColorsLabel">Select exact color *</div>
             <div class="lb-colors-options" id="lbColorsOptions"></div>
           </div>
           <div class="lb-purchase-bar">
@@ -995,7 +772,7 @@
                 <div class="price-usd" id="lbPrecioUsd"></div>
                 <div class="stock-txt" id="lbStockTxt" style="margin-bottom:0;margin-top:2px;"></div>
               </div>
-              <div class="lb-qty-box" aria-label="Cantidad">
+              <div class="lb-qty-box" id="lbQtyBox" aria-label="Cantidad">
                 <button class="lb-qty-btn" type="button" onclick="ajustarCantidadLightbox(-1)">−</button>
                 <span id="lbQtyValue" style="font-weight:700;min-width:22px;text-align:center;">1</span>
                 <button class="lb-qty-btn" type="button" onclick="ajustarCantidadLightbox(1)">+</button>
@@ -1014,11 +791,10 @@
   <div class="modal-backdrop" id="modalCarrito">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Your JC Order</h3>
+        <h3>Tienda del Reloj - JC • Order (USD)</h3>
         <button class="btn btn-soft" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
       </div>
       <div id="cartItemsList"></div>
-      <div class="promo-note" id="cartPromoNote"></div>
       <div class="paypal-note" id="paypalAvisoBox">Shipping/processing fees are covered by the buyer when applicable.</div>
       <div id="orderDescriptionBox"></div>
 
@@ -1040,7 +816,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Payment Method *</label>
+            <label>Payment Method (USD) *</label>
             <select id="cliPago" required onchange="renderModalCarrito()"></select>
           </div>
         </div>
@@ -1068,27 +844,26 @@
   <div class="modal-backdrop" id="modalAdmin">
     <div class="modal-box wide">
       <div class="modal-head">
-        <h3>Panel Administrativo — JC</h3>
+        <h3>Panel Administrativo — Tienda del Reloj - JC</h3>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-soft" type="button" onclick="toggleEstadoTiendaAdmin()" id="btnEstadoTienda">Estado: ACTIVO</button>
+          <button class="btn btn-silver" type="button" onclick="toggleEstadoTiendaAdmin()" id="btnEstadoTienda">Estado: ACTIVO</button>
           <button class="btn btn-danger" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
         </div>
       </div>
 
       <div class="admin-tabs">
-        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Ajustes y Pagos</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabProductos', this)">Relojes, Correas y Repuestos</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
+        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Ajustes, Tipografía y Pagos (USD)</button>
+        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabProductos', this)">Reloj, Stock y Maquina</button>
+        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
+        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
       </div>
 
       <div class="admin-panel active" id="tabTasa">
         <div class="admin-grid-2">
-          <div class="field"><label>Horas expiración carrito</label><input type="number" step="0.5" min="0.5" id="cfgHorasExp" /></div>
           <div class="field"><label>Nombre de la Tienda</label><input type="text" id="cfgNombreTienda" /></div>
           <div class="field"><label>Subtítulo de la Tienda</label><input type="text" id="cfgSubtituloTienda" /></div>
           <div class="field"><label>WhatsApp Oficial (ej. 13055550199)</label><input type="text" id="cfgWhatsapp" /></div>
-          <div class="field"><label>Instagram (ej. @jcwatchsupply)</label><input type="text" id="cfgInstagram" /></div>
+          <div class="field"><label>Instagram (ej. @tiendadelreloj.jc)</label><input type="text" id="cfgInstagram" /></div>
           <div class="field"><label>Comisión PayPal (%)</label><input type="number" step="0.01" min="0" id="cfgPaypalPct" /></div>
           <div class="field"><label>Comisión PayPal Fija (USD)</label><input type="number" step="0.01" min="0" id="cfgPaypalFija" /></div>
           <div class="field">
@@ -1102,10 +877,10 @@
             <input type="text" id="cfgPortadaUrl" placeholder="URL de portada" style="margin-top:6px;" oninput="aplicarTemaYMarca()" />
           </div>
           <div class="field" style="grid-column:1 / -1;">
-            <label>Métodos de Pago (Añadir o Quitar — base: Zelle)</label>
+            <label>Métodos de Pago en USD (Añadir o Quitar — base: Zelle)</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <input type="text" id="nuevoMetodoPagoInput" placeholder="Ej. Zelle, PayPal, Cash App, Venmo..." style="flex:1;min-width:200px;" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarMetodoPagoAdmin();}" />
-              <button class="btn btn-soft btn-sm" type="button" onclick="agregarMetodoPagoAdmin()">+ Añadir método</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="agregarMetodoPagoAdmin()">+ Añadir método</button>
             </div>
             <div id="adminMetodosPagoList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
             <input type="hidden" id="cfgMetodosPago" />
@@ -1115,26 +890,15 @@
         <div class="typo-admin-box">
           <div class="typo-admin-head">
             <div>
-              <div style="font-size:14px;font-weight:700;color:#0F1111;">Colores de la Tienda (Código HEX)</div>
-              <small style="color:#0F1111;">Escribe o pega cualquier código HEX (ej. #1A1A1A, #C5A059, #FAF8F3).</small>
+              <div style="font-size:14px;font-weight:700;color:#111315;">Tipografía y Tamaños de Letra (Estilo Plateado Rolex)</div>
+              <small style="color:#111315;">Elige tipo de letra y tamaño (px) para títulos, descripciones y categorías.</small>
             </div>
-            <button class="btn btn-soft btn-sm" type="button" onclick="restaurarColoresDefault()">Restaurar paleta JC</button>
-          </div>
-          <div class="color-hex-grid" id="colorHexGrid"></div>
-        </div>
-
-        <div class="typo-admin-box">
-          <div class="typo-admin-head">
-            <div>
-              <div style="font-size:14px;font-weight:700;color:#0F1111;">Tipografía y Tamaños de Letra</div>
-              <small style="color:#0F1111;">Personaliza fuente y tamaño (px) de títulos, descripciones y categorías.</small>
-            </div>
-            <button class="btn btn-soft btn-sm" type="button" onclick="restaurarTipografiaDefault()">Restaurar estilo Amazon</button>
+            <button class="btn btn-silver btn-sm" type="button" onclick="restaurarTipografiaDefault()">Restaurar tipografía</button>
           </div>
 
           <div class="typo-admin-grid">
             <div class="typo-card">
-              <div class="typo-card-title">1. Títulos (Tienda y Relojes)</div>
+              <div class="typo-card-title">1. Títulos</div>
               <div class="typo-row-pair">
                 <div class="field" style="margin-bottom:0;">
                   <label for="cfgFontTitulos">Tipo de letra</label>
@@ -1145,7 +909,7 @@
                   <input type="number" id="cfgSizeTitulos" min="12" max="32" step="0.5" value="16" oninput="previsualizarTipografiaAdmin()" />
                 </div>
               </div>
-              <div class="typo-preview-pill" id="previewTypoTitulos" style="font-weight:600;">Seiko Prospex Diver 200m</div>
+              <div class="typo-preview-pill" id="previewTypoTitulos" style="font-weight:600;">Datejust Silver Oyster</div>
             </div>
 
             <div class="typo-card">
@@ -1160,11 +924,11 @@
                   <input type="number" id="cfgSizeDesc" min="10" max="22" step="0.5" value="13" oninput="previsualizarTipografiaAdmin()" />
                 </div>
               </div>
-              <div class="typo-preview-pill" id="previewTypoDesc">40mm case • 316L stainless steel • Sapphire crystal</div>
+              <div class="typo-preview-pill" id="previewTypoDesc">Brushed steel • Exact color selection in Stock</div>
             </div>
 
             <div class="typo-card">
-              <div class="typo-card-title">3. Botones de Categoría</div>
+              <div class="typo-card-title">3. Categorías</div>
               <div class="typo-row-pair">
                 <div class="field" style="margin-bottom:0;">
                   <label for="cfgFontCat">Tipo de letra</label>
@@ -1175,7 +939,7 @@
                   <input type="number" id="cfgSizeCat" min="10" max="20" step="0.5" value="12.5" oninput="previsualizarTipografiaAdmin()" />
                 </div>
               </div>
-              <div class="typo-preview-pill" id="previewTypoCat" style="font-weight:500;">Curated Watches • Straps &amp; Parts</div>
+              <div class="typo-preview-pill" id="previewTypoCat" style="font-weight:500;">Reloj • Stock • Maquina</div>
             </div>
           </div>
         </div>
@@ -1186,16 +950,16 @@
 
       <div class="admin-panel" id="tabProductos">
         <div class="admin-quick-search">
-          <svg width="18" height="18" style="color:#0F1111;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
-          <input type="search" id="adminSearchInput" placeholder="Buscar rápido categoría, reloj, correa o repuesto (marca, nombre, modelo, color, ID)..." oninput="filtrarAdminCatalogo()" />
-          <button class="btn btn-soft btn-sm" type="button" id="btnLimpiarAdminSearch" onclick="limpiarBusquedaAdmin()" style="display:none;">Limpiar</button>
+          <svg width="18" height="18" style="color:#111315;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
+          <input type="search" id="adminSearchInput" placeholder="Buscar por categoría (Reloj, Stock, Maquina), marca, modelo, color exacto o ID..." oninput="filtrarAdminCatalogo()" />
+          <button class="btn btn-silver btn-sm" type="button" id="btnLimpiarAdminSearch" onclick="limpiarBusquedaAdmin()" style="display:none;">Limpiar</button>
         </div>
 
         <div class="cat-manager-box">
           <div class="cat-manager-head">
-            <div class="cat-manager-title">Categorías (Drive + Sheet — Crear, Editar, Foto, Ordenar, Stock ∞, Ocultar o Eliminar)</div>
+            <div class="cat-manager-title">Categorías (Reloj, Stock, Maquina — Drive + Sheet)</div>
             <div class="cat-create-row">
-              <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría (ej. Curated Watches, Straps, Watch Parts...)" onkeydown="if(event.key==='Enter'){event.preventDefault();crearCategoriaAdmin();}" />
+              <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría (ej. Reloj, Stock, Maquina)..." onkeydown="if(event.key==='Enter'){event.preventDefault();crearCategoriaAdmin();}" />
               <button class="btn btn-primary btn-sm" type="button" id="btnCrearCategoria" onclick="crearCategoriaAdmin()">+ Crear</button>
             </div>
           </div>
@@ -1204,15 +968,15 @@
             <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:240px;">
               <div class="cat-media-preview" id="catMediaPreview">CAT</div>
               <div style="flex:1;min-width:180px;">
-                <div style="font-size:12.5px;font-weight:700;color:#0F1111;margin-bottom:4px;">Foto en Drive y Sheet para: <span id="catMediaNombreLbl" style="color:#0F1111;"></span></div>
+                <div style="font-size:12.5px;font-weight:700;color:#111315;margin-bottom:4px;">Foto en Drive y Sheet para: <span id="catMediaNombreLbl"></span></div>
                 <input type="text" id="catMediaUrlInput" placeholder="Se llena al subir foto a Drive o pega una URL" style="padding:6px 9px;font-size:12px;" oninput="actualizarPreviewCategoriaAdmin()" />
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <label class="btn btn-soft btn-sm" style="cursor:pointer;margin:0;">Subir foto a Drive<input type="file" accept="image/*" style="display:none;" onchange="subirFotoCategoriaAdmin(this)" /></label>
+              <label class="btn btn-silver btn-sm" style="cursor:pointer;margin:0;">Subir foto a Drive<input type="file" accept="image/*" style="display:none;" onchange="subirFotoCategoriaAdmin(this)" /></label>
               <button class="btn btn-primary btn-sm" type="button" onclick="guardarImagenCategoriaAdmin()">Guardar en Sheet</button>
-              <button class="btn btn-soft btn-sm" type="button" onclick="quitarImagenCategoriaAdmin()">Quitar foto</button>
-              <button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditorImagenCategoria()">Listo</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="quitarImagenCategoriaAdmin()">Quitar foto</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="cerrarEditorImagenCategoria()">Listo</button>
             </div>
           </div>
 
@@ -1224,7 +988,7 @@
           <div class="book-photo-panel">
             <div class="book-photo-preview" id="prodPreviewBox">
               <span id="prodPreviewPlaceholder">Portada (hasta 3 fotos sin duplicar)</span>
-              <img id="prodPreviewImg" src="" alt="Vista previa del artículo" style="display:none;" />
+              <img id="prodPreviewImg" src="" alt="Vista previa" style="display:none;" />
             </div>
             <div class="field" style="margin-bottom:0;">
               <label for="prodFotoFile">Subir fotos a Drive (máx. 3)</label>
@@ -1239,33 +1003,37 @@
 
           <div>
             <div class="book-fields-grid">
-              <div class="field"><label>ID (vacío para crear nuevo)</label><input type="text" id="prodId" placeholder="Ej. WCH-1 o STR-1" /></div>
+              <div class="field"><label>ID (vacío para crear nuevo)</label><input type="text" id="prodId" placeholder="Ej. REL-1, STK-1, MAQ-1" /></div>
               <div class="field">
-                <label>Tipo de Artículo *</label>
-                <select id="prodTipo" onchange="actualizarEtiquetasFormAdmin()">
-                  <option value="RELOJ">Reloj / Timepiece</option>
-                  <option value="ACCESORIO">Correa / Repuesto / Accesorio</option>
-                </select>
+                <label>Categoría *</label>
+                <select id="prodCategoria" onchange="sincronizarModoCategoriaForm()"></select>
               </div>
-              <div class="field"><label>Categoría</label><select id="prodCategoria"></select></div>
-              <div class="field"><label id="lblProdMarca">Marca *</label><input type="text" id="prodMarca" placeholder="Ej. Seiko, Tissot, Casio, Omega..." /></div>
-              <div class="field"><label id="lblProdNombre">Nombre / Modelo *</label><input type="text" id="prodNombre" placeholder="Ej. Prospex Diver 200m / PRX" /></div>
-              <div class="field"><label id="lblProdColores">Colores / Medidas (separados por coma)</label><input type="text" id="prodColores" placeholder="Ej. Black, Silver, Gold, 20mm" /></div>
-              <div class="field"><label id="lblProdDetalle">Características principales</label><input type="text" id="prodDetalle" placeholder="Ej. 40mm • 316L Steel • Automatic • Sapphire" /></div>
-              <div class="field"><label>Precio (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" placeholder="Ej. 180.00" /></div>
-              <div class="field"><label>Precio Promo (opcional USD)</label><input type="number" step="0.01" id="prodPromoUsd" /></div>
-              <div class="field"><label>Stock (unidades)</label><input type="number" step="1" id="prodStock" value="5" /></div>
-              <div class="field" style="display:flex;align-items:flex-end;">
+              <div class="field"><label id="lblProdMarca">Marca *</label><input type="text" id="prodMarca" placeholder="Ej. Rolex, Seiko, Omega..." /></div>
+              <div class="field"><label id="lblProdNombre">Modelo único *</label><input type="text" id="prodNombre" placeholder="Ej. Datejust 36 Referencia 16234" /></div>
+              <div class="field" id="fieldColoresExactos">
+                <label id="lblProdColores">Colores exactos (separados por coma)</label>
+                <input type="text" id="prodColores" placeholder="Ej. Silver Steel, Matte Black, Navy Blue" />
+              </div>
+              <div class="field" id="fieldDetalleStockMaquina">
+                <label id="lblProdDetalle">Detalle / Medida (correa o máquina)</label>
+                <input type="text" id="prodDetalle" placeholder="Ej. 20mm strap / Calibre ETA 2824-2" />
+              </div>
+              <div class="field"><label>Precio (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" placeholder="Ej. 250.00" /></div>
+              <div class="field" id="fieldStockUnidades">
+                <label>Stock (unidades)</label>
+                <input type="number" step="1" id="prodStock" value="1" />
+              </div>
+              <div class="field" id="fieldStockSiempre" style="display:flex;align-items:flex-end;">
                 <label class="check-inline" style="width:100%;">
                   <input type="checkbox" id="prodStockSiempre" />
                   <span>Stock permanente</span>
                 </label>
               </div>
-              <div class="field" style="grid-column:1 / -1;"><label>Ficha técnica / Descripción</label><textarea id="prodDescripcion" rows="2" placeholder="Case size, lug width (20mm/22mm), compatibility, condition notes..."></textarea></div>
+              <div class="field" style="grid-column:1 / -1;"><label>Descripción / Notas</label><textarea id="prodDescripcion" rows="2" placeholder="Detalles técnicos, estado o indicaciones del modelo..."></textarea></div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
               <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Guardar Artículo</button>
-              <button class="btn btn-soft" type="button" onclick="limpiarFormProducto()">Limpiar</button>
+              <button class="btn btn-silver" type="button" onclick="limpiarFormProducto()">Limpiar</button>
             </div>
           </div>
         </div>
@@ -1273,7 +1041,7 @@
 
         <div class="table-wrap" style="margin-top:12px;">
           <table>
-            <thead><tr><th>ID</th><th>Tipo / Cat.</th><th>Marca / Nombre</th><th>Colores / Medidas</th><th>USD</th><th>Promo</th><th>Stock</th><th>Acciones</th></tr></thead>
+            <thead><tr><th>ID</th><th>Categoría</th><th>Marca / Modelo</th><th>Colores / Detalle</th><th>USD</th><th>Stock</th><th>Acciones</th></tr></thead>
             <tbody id="adminProdBody"></tbody>
           </table>
         </div>
@@ -1281,9 +1049,9 @@
 
       <div class="admin-panel" id="tabPedidos">
         <div class="admin-quick-search">
-          <svg width="18" height="18" style="color:#0F1111;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
+          <svg width="18" height="18" style="color:#111315;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
           <input type="search" id="pedidosSearchInput" placeholder="Buscar pedido por ID, cliente, teléfono, dirección, artículo, color, estado..." oninput="filtrarPedidosAdmin()" />
-          <button class="btn btn-soft btn-sm" type="button" id="btnLimpiarPedidosSearch" onclick="limpiarBusquedaPedidos()" style="display:none;">Limpiar</button>
+          <button class="btn btn-silver btn-sm" type="button" id="btnLimpiarPedidosSearch" onclick="limpiarBusquedaPedidos()" style="display:none;">Limpiar</button>
         </div>
         <div class="table-wrap">
           <table>
@@ -1307,35 +1075,22 @@
   <script>
     const MAX_FOTOS_PRODUCTO = 3;
     const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
-    const DEV_WA_URL = "https://wa.me/573000000000?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20JC%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
+    const DEV_WA_URL = "https://wa.me/573000000000?text=Hola%20Kevin%2C%20vi%20Tienda%20del%20Reloj%20-%20JC%20y%20quiero%20cotizar%20una%20web%20para%20mi%20negocio.";
     const ADMIN_PIN_PRUEBAS = "JC.2027";
 
-    const COLORES_DEFAULT = {
-      color_primario: "#1A1A1A",
-      color_acento: "#C5A059",
-      color_fondo: "#FAF8F3",
-      color_superficie: "#FFFFFF",
-      color_texto: "#0F1111",
-      color_texto_suave: "#565959"
-    };
-
-    const MAPA_CAMPOS_COLOR = [
-      { key: "color_primario", label: "Color Principal / Oscuro", placeholder: "#1A1A1A", sample: "Primario", inputId: "cfgColorPrimario", pickerId: "pickerColorPrimario", swatchId: "swatchColorPrimario" },
-      { key: "color_acento", label: "Color de Acento (Botones / Detalles)", placeholder: "#C5A059", sample: "Acento", inputId: "cfgColorAcento", pickerId: "pickerColorAcento", swatchId: "swatchColorAcento" },
-      { key: "color_fondo", label: "Fondo General de Página", placeholder: "#FAF8F3", sample: "Fondo", inputId: "cfgColorFondo", pickerId: "pickerColorFondo", swatchId: "swatchColorFondo" },
-      { key: "color_superficie", label: "Superficie (Tarjetas / Cabecera)", placeholder: "#FFFFFF", sample: "Superficie", inputId: "cfgColorSuperficie", pickerId: "pickerColorSuperficie", swatchId: "swatchColorSuperficie" },
-      { key: "color_texto", label: "Color de Texto Principal", placeholder: "#0F1111", sample: "Texto principal", inputId: "cfgColorTexto", pickerId: "pickerColorTexto", swatchId: "swatchColorTexto" },
-      { key: "color_texto_suave", label: "Color de Texto Secundario", placeholder: "#565959", sample: "Texto suave", inputId: "cfgColorTextoSuave", pickerId: "pickerColorTextoSuave", swatchId: "swatchColorTextoSuave" }
+    const CATEGORIAS_BASE_ROLEX = [
+      { categoria: "Reloj", orden: 1, oculta: "NO", prefijo_id: "REL", imagen_url: "", control_cantidad: "SI" },
+      { categoria: "Stock", orden: 2, oculta: "NO", prefijo_id: "STK", imagen_url: "", control_cantidad: "SI" },
+      { categoria: "Maquina", orden: 3, oculta: "NO", prefijo_id: "MAQ", imagen_url: "", control_cantidad: "SI" }
     ];
 
     const FUENTES_DISPONIBLES = [
-      { key: "AMAZON", label: "Amazon Ember (Estilo Amazon)", css: '"Amazon Ember", "Helvetica Neue", Helvetica, Arial, "Inter", sans-serif' },
-      { key: "INTER", label: "Inter (Moderna / Limpia)", css: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif' },
+      { key: "INTER", label: "Inter (Moderna / Precisa)", css: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif' },
       { key: "MONTSERRAT", label: "Montserrat (Geométrica)", css: '"Montserrat", sans-serif' },
       { key: "POPPINS", label: "Poppins (Suave / Comercial)", css: '"Poppins", sans-serif' },
       { key: "ROBOTO", label: "Roboto (Clásica / Neutra)", css: '"Roboto", Arial, sans-serif' },
-      { key: "CORMORANT", label: "Cormorant Garamond (Relojería Lujo)", css: '"Cormorant Garamond", Georgia, serif' },
-      { key: "PLAYFAIR", label: "Playfair Display (Editorial Alta Gama)", css: '"Playfair Display", Georgia, serif' },
+      { key: "CORMORANT", label: "Cormorant Garamond (Relojería)", css: '"Cormorant Garamond", Georgia, serif' },
+      { key: "PLAYFAIR", label: "Playfair Display (Editorial)", css: '"Playfair Display", Georgia, serif' },
       { key: "LORA", label: "Lora (Serif Elegante)", css: '"Lora", Georgia, serif' }
     ];
 
@@ -1348,35 +1103,51 @@
     ];
 
     const PROD_FIELDS = [
-      ["prodId","id",""],["prodTipo","tipo_articulo","RELOJ"],["prodCategoria","categoria","Otros"],
-      ["prodMarca","marca",""],["prodNombre","nombre",""],["prodColores","colores",""],
-      ["prodDetalle","detalle_variante",""],["prodPrecioUsd","precio_usd",0],["prodPromoUsd","precio_promo",""],
-      ["prodStock","stock",0],["prodImagenUrl","imagen_url",""],["prodDescripcion","descripcion",""]
+      ["prodId","id",""],["prodCategoria","categoria","Reloj"],["prodMarca","marca",""],
+      ["prodNombre","nombre",""],["prodColores","colores",""],["prodDetalle","detalle_variante",""],
+      ["prodPrecioUsd","precio_usd",0],["prodStock","stock",1],["prodImagenUrl","imagen_url",""],
+      ["prodDescripcion","descripcion",""]
     ];
 
     const TYPO_CONFIGS = [
-      { fontId: "cfgFontTitulos", sizeId: "cfgSizeTitulos", previewId: "previewTypoTitulos", fontKey: "font_titulos", sizeKey: "size_titulos", defFont: "AMAZON", defSize: 16, min: 12, max: 32, prevMin: 12, prevMax: 28 },
-      { fontId: "cfgFontDesc", sizeId: "cfgSizeDesc", previewId: "previewTypoDesc", fontKey: "font_desc", sizeKey: "size_desc", defFont: "AMAZON", defSize: 13, min: 10, max: 22, prevMin: 10, prevMax: 20 },
-      { fontId: "cfgFontCat", sizeId: "cfgSizeCat", previewId: "previewTypoCat", fontKey: "font_cat", sizeKey: "size_cat", defFont: "AMAZON", defSize: 12.5, min: 10, max: 20, prevMin: 10, prevMax: 19 }
+      { fontId: "cfgFontTitulos", sizeId: "cfgSizeTitulos", previewId: "previewTypoTitulos", fontKey: "font_titulos", sizeKey: "size_titulos", defFont: "INTER", defSize: 16, min: 12, max: 32, prevMin: 12, prevMax: 28 },
+      { fontId: "cfgFontDesc", sizeId: "cfgSizeDesc", previewId: "previewTypoDesc", fontKey: "font_desc", sizeKey: "size_desc", defFont: "INTER", defSize: 13, min: 10, max: 22, prevMin: 10, prevMax: 20 },
+      { fontId: "cfgFontCat", sizeId: "cfgSizeCat", previewId: "previewTypoCat", fontKey: "font_cat", sizeKey: "size_cat", defFont: "INTER", defSize: 12.5, min: 10, max: 20, prevMin: 10, prevMax: 19 }
     ];
 
     const state = {
       config: {
-        estado_servicio: "ACTIVO", horas_expiracion_carrito: 2,
-        nombre_tienda: "JC Watch Supply", subtitulo_tienda: "Curated Timepieces, Straps & Watch Parts • USA",
-        whatsapp: "", instagram: "@jcwatchsupply", metodos_pago: "Zelle|PayPal|Cash App|Venmo",
-        paypal_comision_pct: 5.4, paypal_comision_fija: 0.30,
-        ...COLORES_DEFAULT,
-        logo_url: "", portada_url: "",
-        font_titulos: "AMAZON", size_titulos: 16,
-        font_desc: "AMAZON", size_desc: 13,
-        font_cat: "AMAZON", size_cat: 12.5
+        estado_servicio: "ACTIVO",
+        nombre_tienda: "Tienda del Reloj - JC",
+        subtitulo_tienda: "Curated Watches, Straps & Movements • USA (USD)",
+        whatsapp: "",
+        instagram: "",
+        metodos_pago: "Zelle|PayPal|Cash App|Venmo",
+        paypal_comision_pct: 5.4,
+        paypal_comision_fija: 0.30,
+        logo_url: "",
+        portada_url: "",
+        font_titulos: "INTER",
+        size_titulos: 16,
+        font_desc: "INTER",
+        size_desc: 13,
+        font_cat: "INTER",
+        size_cat: 12.5
       },
-      categorias: [], productos: [], prodMap: new Map(), categoriaActiva: "TODAS", tipoActivo: "TODOS",
-      carrito: [], lightboxProdId: null, lightboxQty: 1, lightboxColor: "",
-      lightboxFotos: [], lightboxFotoIdx: 0,
+      categorias: CATEGORIAS_BASE_ROLEX.slice(),
+      productos: [],
+      prodMap: new Map(),
+      categoriaActiva: "TODAS",
+      carrito: [],
+      lightboxProdId: null,
+      lightboxQty: 1,
+      lightboxColor: "",
+      lightboxFotos: [],
+      lightboxFotoIdx: 0,
       adminFotosDraft: [],
-      catEditandoNombre: "", adminPin: "", adminData: null
+      catEditandoNombre: "",
+      adminPin: "",
+      adminData: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1391,9 +1162,8 @@
       el.style.display = "block";
     };
 
-    /**
-     * Deduplica URLs (evitando repetir portada/fotos) y limita a máximo 3 fotos por producto.
-     */
+    const esCategoriaRelojUnico = (catName) => String(catName || "").trim().toLowerCase() === "reloj";
+
     function deduplicarUrls(lista, maxCount = MAX_FOTOS_PRODUCTO) {
       const seen = new Set();
       const out = [];
@@ -1408,9 +1178,7 @@
     }
 
     function parseImagenesProducto(raw) {
-      if (Array.isArray(raw)) {
-        return deduplicarUrls(raw, MAX_FOTOS_PRODUCTO);
-      }
+      if (Array.isArray(raw)) return deduplicarUrls(raw, MAX_FOTOS_PRODUCTO);
       const str = String(raw || "").trim();
       if (!str) return [];
       const matches = str.match(/(?:https?:\/\/|data:image\/[^;\s]+;base64,)[^\s|,]+/gi);
@@ -1420,119 +1188,7 @@
       return deduplicarUrls(str.split(/\s*\|\s*|\s*,\s*/), MAX_FOTOS_PRODUCTO);
     }
 
-    const parseColoresReloj = (raw) => String(raw || "").split(/[,|/;]+/).map(s => s.trim()).filter(Boolean);
-
-    function normalizarHex(val, fallback) {
-      let s = String(val || "").trim();
-      if (!s) return fallback;
-      if (!s.startsWith("#")) s = "#" + s;
-      if (/^#[0-9a-fA-F]{3}$/.test(s)) s = "#" + [...s.slice(1)].map(ch => ch + ch).join("");
-      return (/^#[0-9a-fA-F]{6}$/.test(s) || /^#[0-9a-fA-F]{8}$/.test(s)) ? s.toUpperCase() : fallback;
-    }
-
-    function oscurecerHex(hex, factor = 0.82) {
-      const clean = normalizarHex(hex, "#C5A059").replace("#", "");
-      if (clean.length < 6) return "#A3803D";
-      const rgb = [0, 2, 4].map(i => Math.max(0, Math.min(255, Math.round(parseInt(clean.slice(i, i + 2), 16) * factor))));
-      return "#" + rgb.map(n => n.toString(16).padStart(2, "0")).join("").toUpperCase();
-    }
-
-    function esColorClaroHex(hex) {
-      const clean = normalizarHex(hex, "#FFFFFF").replace("#", "");
-      if (clean.length < 6) return true;
-      const [r, g, b] = [0, 2, 4].map(i => parseInt(clean.slice(i, i + 2), 16));
-      return (0.299 * r + 0.587 * g + 0.114 * b) > 155;
-    }
-
-    function renderizarTarjetasColorHex() {
-      const grid = $("colorHexGrid");
-      if (!grid) return;
-      grid.innerHTML = MAPA_CAMPOS_COLOR.map(item => `
-        <div class="color-hex-card">
-          <label style="font-size:12px;font-weight:700;color:#0F1111;">${escHtml(item.label)}</label>
-          <div class="color-hex-row">
-            <input type="color" id="${item.pickerId}" class="color-picker-native" oninput="sincronizarColorDesdePicker('${item.key}', this.value)" />
-            <input type="text" id="${item.inputId}" class="color-hex-input" maxlength="9" placeholder="${item.placeholder}" oninput="sincronizarColorDesdeHex('${item.key}', this.value)" />
-          </div>
-          <div class="color-hex-swatch" id="${item.swatchId}">${escHtml(item.sample)}</div>
-        </div>
-      `).join("");
-    }
-
-    function aplicarColoresDesdeCfg(cfg) {
-      const root = document.documentElement.style;
-      const cPrimario = normalizarHex(cfg.color_primario, COLORES_DEFAULT.color_primario);
-      const cAcento = normalizarHex(cfg.color_acento, COLORES_DEFAULT.color_acento);
-      const cFondo = normalizarHex(cfg.color_fondo, COLORES_DEFAULT.color_fondo);
-      const cSuperficie = normalizarHex(cfg.color_superficie ?? cfg.color_blanco, COLORES_DEFAULT.color_superficie);
-      const cTexto = normalizarHex(cfg.color_texto, COLORES_DEFAULT.color_texto);
-      const cTextoSuave = normalizarHex(cfg.color_texto_suave, COLORES_DEFAULT.color_texto_suave);
-
-      root.setProperty("--primario", cPrimario);
-      root.setProperty("--acento", cAcento);
-      root.setProperty("--acento-oscuro", oscurecerHex(cAcento, 0.82));
-      root.setProperty("--fondo", cFondo);
-      root.setProperty("--superficie", cSuperficie);
-      root.setProperty("--blanco", cSuperficie);
-      root.setProperty("--texto", cTexto);
-      root.setProperty("--texto-suave", cTextoSuave);
-    }
-
-    function actualizarControlesColorAdmin(cfg) {
-      const merged = { ...COLORES_DEFAULT, ...(cfg || {}) };
-      MAPA_CAMPOS_COLOR.forEach(item => {
-        const hex = normalizarHex(merged[item.key], COLORES_DEFAULT[item.key]);
-        const inp = $(item.inputId), picker = $(item.pickerId), swatch = $(item.swatchId);
-        if (inp && document.activeElement !== inp) inp.value = hex;
-        if (picker && /^#[0-9A-F]{6}$/.test(hex)) picker.value = hex;
-        if (swatch) {
-          swatch.style.backgroundColor = hex;
-          swatch.style.color = esColorClaroHex(hex) ? "#0F1111" : "#FFFFFF";
-          swatch.textContent = hex;
-        }
-      });
-    }
-
-    function sincronizarColorDesdePicker(key, val) {
-      const item = MAPA_CAMPOS_COLOR.find(x => x.key === key);
-      if (!item) return;
-      const hex = normalizarHex(val, COLORES_DEFAULT[key]);
-      if ($(item.inputId)) $(item.inputId).value = hex;
-      state.config[key] = hex;
-      aplicarColoresDesdeCfg(state.config);
-      actualizarControlesColorAdmin(state.config);
-    }
-
-    function sincronizarColorDesdeHex(key, val) {
-      const item = MAPA_CAMPOS_COLOR.find(x => x.key === key);
-      if (!item) return;
-      let raw = String(val || "").trim();
-      if (raw && !raw.startsWith("#")) raw = "#" + raw;
-      const swatch = $(item.swatchId);
-      if (/^#[0-9a-fA-F]{3}$/.test(raw) || /^#[0-9a-fA-F]{6}$/.test(raw)) {
-        const hex = normalizarHex(raw, COLORES_DEFAULT[key]);
-        if ($(item.pickerId) && /^#[0-9A-F]{6}$/.test(hex)) $(item.pickerId).value = hex;
-        if (swatch) {
-          swatch.style.backgroundColor = hex;
-          swatch.style.color = esColorClaroHex(hex) ? "#0F1111" : "#FFFFFF";
-          swatch.textContent = hex;
-        }
-        state.config[key] = hex;
-        aplicarColoresDesdeCfg(state.config);
-      } else if (swatch) {
-        swatch.textContent = raw || "Escribe #HEX";
-      }
-    }
-
-    function restaurarColoresDefault() {
-      Object.assign(state.config, COLORES_DEFAULT);
-      MAPA_CAMPOS_COLOR.forEach(item => {
-        if ($(item.inputId)) $(item.inputId).value = COLORES_DEFAULT[item.key];
-        if ($(item.pickerId)) $(item.pickerId).value = COLORES_DEFAULT[item.key];
-      });
-      aplicarColoresDesdeCfg(COLORES_DEFAULT);
-      actualizarControlesColorAdmin(COLORES_DEFAULT);
-    }
+    const parseColoresExactos = (raw) => String(raw || "").split(/[,|/;]+/).map(s => s.trim()).filter(Boolean);
 
     function resolverCssFuente(keyOrCss) {
       const val = String(keyOrCss || "").trim();
@@ -1544,7 +1200,7 @@
     function normalizarKeyFuente(keyOrCss) {
       const val = String(keyOrCss || "").trim();
       const found = FUENTES_DISPONIBLES.find(f => f.key.toUpperCase() === val.toUpperCase() || f.css === val);
-      return found ? found.key : "AMAZON";
+      return found ? found.key : "INTER";
     }
 
     function aplicarTipografiaGlobal(override) {
@@ -1609,41 +1265,47 @@
       } catch (_) {}
     }
 
-    function detectarTipoArticulo(p) {
-      const explicit = String(p?.tipo_articulo || p?.tipo || "").trim().toUpperCase();
-      if (explicit === "ACCESORIO" || explicit === "CORREA") return "ACCESORIO";
-      if (explicit === "RELOJ") return "RELOJ";
-      const txt = `${p?.categoria || ""} ${p?.nombre || ""} ${p?.detalle_variante || ""}`.toLowerCase();
-      return /\b(correa|correas|strap|straps|band|bands|bracelet|extensible|pulso|brazalete|accesorio|accesorios|repuesto|repuestos|part|parts|hebilla|pasador|eslab[oó]n|estuche|caja|herramienta|pila|bater[ií]a)\b/.test(txt) ? "ACCESORIO" : "RELOJ";
-    }
-
     const obtenerImagenCategoria = (catObj) => catObj ? String(catObj.imagen_url ?? catObj.imagen ?? catObj.foto_url ?? catObj.foto ?? catObj.url_imagen ?? "").trim() : "";
 
     function normalizarCategoriaSheet(c) {
       if (!c) return c;
       const url = obtenerImagenCategoria(c);
-      return { ...c, categoria: String(c.categoria ?? c.nombre ?? "").trim(), imagen_url: url, imagen: url, oculta: String(c.oculta || "NO").trim().toUpperCase() };
+      return {
+        ...c,
+        categoria: String(c.categoria ?? c.nombre ?? "").trim(),
+        imagen_url: url,
+        imagen: url,
+        oculta: String(c.oculta || "NO").trim().toUpperCase()
+      };
+    }
+
+    function asegurarCategoriasPrincipales(lista) {
+      const base = (Array.isArray(lista) ? lista : []).map(normalizarCategoriaSheet).filter(c => c.categoria);
+      const existentesLower = new Set(base.map(c => c.categoria.toLowerCase()));
+      const completada = [...base];
+      for (const def of CATEGORIAS_BASE_ROLEX) {
+        if (!existentesLower.has(def.categoria.toLowerCase())) {
+          completada.push({ ...def });
+        }
+      }
+      return completada.sort((a, b) => (Number(a.orden) || 99) - (Number(b.orden) || 99));
     }
 
     function normalizarRelojSheet(p) {
       if (!p) return p;
       const precioUsd = Number(p.precio_usd ?? p.precio_bcv_usd) || 0;
-      const rawPromo = p.precio_promo !== undefined ? p.precio_promo : p.precio_promo_divisas;
-      const promoVal = rawPromo === "" || rawPromo === undefined ? "" : (Number(rawPromo) || "");
       const marca = String(p.marca ?? p.editorial ?? "").trim();
-      let colores = String(p.colores ?? p.colores_disponibles ?? "").trim();
-      let detalle = String(p.detalle_variante ?? p.caracteristicas ?? "").trim();
-      let tipoArt = String(p.tipo_articulo ?? p.tipo ?? "").trim().toUpperCase();
+      const categoria = String(p.categoria || "Reloj").trim() || "Reloj";
+      const esRelojUnico = esCategoriaRelojUnico(categoria);
+      let colores = esRelojUnico ? "" : String(p.colores ?? p.colores_disponibles ?? "").trim();
+      let detalle = esRelojUnico ? "" : String(p.detalle_variante ?? p.caracteristicas ?? "").trim();
 
-      const matchTipo = detalle.match(/(?:^|\|\s*)Tipo:\s*([^|]+)/i);
-      if (matchTipo) {
-        if (!tipoArt) tipoArt = /accesorio|correa|strap|part/i.test(matchTipo[1]) ? "ACCESORIO" : "RELOJ";
-        detalle = detalle.replace(/(?:^|\|\s*)Tipo:\s*[^|]+/i, "").replace(/^\s*\|\s*|\s*\|\s*$/g, "").trim();
-      }
-      const matchCol = detalle.match(/(?:^|\|\s*)Colores:\s*([^|]+)/i);
-      if (matchCol) {
-        if (!colores) colores = matchCol[1].trim();
-        detalle = detalle.replace(/(?:^|\|\s*)Colores:\s*[^|]+/i, "").replace(/^\s*\|\s*|\s*\|\s*$/g, "").trim();
+      if (!esRelojUnico) {
+        const matchCol = detalle.match(/(?:^|\|\s*)Colores:\s*([^|]+)/i);
+        if (matchCol) {
+          if (!colores) colores = matchCol[1].trim();
+          detalle = detalle.replace(/(?:^|\|\s*)Colores:\s*[^|]+/i, "").replace(/^\s*\|\s*|\s*\|\s*$/g, "").trim();
+        }
       }
 
       const rawFotos = Array.isArray(p.fotos) && p.fotos.length
@@ -1651,10 +1313,10 @@
         : [p.imagen_url, p.imagen, p.foto_url, p.imagenes, p.fotos, p.galeria].filter(Boolean).join(" | ");
       const fotos = parseImagenesProducto(rawFotos);
 
-      const norm = {
+      return {
         ...p,
+        categoria,
         precio_usd: precioUsd,
-        precio_promo: promoVal,
         marca,
         editorial: marca,
         colores,
@@ -1663,8 +1325,6 @@
         fotos,
         imagen_url: fotos[0] || ""
       };
-      norm.tipo_articulo = tipoArt || detectarTipoArticulo(norm);
-      return norm;
     }
 
     const isOffFlag = (v) => ["NO","DESACTIVADA","OFF","FALSE","0","SIEMPRE"].includes(String(v ?? "").trim().toUpperCase());
@@ -1681,32 +1341,44 @@
     document.addEventListener("DOMContentLoaded", () => {
       deduplicarBloquesPrincipales();
       limpiarDatosLocalesViejos();
-      renderizarTarjetasColorHex();
       poblarSelectoresTipografiaAdmin();
-      aplicarColoresDesdeCfg(state.config);
-      actualizarControlesColorAdmin(state.config);
       aplicarTipografiaGlobal();
       iniciarSecuenciaMarcaAgua();
       $("cliCodigoPais").innerHTML = PAISES.map(([c, l]) => `<option value="${c}" ${c === "1" ? "selected" : ""}>${l}</option>`).join("");
       poblarSelectorMetodosPago();
       actualizarPreviewLibro();
-      actualizarEtiquetasFormAdmin();
+      sincronizarModoCategoriaForm();
       cargarCatalogo();
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") { cerrarModal("modalLightbox"); cerrarModal("modalPin"); }
       });
     });
 
-    function actualizarEtiquetasFormAdmin() {
-      const esAcc = $("prodTipo")?.value === "ACCESORIO";
-      if ($("lblProdMarca")) $("lblProdMarca").textContent = esAcc ? "Marca compatible / Fabricante *" : "Marca *";
-      if ($("prodMarca")) $("prodMarca").placeholder = esAcc ? "Ej. Universal, Casio, Seiko, Rolex..." : "Ej. Rolex, Seiko, Tissot, Casio...";
-      if ($("lblProdNombre")) $("lblProdNombre").textContent = esAcc ? "Nombre de la correa o repuesto *" : "Nombre / Modelo *";
-      if ($("prodNombre")) $("prodNombre").placeholder = esAcc ? "Ej. 20mm FKM Rubber Strap / Clasp" : "Ej. Datejust 41 / Prospex Diver";
-      if ($("lblProdColores")) $("lblProdColores").textContent = esAcc ? "Colores / Medidas disponibles" : "Colores disponibles (separados por coma)";
-      if ($("prodColores")) $("prodColores").placeholder = esAcc ? "Ej. 20mm Black, 22mm Black, Navy, Brown" : "Ej. Black, Silver, Gold, Blue";
-      if ($("lblProdDetalle")) $("lblProdDetalle").textContent = esAcc ? "Material / Características del repuesto" : "Características principales";
-      if ($("prodDetalle")) $("prodDetalle").placeholder = esAcc ? "Ej. FKM Rubber • Steel buckle • Quick release" : "Ej. 40mm • 316L Steel • Automatic • Sapphire";
+    function sincronizarModoCategoriaForm() {
+      const catActual = String($("prodCategoria")?.value || "Reloj").trim();
+      const esReloj = esCategoriaRelojUnico(catActual);
+
+      if ($("lblProdMarca")) $("lblProdMarca").textContent = esReloj ? "Marca *" : "Marca / Fabricante *";
+      if ($("lblProdNombre")) $("lblProdNombre").textContent = esReloj ? "Modelo único *" : "Nombre / Referencia *";
+      if ($("prodNombre")) $("prodNombre").placeholder = esReloj ? "Ej. Submariner Date 126610LN (Modelo único)" : "Ej. Oysterflex / Jubilee / Calibre 3135";
+
+      if ($("fieldColoresExactos")) $("fieldColoresExactos").style.display = esReloj ? "none" : "block";
+      if ($("fieldDetalleStockMaquina")) $("fieldDetalleStockMaquina").style.display = esReloj ? "none" : "block";
+      if ($("fieldStockSiempre")) $("fieldStockSiempre").style.display = esReloj ? "none" : "flex";
+
+      if (esReloj) {
+        if ($("prodColores")) $("prodColores").value = "";
+        if ($("prodDetalle")) $("prodDetalle").value = "";
+        if ($("prodStockSiempre")) $("prodStockSiempre").checked = false;
+        if ($("prodStock") && (parseInt($("prodStock").value, 10) || 0) < 1) $("prodStock").value = "1";
+      } else {
+        if ($("lblProdColores")) $("lblProdColores").textContent = catActual.toLowerCase() === "stock"
+          ? "Colores exactos (el cliente elige el color exacto)"
+          : "Colores / Acabados exactos";
+        if ($("lblProdDetalle")) $("lblProdDetalle").textContent = catActual.toLowerCase() === "maquina"
+          ? "Calibre / Especificación de máquina"
+          : "Medida / Compatibilidad (ej. 20mm)";
+      }
     }
 
     function sincronizarFotosAdmin(urls) {
@@ -1753,8 +1425,7 @@
       const write = async (t, d) => { for (let i = 1; i <= t.length; i++) { box.textContent = t.slice(0, i); await sleep(d); } };
       const erase = async (d) => { let cur = box.textContent || ""; while (cur.length > 0) { cur = cur.slice(0, -1); box.textContent = cur; await sleep(d); } };
       (async () => {
-        await write("Diseño · Kevin Santolo · Costos bajos · Calidad", 24); await sleep(650); await erase(12);
-        await write("Diseño · Kevin Santolo · Contacta ahora", 24); await sleep(650); await erase(12);
+        await write("Diseño · Kevin Santolo · Tienda del Reloj - JC", 24); await sleep(650); await erase(12);
         await write("Diseño · Kevin Santolo", 28); await sleep(320);
         box.textContent = "";
         box.appendChild(document.createTextNode("Diseño · "));
@@ -1771,7 +1442,7 @@
       const metodos = parseMetodos(Array.isArray(lista) ? lista.join("|") : lista);
       if ($("cfgMetodosPago")) $("cfgMetodosPago").value = metodos.join("|");
       const box = $("adminMetodosPagoList");
-      if (box) box.innerHTML = metodos.map((m, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--acento-suave);color:#0F1111;border:1px solid var(--borde);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500;"><span>${escHtml(m)}</span><button type="button" title="Quitar método" style="border:none;background:transparent;color:var(--peligro);font-weight:700;cursor:pointer;padding:0 2px;" onclick="quitarMetodoPagoAdmin(${i})">✕</button></span>`).join("");
+      if (box) box.innerHTML = metodos.map((m, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:#E2E8EE;color:#111315;border:1px solid var(--borde);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500;"><span>${escHtml(m)}</span><button type="button" title="Quitar método" style="border:none;background:transparent;color:var(--peligro);font-weight:700;cursor:pointer;padding:0 2px;" onclick="quitarMetodoPagoAdmin(${i})">✕</button></span>`).join("");
     }
     function agregarMetodoPagoAdmin() {
       const inp = $("nuevoMetodoPagoInput"), nombre = String(inp?.value || "").trim();
@@ -1814,8 +1485,12 @@
     }
 
     function aplicarDatosCatalogo(data) {
-      Object.assign(state.config, data.config || {});
-      state.categorias = (data.categorias || []).map(normalizarCategoriaSheet).filter(c => c.categoria && c.oculta !== "SI");
+      const cleanCfg = { ...(data.config || {}) };
+      delete cleanCfg.horas_expiracion_carrito;
+      delete cleanCfg.tasa_bcv;
+      delete cleanCfg.bcv_ultima_actualizacion;
+      Object.assign(state.config, cleanCfg);
+      state.categorias = asegurarCategoriasPrincipales(data.categorias || []).filter(c => c.oculta !== "SI");
       state.productos = (data.productos || []).map(normalizarRelojSheet);
       state.prodMap = new Map(state.productos.map(p => [String(p.id), p]));
       if (state.categoriaActiva !== "TODAS" && !state.categorias.some(c => c.categoria === state.categoriaActiva)) state.categoriaActiva = "TODAS";
@@ -1829,7 +1504,7 @@
         if (!data.ok) throw new Error(data.error || "Error al cargar catálogo");
         aplicarDatosCatalogo(data);
       } catch (err) {
-        if (!state.productos.length) $("gridProductos").innerHTML = `<p style="color:var(--peligro);">Could not load catalog from Sheet: ${escHtml(err.message)}</p>`;
+        if (!state.productos.length) $("gridProductos").innerHTML = `<p style="color:var(--peligro);">Could not load catalog: ${escHtml(err.message)}</p>`;
       }
     }
 
@@ -1843,16 +1518,14 @@
     function aplicarTemaYMarca() {
       deduplicarBloquesPrincipales();
       const c = state.config;
-      aplicarColoresDesdeCfg(c);
-      actualizarControlesColorAdmin(c);
       aplicarTipografiaGlobal(c);
 
-      const nombreTienda = String(c.nombre_tienda || "").trim() || "JC Watch Supply";
-      const subtituloTienda = String(c.subtitulo_tienda || "").trim() || "Curated Timepieces, Straps & Watch Parts • USA";
+      const nombreTienda = String(c.nombre_tienda || "").trim() || "Tienda del Reloj - JC";
+      const subtituloTienda = String(c.subtitulo_tienda || "").trim() || "Curated Watches, Straps & Movements • USA (USD)";
 
       $("brandTitle").textContent = nombreTienda;
       $("brandSub").textContent = subtituloTienda;
-      document.title = `${nombreTienda} — Timepieces, Straps & Watch Parts`;
+      document.title = nombreTienda;
 
       const igHandle = normalizarHandleInstagram(c.instagram), igClean = igHandle.replace(/^@+/, "");
       if (igClean) {
@@ -1904,15 +1577,9 @@
       poblarSelectorMetodosPago();
     }
 
-    function seleccionarTipoArticulo(tipo) {
-      state.tipoActivo = tipo;
-      ["TODOS", "RELOJ", "ACCESORIO"].forEach(t => $(`typeBtn${t}`)?.classList.toggle("active", t === tipo));
-      renderCatalogo();
-    }
-
     function renderCategorias() {
       const hidden = obtenerCategoriasOcultasSet();
-      const catsVis = (state.categorias || []).map(normalizarCategoriaSheet).filter(c => c.oculta !== "SI" && !hidden.has(String(c.categoria || "").trim().toLowerCase()));
+      const catsVis = asegurarCategoriasPrincipales(state.categorias).filter(c => c.oculta !== "SI" && !hidden.has(String(c.categoria || "").trim().toLowerCase()));
       const prodsVis = (state.productos || []).filter(p => !hidden.has(String(p.categoria || "").trim().toLowerCase()));
 
       $("catsRow").innerHTML = [
@@ -1941,9 +1608,7 @@
       const hidden = obtenerCategoriasOcultasSet();
       const filtrados = state.productos.filter(p => {
         if (hidden.has(String(p.categoria || "").trim().toLowerCase())) return false;
-        const tipoItem = p.tipo_articulo || detectarTipoArticulo(p);
-        if (state.tipoActivo !== "TODOS" && tipoItem !== state.tipoActivo) return false;
-        return (state.categoriaActiva === "TODAS" || p.categoria === state.categoriaActiva) &&
+        return (state.categoriaActiva === "TODAS" || p.categoria.toLowerCase() === state.categoriaActiva.toLowerCase()) &&
           (!q || `${p.marca || ""} ${p.nombre} ${p.colores || ""} ${p.detalle_variante || ""} ${p.descripcion || ""} ${p.categoria}`.toLowerCase().includes(q));
       });
 
@@ -1951,30 +1616,35 @@
       if (!filtrados.length) { grid.innerHTML = `<p style="color:var(--texto-suave);">No matching items found.</p>`; return; }
 
       grid.innerHTML = filtrados.map(p => {
-        const esAcc = (p.tipo_articulo || detectarTipoArticulo(p)) === "ACCESORIO";
-        const usd = Number(p.precio_usd) || 0, promo = parseFloat(p.precio_promo), tienePromo = !isNaN(promo) && promo > 0;
-        const stock = Number(p.stock) || 0, stockSiempre = esCantidadDesactivadaProducto(p, state.categorias), sinStock = !stockSiempre && stock <= 0;
-        const stockTxt = stockSiempre ? "In stock • Ready to ship" : (sinStock ? "Currently unavailable" : `In stock: ${stock}`);
-        const coloresArr = parseColoresReloj(p.colores), tieneVariosColores = coloresArr.length > 1;
+        const esRelojUnico = esCategoriaRelojUnico(p.categoria);
+        const usd = Number(p.precio_usd) || 0;
+        const stock = esRelojUnico ? Math.max(0, Number(p.stock) || 0) : (Number(p.stock) || 0);
+        const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(p, state.categorias);
+        const sinStock = !stockSiempre && stock <= 0;
+        const stockTxt = esRelojUnico
+          ? (sinStock ? "Sold" : "Unique model • 1 available")
+          : (stockSiempre ? "In stock" : (sinStock ? "Out of stock" : `In stock: ${stock}`));
+        const coloresArr = esRelojUnico ? [] : parseColoresExactos(p.colores);
+        const tieneColores = coloresArr.length > 0;
         const fotosArr = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO);
         const imgPrincipal = fotosArr[0] || "";
-        const imgHtml = imgPrincipal
-          ? `<img src="${escAttr(imgPrincipal)}" alt="${escAttr(p.nombre)}" loading="lazy" decoding="async" />`
-          : `<span style="font-family:var(--font-titulos);font-size:24px;font-weight:700;color:var(--acento);opacity:0.65;">${escHtml(p.categoria.slice(0,2).toUpperCase())}</span>`;
-        const btnTexto = sinStock ? "Sold out" : (tieneVariosColores ? "Select option" : "Add to cart");
-        const btnAction = tieneVariosColores ? `abrirLightbox('${escAttr(p.id)}')` : `agregarAlCarrito('${escAttr(p.id)}', 1, '${escAttr(coloresArr[0] || "")}')`;
+        const btnTexto = sinStock ? "Unavailable" : (tieneColores ? "Select exact color" : "Add to cart");
+        const btnAction = tieneColores ? `abrirLightbox('${escAttr(p.id)}')` : `agregarAlCarrito('${escAttr(p.id)}', 1, '')`;
 
         return `
           <article class="card">
-            <div class="card-img clickable" onclick="abrirLightbox('${escAttr(p.id)}')" title="View gallery & details"><img src="${escAttr(imgPrincipal)}" alt="${escAttr(p.nombre)}" style="${imgPrincipal ? "" : "display:none;"}" loading="lazy" decoding="async" />${!imgPrincipal ? `<span style="font-family:var(--font-titulos);font-size:24px;font-weight:700;color:var(--acento);opacity:0.65;">${escHtml(p.categoria.slice(0,2).toUpperCase())}</span>` : ""}<span class="card-badge">${escHtml(p.categoria)}</span>${esAcc ? `<span class="card-type-badge">Straps &amp; Parts</span>` : ""}</div>
+            <div class="card-img clickable" onclick="abrirLightbox('${escAttr(p.id)}')" title="View gallery & details">
+              <img src="${escAttr(imgPrincipal)}" alt="${escAttr(p.nombre)}" style="${imgPrincipal ? "" : "display:none;"}" loading="lazy" decoding="async" />
+              ${!imgPrincipal ? `<span style="font-family:var(--font-titulos);font-size:24px;font-weight:700;color:var(--plata-oscuro);">${escHtml(p.categoria.slice(0,2).toUpperCase())}</span>` : ""}
+              <span class="card-badge">${escHtml(p.categoria)}</span>
+            </div>
             <div class="card-body">
               ${p.marca ? `<div class="card-brand">${escHtml(p.marca)}</div>` : ""}
               <div class="card-title">${escHtml(p.nombre)}</div>
-              <div class="card-var">${escHtml(p.detalle_variante || "")}</div>
+              <div class="card-var">${escHtml(esRelojUnico ? "Unique watch model" : (p.detalle_variante || ""))}</div>
               ${coloresArr.length ? `<div class="card-colors-row">${coloresArr.map(c => `<span class="color-pill-mini">${escHtml(c)}</span>`).join("")}</div>` : ""}
               <div class="price-box">
                 <div class="price-usd">$${usd.toFixed(2)}</div>
-                ${tienePromo ? `<div class="price-promo">Special: $${promo.toFixed(2)}</div>` : ""}
               </div>
             </div>
             <div class="card-footer">
@@ -2025,50 +1695,59 @@
     function abrirLightbox(prodId) {
       const prod = normalizarRelojSheet(state.prodMap.get(String(prodId)));
       if (!prod) return;
-      const esAcc = (prod.tipo_articulo || detectarTipoArticulo(prod)) === "ACCESORIO";
+      const esRelojUnico = esCategoriaRelojUnico(prod.categoria);
       state.lightboxProdId = String(prod.id);
       state.lightboxQty = 1;
-      const coloresArr = parseColoresReloj(prod.colores);
+      const coloresArr = esRelojUnico ? [] : parseColoresExactos(prod.colores);
       state.lightboxColor = coloresArr.length === 1 ? coloresArr[0] : "";
       state.lightboxFotos = deduplicarUrls(prod.fotos?.length ? prod.fotos : parseImagenesProducto(prod.imagen_url), MAX_FOTOS_PRODUCTO);
       state.lightboxFotoIdx = 0;
 
-      const usd = Number(prod.precio_usd) || 0, stock = Number(prod.stock) || 0;
-      const stockSiempre = esCantidadDesactivadaProducto(prod, state.categorias), sinStock = !stockSiempre && stock <= 0;
+      const usd = Number(prod.precio_usd) || 0;
+      const stock = Number(prod.stock) || 0;
+      const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(prod, state.categorias);
+      const sinStock = !stockSiempre && stock <= 0;
 
       $("lbTitulo").textContent = prod.nombre || "";
-      $("lbDetalle").textContent = [esAcc ? "Strap / Watch Part" : "Timepiece", prod.categoria, prod.marca].filter(Boolean).join(" • ");
+      $("lbDetalle").textContent = [prod.categoria, prod.marca, esRelojUnico ? "Unique Model" : ""].filter(Boolean).join(" • ");
       renderGaleriaLightbox();
 
-      $("lbMarcaLbl").textContent = esAcc ? "Compatibility / Brand:" : "Brand:";
-      $("lbMarca").textContent = prod.marca || (esAcc ? "Universal / Multiple models" : "Selected piece");
+      $("lbMarca").textContent = prod.marca || "Tienda del Reloj - JC";
 
       const specsEl = $("lbCaracteristicas");
-      if (prod.detalle_variante) { specsEl.textContent = `Specs: ${prod.detalle_variante}`; specsEl.style.display = "block"; }
+      if (!esRelojUnico && prod.detalle_variante) { specsEl.textContent = `Details: ${prod.detalle_variante}`; specsEl.style.display = "block"; }
       else specsEl.style.display = "none";
 
-      $("lbDescripcion").textContent = prod.descripcion || prod.detalle_variante || "Contact us for full specifications and availability.";
+      $("lbDescripcion").textContent = prod.descripcion || (esRelojUnico ? "Unique watch model." : "Specify exact color when ordering.");
 
       const colorsBox = $("lbColorsBox"), colorsOpts = $("lbColorsOptions");
-      $("lbColorsLabel").textContent = esAcc ? "Select color / lug size *" : "Select color / finish *";
       if (coloresArr.length) {
         colorsBox.style.display = "flex";
+        $("lbColorsLabel").textContent = "Select exact color *";
         colorsOpts.innerHTML = coloresArr.map(c => `<button type="button" class="color-choice-btn ${state.lightboxColor === c ? "active" : ""}" data-color="${escAttr(c)}" onclick="seleccionarColorLightbox('${escAttr(c)}')">${escHtml(c)}</button>`).join("");
-      } else { colorsBox.style.display = "none"; colorsOpts.innerHTML = ""; }
+      } else {
+        colorsBox.style.display = "none";
+        colorsOpts.innerHTML = "";
+      }
 
-      $("lbPrecioUsd").textContent = `$${usd.toFixed(2)}`; $("lbQtyValue").textContent = "1";
+      $("lbPrecioUsd").textContent = `$${usd.toFixed(2)}`;
+      $("lbQtyValue").textContent = "1";
+      $("lbQtyBox").style.display = esRelojUnico ? "none" : "inline-flex";
+
       const stockEl = $("lbStockTxt");
       stockEl.className = `stock-txt ${stockSiempre ? "stock-siempre" : (sinStock ? "stock-out" : "")}`;
-      stockEl.textContent = stockSiempre ? "Permanent stock • Ready to ship" : (sinStock ? "Sold out" : `Available: ${stock}`);
+      stockEl.textContent = esRelojUnico
+        ? (sinStock ? "Sold" : "Unique model")
+        : (stockSiempre ? "In stock" : (sinStock ? "Out of stock" : `Available: ${stock}`));
 
       const btnAdd = $("lbBtnAgregar"), btnBuy = $("lbBtnComprar");
       btnAdd.disabled = btnBuy.disabled = sinStock;
-      btnAdd.textContent = sinStock ? "Sold out" : "Add to cart";
-      btnBuy.textContent = sinStock ? "Sold out" : "Buy now";
+      btnAdd.textContent = sinStock ? "Unavailable" : "Add to cart";
+      btnBuy.textContent = sinStock ? "Unavailable" : "Buy now";
 
       const validarYAgregar = (irAlCarrito) => {
         if (coloresArr.length > 0 && !state.lightboxColor) {
-          return alert("Please select an option before continuing.");
+          return alert("Please select the exact color before continuing.");
         }
         if (agregarAlCarrito(prod.id, state.lightboxQty, state.lightboxColor)) {
           cerrarModal("modalLightbox");
@@ -2083,43 +1762,48 @@
 
     function ajustarCantidadLightbox(delta) {
       const prod = state.prodMap.get(String(state.lightboxProdId));
-      if (!prod) return;
+      if (!prod || esCategoriaRelojUnico(prod.categoria)) return;
       const maxQty = esCantidadDesactivadaProducto(prod, state.categorias) ? 99 : Math.max(1, Number(prod.stock) || 1);
       const next = (state.lightboxQty || 1) + delta;
       if (next >= 1 && next <= maxQty) { state.lightboxQty = next; $("lbQtyValue").textContent = String(next); }
     }
 
-    function precioUnitarioSegunPago(item, metodoPago) {
-      const base = Number(item.precio_usd) || 0, promo = parseFloat(item.promo_divisas), met = String(metodoPago || "").toLowerCase();
-      const aplica = met === "divisas" || met.includes("usdt") || met.includes("binance") || met.includes("efectivo") || met.includes("zelle");
-      return (aplica && !isNaN(promo) && promo > 0) ? promo : base;
-    }
-
     function calcularTotalesCarrito(metodoPago) {
-      let subtotalUsd = 0, totalUnidades = 0, ahorroPromo = 0;
+      let subtotalUsd = 0, totalUnidades = 0;
       for (const it of state.carrito) {
-        const base = Number(it.precio_usd) || 0, unit = precioUnitarioSegunPago(it, metodoPago);
-        totalUnidades += it.cantidad; subtotalUsd += it.cantidad * unit;
-        if (unit < base) ahorroPromo += it.cantidad * (base - unit);
+        const unit = Number(it.precio_usd) || 0;
+        totalUnidades += it.cantidad;
+        subtotalUsd += it.cantidad * unit;
       }
       const usaPayPal = esMetodoPayPal(metodoPago) && subtotalUsd > 0;
       const pp = usaPayPal ? calcularComisionPayPal(subtotalUsd) : { comisionUsd: 0, totalEnviarUsd: subtotalUsd, pct: 5.4, fija: 0.30 };
       return {
-        subtotalUsd: Number(subtotalUsd.toFixed(2)), comisionPayPalUsd: pp.comisionUsd,
+        subtotalUsd: Number(subtotalUsd.toFixed(2)),
+        comisionPayPalUsd: pp.comisionUsd,
         totalUsd: usaPayPal ? pp.totalEnviarUsd : Number(subtotalUsd.toFixed(2)),
-        paypalPct: pp.pct, paypalFija: pp.fija, usaPayPal, totalUnidades, ahorroPromo
+        paypalPct: pp.pct,
+        paypalFija: pp.fija,
+        usaPayPal,
+        totalUnidades
       };
     }
 
     function agregarAlCarrito(prodId, cantidadSolicitada = 1, colorElegido = "") {
       const prod = state.prodMap.get(String(prodId));
-      const stock = Number(prod?.stock) || 0, stockSiempre = prod ? esCantidadDesactivadaProducto(prod, state.categorias) : false;
+      const esRelojUnico = prod ? esCategoriaRelojUnico(prod.categoria) : false;
+      const stock = Number(prod?.stock) || 0;
+      const stockSiempre = !esRelojUnico && prod ? esCantidadDesactivadaProducto(prod, state.categorias) : false;
       if (!prod || (!stockSiempre && stock <= 0)) return false;
 
-      const color = String(colorElegido || "").trim(), cartKey = `${prod.id}::${color.toLowerCase()}`;
-      const cant = Math.max(1, parseInt(cantidadSolicitada, 10) || 1);
+      const color = esRelojUnico ? "" : String(colorElegido || "").trim();
+      const cartKey = `${prod.id}::${color.toLowerCase()}`;
+      const cant = esRelojUnico ? 1 : Math.max(1, parseInt(cantidadSolicitada, 10) || 1);
       const totalMismoProd = state.carrito.filter(x => String(x.id) === String(prod.id)).reduce((acc, x) => acc + x.cantidad, 0);
 
+      if (esRelojUnico && totalMismoProd >= 1) {
+        alert(`"${prod.nombre}" is a unique model and is already in your cart.`);
+        return false;
+      }
       if (!stockSiempre && totalMismoProd + cant > stock) {
         alert(`Only ${stock} units available for "${prod.nombre}".`);
         return false;
@@ -2127,14 +1811,22 @@
 
       const ex = state.carrito.find(x => x.cartKey === cartKey);
       if (ex) {
-        ex.qtySinControl = stockSiempre; ex.maxStock = stockSiempre ? Infinity : stock; ex.cantidad += cant;
+        if (esRelojUnico) return false;
+        ex.qtySinControl = stockSiempre;
+        ex.maxStock = stockSiempre ? Infinity : stock;
+        ex.cantidad += cant;
       } else {
-        const promo = parseFloat(prod.precio_promo);
-        const nombreEtiqueta = [prod.marca, prod.nombre].filter(Boolean).join(" ") + (color ? ` (${color})` : "");
+        const nombreEtiqueta = [prod.marca, prod.nombre].filter(Boolean).join(" ") + (color ? ` [Color: ${color}]` : "");
         state.carrito.push({
-          cartKey, id: prod.id, nombre: nombreEtiqueta, color,
-          precio_usd: Number(prod.precio_usd) || 0, promo_divisas: (!isNaN(promo) && promo > 0) ? promo : null,
-          cantidad: cant, qtySinControl: stockSiempre, maxStock: stockSiempre ? Infinity : stock
+          cartKey,
+          id: prod.id,
+          nombre: nombreEtiqueta,
+          color,
+          unico: esRelojUnico,
+          precio_usd: Number(prod.precio_usd) || 0,
+          cantidad: cant,
+          qtySinControl: stockSiempre,
+          maxStock: esRelojUnico ? 1 : (stockSiempre ? Infinity : stock)
         });
       }
       actualizarBadgeCarrito();
@@ -2144,7 +1836,9 @@
     function cambiarCantidadCarrito(cartKey, delta) {
       const idx = state.carrito.findIndex(x => x.cartKey === cartKey);
       if (idx === -1) return;
-      const item = state.carrito[idx], next = item.cantidad + delta;
+      const item = state.carrito[idx];
+      if (item.unico && delta > 0) return;
+      const next = item.cantidad + delta;
       if (next <= 0) state.carrito.splice(idx, 1);
       else if (delta > 0 && !item.qtySinControl) {
         const totalMismoProd = state.carrito.filter(x => String(x.id) === String(item.id)).reduce((acc, x) => acc + x.cantidad, 0);
@@ -2160,28 +1854,34 @@
     function abrirCarrito() { renderModalCarrito(); $("modalCarrito").classList.add("open"); }
 
     function renderModalCarrito() {
-      const list = $("cartItemsList"), descBox = $("orderDescriptionBox"), promoNote = $("cartPromoNote"), paypalAviso = $("paypalAvisoBox");
+      const list = $("cartItemsList"), descBox = $("orderDescriptionBox"), paypalAviso = $("paypalAvisoBox");
       const metodoPago = $("cliPago")?.value || "Zelle";
       if (!state.carrito.length) {
         list.innerHTML = `<p style="color:var(--texto-suave);padding:12px 0;">Your cart is empty.</p>`;
-        promoNote.textContent = ""; if (paypalAviso) paypalAviso.style.display = "none"; descBox.innerHTML = ""; actualizarBadgeCarrito(); return;
+        if (paypalAviso) paypalAviso.style.display = "none";
+        descBox.innerHTML = "";
+        actualizarBadgeCarrito();
+        return;
       }
       list.innerHTML = state.carrito.map(it => {
-        const unit = precioUnitarioSegunPago(it, metodoPago), esPromo = unit < (Number(it.precio_usd) || 0);
-        return `<div class="cart-item"><div><div style="font-weight:700;">${escHtml(it.nombre)}</div><div style="font-size:12px;color:${esPromo ? "var(--exito)" : "var(--texto-suave)"};font-weight:${esPromo ? "500" : "400"};">$${unit.toFixed(2)} each ${esPromo ? `(Special • was $${Number(it.precio_usd).toFixed(2)})` : ""}</div></div><div class="qty-controls"><button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',-1)">-</button><span style="font-weight:700;min-width:20px;text-align:center;">${it.cantidad}</span><button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',1)">+</button></div></div>`;
+        const unit = Number(it.precio_usd) || 0;
+        return `<div class="cart-item"><div><div style="font-weight:700;">${escHtml(it.nombre)}</div><div style="font-size:12px;color:var(--texto-suave);">$${unit.toFixed(2)} USD each</div></div><div class="qty-controls"><button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',-1)">-</button><span style="font-weight:700;min-width:20px;text-align:center;">${it.cantidad}</span>${it.unico ? "" : `<button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',1)">+</button>`}</div></div>`;
       }).join("");
 
-      const { subtotalUsd, comisionPayPalUsd, totalUsd, paypalPct, paypalFija, usaPayPal, ahorroPromo } = calcularTotalesCarrito(metodoPago);
-      promoNote.textContent = ahorroPromo > 0 ? `Special pricing applied! You save $${ahorroPromo.toFixed(2)}.` : "";
+      const { subtotalUsd, comisionPayPalUsd, totalUsd, paypalPct, paypalFija, usaPayPal } = calcularTotalesCarrito(metodoPago);
       if (paypalAviso) {
-        if (esMetodoPayPal(metodoPago)) { paypalAviso.textContent = `PayPal estimate (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD.`; paypalAviso.style.display = "block"; }
-        else paypalAviso.style.display = "none";
+        if (esMetodoPayPal(metodoPago)) {
+          paypalAviso.textContent = `PayPal estimate (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD.`;
+          paypalAviso.style.display = "block";
+        } else {
+          paypalAviso.style.display = "none";
+        }
       }
       const itemsHtml = state.carrito.map(it => {
-        const u = precioUnitarioSegunPago(it, metodoPago);
+        const u = Number(it.precio_usd) || 0;
         return `<li>• ${it.cantidad}x ${escHtml(it.nombre)} — $${u.toFixed(2)} each (<b>$${(u * it.cantidad).toFixed(2)}</b>)</li>`;
       }).join("");
-      descBox.innerHTML = `<div class="order-desc-box"><div class="order-desc-title">Order summary</div><ul class="order-desc-list">${itemsHtml}</ul><div class="order-desc-total">${usaPayPal ? `<div class="order-desc-sub">Items subtotal: $${subtotalUsd.toFixed(2)} USD</div><div class="order-desc-sub">PayPal fee (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD</div>` : ""}Total: $${totalUsd.toFixed(2)} USD</div></div>`;
+      descBox.innerHTML = `<div class="order-desc-box"><div class="order-desc-title">Order summary (USD)</div><ul class="order-desc-list">${itemsHtml}</ul><div class="order-desc-total">${usaPayPal ? `<div class="order-desc-sub">Items subtotal: $${subtotalUsd.toFixed(2)} USD</div><div class="order-desc-sub">PayPal fee (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD</div>` : ""}Total: $${totalUsd.toFixed(2)} USD</div></div>`;
       actualizarBadgeCarrito();
     }
 
@@ -2206,7 +1906,7 @@
       const { totalUsd, comisionPayPalUsd, usaPayPal } = calcularTotalesCarrito(metodoPago);
       const items = state.carrito.map(it => ({
         id: it.id, nombre: it.nombre, color: it.color || "", cantidad: it.cantidad,
-        precio_usd: Number(precioUnitarioSegunPago(it, metodoPago).toFixed(2)), sin_control_cantidad: Boolean(it.qtySinControl)
+        precio_usd: Number((Number(it.precio_usd) || 0).toFixed(2)), sin_control_cantidad: Boolean(it.qtySinControl)
       }));
       if (usaPayPal && comisionPayPalUsd > 0) items.push({ id: "COM-PAYPAL", nombre: `PayPal fee (${state.config.paypal_comision_pct || 5.4}% + $${Number(state.config.paypal_comision_fija || 0.30).toFixed(2)})`, cantidad: 1, precio_usd: Number(comisionPayPalUsd.toFixed(2)) });
 
@@ -2229,10 +1929,16 @@
     }
 
     const normalizarWhatsAppAdmin = (t) => String(t || "").replace(/\D/g, "");
-    const construirDatosAdminLocales = () => ({ config: { ...state.config }, categorias: state.categorias.map(normalizarCategoriaSheet), productos: state.productos.map(normalizarRelojSheet), pedidos: state.adminData?.pedidos || [], movimientos: state.adminData?.movimientos || [] });
+    const construirDatosAdminLocales = () => ({
+      config: { ...state.config },
+      categorias: asegurarCategoriasPrincipales(state.categorias),
+      productos: state.productos.map(normalizarRelojSheet),
+      pedidos: state.adminData?.pedidos || [],
+      movimientos: state.adminData?.movimientos || []
+    });
 
     function aplicarDatosAdmin(data, pin) {
-      data.categorias = (data.categorias || []).map(normalizarCategoriaSheet);
+      data.categorias = asegurarCategoriasPrincipales(data.categorias || []);
       data.productos = (data.productos || []).map(normalizarRelojSheet);
       state.adminPin = pin;
       state.adminData = data;
@@ -2301,28 +2007,28 @@
       else if (ref.startsWith("ALTA") || mot.includes("aumento") || mot.includes("inventario inicial")) inc = true;
       if (inc === true) return `<span class="mov-badge mov-in"><span aria-hidden="true">←</span><span>${escHtml(m.tipo || "DEBE")}</span></span>`;
       if (inc === false) return `<span class="mov-badge mov-out"><span>${escHtml(m.tipo || "HABER")}</span><span aria-hidden="true">→</span></span>`;
-      return `<b style="color:#0F1111;">${escHtml(m.tipo || "")}</b>`;
+      return `<b style="color:#111315;">${escHtml(m.tipo || "")}</b>`;
     }
 
     function renderTablaPedidosAdmin(pedidos, cfg) {
       const q = obtenerFiltroPedidos();
       const list = q ? (pedidos || []).filter(p => [p.pedido_id,p.fecha,p.cliente,p.telefono,p.modalidad_entrega,p.metodo_pago,p.total_usd,p.detalle_items,p.estado].join(" ").toLowerCase().includes(q)) : (pedidos || []);
-      if (!list.length) { $("adminPedidosBody").innerHTML = `<tr><td colspan="6" style="color:#0F1111;">${q ? "No se encontraron pedidos con ese filtro." : "No hay pedidos registrados."}</td></tr>`; return; }
+      if (!list.length) { $("adminPedidosBody").innerHTML = `<tr><td colspan="6" style="color:#111315;">${q ? "No se encontraron pedidos con ese filtro." : "No hay pedidos registrados."}</td></tr>`; return; }
 
       $("adminPedidosBody").innerHTML = list.map(ped => {
         const wa = normalizarWhatsAppAdmin(ped.telefono), usd = Number(ped.total_usd || 0), met = String(ped.metodo_pago || "").trim();
-        const cli = String(ped.cliente || "").trim(), tienda = String(cfg?.nombre_tienda || "JC Watch Supply").trim();
+        const cli = String(ped.cliente || "").trim(), tienda = String(cfg?.nombre_tienda || "Tienda del Reloj - JC").trim();
         const detLines = String(ped.detalle_items || "").split(/\s*(?:\||;|\n)\s*/).map(s => s.replace(/^\s*\[[^\]]+\]\s*/g, "").replace(/\s*\[[^\]]+\]\s*/g, " ").trim()).filter(Boolean).map(s => `- ${s}`).join("\n");
         const cab = [cli ? `Hola ${cli}, te escribimos de ${tienda}` : `Te escribimos de ${tienda}`, ped.pedido_id ? `respecto a tu orden ${ped.pedido_id}.` : ".", `Total: $${usd.toFixed(2)} USD`, met ? `Método de pago: ${met}.` : "", ped.modalidad_entrega ? `Entrega: ${ped.modalidad_entrega}.` : ""].filter(Boolean).join(" ").replace(" .", ".");
-        const cuerpo = [cab, "", "detalle de la orden", detLines].join("\n").trim();
+        const cuerpo = [cab, "", "Detalle de la orden", detLines].join("\n").trim();
         return `
           <tr>
             <td><b>${escHtml(ped.pedido_id)}</b></td>
             <td>${escHtml(ped.fecha)}</td>
             <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${wa ? `<br><a class="btn-wa-mini" href="https://wa.me/${wa}?text=${encodeURIComponent(cuerpo)}" target="_blank" rel="noopener noreferrer">WhatsApp (+${wa})</a>` : ""}</td>
-            <td><b>$${usd.toFixed(2)}</b></td>
+            <td><b>$${usd.toFixed(2)} USD</b></td>
             <td><small>${escHtml(ped.modalidad_entrega ? `${ped.modalidad_entrega} | ` : "")}${escHtml(ped.detalle_items)}</small></td>
-            <td><select style="color:#0F1111;background:var(--blanco);border:1px solid #888C8C;border-radius:6px;padding:5px 8px;" onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}',this.value)">${["EN_PROCESO","APROBADO","COMPLETADO","CANCELADO","VENCIDO_2H"].map(st => `<option value="${st}" ${ped.estado === st ? "selected" : ""}>${st}</option>`).join("")}</select></td>
+            <td><select style="color:#111315;background:var(--blanco);border:1px solid var(--plata-fuerte);border-radius:6px;padding:5px 8px;" onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}',this.value)">${["EN_PROCESO","APROBADO","COMPLETADO","CANCELADO"].map(st => `<option value="${st}" ${ped.estado === st ? "selected" : ""}>${st}</option>`).join("")}</select></td>
           </tr>`;
       }).join("");
     }
@@ -2348,8 +2054,7 @@
     }
 
     function abrirEditorImagenCategoria(categoria) {
-      const catObj = ([...(state.adminData?.categorias || []), ...(state.categorias || [])])
-        .map(normalizarCategoriaSheet)
+      const catObj = asegurarCategoriasPrincipales([...(state.adminData?.categorias || []), ...(state.categorias || [])])
         .find(c => String(c.categoria || "").trim().toLowerCase() === String(categoria || "").trim().toLowerCase()) || { categoria };
       state.catEditandoNombre = catObj.categoria;
       $("catMediaNombreLbl").textContent = catObj.categoria;
@@ -2399,30 +2104,33 @@
     };
 
     function renderListaCategoriasAdmin(categorias, selActual) {
-      const todas = (Array.isArray(categorias) ? categorias : []).map(normalizarCategoriaSheet);
+      const todas = asegurarCategoriasPrincipales(categorias);
       const sel = $("prodCategoria");
       if (sel) {
         const prev = selActual || sel.value;
         sel.innerHTML = todas.map(c => `<option value="${escAttr(c.categoria)}">${escHtml(c.categoria)}</option>`).join("");
         if (prev && todas.some(c => c.categoria === prev)) sel.value = prev;
+        else sel.value = "Reloj";
+        sincronizarModoCategoriaForm();
       }
       const listEl = $("adminCatOrderList"); if (!listEl) return;
       const q = obtenerFiltroAdmin(), vis = q ? todas.filter(c => `${c.categoria} ${c.prefijo_id || ""}`.toLowerCase().includes(q)) : todas;
-      if (!vis.length) { listEl.innerHTML = `<p style="color:#0F1111;font-size:12.5px;">${q ? "No hay categorías que coincidan con la búsqueda." : "No hay categorías registradas aún."}</p>`; return; }
+      if (!vis.length) { listEl.innerHTML = `<p style="color:#111315;font-size:12.5px;">${q ? "No hay categorías que coincidan con la búsqueda." : "No hay categorías registradas aún."}</p>`; return; }
 
       listEl.innerHTML = vis.map(c => {
         const idx = todas.findIndex(x => x.categoria === c.categoria), oculta = c.oculta === "SI";
-        const stockSiempre = esCantidadDesactivadaCategoria(c), imgUrl = obtenerImagenCategoria(c);
+        const esReloj = esCategoriaRelojUnico(c.categoria);
+        const stockSiempre = !esReloj && esCantidadDesactivadaCategoria(c), imgUrl = obtenerImagenCategoria(c);
         return `
           <div class="cat-order-item ${oculta ? "is-hidden" : ""}">
-            <span class="cat-order-name">${imgUrl ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(c.categoria)}" style="width:24px;height:30px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);" />` : ""}<span>${idx + 1}. ${escHtml(c.categoria)}</span>${imgUrl ? `<span class="badge-tag cat-badge-img">SHEET OK</span>` : ""}${stockSiempre ? `<span class="badge-tag cat-badge-qty-off">STOCK ∞</span>` : ""}${oculta ? `<span class="badge-tag cat-badge-hidden">OCULTA</span>` : ""}</span>
+            <span class="cat-order-name">${imgUrl ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(c.categoria)}" style="width:24px;height:30px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);" />` : ""}<span>${idx + 1}. ${escHtml(c.categoria)}</span>${esReloj ? `<span class="badge-tag cat-badge-hidden">MODELO ÚNICO</span>` : ""}${imgUrl ? `<span class="badge-tag cat-badge-img">SHEET OK</span>` : ""}${stockSiempre ? `<span class="badge-tag cat-badge-qty-off">STOCK ∞</span>` : ""}${oculta ? `<span class="badge-tag cat-badge-hidden">OCULTA</span>` : ""}</span>
             <div class="cat-order-actions">
-              <button class="btn btn-soft btn-sm" type="button" title="Editar nombre de categoría" onclick="renombrarCategoriaAdmin('${escAttr(c.categoria)}')"><svg width="13" height="13" aria-hidden="true"><use href="#ico-edit"></use></svg><span>Editar</span></button>
-              <button class="btn btn-soft btn-sm" type="button" title="Imagen de categoría (Drive + Sheet)" onclick="abrirEditorImagenCategoria('${escAttr(c.categoria)}')"><svg width="14" height="14" aria-hidden="true"><use href="#ico-img"></use></svg><span>Foto</span></button>
-              <button class="btn btn-soft btn-sm" type="button" title="Ascender categoría" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','up')">↑</button>
-              <button class="btn btn-soft btn-sm" type="button" title="Descender categoría" ${idx >= todas.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','down')">↓</button>
-              <button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Volver a stock limitado" : "Marcar categoría con stock permanente"}" onclick="toggleCantidadAdmin('cat','${escAttr(c.categoria)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>
-              <button class="btn btn-soft btn-sm" type="button" title="${oculta ? "Mostrar categoría en catálogo" : "Ocultar categoría en catálogo"}" onclick="toggleOcultarAdmin('cat','${escAttr(c.categoria)}',${!oculta})"><svg width="14" height="14" aria-hidden="true"><use href="${oculta ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
+              <button class="btn btn-silver btn-sm" type="button" title="Editar nombre de categoría" onclick="renombrarCategoriaAdmin('${escAttr(c.categoria)}')"><svg width="13" height="13" aria-hidden="true"><use href="#ico-edit"></use></svg><span>Editar</span></button>
+              <button class="btn btn-silver btn-sm" type="button" title="Imagen de categoría (Drive + Sheet)" onclick="abrirEditorImagenCategoria('${escAttr(c.categoria)}')"><svg width="14" height="14" aria-hidden="true"><use href="#ico-img"></use></svg><span>Foto</span></button>
+              <button class="btn btn-silver btn-sm" type="button" title="Ascender categoría" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','up')">↑</button>
+              <button class="btn btn-silver btn-sm" type="button" title="Descender categoría" ${idx >= todas.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','down')">↓</button>
+              ${!esReloj ? `<button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Volver a stock limitado" : "Marcar categoría con stock permanente"}" onclick="toggleCantidadAdmin('cat','${escAttr(c.categoria)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>` : ""}
+              <button class="btn btn-silver btn-sm" type="button" title="${oculta ? "Mostrar categoría en catálogo" : "Ocultar categoría en catálogo"}" onclick="toggleOcultarAdmin('cat','${escAttr(c.categoria)}',${!oculta})"><svg width="14" height="14" aria-hidden="true"><use href="${oculta ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
               <button class="btn btn-danger btn-sm" type="button" title="Eliminar categoría" onclick="eliminarItemAdmin('cat','${escAttr(c.categoria)}')">✕</button>
             </div>
           </div>`;
@@ -2432,30 +2140,30 @@
     function renderTablaProductosAdmin(productos) {
       const todos = (Array.isArray(productos) ? productos : []).map(normalizarRelojSheet), q = obtenerFiltroAdmin();
       const filtrados = q ? todos.filter(p => `${p.id} ${p.categoria} ${p.marca || ""} ${p.nombre} ${p.colores || ""} ${p.detalle_variante || ""}`.toLowerCase().includes(q)) : todos;
-      if (!filtrados.length) { $("adminProdBody").innerHTML = `<tr><td colspan="8" style="color:#0F1111;">${q ? "No se encontraron artículos con ese filtro." : "No hay artículos registrados."}</td></tr>`; return; }
+      if (!filtrados.length) { $("adminProdBody").innerHTML = `<tr><td colspan="7" style="color:#111315;">${q ? "No se encontraron artículos con ese filtro." : "No hay artículos registrados."}</td></tr>`; return; }
       const catsRef = state.adminData?.categorias || state.categorias || [];
 
       $("adminProdBody").innerHTML = filtrados.map(p => {
         const idx = todos.findIndex(x => String(x.id) === String(p.id)), oculto = String(p.activo || "SI").toUpperCase() !== "SI";
-        const esAcc = (p.tipo_articulo || detectarTipoArticulo(p)) === "ACCESORIO";
-        const stockSiempre = esCantidadDesactivadaProducto(p, catsRef), promo = parseFloat(p.precio_promo);
+        const esRelojUnico = esCategoriaRelojUnico(p.categoria);
+        const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(p, catsRef);
         const nFotos = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO).length;
+        const detalleCols = esRelojUnico ? "Modelo único" : ([p.colores, p.detalle_variante].filter(Boolean).join(" • ") || "-");
         return `
           <tr class="${oculto ? "prod-row-hidden" : ""}">
             <td><b>${escHtml(p.id)}</b></td>
-            <td>${esAcc ? `<span class="badge-tag cat-badge-acc">CORREA/ACC</span> ` : ""}${escHtml(p.categoria)}</td>
+            <td>${escHtml(p.categoria)}</td>
             <td>${p.marca ? `<b>${escHtml(p.marca)}</b> — ` : ""}${escHtml(p.nombre)}${nFotos ? ` <span class="badge-tag cat-badge-img">${nFotos}/3 FOTOS</span>` : ""}${stockSiempre ? ` <span class="badge-tag cat-badge-qty-off">STOCK ∞</span>` : ""}${oculto ? ` <span class="badge-tag cat-badge-hidden">OCULTO</span>` : ""}</td>
-            <td><small>${escHtml(p.colores || "-")}</small></td>
+            <td><small>${escHtml(detalleCols)}</small></td>
             <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
-            <td>${(!isNaN(promo) && promo > 0) ? `$${promo.toFixed(2)}` : "-"}</td>
-            <td>${stockSiempre ? `Siempre (${Number(p.stock || 0)})` : Number(p.stock || 0)}</td>
+            <td>${esRelojUnico ? `Único (${Number(p.stock || 1)})` : (stockSiempre ? `Siempre (${Number(p.stock || 0)})` : Number(p.stock || 0))}</td>
             <td>
               <div class="prod-actions-cell">
-                <button class="btn btn-soft btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar</button>
-                <button class="btn btn-soft btn-sm" type="button" title="Ascender artículo" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','up')">↑</button>
-                <button class="btn btn-soft btn-sm" type="button" title="Descender artículo" ${idx >= todos.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','down')">↓</button>
-                <button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Cambiar a stock limitado" : "Marcar con stock permanente"}" onclick="toggleCantidadAdmin('prod','${escAttr(p.id)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>
-                <button class="btn btn-soft btn-sm" type="button" title="${oculto ? "Mostrar en catálogo" : "Ocultar en catálogo"}" onclick="toggleOcultarAdmin('prod','${escAttr(p.id)}',${!oculto})"><svg width="14" height="14" aria-hidden="true"><use href="${oculto ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
+                <button class="btn btn-silver btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar</button>
+                <button class="btn btn-silver btn-sm" type="button" title="Ascender artículo" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','up')">↑</button>
+                <button class="btn btn-silver btn-sm" type="button" title="Descender artículo" ${idx >= todos.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','down')">↓</button>
+                ${!esRelojUnico ? `<button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Cambiar a stock limitado" : "Marcar con stock permanente"}" onclick="toggleCantidadAdmin('prod','${escAttr(p.id)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>` : ""}
+                <button class="btn btn-silver btn-sm" type="button" title="${oculto ? "Mostrar en catálogo" : "Ocultar en catálogo"}" onclick="toggleOcultarAdmin('prod','${escAttr(p.id)}',${!oculto})"><svg width="14" height="14" aria-hidden="true"><use href="${oculto ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
                 <button class="btn btn-danger btn-sm" type="button" title="Eliminar artículo" onclick="eliminarItemAdmin('prod','${escAttr(p.id)}','${escAttr(p.nombre)}')">✕</button>
               </div>
             </td>
@@ -2483,7 +2191,7 @@
         const data = await postAdmin({ action: "addCategory", categoria: nombre });
         if (!data.ok) return mostrarMsg(msg, data.error || "No se pudo crear la categoría.", false);
         inp.value = ""; mostrarMsg(msg, `Categoría "${data.categoria}" creada en la Sheet.`, true);
-        await refrescarAdminData(); if ($("prodCategoria")) $("prodCategoria").value = data.categoria;
+        await refrescarAdminData(); if ($("prodCategoria")) { $("prodCategoria").value = data.categoria; sincronizarModoCategoriaForm(); }
       } catch (err) { mostrarMsg(msg, err.message || "Error al crear categoría.", false); }
       finally { btn.disabled = false; }
     }
@@ -2521,9 +2229,8 @@
 
     function poblarPanelAdmin() {
       const d = state.adminData || construirDatosAdminLocales(), cfg = d.config || {};
-      $("cfgHorasExp").value = cfg.horas_expiracion_carrito || "2";
-      $("cfgNombreTienda").value = String(cfg.nombre_tienda || "").trim() || "JC Watch Supply";
-      $("cfgSubtituloTienda").value = String(cfg.subtitulo_tienda || "").trim() || "Curated Timepieces, Straps & Watch Parts • USA";
+      $("cfgNombreTienda").value = String(cfg.nombre_tienda || "").trim() || "Tienda del Reloj - JC";
+      $("cfgSubtituloTienda").value = String(cfg.subtitulo_tienda || "").trim() || "Curated Watches, Straps & Movements • USA (USD)";
       $("cfgWhatsapp").value = cfg.whatsapp || "";
       $("cfgInstagram").value = cfg.instagram || "";
       $("cfgPaypalPct").value = cfg.paypal_comision_pct ?? state.config.paypal_comision_pct ?? "5.4";
@@ -2532,14 +2239,13 @@
       renderListaMetodosPagoAdmin(cfg.metodos_pago || state.config.metodos_pago);
       $("btnEstadoTienda").textContent = `Estado: ${String(cfg.estado_servicio || "ACTIVO").toUpperCase()}`;
 
-      actualizarControlesColorAdmin(cfg);
       TYPO_CONFIGS.forEach(({ fontId, sizeId, fontKey, sizeKey, defSize }) => {
         if ($(fontId)) $(fontId).value = normalizarKeyFuente(cfg[fontKey] || state.config[fontKey]);
         if ($(sizeId)) $(sizeId).value = cfg[sizeKey] ?? state.config[sizeKey] ?? defSize;
       });
       previsualizarTipografiaAdmin();
 
-      renderListaCategoriasAdmin((d.categorias || []).map(normalizarCategoriaSheet));
+      renderListaCategoriasAdmin(asegurarCategoriasPrincipales(d.categorias || []));
       renderTablaProductosAdmin((d.productos || []).map(normalizarRelojSheet));
       renderTablaPedidosAdmin(d.pedidos || [], cfg);
       $("adminMovsBody").innerHTML = (d.movimientos || []).map(m => `<tr><td>${escHtml(m.fecha)}</td><td>${escHtml(m.referencia)}</td><td><b>${escHtml(m.producto_id)}</b></td><td>${renderMovimientoBadge(m)}</td><td>${escHtml(m.cantidad)}</td><td>${escHtml(m.stock_anterior)} → ${escHtml(m.stock_nuevo)}</td><td>${escHtml(m.motivo)}</td></tr>`).join("");
@@ -2551,15 +2257,9 @@
     };
 
     async function guardarConfigAdmin() {
-      const coloresHex = {};
-      MAPA_CAMPOS_COLOR.forEach(item => {
-        coloresHex[item.key] = normalizarHex($(item.inputId)?.value, COLORES_DEFAULT[item.key]);
-      });
-
       const patch = {
-        horas_expiracion_carrito: $("cfgHorasExp").value.trim(),
-        nombre_tienda: $("cfgNombreTienda").value.trim() || "JC Watch Supply",
-        subtitulo_tienda: $("cfgSubtituloTienda").value.trim() || "Curated Timepieces, Straps & Watch Parts • USA",
+        nombre_tienda: $("cfgNombreTienda").value.trim() || "Tienda del Reloj - JC",
+        subtitulo_tienda: $("cfgSubtituloTienda").value.trim() || "Curated Watches, Straps & Movements • USA (USD)",
         whatsapp: $("cfgWhatsapp").value.trim(),
         instagram: $("cfgInstagram").value.trim(),
         paypal_comision_pct: $("cfgPaypalPct")?.value.trim() || "5.4",
@@ -2567,19 +2267,17 @@
         logo_url: $("cfgLogoUrl").value.trim(),
         portada_url: $("cfgPortadaUrl").value.trim(),
         metodos_pago: $("cfgMetodosPago")?.value || "Zelle",
-        ...coloresHex,
-        font_titulos: $("cfgFontTitulos")?.value || "AMAZON",
+        font_titulos: $("cfgFontTitulos")?.value || "INTER",
         size_titulos: String(parseFloat($("cfgSizeTitulos")?.value) || 16),
-        font_desc: $("cfgFontDesc")?.value || "AMAZON",
+        font_desc: $("cfgFontDesc")?.value || "INTER",
         size_desc: String(parseFloat($("cfgSizeDesc")?.value) || 13),
-        font_cat: $("cfgFontCat")?.value || "AMAZON",
+        font_cat: $("cfgFontCat")?.value || "INTER",
         size_cat: String(parseFloat($("cfgSizeCat")?.value) || 12.5)
       };
 
       const data = await postAdmin({ action: "updateConfig", patch });
       if (data.ok) {
         Object.assign(state.config, patch);
-        aplicarColoresDesdeCfg(patch);
         aplicarTipografiaGlobal(patch);
         mostrarMsg($("msgAdminCfg"), "Configuración guardada en la Sheet.", true);
         await refrescarAdminData();
@@ -2601,51 +2299,58 @@
       for (const [elId, prop, def] of PROD_FIELDS) {
         $(elId).value = prop === "imagen_url" ? fotosLimpias.join(" | ") : (p[prop] ?? def);
       }
-      if ($("prodStockSiempre")) $("prodStockSiempre").checked = isOffFlag(p.control_cantidad ?? p.cantidad_activa);
+      sincronizarModoCategoriaForm();
+      if (!esCategoriaRelojUnico(p.categoria) && $("prodStockSiempre")) {
+        $("prodStockSiempre").checked = isOffFlag(p.control_cantidad ?? p.cantidad_activa);
+      }
       if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      actualizarEtiquetasFormAdmin();
       sincronizarFotosAdmin(fotosLimpias);
     }
 
     function limpiarFormProducto() {
       for (const [elId, , def] of PROD_FIELDS) $(elId).value = def;
+      $("prodCategoria").value = "Reloj";
       if ($("prodStockSiempre")) $("prodStockSiempre").checked = false;
       if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      $("prodStock").value = "5";
-      actualizarEtiquetasFormAdmin();
+      $("prodStock").value = "1";
+      sincronizarModoCategoriaForm();
       sincronizarFotosAdmin([]);
     }
 
     async function guardarProductoAdmin() {
-      const msg = $("msgAdminProd"), idActual = $("prodId").value.trim(), tipoVal = $("prodTipo")?.value || "RELOJ";
+      const msg = $("msgAdminProd"), idActual = $("prodId").value.trim();
+      const catVal = $("prodCategoria")?.value || "Reloj";
+      const esRelojUnico = esCategoriaRelojUnico(catVal);
       const marcaVal = $("prodMarca")?.value.trim() || "", nombreVal = $("prodNombre")?.value.trim() || "";
-      const coloresVal = $("prodColores")?.value.trim() || "", detalleBase = $("prodDetalle")?.value.trim() || "";
+      const coloresVal = esRelojUnico ? "" : ($("prodColores")?.value.trim() || "");
+      const detalleVal = esRelojUnico ? "" : ($("prodDetalle")?.value.trim() || "");
       const descVal = $("prodDescripcion")?.value.trim() || "", precioNum = parseFloat($("prodPrecioUsd").value);
-      const stockSiempre = Boolean($("prodStockSiempre")?.checked);
+      const stockSiempre = !esRelojUnico && Boolean($("prodStockSiempre")?.checked);
+      const stockNum = esRelojUnico ? Math.max(1, parseInt($("prodStock").value, 10) || 1) : (parseInt($("prodStock").value, 10) || 0);
       const fotosArr = deduplicarUrls(parseImagenesProducto($("prodImagenUrl").value), MAX_FOTOS_PRODUCTO);
       const imagenSerializada = fotosArr.join(" | ");
 
-      if (!nombreVal) { $("prodNombre")?.focus(); return mostrarMsg(msg, "Completa el campo Nombre / Modelo antes de guardar.", false); }
+      if (!nombreVal) { $("prodNombre")?.focus(); return mostrarMsg(msg, "Completa el campo Modelo antes de guardar.", false); }
       if (!marcaVal) { $("prodMarca")?.focus(); return mostrarMsg(msg, "Completa el campo Marca antes de guardar.", false); }
       if (isNaN(precioNum) || precioNum <= 0) { $("prodPrecioUsd")?.focus(); return mostrarMsg(msg, "Ingresa un Precio (USD) mayor a 0.", false); }
 
-      const detalleCombinado = [tipoVal === "ACCESORIO" ? "Tipo: Accesorio" : "", detalleBase, coloresVal ? `Colores: ${coloresVal}` : ""].filter(Boolean).join(" | ");
+      const detalleCombinado = esRelojUnico ? "" : [detalleVal, coloresVal ? `Colores: ${coloresVal}` : ""].filter(Boolean).join(" | ");
       const ex = idActual ? (state.adminData?.productos || []).find(x => String(x.id) === idActual) : null;
 
       const data = await postAdmin({
         action: "saveProduct",
         product: {
-          id: idActual, tipo_articulo: tipoVal, categoria: $("prodCategoria").value,
-          nombre: nombreVal, marca: marcaVal, editorial: marcaVal, colores: coloresVal,
-          descripcion: descVal, detalle_variante: detalleCombinado, precio_usd: precioNum,
-          precio_promo: $("prodPromoUsd").value.trim(), stock: parseInt($("prodStock").value, 10) || 0,
-          control_cantidad: stockSiempre ? "NO" : "SI", imagen_url: imagenSerializada,
-          imagenes: imagenSerializada, activo: ex ? String(ex.activo || "SI") : "SI"
+          id: idActual, categoria: catVal, nombre: nombreVal, marca: marcaVal, editorial: marcaVal,
+          colores: coloresVal, descripcion: descVal, detalle_variante: detalleCombinado,
+          precio_usd: precioNum, stock: stockNum, control_cantidad: stockSiempre ? "NO" : "SI",
+          imagen_url: imagenSerializada, imagenes: imagenSerializada, activo: ex ? String(ex.activo || "SI") : "SI"
         }
       });
       if (data.ok) {
         const savedId = data.id || idActual;
-        if (savedId) await postAdmin({ action: "toggleProductQtyControl", id: savedId, control_cantidad: stockSiempre ? "NO" : "SI", desactivar_cantidad: stockSiempre }).catch(() => {});
+        if (savedId && !esRelojUnico) {
+          await postAdmin({ action: "toggleProductQtyControl", id: savedId, control_cantidad: stockSiempre ? "NO" : "SI", desactivar_cantidad: stockSiempre }).catch(() => {});
+        }
         mostrarMsg(msg, `Guardado en Sheet (${savedId || "OK"}) con ${fotosArr.length}/${MAX_FOTOS_PRODUCTO} foto(s) sin duplicados.`, true);
         limpiarFormProducto(); await refrescarAdminData();
       } else mostrarMsg(msg, data.error || "Error al guardar artículo", false);
@@ -2738,8 +2443,8 @@
 
     function cambiarTabAdmin(tabId, btnEl) {
       document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active")); $(tabId).classList.add("active");
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-primary"); b.classList.add("btn-soft"); });
-      if (btnEl) { btnEl.classList.remove("btn-soft"); btnEl.classList.add("btn-primary"); }
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-primary"); b.classList.add("btn-silver"); });
+      if (btnEl) { btnEl.classList.remove("btn-silver"); btnEl.classList.add("btn-primary"); }
     }
   </script>
 </body>
