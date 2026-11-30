@@ -405,6 +405,7 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
     .btn-primary { background: var(--oscuro); color: #ffffff; }
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
@@ -1009,7 +1010,7 @@
           <input type="text" id="cliDireccion" placeholder="Street, apartment/suite, city, state, ZIP" required />
           <div class="field-note">Please fill in this field accurately with your preferred delivery address.</div>
         </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit">Confirm order</button>
+        <button class="btn btn-primary" id="btnConfirmarPedido" style="width:100%;" type="submit">Confirm order</button>
         <div class="status-msg" id="msgPedido"></div>
       </form>
     </div>
@@ -1141,7 +1142,7 @@
           <textarea id="prodDescripcion" rows="2">Selected timepiece in great condition.</textarea>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Save item</button>
+          <button class="btn btn-primary" id="btnGuardarProducto" type="button" onclick="guardarProductoAdmin()">Save item</button>
           <button class="btn btn-silver" type="button" onclick="limpiarFormularioProducto()">New item</button>
         </div>
         <div class="status-msg" id="msgAdminProd"></div>
@@ -1353,6 +1354,25 @@
       return unicas;
     }
 
+    function precargarImagen(url, timeoutMs = 4500) {
+      return new Promise((resolve) => {
+        if (!url) return resolve(false);
+        if (String(url).startsWith("data:")) return resolve(true);
+        const img = new Image();
+        let settled = false;
+        const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(ok);
+        };
+        const timer = setTimeout(() => done(false), timeoutMs);
+        img.onload = () => done(true);
+        img.onerror = () => done(false);
+        img.src = url;
+      });
+    }
+
     function abrirDetalleProducto(id) {
       const p = state.productos.find(x => String(x.id) === String(id));
       if (!p) return;
@@ -1521,7 +1541,7 @@
         ].filter(Boolean).join(" • ");
 
         const visualMedia = mainImg
-          ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" />`
+          ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" />`
           : `<div class="no-photo-box">No photo</div>`;
 
         return `
@@ -1722,23 +1742,20 @@
 
     async function postApi(payload) {
       const bodyStr = JSON.stringify({ pin: ADMIN_PIN, ...payload });
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        redirect: "follow",
+        body: bodyStr
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const txt = await res.text();
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          redirect: "follow",
-          body: bodyStr
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return await res.json();
+        return JSON.parse(txt);
       } catch (_) {
-        await fetch(API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: bodyStr
-        });
-        return { ok: true, opaque: true };
+        return { ok: true, raw: txt };
       }
     }
 
@@ -1765,9 +1782,11 @@
       const orderRef = generarReferenciaOrdenHoy();
       const clienteNombre = $("cliNombre").value.trim();
       const detalleResumen = state.carrito.map(x => `${x.cantidad}x ${x.nombre}`).join(", ");
+      const btn = $("btnConfirmarPedido");
+      if (btn) btn.disabled = true;
 
       try {
-        await postApi({
+        const data = await postApi({
           action: "createOrder",
           pedido_id: orderRef,
           cliente: clienteNombre,
@@ -1778,10 +1797,16 @@
           items: state.carrito
         });
 
+        if (data && data.ok === false) {
+          throw new Error(data.error || data.message || "Backend rejected order.");
+        }
+
+        const idFinal = data?.pedido_id || orderRef;
+
         if (!state.adminData) state.adminData = { productos: state.productos.slice(), pedidos: [] };
         if (!Array.isArray(state.adminData.pedidos)) state.adminData.pedidos = [];
         state.adminData.pedidos.unshift({
-          pedido_id: orderRef,
+          pedido_id: idFinal,
           fecha: new Date().toLocaleDateString("en-US"),
           cliente: clienteNombre,
           telefono: telefonoCompleto,
@@ -1794,9 +1819,11 @@
         state.carrito = [];
         actualizarBadgeCarrito();
         renderModalCarrito();
-        mostrarMsg($("msgPedido"), `Order ${orderRef} submitted.`, true);
+        mostrarMsg($("msgPedido"), `Order ${idFinal} saved.`, true);
       } catch (err) {
-        mostrarMsg($("msgPedido"), err.message || "Could not submit order.", false);
+        mostrarMsg($("msgPedido"), err.message || "Could not submit order to server.", false);
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -1917,6 +1944,51 @@
       setUrlsAdmin(urls);
     }
 
+    function prepararImagenParaSubida(file, maxDim = 1100, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rawDataUrl = String(reader.result || "");
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const mimeOut = file.type === "image/png" ? "image/png" : "image/jpeg";
+            const outDataUrl = canvas.toDataURL(mimeOut, quality);
+            resolve({
+              dataUrl: outDataUrl,
+              base64: outDataUrl.split(",")[1] || "",
+              mimeType: mimeOut,
+              fileName: file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg")
+            });
+          };
+          img.onerror = () => {
+            resolve({
+              dataUrl: rawDataUrl,
+              base64: rawDataUrl.split(",")[1] || "",
+              mimeType: file.type || "image/jpeg",
+              fileName: file.name
+            });
+          };
+          img.src = rawDataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function subirFotosMultiplesAdmin(input) {
       const archivos = Array.from(input.files || []);
       if (!archivos.length) return;
@@ -1935,31 +2007,34 @@
       }
 
       const lote = archivos.slice(0, cupoDisponible);
-      for (const file of lote) {
-        const dataUrl = await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ""));
-          reader.readAsDataURL(file);
-        });
-        const base64 = dataUrl.split(",")[1] || "";
-        let urlFinal = dataUrl;
+      mostrarMsg($("msgAdminProd"), `Uploading ${lote.length} photo(s)...`, true);
+
+      const preparadas = await Promise.all(lote.map(f => prepararImagenParaSubida(f)));
+
+      await Promise.all(preparadas.map(async (item) => {
+        let urlFinal = "";
         try {
           const data = await postApi({
             action: "uploadMedia",
-            fileName: file.name,
-            mimeType: file.type || "image/jpeg",
-            base64
+            fileName: item.fileName,
+            mimeType: item.mimeType,
+            base64: item.base64
           });
-          if (data?.ok && data.url) urlFinal = String(data.url).trim();
+          if (data?.ok && data.url) {
+            urlFinal = String(data.url).trim();
+            await precargarImagen(urlFinal);
+          }
         } catch (_) {}
+
+        if (!urlFinal) urlFinal = item.dataUrl;
         if (urlFinal && !actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
           actuales.push(urlFinal);
         }
-      }
+      }));
 
       setUrlsAdmin(actuales);
       input.value = "";
-      mostrarMsg($("msgAdminProd"), `Preview updated (${actuales.length}/${MAX_FOTOS_PRODUCTO} photos).`, true);
+      mostrarMsg($("msgAdminProd"), `Photos ready (${actuales.length}/${MAX_FOTOS_PRODUCTO}).`, true);
     }
 
     function esNombreEnEspanol(val) {
@@ -1971,8 +2046,12 @@
         const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
         const data = await res.json();
         if (data?.ok) {
-          if (Array.isArray(data.productos) && data.productos.length) {
+          if (Array.isArray(data.productos)) {
             state.productos = data.productos;
+            state.productos.forEach(p => {
+              const firstImg = obtenerImagenesProducto(p)[0];
+              if (firstImg) precargarImagen(firstImg, 3500);
+            });
           }
           if (data.config?.nombre_tienda && !esNombreEnEspanol(data.config.nombre_tienda)) {
             $("brandTitle").textContent = data.config.nombre_tienda;
@@ -1999,7 +2078,7 @@
         const data = await res.json();
         if (data?.ok) {
           state.adminData = data;
-          if (Array.isArray(data.productos) && data.productos.length) state.productos = data.productos;
+          if (Array.isArray(data.productos)) state.productos = data.productos;
           if (data.config?.metodos_pago) sincronizarMetodosPago(data.config.metodos_pago);
           renderCatalogo();
           renderAdminTablas();
@@ -2065,15 +2144,20 @@
     }
 
     async function eliminarProductoAdmin(id) {
-      const lista = getListaAdminProductos().filter(x => String(x.id) !== String(id));
-      syncListaAdminProductos(lista);
-      if (String(state.editandoId) === String(id)) {
-        limpiarFormularioProducto();
-      }
       try {
-        await postApi({ action: "deleteProduct", id });
-      } catch (_) {}
-      mostrarMsg($("msgAdminProd"), `Item ${id} deleted.`, true);
+        const res = await postApi({ action: "deleteProduct", id });
+        if (res && res.ok === false) {
+          throw new Error(res.error || "Could not delete item in backend.");
+        }
+        const lista = getListaAdminProductos().filter(x => String(x.id) !== String(id));
+        syncListaAdminProductos(lista);
+        if (String(state.editandoId) === String(id)) {
+          limpiarFormularioProducto();
+        }
+        mostrarMsg($("msgAdminProd"), `Item ${id} deleted.`, true);
+      } catch (err) {
+        mostrarMsg($("msgAdminProd"), err.message || "Error deleting item.", false);
+      }
     }
 
     function limpiarFormularioProducto() {
@@ -2130,9 +2214,12 @@
       $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, straps & movements • USA (USD)";
       actualizarEnlacesWhatsApp(waInput);
       try {
-        await postApi({ action: "updateConfig", patch });
-      } catch (_) {}
-      mostrarMsg($("msgAdminCfg"), "Settings saved.", true);
+        const res = await postApi({ action: "updateConfig", patch });
+        if (res && res.ok === false) throw new Error(res.error || "Could not save settings.");
+        mostrarMsg($("msgAdminCfg"), "Settings saved.", true);
+      } catch (err) {
+        mostrarMsg($("msgAdminCfg"), err.message || "Error saving settings.", false);
+      }
     }
 
     function generarIdAutomatico(categoria) {
@@ -2146,6 +2233,9 @@
     }
 
     async function guardarProductoAdmin() {
+      const btn = $("btnGuardarProducto");
+      if (btn) btn.disabled = true;
+
       const categoria = $("prodCategoria").value;
       const esWatch = categoria === "Watch";
       const urls = obtenerUrlsAdmin();
@@ -2169,18 +2259,34 @@
         descripcion: $("prodDescripcion").value.trim(),
         activo: "SI"
       };
+
       try {
-        await postApi({ action: "saveProduct", product: prod });
-      } catch (_) {}
+        const data = await postApi({ action: "saveProduct", product: prod });
+        if (data && data.ok === false) {
+          throw new Error(data.error || data.message || "Backend rejected product save.");
+        }
 
-      const lista = getListaAdminProductos().slice();
-      const idx = lista.findIndex(x => String(x.id).toLowerCase() === String(prod.id).toLowerCase());
-      if (idx >= 0) lista[idx] = { ...lista[idx], ...prod };
-      else lista.push(prod);
+        const productoGuardado = {
+          ...prod,
+          ...(data?.product && typeof data.product === "object" ? data.product : {}),
+          id: data?.id || data?.product?.id || prod.id
+        };
 
-      state.editandoId = prod.id;
-      syncListaAdminProductos(lista);
-      mostrarMsg($("msgAdminProd"), `Item ${prod.id} saved.`, true);
+        await Promise.all(obtenerImagenesProducto(productoGuardado).map(u => precargarImagen(u, 3500)));
+
+        const lista = getListaAdminProductos().slice();
+        const idx = lista.findIndex(x => String(x.id).toLowerCase() === String(productoGuardado.id).toLowerCase());
+        if (idx >= 0) lista[idx] = { ...lista[idx], ...productoGuardado };
+        else lista.push(productoGuardado);
+
+        state.editandoId = productoGuardado.id;
+        syncListaAdminProductos(lista);
+        mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved to backend.`, true);
+      } catch (err) {
+        mostrarMsg($("msgAdminProd"), err.message || "Error saving item to backend.", false);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
