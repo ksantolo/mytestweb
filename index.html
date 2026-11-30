@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tienda del Reloj - JC</title>
+  <title>Watch Store - JC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -453,7 +453,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Open Admin Menu" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Tienda del Reloj - JC</div>
+        <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Open Admin Menu" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Watch Store - JC</div>
         <div class="brand-sub" id="brandSub">Curated watches, straps &amp; movements • USA (USD)</div>
         <div class="brand-delivery">
           <div>Standard &amp; Express US shipping available.</div>
@@ -490,7 +490,7 @@
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Tienda del Reloj - JC • Order (USD)</h3>
+        <h3>Watch Store - JC • Order (USD)</h3>
         <button class="btn btn-silver btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
       </div>
       <div id="cartItemsList"></div>
@@ -542,7 +542,7 @@
   <div class="modal-backdrop" id="modalAdmin" onclick="if(event.target===this)cerrarModal('modalAdmin')">
     <div class="modal-box wide">
       <div class="modal-head">
-        <h3>Admin Menu — Tienda del Reloj - JC</h3>
+        <h3>Admin Menu — Watch Store - JC</h3>
         <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Close</button>
       </div>
 
@@ -557,7 +557,7 @@
         <div class="admin-grid-2">
           <div class="field">
             <label>Store name</label>
-            <input type="text" id="cfgNombreTienda" value="Tienda del Reloj - JC" />
+            <input type="text" id="cfgNombreTienda" value="Watch Store - JC" />
           </div>
           <div class="field">
             <label>Subtitle</label>
@@ -569,7 +569,7 @@
           </div>
           <div class="field">
             <label>Instagram</label>
-            <input type="text" id="cfgInstagram" value="@tiendadelreloj.jc" />
+            <input type="text" id="cfgInstagram" value="@watchstore.jc" />
           </div>
         </div>
         <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Save settings</button>
@@ -1069,6 +1069,10 @@
       }
     }
 
+    function esNombreEnEspanol(val) {
+      return /tienda\s+del\s+reloj/i.test(String(val || ""));
+    }
+
     async function cargarCatalogo() {
       try {
         const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
@@ -1077,7 +1081,7 @@
           if (Array.isArray(data.productos) && data.productos.length) {
             state.productos = data.productos;
           }
-          if (data.config?.nombre_tienda) {
+          if (data.config?.nombre_tienda && !esNombreEnEspanol(data.config.nombre_tienda)) {
             $("brandTitle").textContent = data.config.nombre_tienda;
             document.title = data.config.nombre_tienda;
           }
@@ -1149,13 +1153,17 @@
     }
 
     async function guardarConfigAdmin() {
+      const rawNombre = $("cfgNombreTienda").value.trim();
+      const nombreLimpio = (!rawNombre || esNombreEnEspanol(rawNombre)) ? "Watch Store - JC" : rawNombre;
       const patch = {
-        nombre_tienda: $("cfgNombreTienda").value.trim(),
+        nombre_tienda: nombreLimpio,
         subtitulo_tienda: $("cfgSubtituloTienda").value.trim(),
         whatsapp: $("cfgWhatsapp").value.trim(),
         instagram: $("cfgInstagram").value.trim()
       };
-      $("brandTitle").textContent = patch.nombre_tienda || "Tienda del Reloj - JC";
+      $("cfgNombreTienda").value = nombreLimpio;
+      $("brandTitle").textContent = nombreLimpio;
+      document.title = nombreLimpio;
       $("brandSub").textContent = patch.subtitulo_tienda || "Curated watches, straps & movements • USA (USD)";
       try {
         await postApi({ action: "updateConfig", patch });
