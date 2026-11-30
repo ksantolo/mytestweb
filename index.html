@@ -445,6 +445,17 @@
       background: #16a34a;
     }
 
+    .status-select-cell {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--texto);
+      cursor: pointer;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1279,11 +1290,11 @@
             <div class="field">
               <label>Status</label>
               <select id="editOrderEstado">
-                <option value="Pending">Pending</option>
-                <option value="Confirmed">Confirmed</option>
-                <option value="Shipped">Shipped</option>
-                <option value="Delivered">Delivered</option>
-                <option value="Cancelled">Cancelled</option>
+                <option value="Recibida">Recibida</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="En envío">En envío</option>
+                <option value="Completada">Completada</option>
+                <option value="Cancelada">Cancelada</option>
               </select>
             </div>
           </div>
@@ -1323,6 +1334,7 @@
     const STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
     const WHATSAPP_MESSAGE = "hola, vengo del portal web quisiera tu ayuda en un caso";
+    const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
 
     const CATALOGO_COLORES = [
       "red", "blue", "pink", "black", "white", "silver", "gold", "rose gold",
@@ -1444,12 +1456,24 @@
       } catch (_) {}
     }
 
+    function normalizarEstadoOrden(estadoRaw) {
+      const low = String(estadoRaw || "").trim().toLowerCase();
+      if (!low || low === "pending" || low === "recibida") return "Recibida";
+      if (low === "confirmed" || low === "confirmada" || low === "aprobado") return "Confirmada";
+      if (low === "shipped" || low === "en envío" || low === "en envio") return "En envío";
+      if (low === "delivered" || low === "completada" || low === "completado") return "Completada";
+      if (low === "cancelled" || low === "cancelada" || low === "cancelado") return "Cancelada";
+      return String(estadoRaw || "Recibida").trim();
+    }
+
     function leerPedidosLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_ORDERS);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
+          if (Array.isArray(parsed)) {
+            return parsed.map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }));
+          }
         }
       } catch (_) {}
       return [];
@@ -1465,7 +1489,9 @@
       const deletedSet = new Set(leerPedidosEliminadosLocal());
       const localList = leerPedidosLocal().filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()));
       const remoteList = Array.isArray(backendList)
-        ? backendList.filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()))
+        ? backendList
+            .filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()))
+            .map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }))
         : [];
 
       const merged = remoteList.slice();
@@ -1480,10 +1506,11 @@
           merged[idx] = {
             ...ro,
             ...lo,
-            direccion: lo.direccion || ro.direccion || ""
+            direccion: lo.direccion || ro.direccion || "",
+            estado: normalizarEstadoOrden(lo.estado || ro.estado)
           };
         } else {
-          merged.unshift(lo);
+          merged.unshift({ ...lo, estado: normalizarEstadoOrden(lo.estado) });
         }
       });
 
@@ -2172,7 +2199,7 @@
           telefono: telefonoCompleto,
           total_usd: totalUsd,
           detalle_items: detalleResumen,
-          estado: "Pending"
+          estado: "Recibida"
         };
 
         if (!state.adminData) state.adminData = { productos: state.productos.slice(), pedidos: [] };
@@ -2500,6 +2527,28 @@
       renderAdminTablas();
     }
 
+    async function cambiarEstadoOrdenRapido(orderId, nuevoEstado) {
+      const refStr = String(orderId || "").trim();
+      const estadoNormalizado = normalizarEstadoOrden(nuevoEstado);
+      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos.slice() : [];
+      const idx = peds.findIndex(x => String(x.pedido_id) === refStr);
+      if (idx === -1) return;
+
+      peds[idx] = { ...peds[idx], estado: estadoNormalizado };
+      state.adminData.pedidos = peds;
+      guardarPedidosLocal(peds);
+      renderAdminTablas();
+
+      try {
+        await postApi({
+          action: "updateOrder",
+          order: { pedido_id: refStr, estado: estadoNormalizado }
+        });
+      } catch (_) {}
+
+      mostrarMsg($("msgAdminPedidos"), `Order ${refStr} updated to "${estadoNormalizado}".`, true);
+    }
+
     function abrirEditorOrden(orderId) {
       const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
       const ped = peds.find(x => String(x.pedido_id) === String(orderId));
@@ -2512,7 +2561,7 @@
       $("editOrderDireccion").value = ped.direccion || "";
       $("editOrderTotal").value = Number(ped.total_usd || 0).toFixed(2);
       $("editOrderDetalle").value = ped.detalle_items || "";
-      $("editOrderEstado").value = ped.estado || "Pending";
+      $("editOrderEstado").value = normalizarEstadoOrden(ped.estado);
       $("panelEditarOrden").style.display = "block";
     }
 
@@ -2532,7 +2581,7 @@
         direccion: ($("editOrderDireccion")?.value || "").trim(),
         total_usd: Number(parseFloat($("editOrderTotal")?.value) || 0),
         detalle_items: ($("editOrderDetalle")?.value || "").trim(),
-        estado: $("editOrderEstado")?.value || "Pending"
+        estado: normalizarEstadoOrden($("editOrderEstado")?.value)
       };
 
       const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos.slice() : [];
@@ -2602,6 +2651,10 @@
         const waHref = construirUrlWhatsApp(ped.telefono, msgCliente);
         const telLabel = formatearTelefonoEtiquetaWa(ped.telefono);
         const encodedDir = encodeURIComponent(dirTexto);
+        const estadoActual = normalizarEstadoOrden(ped.estado);
+        const opcionesEstado = ESTADOS_ORDEN.map(st =>
+          `<option value="${escHtml(st)}" ${st === estadoActual ? "selected" : ""}>${escHtml(st)}</option>`
+        ).join("");
 
         return `
           <tr>
@@ -2615,12 +2668,15 @@
             </td>
             <td>
               <div><b>${escHtml(ped.cliente)}</b></div>
-              <div><small>${escHtml(ped.telefono)}</small></div>
               <a class="btn-wa-client" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp (${escHtml(telLabel)})</a>
             </td>
             <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
             <td><small>${escHtml(ped.detalle_items)}</small></td>
-            <td>${escHtml(ped.estado)}</td>
+            <td>
+              <select class="status-select-cell" aria-label="Order status" onchange="cambiarEstadoOrdenRapido('${escHtml(ped.pedido_id)}', this.value)">
+                ${opcionesEstado}
+              </select>
+            </td>
             <td>
               <div class="action-cell-group">
                 <button type="button" class="btn btn-silver btn-sm" onclick="abrirEditorOrden('${escHtml(ped.pedido_id)}')">Modify</button>
