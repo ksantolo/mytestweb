@@ -1607,8 +1607,8 @@
       }
     }
 
-    function esNombreEnEspanol(val) {
-      return /tienda\s+del\s+reloj/i.test(String(val || ""));
+    function esNombreAnteriorOGenerico(val) {
+      return /tienda\s+del\s+reloj|watch\s*store|jc\s*watches/i.test(String(val || "").trim());
     }
 
     async function cargarCatalogo() {
@@ -1624,9 +1624,13 @@
               if (firstImg) precargarImagen(firstImg, 3500);
             });
           }
-          if (data.config?.nombre_tienda && !esNombreEnEspanol(data.config.nombre_tienda)) {
+          if (data.config?.nombre_tienda && !esNombreAnteriorOGenerico(data.config.nombre_tienda)) {
             $("brandTitle").textContent = data.config.nombre_tienda;
             document.title = data.config.nombre_tienda;
+            if ($("cfgNombreTienda")) $("cfgNombreTienda").value = data.config.nombre_tienda;
+          } else {
+            $("brandTitle").textContent = BRAND_DEFAULT;
+            document.title = BRAND_DEFAULT;
           }
           if (data.config?.subtitulo_tienda && !/curated\s+watches/i.test(data.config.subtitulo_tienda)) {
             $("brandSub").textContent = data.config.subtitulo_tienda;
@@ -1887,7 +1891,7 @@
 
     async function guardarConfigAdmin() {
       const rawNombre = $("cfgNombreTienda").value.trim();
-      const nombreLimpio = (!rawNombre || esNombreEnEspanol(rawNombre)) ? BRAND_DEFAULT : rawNombre;
+      const nombreLimpio = (!rawNombre || esNombreAnteriorOGenerico(rawNombre)) ? BRAND_DEFAULT : rawNombre;
       const waInput = $("cfgWhatsapp").value.trim() || WHATSAPP_NUMBER;
       const patch = {
         nombre_tienda: nombreLimpio,
