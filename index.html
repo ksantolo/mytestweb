@@ -10,891 +10,156 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     window.abrirAccesoAdminDirecto = function () {
-      const modal = document.getElementById("modalAdmin");
-      if (modal) {
-        modal.classList.add("open");
-      }
-      if (typeof window.refrescarAdminData === "function") {
-        window.refrescarAdminData();
-      }
+      document.getElementById("modalAdmin")?.classList.add("open");
+      if (typeof window.refrescarAdminData === "function") window.refrescarAdminData();
     };
   </script>
   <style>
     :root {
-      --fondo: #eef0f3;
-      --blanco: #ffffff;
-      --texto: #16181d;
-      --texto-suave: #5d6470;
-      --borde: #d8dde4;
-      --oscuro: #23262b;
-      --acento-rojo: #9e2222;
-      --whatsapp: #25d366;
-      --whatsapp-oscuro: #1da851;
-      --pill-beige: #ece6de;
-      --pill-beige-borde: #dfd6cb;
-      --peligro: #a62626;
-      --exito: #1e6b3b;
+      --fondo: #eef0f3; --blanco: #ffffff; --texto: #16181d; --texto-suave: #5d6470;
+      --borde: #d8dde4; --oscuro: #23262b; --acento-rojo: #9e2222; --whatsapp: #25d366;
+      --whatsapp-oscuro: #1da851; --pill-beige: #ece6de; --pill-beige-borde: #dfd6cb;
+      --peligro: #a62626; --exito: #1e6b3b;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13px;
-      background: var(--fondo);
-      color: var(--texto);
-      min-height: 100vh;
-      padding-bottom: 128px;
-    }
-
-    .hermes-wing-icon {
-      display: inline-block;
-      width: 17px;
-      height: 17px;
-      vertical-align: -3px;
-      flex-shrink: 0;
-    }
-
-    .shipping-badge-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .topbar {
-      background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%);
-      color: #ffffff;
-      padding: 18px 20px;
-      border-bottom: 1px solid #3f4651;
-    }
-
-    .topbar-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      position: relative;
-      z-index: 5;
-      pointer-events: auto;
-      display: inline-block;
-      font-size: 25px;
-      font-weight: 700;
-      color: #ffffff;
-      cursor: pointer;
-    }
-
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 128px; }
+    .hermes-wing-icon { display: inline-block; width: 17px; height: 17px; vertical-align: -3px; flex-shrink: 0; }
+    .shipping-badge-inline { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .topbar { background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%); color: #fff; padding: 18px 20px; border-bottom: 1px solid #3f4651; }
+    .topbar-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-title { position: relative; z-index: 5; display: inline-block; font-size: 25px; font-weight: 700; color: #fff; cursor: pointer; }
     .brand-title:hover { text-decoration: underline; }
-
-    .brand-sub {
-      font-size: 12.5px;
-      color: #d6dbe2;
-      margin-top: 3px;
-    }
-
-    .brand-delivery {
-      font-size: 11.5px;
-      color: #b4bcc8;
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-
-    .wa-capsule {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: var(--whatsapp);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .wa-capsule:hover {
-      background: var(--whatsapp-oscuro);
-      transform: translateY(-1px);
-    }
-
-    .wa-capsule svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      fill: currentColor;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 18px auto 0;
-      padding: 0 18px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      background: var(--blanco);
-      font-size: 13.5px;
-      color: var(--texto);
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: #9aa4b0;
-    }
-
-    .cat-showcase,
-    .card {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-    }
-
-    .cat-showcase {
-      padding: 16px 18px;
-      margin: 16px 0 18px;
-    }
-
-    .cat-showcase-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .cat-showcase-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--texto);
-    }
-
-    .cats-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cat-chip {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: #f5f7f9;
-      color: var(--texto);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cat-chip.active {
-      background: var(--oscuro);
-      color: #ffffff;
-      border-color: var(--oscuro);
-    }
-
-    .grid-productos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-img {
-      position: relative;
-      height: 185px;
-      background: #f7f8fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      cursor: pointer;
-    }
-
-    .card-img img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .no-photo-box {
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      background: #eef1f5;
-      color: var(--texto-suave);
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-    }
-
-    .card-body {
-      padding: 12px 14px 8px;
-      cursor: pointer;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--texto);
-    }
-
-    .card-sub {
-      font-size: 12px;
-      color: var(--texto-suave);
-      margin-top: 3px;
-    }
-
-    .price-main {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--texto);
-      margin-top: 8px;
-    }
-
-    .stock-label {
-      font-size: 11.5px;
-      color: var(--texto-suave);
-      margin-top: 6px;
-    }
-
+    .brand-sub { font-size: 12.5px; color: #d6dbe2; margin-top: 3px; }
+    .brand-delivery { font-size: 11.5px; color: #b4bcc8; margin-top: 4px; line-height: 1.4; }
+    .wa-capsule { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border-radius: 999px; background: var(--whatsapp); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28); transition: background 0.15s, transform 0.15s; }
+    .wa-capsule:hover { background: var(--whatsapp-oscuro); transform: translateY(-1px); }
+    .wa-capsule svg { width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+    .container { max-width: 1220px; margin: 18px auto 0; padding: 0 18px; }
+    .search-input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--borde); background: var(--blanco); font-size: 13.5px; color: var(--texto); }
+    .search-input:focus { outline: none; border-color: #9aa4b0; }
+    .cat-showcase, .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; }
+    .cat-showcase { padding: 16px 18px; margin: 16px 0 18px; }
+    .cat-showcase-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cat-showcase-title { font-size: 18px; font-weight: 700; color: var(--texto); }
+    .cats-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-chip { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--borde); background: #f5f7f9; color: var(--texto); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .cat-chip.active { background: var(--oscuro); color: #fff; border-color: var(--oscuro); }
+    .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
+    .card { overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-img { position: relative; height: 185px; background: #f7f8fa; display: flex; align-items: center; justify-content: center; padding: 12px; cursor: pointer; }
+    .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .no-photo-box { width: 100%; height: 100%; border-radius: 8px; background: #eef1f5; color: var(--texto-suave); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+    .card-body { padding: 12px 14px 8px; cursor: pointer; }
+    .card-title { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--texto); }
+    .card-sub { font-size: 12px; color: var(--texto-suave); margin-top: 3px; }
+    .price-main { font-size: 15px; font-weight: 700; color: var(--texto); margin-top: 8px; }
+    .stock-label { font-size: 11.5px; color: var(--texto-suave); margin-top: 6px; }
     .card-footer { padding: 8px 14px 14px; }
-
-    .btn-add-dark {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: none;
-      background: var(--oscuro);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-add-dark { width: 100%; padding: 9px 12px; border-radius: 8px; border: none; background: var(--oscuro); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .btn-add-dark:hover:not(:disabled) { background: #17191d; }
     .btn-add-dark:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .btn-outline-action,
-    .btn-buy-now {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-outline-action {
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: var(--texto);
-    }
-
+    .btn-outline-action, .btn-buy-now { width: 100%; padding: 11px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .btn-outline-action { border: 1px solid var(--borde); background: #fff; color: var(--texto); }
     .btn-outline-action:hover:not(:disabled) { background: #f5f7f9; }
-
-    .btn-buy-now {
-      border: none;
-      background: var(--acento-rojo);
-      color: #ffffff;
-      margin-top: 8px;
-    }
-
+    .btn-buy-now { border: none; background: var(--acento-rojo); color: #fff; margin-top: 8px; }
     .btn-buy-now:hover:not(:disabled) { background: #841b1b; }
-
-    .fab-wa-circle {
-      position: fixed;
-      right: 22px;
-      bottom: 68px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--whatsapp);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      z-index: 50;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .fab-wa-circle:hover {
-      background: var(--whatsapp-oscuro);
-      transform: scale(1.05);
-    }
-
-    .fab-wa-circle svg {
-      width: 26px;
-      height: 26px;
-      fill: currentColor;
-    }
-
-    .fab-cart {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--oscuro);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      z-index: 50;
-    }
-
-    .btn,
-    .btn-wa-client {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn {
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-size: 13px;
-    }
+    .fab-wa-circle { position: fixed; right: 22px; bottom: 68px; width: 50px; height: 50px; border-radius: 50%; background: var(--whatsapp); color: #fff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); z-index: 50; transition: background 0.15s, transform 0.15s; }
+    .fab-wa-circle:hover { background: var(--whatsapp-oscuro); transform: scale(1.05); }
+    .fab-wa-circle svg { width: 26px; height: 26px; fill: currentColor; }
+    .fab-cart { position: fixed; right: 18px; bottom: 18px; background: var(--oscuro); color: #fff; border: none; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); z-index: 50; }
+    .btn, .btn-wa-client { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-weight: 600; cursor: pointer; }
+    .btn { gap: 6px; padding: 8px 13px; border-radius: 8px; border: 1px solid transparent; font-size: 13px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
-    .btn-primary { background: var(--oscuro); color: #ffffff; }
+    .btn-primary { background: var(--oscuro); color: #fff; }
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
-
-    .btn-wa-client {
-      margin-top: 6px;
-      padding: 6px 12px;
-      border-radius: 7px;
-      background: #22c55e;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.25;
-      border: none;
-    }
+    .btn-wa-client { margin-top: 6px; padding: 6px 12px; border-radius: 7px; background: #22c55e; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; line-height: 1.25; border: none; }
     .btn-wa-client:hover { background: #16a34a; }
-
-    .status-select-cell {
-      padding: 5px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--texto);
-      cursor: pointer;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 18, 22, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
+    .status-select-cell { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--borde); background: #fff; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 18, 22, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
-    }
+    .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24); }
     .modal-box.wide { max-width: 1120px; }
     .modal-box.detail-modal { max-width: 620px; }
-
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--borde);
-    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); }
     .modal-head h3 { font-size: 19px; font-weight: 700; }
-
-    .detail-subtitle {
-      font-size: 12.5px;
-      color: var(--texto-suave);
-      margin-top: 3px;
-    }
-
-    .detail-stage {
-      position: relative;
-      background: #ffffff;
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      height: 290px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 46px;
-    }
-
-    .detail-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .detail-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: var(--texto);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
+    .detail-subtitle { font-size: 12.5px; color: var(--texto-suave); margin-top: 3px; }
+    .detail-stage { position: relative; background: #fff; border: 1px solid var(--borde); border-radius: 12px; height: 290px; display: flex; align-items: center; justify-content: center; padding: 16px 46px; }
+    .detail-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .detail-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--borde); background: #fff; color: var(--texto); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
     .detail-nav-btn.prev { left: 10px; }
     .detail-nav-btn.next { right: 10px; }
-
-    .detail-thumbs {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .detail-thumb-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      border: 2px solid var(--borde);
-      background: #f9fafb;
-      padding: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .detail-thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .detail-thumb-btn { width: 68px; height: 68px; border-radius: 10px; border: 2px solid var(--borde); background: #f9fafb; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .detail-thumb-btn.active { border-color: var(--acento-rojo); }
-
-    .detail-thumb-btn img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .detail-info-card {
-      margin-top: 14px;
-      background: #f6f4f0;
-      border: 1px solid #e6e1d8;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .detail-info-card p {
-      margin-top: 6px;
-      color: var(--texto-suave);
-    }
-
-    .buyer-color-box,
-    .color-picker-panel {
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      background: #f9fafb;
-    }
-
-    .buyer-color-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-    }
-
-    .buyer-color-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--texto);
-    }
-
-    .buyer-color-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .buyer-color-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .buyer-color-check input {
-      width: auto;
-      margin: 0;
-    }
-
-    .detail-purchase-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--borde);
-    }
-
-    .detail-qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .detail-qty-btn {
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: #ffffff;
-      color: var(--texto);
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .detail-qty-val {
-      min-width: 34px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-
+    .detail-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+    .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
+    .buyer-color-box, .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f9fafb; }
+    .buyer-color-box { margin-top: 12px; padding: 12px 14px; }
+    .buyer-color-title { font-size: 12.5px; font-weight: 700; margin-bottom: 8px; color: var(--texto); }
+    .buyer-color-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .buyer-color-check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--borde); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .buyer-color-check input { width: auto; margin: 0; }
+    .detail-purchase-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--borde); }
+    .detail-qty-box { display: inline-flex; align-items: center; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; background: #fff; }
+    .detail-qty-btn { width: 36px; height: 36px; border: none; background: #fff; color: var(--texto); font-size: 16px; font-weight: 700; cursor: pointer; }
+    .detail-qty-val { min-width: 34px; text-align: center; font-weight: 700; font-size: 13.5px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      font-size: 13px;
-      color: var(--texto);
-      background: var(--blanco);
-    }
-
-    .phone-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .phone-code-select {
-      width: 126px !important;
-      flex-shrink: 0;
-    }
-
-    .field-note {
-      font-size: 11.5px;
-      color: var(--texto-suave);
-      margin-top: 5px;
-      line-height: 1.4;
-    }
-
+    .field input, .field select, .field textarea { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--borde); font-size: 13px; color: var(--texto); background: var(--blanco); }
+    .phone-row { display: flex; gap: 8px; align-items: center; }
+    .phone-code-select { width: 126px !important; flex-shrink: 0; }
+    .field-note { font-size: 11.5px; color: var(--texto-suave); margin-top: 5px; line-height: 1.4; }
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-
-    .always-stock-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--texto);
-      cursor: pointer;
-    }
-
-    .always-stock-row input {
-      width: auto;
-      margin: 0;
-    }
-
-    .upload-single-box {
-      background: #f8f9fb;
-      border: 1px dashed #b9c2cf;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .upload-preview-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .upload-thumb-item {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .upload-thumb-item img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .upload-thumb-del {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
-      background: var(--peligro);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .lobby-preview-box {
-      background: #f4f6f9;
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .lobby-preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--texto);
-    }
-
+    .always-stock-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
+    .always-stock-row input { width: auto; margin: 0; }
+    .upload-single-box { background: #f8f9fb; border: 1px dashed #b9c2cf; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .upload-preview-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .upload-thumb-item { position: relative; width: 74px; height: 74px; border-radius: 8px; border: 1px solid var(--borde); background: #fff; padding: 4px; display: flex; align-items: center; justify-content: center; }
+    .upload-thumb-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .upload-thumb-del { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; border: none; background: var(--peligro); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; line-height: 1; }
+    .lobby-preview-box { background: #f4f6f9; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .lobby-preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--texto); }
     .lobby-preview-card-wrap { max-width: 280px; }
-
-    .color-picker-panel {
-      background: #f8f9fb;
-      padding: 10px 12px;
-      margin-top: 6px;
-    }
-
-    .color-search-wrap {
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .color-search-icon {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 13px;
-      pointer-events: none;
-    }
-
-    .color-search-input {
-      width: 100%;
-      padding: 7px 10px 7px 30px !important;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      font-size: 12.5px;
-      background: #ffffff;
-    }
-
-    .color-suggestions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      max-height: 110px;
-      overflow-y: auto;
-    }
-
-    .color-choice-btn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: var(--texto);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .color-choice-btn.selected {
-      background: var(--oscuro);
-      color: #ffffff;
-      border-color: var(--oscuro);
-    }
-
-    .action-cell-group {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
+    .color-picker-panel { background: #f8f9fb; padding: 10px 12px; margin-top: 6px; }
+    .color-search-wrap { position: relative; margin-bottom: 8px; }
+    .color-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; pointer-events: none; }
+    .color-search-input { width: 100%; padding: 7px 10px 7px 30px !important; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #fff; }
+    .color-suggestions { display: flex; flex-wrap: wrap; gap: 6px; max-height: 110px; overflow-y: auto; }
+    .color-choice-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--borde); background: #fff; color: var(--texto); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .color-choice-btn.selected { background: var(--oscuro); color: #fff; border-color: var(--oscuro); }
+    .action-cell-group { display: flex; gap: 4px; flex-wrap: wrap; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
     th { background: #f3f5f8; font-weight: 700; }
-
     .status-msg { margin-top: 10px; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; display: none; }
     .status-msg.ok { display: block; background: #e6f3eb; color: var(--exito); border: 1px solid #b4dbc3; }
     .status-msg.err { display: block; background: #f9e6e6; color: var(--peligro); border: 1px solid #e5bdbd; }
-
-    .address-cell-box {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      max-width: 210px;
-    }
-
-    .edit-order-card {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      background: #f8f9fb;
-    }
-
+    .address-cell-box { display: flex; flex-direction: column; gap: 5px; max-width: 210px; }
+    .edit-order-card { margin-top: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--borde); background: #f8f9fb; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #f4f6f8; font-weight: 700; cursor: pointer; }
-
     .pills-section { margin-bottom: 18px; }
     .pills-section-title { font-size: 13px; font-weight: 700; color: #3a3d42; margin-bottom: 8px; }
     .pills-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .soft-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--pill-beige);
-      border: 1px solid var(--pill-beige-borde);
-      color: #1f2328;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .pill-icon-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-size: 12px;
-      line-height: 1;
-      padding: 1px 2px;
-      color: #4b5563;
-    }
+    .soft-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; background: var(--pill-beige); border: 1px solid var(--pill-beige-borde); color: #1f2328; font-size: 12.5px; font-weight: 600; }
+    .pill-icon-btn { background: transparent; border: none; cursor: pointer; font-size: 12px; line-height: 1; padding: 1px 2px; color: #4b5563; }
     .pill-icon-btn.del { color: #c62828; font-weight: 700; }
-    .add-pill-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .add-pill-row input {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--borde);
-      font-size: 13px;
-    }
-    .express-notice-box {
-      background: #fffbeb;
-      border: 1px solid #f3d08a;
-      color: #78350f;
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      margin-top: 8px;
-    }
-    .terms-check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #1f2328;
-      cursor: pointer;
-    }
-    .terms-check-row input {
-      width: auto;
-      margin-top: 2px;
-    }
+    .add-pill-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .add-pill-row input { flex: 1; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--borde); font-size: 13px; }
+    .express-notice-box { background: #fffbeb; border: 1px solid #f3d08a; color: #78350f; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; margin-top: 8px; }
+    .terms-check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 600; color: #1f2328; cursor: pointer; }
+    .terms-check-row input { width: auto; margin-top: 2px; }
   </style>
 </head>
 <body>
-
   <header class="topbar">
     <div class="topbar-inner">
       <div>
@@ -905,23 +170,16 @@
           <div>Unique piece • Colors in stock • Spare parts</div>
         </div>
       </div>
-
       <a class="wa-capsule" id="waCapsuleLink" href="https://wa.me/16159849636?text=hola%2C%20vengo%20del%20portal%20web%20quisiera%20tu%20ayuda%20en%20un%20caso" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +1 (615) 984-9636">
-        <span id="waCapsuleIcon"></span>
-        <span>+1 (615) 984-9636</span>
+        <span id="waCapsuleIcon"></span><span>+1 (615) 984-9636</span>
       </a>
     </div>
   </header>
 
   <main class="container">
-    <div class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, movements, brands, models..." oninput="renderCatalogo()" />
-    </div>
-
+    <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, movements, brands, models..." oninput="renderCatalogo()" />
     <section class="cat-showcase" id="catShowcase" aria-label="Categories">
-      <div class="cat-showcase-head">
-        <h2 class="cat-showcase-title">Categories</h2>
-      </div>
+      <div class="cat-showcase-head"><h2 class="cat-showcase-title">Categories</h2></div>
       <div class="cats-row" id="catsRow">
         <button type="button" class="cat-chip active" data-cat="ALL" onclick="seleccionarCategoria('ALL')">All</button>
         <button type="button" class="cat-chip" data-cat="Watch" onclick="seleccionarCategoria('Watch')">Watch</button>
@@ -929,42 +187,29 @@
         <button type="button" class="cat-chip" data-cat="Movement" onclick="seleccionarCategoria('Movement')">Movement</button>
       </div>
     </section>
-
     <section class="grid-productos" id="gridProductos"></section>
   </main>
 
   <a class="fab-wa-circle" id="fabWaCircle" href="https://wa.me/16159849636?text=hola%2C%20vengo%20del%20portal%20web%20quisiera%20tu%20ayuda%20en%20un%20caso" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp: +1 (615) 984-9636" aria-label="Chat on WhatsApp"></a>
+  <button class="fab-cart" type="button" onclick="abrirCarrito()">🛒 Cart (<span id="cartCountBadge">0</span>) • <span id="cartTotalUsdBadge">$0.00</span></button>
 
-  <button class="fab-cart" type="button" onclick="abrirCarrito()">
-    🛒 Cart (<span id="cartCountBadge">0</span>) • <span id="cartTotalUsdBadge">$0.00</span>
-  </button>
-
-  <!-- Modal Detalle Ampliado del Producto -->
   <div class="modal-backdrop" id="modalProductoDetalle" onclick="if(event.target===this)cerrarModal('modalProductoDetalle')">
     <div class="modal-box detail-modal">
       <div class="modal-head">
-        <div>
-          <h3 id="detNombre">Item Details</h3>
-          <div class="detail-subtitle" id="detSubtitulo"></div>
-        </div>
+        <div><h3 id="detNombre">Item Details</h3><div class="detail-subtitle" id="detSubtitulo"></div></div>
         <button class="btn btn-silver btn-sm" type="button" onclick="cerrarModal('modalProductoDetalle')">✕</button>
       </div>
-
       <div class="detail-stage" id="detStage">
         <button type="button" class="detail-nav-btn prev" id="detBtnPrev" onclick="navegarImagenDetalle(-1)" aria-label="Previous photo">‹</button>
         <img id="detImagenPrincipal" src="" alt="" />
         <button type="button" class="detail-nav-btn next" id="detBtnNext" onclick="navegarImagenDetalle(1)" aria-label="Next photo">›</button>
       </div>
-
       <div class="detail-thumbs" id="detMiniaturas"></div>
-
       <div class="detail-info-card" id="detFicha"></div>
-
       <div class="buyer-color-box" id="detSelectorColoresBox" style="display:none;">
         <div class="buyer-color-title">Select color:</div>
         <div class="buyer-color-checks" id="detListaColoresCheck"></div>
       </div>
-
       <div class="detail-purchase-bar">
         <div>
           <div class="price-main" style="font-size:20px; margin-top:0;" id="detPrecio">$0.00</div>
@@ -976,7 +221,6 @@
           <button type="button" class="detail-qty-btn" onclick="ajustarCantidadDetalle(1)">+</button>
         </div>
       </div>
-
       <div style="margin-top:14px;">
         <button type="button" class="btn-outline-action" id="detBtnAdd">Add to cart</button>
         <button type="button" class="btn-buy-now" id="detBtnBuyNow">Buy now</button>
@@ -984,7 +228,6 @@
     </div>
   </div>
 
-  <!-- Modal Carrito / Checkout -->
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
     <div class="modal-box">
       <div class="modal-head">
@@ -993,19 +236,13 @@
       </div>
       <div id="cartItemsList"></div>
       <form id="formPedido" style="margin-top:12px;" onsubmit="enviarPedido(event)">
-        <div class="field">
-          <label>Full name *</label>
-          <input type="text" id="cliNombre" value="Kevin Santolo" required />
-        </div>
+        <div class="field"><label>Full name *</label><input type="text" id="cliNombre" value="Kevin Santolo" required /></div>
         <div class="field">
           <label>Phone / WhatsApp (numbers only) *</label>
           <div class="phone-row">
             <select id="cliCodigoPais" class="phone-code-select" aria-label="Country code">
-              <option value="+1" selected>🇺🇸 +1 (US/CA)</option>
-              <option value="+58">🇻🇪 +58 (VEN)</option>
-              <option value="+57">🇨🇴 +57 (COL)</option>
-              <option value="+52">🇲🇽 +52 (MEX)</option>
-              <option value="+34">🇪🇸 +34 (ESP)</option>
+              <option value="+1" selected>🇺🇸 +1 (US/CA)</option><option value="+58">🇻🇪 +58 (VEN)</option>
+              <option value="+57">🇨🇴 +57 (COL)</option><option value="+52">🇲🇽 +52 (MEX)</option><option value="+34">🇪🇸 +34 (ESP)</option>
             </select>
             <input type="tel" id="cliTelefono" inputmode="numeric" pattern="[0-9]*" placeholder="3055550199" oninput="sanitizarTelefonoSoloNumeros(this)" required />
           </div>
@@ -1019,27 +256,15 @@
               <option value="⏱️ Express Shipping">⏱️ Express Shipping</option>
             </select>
           </div>
-          <div class="field">
-            <label>Payment method *</label>
-            <select id="cliPago">
-              <option value="Zelle">Zelle</option>
-            </select>
-          </div>
+          <div class="field"><label>Payment method *</label><select id="cliPago"><option value="Zelle">Zelle</option></select></div>
         </div>
-
         <div id="expressShippingNotice" class="express-notice-box" style="display:none; margin-bottom:12px;">
           <div class="shipping-badge-inline">
-            <span>⏱️</span>
-            <span class="hermes-slot"></span>
-            <strong>Express Shipping Note:</strong>
+            <span>⏱️</span><span class="hermes-slot"></span><strong>Express Shipping Note:</strong>
             <span>Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.</span>
           </div>
-          <label class="terms-check-row">
-            <input type="checkbox" id="chkExpressTerms" />
-            <span>I accept the terms and conditions regarding the additional Express Shipping cost.</span>
-          </label>
+          <label class="terms-check-row"><input type="checkbox" id="chkExpressTerms" /><span>I accept the terms and conditions regarding the additional Express Shipping cost.</span></label>
         </div>
-
         <div class="field">
           <label>Shipping address *</label>
           <input type="text" id="cliDireccion" placeholder="Street, apartment/suite, city, state, ZIP" required />
@@ -1051,14 +276,12 @@
     </div>
   </div>
 
-  <!-- Modal Admin -->
   <div class="modal-backdrop" id="modalAdmin" onclick="if(event.target===this)cerrarModal('modalAdmin')">
     <div class="modal-box wide">
       <div class="modal-head">
         <h3>Admin Menu — Watch Store - JC</h3>
         <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Close</button>
       </div>
-
       <div class="admin-tabs">
         <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Settings</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPagosEnvios', this)">Payments &amp; Shipping</button>
@@ -1068,22 +291,10 @@
 
       <div class="admin-panel active" id="tabAjustes">
         <div class="admin-grid-2">
-          <div class="field">
-            <label>Store name</label>
-            <input type="text" id="cfgNombreTienda" value="Watch Store - JC" />
-          </div>
-          <div class="field">
-            <label>Subtitle</label>
-            <input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, straps & movements • USA (USD)" />
-          </div>
-          <div class="field">
-            <label>WhatsApp</label>
-            <input type="text" id="cfgWhatsapp" value="16159849636" />
-          </div>
-          <div class="field">
-            <label>Instagram</label>
-            <input type="text" id="cfgInstagram" value="@watchstore.jc" />
-          </div>
+          <div class="field"><label>Store name</label><input type="text" id="cfgNombreTienda" value="Watch Store - JC" /></div>
+          <div class="field"><label>Subtitle</label><input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, straps & movements • USA (USD)" /></div>
+          <div class="field"><label>WhatsApp</label><input type="text" id="cfgWhatsapp" value="16159849636" /></div>
+          <div class="field"><label>Instagram</label><input type="text" id="cfgInstagram" value="@watchstore.jc" /></div>
         </div>
         <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Save settings</button>
         <div class="status-msg" id="msgAdminCfg"></div>
@@ -1094,14 +305,9 @@
           <div class="pills-section-title">Shipping Options (Fixed)</div>
           <div class="pills-wrap">
             <span class="soft-pill">📅 Standard Shipping</span>
-            <span class="soft-pill">
-              <span>⏱️</span>
-              <span class="hermes-slot"></span>
-              <span>Express Shipping</span>
-            </span>
+            <span class="soft-pill"><span>⏱️</span><span class="hermes-slot"></span><span>Express Shipping</span></span>
           </div>
         </div>
-
         <div class="pills-section">
           <div class="pills-section-title">Payment Methods (Add, Edit or Remove)</div>
           <div class="add-pill-row">
@@ -1110,7 +316,6 @@
           </div>
           <div class="pills-wrap" id="adminMetodosPagoPills"></div>
         </div>
-
         <button class="btn btn-primary" type="button" onclick="guardarMetodosPagoEnSheet()">Save payment methods</button>
         <div class="status-msg" id="msgAdminPagos"></div>
       </div>
@@ -1120,50 +325,27 @@
           <div class="field">
             <label>Category</label>
             <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin(); actualizarVistaPreviaLobby();">
-              <option value="Watch">Watch</option>
-              <option value="Stock">Stock</option>
-              <option value="Movement">Movement</option>
+              <option value="Watch">Watch</option><option value="Stock">Stock</option><option value="Movement">Movement</option>
             </select>
           </div>
-          <div class="field">
-            <label>Brand</label>
-            <input type="text" id="prodMarca" value="Rolex" oninput="actualizarVistaPreviaLobby()" />
-          </div>
-          <div class="field">
-            <label>Name / Model</label>
-            <input type="text" id="prodNombre" value="Daytona Oystersteel Chronograph" oninput="actualizarVistaPreviaLobby()" />
-          </div>
-          <div class="field">
-            <label>Price (USD)</label>
-            <input type="number" step="0.01" id="prodPrecioUsd" value="147.00" oninput="actualizarVistaPreviaLobby()" />
-          </div>
+          <div class="field"><label>Brand</label><input type="text" id="prodMarca" value="Rolex" oninput="actualizarVistaPreviaLobby()" /></div>
+          <div class="field"><label>Name / Model</label><input type="text" id="prodNombre" value="Daytona Oystersteel Chronograph" oninput="actualizarVistaPreviaLobby()" /></div>
+          <div class="field"><label>Price (USD)</label><input type="number" step="0.01" id="prodPrecioUsd" value="147.00" oninput="actualizarVistaPreviaLobby()" /></div>
           <div class="field">
             <label>Stock (units)</label>
             <input type="number" step="1" id="prodStock" value="1" oninput="actualizarVistaPreviaLobby()" />
-            <label class="always-stock-row">
-              <input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito(); actualizarVistaPreviaLobby();" />
-              <span>Always in stock (unlimited store accessory)</span>
-            </label>
+            <label class="always-stock-row"><input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito(); actualizarVistaPreviaLobby();" /><span>Always in stock (unlimited store accessory)</span></label>
           </div>
         </div>
-
-        <div class="field" id="bloqueDetalleVariante">
-          <label>Variant / specs note</label>
-          <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
-        </div>
-
+        <div class="field" id="bloqueDetalleVariante"><label>Variant / specs note</label><input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" /></div>
         <div class="field" id="bloqueColoresStock">
           <label>Colors string (comma-separated, e.g. red, blue, pink)</label>
           <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa(); actualizarVistaPreviaLobby();" />
           <div class="color-picker-panel">
-            <div class="color-search-wrap">
-              <span class="color-search-icon">🔍</span>
-              <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Search colors to add/remove..." oninput="renderOpcionesColorLupa()" />
-            </div>
+            <div class="color-search-wrap"><span class="color-search-icon">🔍</span><input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Search colors to add/remove..." oninput="renderOpcionesColorLupa()" /></div>
             <div class="color-suggestions" id="listaColoresLupa"></div>
           </div>
         </div>
-
         <div class="upload-single-box">
           <div class="field" style="margin-bottom:8px;">
             <label>Photos (0 required, up to 3 max — upload files or paste URLs separated by commas)</label>
@@ -1172,31 +354,18 @@
           <input type="text" id="prodImagenesUrls" placeholder="Optional: https://photo1.jpg, https://photo2.jpg, https://photo3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
           <div class="upload-preview-row" id="adminFotosPreview"></div>
         </div>
-
         <div class="lobby-preview-box">
-          <div class="lobby-preview-header">
-            <span>Lobby Preview (How it will look in the catalog)</span>
-          </div>
+          <div class="lobby-preview-header"><span>Lobby Preview (How it will look in the catalog)</span></div>
           <div class="lobby-preview-card-wrap" id="lobbyCardPreview"></div>
         </div>
-
-        <div class="field">
-          <label>Description</label>
-          <textarea id="prodDescripcion" rows="2">Selected timepiece in great condition.</textarea>
-        </div>
+        <div class="field"><label>Description</label><textarea id="prodDescripcion" rows="2">Selected timepiece in great condition.</textarea></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnGuardarProducto" type="button" onclick="guardarProductoAdmin()">Save item</button>
           <button class="btn btn-silver" type="button" onclick="limpiarFormularioProducto()">New item</button>
         </div>
         <div class="status-msg" id="msgAdminProd"></div>
-
         <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>ID</th><th>Category</th><th>Brand / Model</th><th>USD</th><th>Stock</th><th>Action</th></tr>
-            </thead>
-            <tbody id="adminProdBody"></tbody>
-          </table>
+          <table><thead><tr><th>ID</th><th>Category</th><th>Brand / Model</th><th>USD</th><th>Stock</th><th>Action</th></tr></thead><tbody id="adminProdBody"></tbody></table>
         </div>
       </div>
 
@@ -1209,54 +378,24 @@
           </div>
           <input type="hidden" id="editOrderId" />
           <div class="admin-grid-2">
-            <div class="field">
-              <label>Customer</label>
-              <input type="text" id="editOrderCliente" />
-            </div>
-            <div class="field">
-              <label>Phone / WhatsApp</label>
-              <input type="text" id="editOrderTelefono" />
-            </div>
-            <div class="field">
-              <label>Address</label>
-              <input type="text" id="editOrderDireccion" />
-            </div>
-            <div class="field">
-              <label>Total USD</label>
-              <input type="number" step="0.01" id="editOrderTotal" />
-            </div>
-            <div class="field">
-              <label>Product / Details</label>
-              <input type="text" id="editOrderDetalle" />
-            </div>
+            <div class="field"><label>Customer</label><input type="text" id="editOrderCliente" /></div>
+            <div class="field"><label>Phone / WhatsApp</label><input type="text" id="editOrderTelefono" /></div>
+            <div class="field"><label>Address</label><input type="text" id="editOrderDireccion" /></div>
+            <div class="field"><label>Total USD</label><input type="number" step="0.01" id="editOrderTotal" /></div>
+            <div class="field"><label>Product / Details</label><input type="text" id="editOrderDetalle" /></div>
             <div class="field">
               <label>Status</label>
               <select id="editOrderEstado">
-                <option value="Recibida">Recibida</option>
-                <option value="Confirmada">Confirmada</option>
-                <option value="En envío">En envío</option>
-                <option value="Completada">Completada</option>
-                <option value="Cancelada">Cancelada</option>
+                <option value="Recibida">Recibida</option><option value="Confirmada">Confirmada</option>
+                <option value="En envío">En envío</option><option value="Completada">Completada</option><option value="Cancelada">Cancelada</option>
               </select>
             </div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="guardarEdicionOrden()">Save order changes</button>
         </div>
-
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Date</th>
-                <th>Address</th>
-                <th>Customer / WhatsApp</th>
-                <th>Total USD</th>
-                <th>Details</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Order</th><th>Date</th><th>Address</th><th>Customer / WhatsApp</th><th>Total USD</th><th>Details</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody id="adminPedidosBody"></tbody>
           </table>
         </div>
@@ -1267,72 +406,33 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
     const ADMIN_PIN = "JC.2027";
-    const STORAGE_KEY_PAYMENTS = "tdr_jc_payment_methods_v1";
-    const STORAGE_KEY_PRODUCTS = "tdr_jc_products_cache_v1";
-    const STORAGE_KEY_DELETED = "tdr_jc_deleted_ids_v1";
-    const STORAGE_KEY_ORDERS = "tdr_jc_orders_cache_v1";
-    const STORAGE_KEY_DELETED_ORDERS = "tdr_jc_deleted_orders_v1";
-    const MAX_FOTOS_PRODUCTO = 3;
-    const STOCK_INFINITO_VALOR = 999999;
+    const KEYS = {
+      payments: "tdr_jc_payment_methods_v1",
+      products: "tdr_jc_products_cache_v1",
+      deletedProds: "tdr_jc_deleted_ids_v1",
+      orders: "tdr_jc_orders_cache_v1",
+      deletedOrders: "tdr_jc_deleted_orders_v1"
+    };
+    const MAX_FOTOS_PRODUCTO = 3, STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
     const WHATSAPP_MESSAGE = "hola, vengo del portal web quisiera tu ayuda en un caso";
     const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
-
-    const CATALOGO_COLORES = [
-      "red", "blue", "pink", "black", "white", "silver", "gold", "rose gold",
-      "green", "navy blue", "cognac", "matte black", "brushed steel", "brown",
-      "grey", "beige", "burgundy", "orange", "yellow", "purple", "emerald",
-      "olive", "bronze", "champagne", "turquoise", "ivory", "charcoal", "cobalt"
-    ];
+    const CATALOGO_COLORES = ["red", "blue", "pink", "black", "white", "silver", "gold", "rose gold", "green", "navy blue", "cognac", "matte black", "brushed steel", "brown", "grey", "beige", "burgundy", "orange", "yellow", "purple", "emerald", "olive", "bronze", "champagne", "turquoise", "ivory", "charcoal", "cobalt"];
 
     const DATOS_INICIALES = [
-      {
-        id: "WTC-1",
-        categoria: "Watch",
-        marca: "Rolex",
-        nombre: "Daytona Oystersteel Chronograph",
-        colores: "",
-        detalle_variante: "Unique piece",
-        precio_usd: 147.00,
-        stock: 1,
-        imagen_url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "",
-        imagen_url_3: "",
-        descripcion: "Unique piece with tachymeter bezel and stainless steel case."
-      },
-      {
-        id: "STK-1",
-        categoria: "Stock",
-        marca: "Band & Clasp",
-        nombre: "Leather Strap with Clasp",
-        colores: "cognac, matte black, navy blue",
-        detalle_variante: "Colors in stock",
-        precio_usd: 66.00,
-        stock: 8,
-        imagen_url: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "",
-        imagen_url_3: "",
-        descripcion: "Exact colors available in stock with quick-release hardware."
-      },
-      {
-        id: "MOV-1",
-        categoria: "Movement",
-        marca: "Swiss Caliber",
-        nombre: "Automatic Skeleton Movement 2824",
-        colores: "brushed steel, rose gold",
-        detalle_variante: "Spare parts",
-        precio_usd: 75.00,
-        stock: 1,
-        imagen_url: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "",
-        imagen_url_3: "",
-        descripcion: "Calibrated automatic movement inspected and ready for assembly."
-      }
+      { id: "WTC-1", categoria: "Watch", marca: "Rolex", nombre: "Daytona Oystersteel Chronograph", colores: "", detalle_variante: "Unique piece", precio_usd: 147.00, stock: 1, imagen_url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80", imagen_url_2: "", imagen_url_3: "", descripcion: "Unique piece with tachymeter bezel and stainless steel case." },
+      { id: "STK-1", categoria: "Stock", marca: "Band & Clasp", nombre: "Leather Strap with Clasp", colores: "cognac, matte black, navy blue", detalle_variante: "Colors in stock", precio_usd: 66.00, stock: 8, imagen_url: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80", imagen_url_2: "", imagen_url_3: "", descripcion: "Exact colors available in stock with quick-release hardware." },
+      { id: "MOV-1", categoria: "Movement", marca: "Swiss Caliber", nombre: "Automatic Skeleton Movement 2824", colores: "brushed steel, rose gold", detalle_variante: "Spare parts", precio_usd: 75.00, stock: 1, imagen_url: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80", imagen_url_2: "", imagen_url_3: "", descripcion: "Calibrated automatic movement inspected and ready for assembly." }
     ];
 
     const $ = (id) => document.getElementById(id);
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const cerrarModal = (id) => $(id)?.classList.remove("open");
+    const readJson = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch (_) { return fb; } };
+    const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+    const leerEliminados = (k) => readJson(k, []).map(x => String(x).toUpperCase());
+    const agregarEliminado = (k, id) => { const s = new Set(leerEliminados(k)); if (id) s.add(String(id).toUpperCase()); writeJson(k, [...s]); };
+    const quitarEliminado = (k, id) => { const s = new Set(leerEliminados(k)); if (id) s.delete(String(id).toUpperCase()); writeJson(k, [...s]); };
 
     function renderWhatsAppIcon() {
       return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>`;
@@ -1340,67 +440,6 @@
 
     function renderHermesIcon() {
       return `<svg class="hermes-wing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Hermes winged shoe"><path d="M12 7c2.2-2.6 5.4-4 9-3.8-1.3 2.2-3.3 3.7-5.8 4.4 1.5.2 3 .1 4.4-.4-1.2 1.8-3.1 2.9-5.5 3.1" /><path d="M5 12h5l2 3 4 1.2c1.5.4 2.5 1.5 2.5 2.8H5v-7z" /><path d="M7 12l1.5 3" /></svg>`;
-    }
-
-    function hidratarIconosEstaticos() {
-      if ($("waCapsuleIcon")) $("waCapsuleIcon").innerHTML = renderWhatsAppIcon();
-      if ($("fabWaCircle")) $("fabWaCircle").innerHTML = renderWhatsAppIcon();
-      document.querySelectorAll(".hermes-slot").forEach(el => {
-        el.innerHTML = renderHermesIcon();
-      });
-    }
-
-    function readStorageJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed !== null && parsed !== undefined) return parsed;
-        }
-      } catch (_) {}
-      return fallback;
-    }
-
-    function writeStorageJson(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (_) {}
-    }
-
-    function leerMetodosGuardadosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_PAYMENTS, null);
-      return Array.isArray(parsed) && parsed.length ? parsed : ["Zelle"];
-    }
-
-    function guardarMetodosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_PAYMENTS, arr);
-    }
-
-    function leerEliminadosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_DELETED, []);
-      return Array.isArray(parsed) ? parsed.map(x => String(x).toUpperCase()) : [];
-    }
-
-    function guardarEliminadosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_DELETED, arr);
-    }
-
-    function leerProductosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_PRODUCTS, null);
-      return Array.isArray(parsed) && parsed.length ? parsed : DATOS_INICIALES.slice();
-    }
-
-    function guardarProductosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_PRODUCTS, arr);
-    }
-
-    function leerPedidosEliminadosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_DELETED_ORDERS, []);
-      return Array.isArray(parsed) ? parsed.map(x => String(x).toUpperCase()) : [];
-    }
-
-    function guardarPedidosEliminadosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_DELETED_ORDERS, arr);
     }
 
     function normalizarEstadoOrden(estadoRaw) {
@@ -1413,178 +452,79 @@
       return String(estadoRaw || "Recibida").trim();
     }
 
-    function leerPedidosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_ORDERS, []);
-      return Array.isArray(parsed)
-        ? parsed.map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }))
+    function leerMetodosLocal() { const p = readJson(KEYS.payments, null); return Array.isArray(p) && p.length ? p : ["Zelle"]; }
+    function leerProductosLocal() { const p = readJson(KEYS.products, null); return Array.isArray(p) && p.length ? p : DATOS_INICIALES.slice(); }
+    function leerPedidosLocal() { const p = readJson(KEYS.orders, []); return Array.isArray(p) ? p.map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) })) : []; }
+
+    function mezclarListaBackendYLocal(backendList, localList, deletedKey, keyField, normalizer, fallbackEmpty) {
+      const delSet = new Set(leerEliminados(deletedKey));
+      const cleanLocal = (localList || []).filter(x => !delSet.has(String(x?.[keyField] || "").toUpperCase()));
+      const cleanRemote = Array.isArray(backendList)
+        ? backendList.filter(x => !delSet.has(String(x?.[keyField] || "").toUpperCase())).map(x => normalizer ? normalizer(x) : x)
         : [];
-    }
-
-    function guardarPedidosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_ORDERS, arr);
-    }
-
-    function mezclarPedidosBackendYLocal(backendList) {
-      const deletedSet = new Set(leerPedidosEliminadosLocal());
-      const localList = leerPedidosLocal().filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()));
-      const remoteList = Array.isArray(backendList)
-        ? backendList
-            .filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()))
-            .map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }))
-        : [];
-
-      const merged = remoteList.slice();
-      const mapIdx = new Map();
-      merged.forEach((o, idx) => mapIdx.set(String(o.pedido_id || "").toLowerCase(), idx));
-
-      localList.forEach(lo => {
-        const key = String(lo.pedido_id || "").toLowerCase();
-        if (mapIdx.has(key)) {
-          const idx = mapIdx.get(key);
-          const ro = merged[idx];
-          merged[idx] = {
-            ...ro,
-            ...lo,
-            direccion: lo.direccion || ro.direccion || "",
-            estado: normalizarEstadoOrden(lo.estado || ro.estado)
-          };
+      if (!cleanRemote.length && fallbackEmpty) return cleanLocal.length ? cleanLocal : fallbackEmpty.slice();
+      const merged = cleanRemote.slice();
+      const idxMap = new Map(merged.map((x, i) => [String(x?.[keyField] || "").toLowerCase(), i]));
+      cleanLocal.forEach(lx => {
+        const k = String(lx?.[keyField] || "").toLowerCase();
+        if (idxMap.has(k)) {
+          const i = idxMap.get(k);
+          merged[i] = normalizer ? normalizer({ ...merged[i], ...lx }) : { ...merged[i], ...lx };
         } else {
-          merged.unshift({ ...lo, estado: normalizarEstadoOrden(lo.estado) });
+          merged.unshift(normalizer ? normalizer(lx) : lx);
         }
       });
-
-      return merged;
-    }
-
-    function mezclarProductosBackendYLocal(backendList) {
-      const deletedSet = new Set(leerEliminadosLocal());
-      const localList = leerProductosLocal().filter(p => !deletedSet.has(String(p.id || "").toUpperCase()));
-      const remoteList = Array.isArray(backendList)
-        ? backendList.filter(p => !deletedSet.has(String(p.id || "").toUpperCase()))
-        : [];
-
-      if (!remoteList.length) {
-        return localList.length ? localList : DATOS_INICIALES.slice();
-      }
-
-      const merged = remoteList.slice();
-      const mapIdx = new Map();
-      merged.forEach((p, idx) => mapIdx.set(String(p.id || "").toLowerCase(), idx));
-
-      localList.forEach(lp => {
-        const key = String(lp.id || "").toLowerCase();
-        if (mapIdx.has(key)) {
-          const idx = mapIdx.get(key);
-          const rp = merged[idx];
-          merged[idx] = {
-            ...rp,
-            ...lp,
-            imagen_url: lp.imagen_url || rp.imagen_url,
-            imagen_url_2: lp.imagen_url_2 || rp.imagen_url_2,
-            imagen_url_3: lp.imagen_url_3 || rp.imagen_url_3
-          };
-        } else {
-          merged.push(lp);
-        }
-      });
-
       return merged;
     }
 
     const state = {
       categoriaActiva: "ALL",
       productos: leerProductosLocal(),
-      metodosPago: leerMetodosGuardadosLocal(),
+      metodosPago: leerMetodosLocal(),
       carrito: [],
-      adminData: {
-        productos: leerProductosLocal(),
-        pedidos: leerPedidosLocal()
-      },
+      adminData: { productos: leerProductosLocal(), pedidos: leerPedidosLocal() },
       editandoId: "",
       fotosTemporalesDataUrl: {},
-      detalle: {
-        productoId: null,
-        imagenes: [],
-        indiceFoto: 0,
-        cantidad: 1,
-        colorSeleccionado: ""
-      }
+      detalle: { productoId: null, imagenes: [], indiceFoto: 0, cantidad: 1, colorSeleccionado: "" }
     };
 
-    function getProductsList() {
-      return state.adminData?.productos || state.productos;
-    }
-
-    function setProductsList(nuevaLista) {
-      state.productos = nuevaLista;
-      guardarProductosLocal(nuevaLista);
-      if (state.adminData) {
-        state.adminData.productos = nuevaLista;
-      }
+    const getProductsList = () => state.adminData?.productos || state.productos;
+    const setProductsList = (arr) => {
+      state.productos = arr;
+      writeJson(KEYS.products, arr);
+      if (state.adminData) state.adminData.productos = arr;
       renderCatalogo();
       renderAdminTablas();
-    }
-
-    function getOrdersList() {
-      return Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
-    }
-
-    function setOrdersList(nuevaLista) {
-      if (!state.adminData) {
-        state.adminData = { productos: state.productos.slice(), pedidos: nuevaLista };
-      } else {
-        state.adminData.pedidos = nuevaLista;
-      }
-      guardarPedidosLocal(nuevaLista);
+    };
+    const getOrdersList = () => Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
+    const setOrdersList = (arr) => {
+      state.adminData = { ...(state.adminData || { productos: state.productos.slice() }), pedidos: arr };
+      writeJson(KEYS.orders, arr);
       renderAdminTablas();
-    }
+    };
 
-    function sanitizarTelefonoSoloNumeros(inputEl) {
-      if (!inputEl) return;
-      inputEl.value = String(inputEl.value || "").replace(/\D+/g, "");
-    }
-
-    function obtenerFechaCompactaHoy() {
-      const d = new Date();
-      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-    }
+    function sanitizarTelefonoSoloNumeros(el) { if (el) el.value = String(el.value || "").replace(/\D+/g, ""); }
 
     function generarReferenciaOrdenHoy() {
-      const prefijo = `ORD-${obtenerFechaCompactaHoy()}-`;
-      let maxCorrelativo = 0;
-
-      getOrdersList().forEach((ped) => {
+      const d = new Date();
+      const pref = `ORD-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-`;
+      let maxNum = 0;
+      getOrdersList().forEach(ped => {
         const ref = String(ped?.pedido_id || "").trim().toUpperCase();
-        if (ref.startsWith(prefijo)) {
-          const parteNum = parseInt(ref.slice(prefijo.length), 10);
-          if (!Number.isNaN(parteNum) && parteNum > maxCorrelativo) {
-            maxCorrelativo = parteNum;
-          }
+        if (ref.startsWith(pref)) {
+          const n = parseInt(ref.slice(pref.length), 10);
+          if (!Number.isNaN(n) && n > maxNum) maxNum = n;
         }
       });
-
-      return `${prefijo}${String(maxCorrelativo + 1).padStart(3, "0")}`;
+      return `${pref}${String(maxNum + 1).padStart(3, "0")}`;
     }
 
-    function construirUrlWhatsApp(numeroRaw, textoMensaje) {
-      const digits = String(numeroRaw || "").replace(/\D/g, "") || WHATSAPP_NUMBER;
-      const msg = textoMensaje !== undefined ? textoMensaje : WHATSAPP_MESSAGE;
-      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
-    }
+    const construirUrlWhatsApp = (num, msg) => `https://wa.me/${String(num || "").replace(/\D/g, "") || WHATSAPP_NUMBER}?text=${encodeURIComponent(msg !== undefined ? msg : WHATSAPP_MESSAGE)}`;
+    const formatearTelefonoEtiquetaWa = (num) => { const dig = String(num || "").replace(/\D/g, ""); return dig ? `+${dig}` : `+${WHATSAPP_NUMBER}`; };
+    const construirMensajeAsesorCliente = (id, total, det) => `hola , te escribo de JC relojes hemos recibido tu pedido, tu pedido el numero ${id} por el monto de $${Number(total || 0).toFixed(2)} USD refrente a ${String(det || "").trim() || "tu pedido"} ,`;
 
-    function formatearTelefonoEtiquetaWa(numeroRaw) {
-      const digits = String(numeroRaw || "").replace(/\D/g, "");
-      return digits ? `+${digits}` : `+${WHATSAPP_NUMBER}`;
-    }
-
-    function construirMensajeAsesorCliente(orderId, totalUsd, detalleProductos) {
-      const montoTexto = `$${Number(totalUsd || 0).toFixed(2)} USD`;
-      const prodTexto = String(detalleProductos || "").trim() || "tu pedido";
-      return `hola , te escribo de JC relojes hemos recibido tu pedido, tu pedido el numero ${orderId} por el monto de ${montoTexto} refrente a ${prodTexto} ,`;
-    }
-
-    function actualizarEnlacesWhatsApp(numeroRaw) {
-      const url = construirUrlWhatsApp(numeroRaw || WHATSAPP_NUMBER, WHATSAPP_MESSAGE);
+    function actualizarEnlacesWhatsApp(num) {
+      const url = construirUrlWhatsApp(num || WHATSAPP_NUMBER, WHATSAPP_MESSAGE);
       if ($("waCapsuleLink")) $("waCapsuleLink").href = url;
       if ($("fabWaCircle")) $("fabWaCircle").href = url;
     }
@@ -1600,189 +540,118 @@
       const limpio = String(texto || "").trim();
       if (!limpio) return;
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(limpio);
-        } else {
+        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(limpio);
+        else {
           const ta = document.createElement("textarea");
-          ta.value = limpio;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
+          ta.value = limpio; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
         }
-        if ($("msgAdminPedidos")) {
-          mostrarMsg($("msgAdminPedidos"), mensajeExito || `Copied: ${limpio}`, true);
-        }
+        if ($("msgAdminPedidos")) mostrarMsg($("msgAdminPedidos"), mensajeExito || `Copied: ${limpio}`, true);
       } catch (_) {}
     }
 
-    function esStockInfinito(stock) {
-      return Number(stock || 0) >= STOCK_INFINITO_VALOR;
-    }
-
-    function formatearStockTexto(stock) {
-      return esStockInfinito(stock) ? "Always in stock" : `${Number(stock || 0)} units`;
-    }
+    const esStockInfinito = (s) => Number(s || 0) >= STOCK_INFINITO_VALOR;
+    const formatearStockTexto = (s) => esStockInfinito(s) ? "Always in stock" : `${Number(s || 0)} units`;
 
     function normalizarCategoriaIngles(cat) {
       const low = String(cat || "ALL").trim().toLowerCase();
-      if (low === "all" || low === "todas" || low === "total" || low === "todo") return "ALL";
+      if (["all", "todas", "total", "todo"].includes(low)) return "ALL";
       if (low === "watch" || low === "reloj") return "Watch";
       if (low === "stock" || low === "existencias") return "Stock";
-      if (low === "movement" || low === "maquinaria" || low === "movimiento") return "Movement";
+      if (["movement", "maquinaria", "movimiento"].includes(low)) return "Movement";
       return cat;
     }
 
     function seleccionarCategoria(cat) {
       state.categoriaActiva = normalizarCategoriaIngles(cat);
-      document.querySelectorAll("#catsRow .cat-chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === state.categoriaActiva);
-      });
+      document.querySelectorAll("#catsRow .cat-chip").forEach(b => b.classList.toggle("active", b.dataset.cat === state.categoriaActiva));
       renderCatalogo();
     }
 
     function obtenerImagenesProducto(p) {
       const unicas = [];
-      [p.imagen_url, p.imagen_url_2, p.imagen_url_3]
-        .map(u => String(u || "").trim())
-        .filter(Boolean)
-        .forEach(url => {
-          if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
-        });
+      [p.imagen_url, p.imagen_url_2, p.imagen_url_3].map(u => String(u || "").trim()).filter(Boolean).forEach(u => {
+        if (!unicas.includes(u) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(u);
+      });
       return unicas;
     }
 
     function precargarImagen(url, timeoutMs = 4500) {
-      return new Promise((resolve) => {
+      return new Promise(resolve => {
         if (!url) return resolve(false);
         if (String(url).startsWith("data:")) return resolve(true);
         const img = new Image();
-        let settled = false;
-        const done = (ok) => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          resolve(ok);
-        };
-        const timer = setTimeout(() => done(false), timeoutMs);
-        img.onload = () => done(true);
-        img.onerror = () => done(false);
-        img.src = url;
+        let doneFlag = false;
+        const finish = (ok) => { if (!doneFlag) { doneFlag = true; clearTimeout(t); resolve(ok); } };
+        const t = setTimeout(() => finish(false), timeoutMs);
+        img.onload = () => finish(true); img.onerror = () => finish(false); img.src = url;
       });
     }
 
     function abrirDetalleProducto(id) {
       const p = state.productos.find(x => String(x.id) === String(id));
       if (!p) return;
-
       const catLabel = normalizarCategoriaIngles(p.categoria);
       const imgs = obtenerImagenesProducto(p);
-      const precio = Number(p.precio_usd || 0).toFixed(2);
       const stock = Number(p.stock || 0);
       const infinito = esStockInfinito(stock);
       const esWatch = catLabel === "Watch";
-      const coloresDisponibles = esWatch ? [] : parsearListaColores(p.colores);
+      const colores = esWatch ? [] : parsearListaColores(p.colores);
 
-      state.detalle.productoId = p.id;
-      state.detalle.imagenes = imgs;
-      state.detalle.indiceFoto = 0;
-      state.detalle.cantidad = (infinito || stock > 0) ? 1 : 0;
-      state.detalle.colorSeleccionado = coloresDisponibles[0] || "";
-
+      state.detalle = { productoId: p.id, imagenes: imgs, indiceFoto: 0, cantidad: (infinito || stock > 0) ? 1 : 0, colorSeleccionado: colores[0] || "" };
       $("detNombre").textContent = p.nombre;
       $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique piece" : p.detalle_variante, p.marca].filter(Boolean).join(" • ");
-      $("detPrecio").textContent = `$${precio}`;
+      $("detPrecio").textContent = `$${Number(p.precio_usd || 0).toFixed(2)}`;
       $("detStock").textContent = `Available inventory: ${formatearStockTexto(stock)}`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
 
-      const lineasFicha = [
+      $("detFicha").innerHTML = [
         p.marca ? `<div><strong>Brand:</strong> ${escHtml(p.marca)}</div>` : "",
-        esWatch
-          ? `<div><strong>Edition:</strong> Unique piece</div>`
-          : (coloresDisponibles.length ? `<div><strong>Colors:</strong> ${escHtml(coloresDisponibles.join(", "))}</div>` : ""),
+        esWatch ? `<div><strong>Edition:</strong> Unique piece</div>` : (colores.length ? `<div><strong>Colors:</strong> ${escHtml(colores.join(", "))}</div>` : ""),
         (!esWatch && p.detalle_variante) ? `<div><strong>Specifications:</strong> ${escHtml(p.detalle_variante)}</div>` : "",
         `<p>${escHtml(p.descripcion || "Consult specifications and availability for this item.")}</p>`
-      ].filter(Boolean);
-      $("detFicha").innerHTML = lineasFicha.join("");
+      ].filter(Boolean).join("");
 
       const boxColores = $("detSelectorColoresBox");
-      if (coloresDisponibles.length > 0) {
+      if (colores.length > 0) {
         boxColores.style.display = "block";
-        $("detListaColoresCheck").innerHTML = coloresDisponibles.map((col, idx) => `
-          <label class="buyer-color-check">
-            <input type="checkbox" name="detColorCheck" ${idx === 0 ? "checked" : ""} onchange="seleccionarColorComprador(this, '${escHtml(col)}')" />
-            <span>${escHtml(col)}</span>
-          </label>
-        `).join("");
+        $("detListaColoresCheck").innerHTML = colores.map((col, idx) => `<label class="buyer-color-check"><input type="checkbox" name="detColorCheck" ${idx === 0 ? "checked" : ""} onchange="seleccionarColorComprador(this, '${escHtml(col)}')" /><span>${escHtml(col)}</span></label>`).join("");
       } else {
         boxColores.style.display = "none";
         $("detListaColoresCheck").innerHTML = "";
       }
 
       renderGaleriaDetalle();
-
       const sinStock = !infinito && stock <= 0;
       $("detBtnAdd").disabled = sinStock;
       $("detBtnBuyNow").disabled = sinStock;
-
-      $("detBtnAdd").onclick = () => {
-        if (sinStock) return;
-        agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado);
-        cerrarModal("modalProductoDetalle");
-      };
-
-      $("detBtnBuyNow").onclick = () => {
-        if (sinStock) return;
-        agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado);
-        cerrarModal("modalProductoDetalle");
-        abrirCarrito();
-      };
-
+      $("detBtnAdd").onclick = () => { if (!sinStock) { agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado); cerrarModal("modalProductoDetalle"); } };
+      $("detBtnBuyNow").onclick = () => { if (!sinStock) { agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado); cerrarModal("modalProductoDetalle"); abrirCarrito(); } };
       $("modalProductoDetalle").classList.add("open");
     }
 
-    function seleccionarColorComprador(checkboxEl, color) {
-      const checks = Array.from(document.querySelectorAll('input[name="detColorCheck"]'));
-      if (checkboxEl.checked) {
-        checks.forEach(ch => {
-          if (ch !== checkboxEl) ch.checked = false;
-        });
+    function seleccionarColorComprador(chEl, color) {
+      const checks = [...document.querySelectorAll('input[name="detColorCheck"]')];
+      if (chEl.checked) {
+        checks.forEach(c => { if (c !== chEl) c.checked = false; });
         state.detalle.colorSeleccionado = color;
-      } else {
-        const algunoMarcado = checks.find(ch => ch.checked);
-        if (!algunoMarcado) {
-          checkboxEl.checked = true;
-          state.detalle.colorSeleccionado = color;
-        }
+      } else if (!checks.find(c => c.checked)) {
+        chEl.checked = true;
+        state.detalle.colorSeleccionado = color;
       }
     }
 
     function renderGaleriaDetalle() {
       const { imagenes, indiceFoto } = state.detalle;
-      const tieneFotos = imagenes.length > 0;
-      const imgEl = $("detImagenPrincipal");
-      const btnPrev = $("detBtnPrev");
-      const btnNext = $("detBtnNext");
-
-      if (!tieneFotos) {
-        imgEl.style.display = "none";
-        btnPrev.style.display = "none";
-        btnNext.style.display = "none";
+      const imgEl = $("detImagenPrincipal"), btnPrev = $("detBtnPrev"), btnNext = $("detBtnNext");
+      if (!imagenes.length) {
+        imgEl.style.display = btnPrev.style.display = btnNext.style.display = "none";
         $("detMiniaturas").innerHTML = `<div class="no-photo-box" style="height:68px;">No photo uploaded</div>`;
         return;
       }
-
       imgEl.style.display = "block";
       imgEl.src = imagenes[indiceFoto] || imagenes[0];
-      const mostrarFlechas = imagenes.length > 1;
-      btnPrev.style.display = mostrarFlechas ? "inline-flex" : "none";
-      btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
-
-      $("detMiniaturas").innerHTML = imagenes.map((url, idx) => `
-        <button type="button" class="detail-thumb-btn ${idx === indiceFoto ? "active" : ""}" onclick="seleccionarFotoDetalle(${idx})" aria-label="Photo ${idx + 1}">
-          <img src="${escHtml(url)}" alt="Photo ${idx + 1}" />
-        </button>
-      `).join("");
+      btnPrev.style.display = btnNext.style.display = imagenes.length > 1 ? "inline-flex" : "none";
+      $("detMiniaturas").innerHTML = imagenes.map((u, idx) => `<button type="button" class="detail-thumb-btn ${idx === indiceFoto ? "active" : ""}" onclick="seleccionarFotoDetalle(${idx})" aria-label="Photo ${idx + 1}"><img src="${escHtml(u)}" alt="Photo ${idx + 1}" /></button>`).join("");
     }
 
     function seleccionarFotoDetalle(idx) {
@@ -1792,64 +661,35 @@
       renderGaleriaDetalle();
     }
 
-    function navegarImagenDetalle(delta) {
-      seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
-    }
+    const navegarImagenDetalle = (delta) => seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
 
     function ajustarCantidadDetalle(delta) {
       const p = state.productos.find(x => String(x.id) === String(state.detalle.productoId));
-      const stock = Number(p?.stock || 0);
-      const infinito = esStockInfinito(stock);
+      const stock = Number(p?.stock || 0), infinito = esStockInfinito(stock);
       if (!infinito && stock <= 0) return;
-      const maxPermitido = normalizarCategoriaIngles(p.categoria) === "Watch" ? 1 : (infinito ? 99 : stock);
-      const siguiente = state.detalle.cantidad + delta;
-      if (siguiente >= 1 && siguiente <= maxPermitido) {
-        state.detalle.cantidad = siguiente;
-        $("detCantidad").textContent = String(siguiente);
-      }
+      const maxPerm = normalizarCategoriaIngles(p.categoria) === "Watch" ? 1 : (infinito ? 99 : stock);
+      const sig = state.detalle.cantidad + delta;
+      if (sig >= 1 && sig <= maxPerm) { state.detalle.cantidad = sig; $("detCantidad").textContent = String(sig); }
     }
 
     function construirHtmlTarjetaLobby(p, esPreview) {
-      const catLabel = normalizarCategoriaIngles(p.categoria);
-      const esWatch = catLabel === "Watch";
-      const precio = Number(p.precio_usd || 0).toFixed(2);
-      const stock = Number(p.stock || 0);
-      const infinito = esStockInfinito(stock);
-      const sinStock = !infinito && stock <= 0;
-      const fotos = obtenerImagenesProducto(p);
-      const mainImg = fotos[0] || "";
-      const subInfo = [
-        p.marca,
-        esWatch ? "Unique piece" : (p.colores || p.detalle_variante)
-      ].filter(Boolean).join(" • ");
-
-      const visualMedia = mainImg
-        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" />`
-        : `<div class="no-photo-box">No photo</div>`;
-
+      const esWatch = normalizarCategoriaIngles(p.categoria) === "Watch";
+      const stock = Number(p.stock || 0), infinito = esStockInfinito(stock), sinStock = !infinito && stock <= 0;
+      const mainImg = obtenerImagenesProducto(p)[0] || "";
+      const subInfo = [p.marca, esWatch ? "Unique piece" : (p.colores || p.detalle_variante)].filter(Boolean).join(" • ");
       const clickAttr = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
-      const clickBtn = esPreview
-        ? `type="button" disabled`
-        : `type="button" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')"`;
-
+      const clickBtn = esPreview ? `type="button" disabled` : `type="button" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')"`;
       return `
         <article class="card">
-          <div class="card-img" ${clickAttr}>
-            ${visualMedia}
-          </div>
+          <div class="card-img" ${clickAttr}>${mainImg ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" />` : `<div class="no-photo-box">No photo</div>`}</div>
           <div class="card-body" ${clickAttr}>
             <div class="card-title">${escHtml(p.nombre || "Untitled Item")}</div>
             <div class="card-sub">${escHtml(subInfo)}</div>
-            <div class="price-main">USD ${precio}</div>
+            <div class="price-main">USD ${Number(p.precio_usd || 0).toFixed(2)}</div>
             <div class="stock-label">Available: ${escHtml(formatearStockTexto(stock))}</div>
           </div>
-          <div class="card-footer">
-            <button class="btn-add-dark" ${clickBtn}>
-              ${sinStock ? "Out of stock" : "Add to cart"}
-            </button>
-          </div>
-        </article>
-      `;
+          <div class="card-footer"><button class="btn-add-dark" ${clickBtn}>${sinStock ? "Out of stock" : "Add to cart"}</button></div>
+        </article>`;
     }
 
     function renderCatalogo() {
@@ -1860,64 +700,33 @@
         const texto = `${catItem} ${p.marca} ${p.nombre} ${p.colores} ${p.detalle_variante} ${p.descripcion}`.toLowerCase();
         return matchCat && (!q || texto.includes(q));
       });
-
-      const grid = $("gridProductos");
-      if (!lista.length) {
-        grid.innerHTML = `<p style="color:var(--texto-suave);">No matching items found in this category.</p>`;
-        return;
-      }
-
-      grid.innerHTML = lista.map(p => construirHtmlTarjetaLobby(p, false)).join("");
+      $("gridProductos").innerHTML = lista.length ? lista.map(p => construirHtmlTarjetaLobby(p, false)).join("") : `<p style="color:var(--texto-suave);">No matching items found in this category.</p>`;
     }
 
     function actualizarVistaPreviaLobby() {
       const box = $("lobbyCardPreview");
       if (!box) return;
-      const categoria = $("prodCategoria")?.value || "Watch";
-      const esWatch = categoria === "Watch";
-      const urls = obtenerUrlsAdmin();
-      const stockFinal = $("chkStockInfinito")?.checked
-        ? STOCK_INFINITO_VALOR
-        : (parseInt($("prodStock")?.value, 10) || 0);
-
-      const borrador = {
-        id: state.editandoId || "PREVIEW",
-        categoria,
-        marca: ($("prodMarca")?.value || "").trim(),
-        nombre: ($("prodNombre")?.value || "").trim() || "Untitled Item",
-        colores: esWatch ? "" : ($("prodColores")?.value || "").trim(),
-        detalle_variante: esWatch ? "Unique piece" : ($("prodDetalle")?.value || "").trim(),
-        precio_usd: parseFloat($("prodPrecioUsd")?.value) || 0,
-        stock: stockFinal,
-        imagen_url: urls[0] || "",
-        imagen_url_2: urls[1] || "",
-        imagen_url_3: urls[2] || ""
-      };
-
-      box.innerHTML = construirHtmlTarjetaLobby(borrador, true);
+      const categoria = $("prodCategoria")?.value || "Watch", esWatch = categoria === "Watch", urls = obtenerUrlsAdmin();
+      const stockFinal = $("chkStockInfinito")?.checked ? STOCK_INFINITO_VALOR : (parseInt($("prodStock")?.value, 10) || 0);
+      box.innerHTML = construirHtmlTarjetaLobby({
+        id: state.editandoId || "PREVIEW", categoria, marca: ($("prodMarca")?.value || "").trim(),
+        nombre: ($("prodNombre")?.value || "").trim() || "Untitled Item", colores: esWatch ? "" : ($("prodColores")?.value || "").trim(),
+        detalle_variante: esWatch ? "Unique piece" : ($("prodDetalle")?.value || "").trim(), precio_usd: parseFloat($("prodPrecioUsd")?.value) || 0,
+        stock: stockFinal, imagen_url: urls[0] || "", imagen_url_2: urls[1] || "", imagen_url_3: urls[2] || ""
+      }, true);
     }
 
     function sincronizarMetodosPago(rawStr) {
-      const arr = String(rawStr || "")
-        .split("|")
-        .map(x => x.trim())
-        .filter(Boolean);
+      const arr = String(rawStr || "").split("|").map(x => x.trim()).filter(Boolean);
       state.metodosPago = arr.length ? arr : ["Zelle"];
-      guardarMetodosLocal(state.metodosPago);
+      writeJson(KEYS.payments, state.metodosPago);
       renderMetodosPagoAdmin();
       renderSelectorMetodosPagoCheckout();
     }
 
     function renderMetodosPagoAdmin() {
       const box = $("adminMetodosPagoPills");
-      if (!box) return;
-      box.innerHTML = state.metodosPago.map((m, idx) => `
-        <span class="soft-pill">
-          <span>${escHtml(m)}</span>
-          <button type="button" class="pill-icon-btn" title="Edit method" onclick="editarMetodoPago(${idx})">✎</button>
-          <button type="button" class="pill-icon-btn del" title="Remove method" onclick="eliminarMetodoPago(${idx})">✕</button>
-        </span>
-      `).join("");
+      if (box) box.innerHTML = state.metodosPago.map((m, i) => `<span class="soft-pill"><span>${escHtml(m)}</span><button type="button" class="pill-icon-btn" title="Edit method" onclick="editarMetodoPago(${i})">✎</button><button type="button" class="pill-icon-btn del" title="Remove method" onclick="eliminarMetodoPago(${i})">✕</button></span>`).join("");
     }
 
     function renderSelectorMetodosPagoCheckout() {
@@ -1925,100 +734,62 @@
       if (!sel) return;
       const actual = sel.value;
       sel.innerHTML = state.metodosPago.map(m => `<option value="${escHtml(m)}">${escHtml(m)}</option>`).join("");
-      if (state.metodosPago.includes(actual)) {
-        sel.value = actual;
-      }
+      if (state.metodosPago.includes(actual)) sel.value = actual;
     }
 
     async function aplicarCambioMetodosPago(mutatorFn, mensajeExito) {
       mutatorFn(state.metodosPago);
-      guardarMetodosLocal(state.metodosPago);
+      writeJson(KEYS.payments, state.metodosPago);
       renderMetodosPagoAdmin();
       renderSelectorMetodosPagoCheckout();
       await guardarMetodosPagoEnSheet(true, mensajeExito);
     }
 
     async function agregarMetodoPago() {
-      const input = $("nuevoMetodoPagoInput");
-      const val = (input?.value || "").trim();
+      const input = $("nuevoMetodoPagoInput"), val = (input?.value || "").trim();
       if (!val) return;
       input.value = "";
-      await aplicarCambioMetodosPago((arr) => {
-        if (!arr.some(m => m.toLowerCase() === val.toLowerCase())) arr.push(val);
-      }, "Payment methods updated.");
+      await aplicarCambioMetodosPago(arr => { if (!arr.some(m => m.toLowerCase() === val.toLowerCase())) arr.push(val); }, "Payment methods updated.");
     }
 
     async function editarMetodoPago(idx) {
       const actual = state.metodosPago[idx];
       if (actual === undefined) return;
       const nuevo = prompt("Edit payment method:", actual);
-      if (nuevo === null) return;
-      const limpio = nuevo.trim();
-      if (!limpio) return;
-      await aplicarCambioMetodosPago((arr) => {
-        arr[idx] = limpio;
-      }, "Payment methods updated.");
+      if (nuevo === null || !nuevo.trim()) return;
+      await aplicarCambioMetodosPago(arr => { arr[idx] = nuevo.trim(); }, "Payment methods updated.");
     }
 
     async function eliminarMetodoPago(idx) {
-      if (state.metodosPago.length <= 1) {
-        mostrarMsg($("msgAdminPagos"), "At least one payment method must remain active (e.g. Zelle).", false);
-        return;
-      }
-      await aplicarCambioMetodosPago((arr) => {
-        arr.splice(idx, 1);
-      }, "Payment methods updated.");
+      if (state.metodosPago.length <= 1) return mostrarMsg($("msgAdminPagos"), "At least one payment method must remain active (e.g. Zelle).", false);
+      await aplicarCambioMetodosPago(arr => { arr.splice(idx, 1); }, "Payment methods updated.");
     }
 
     async function guardarMetodosPagoEnSheet(silencioso, customMsg) {
-      guardarMetodosLocal(state.metodosPago);
-      const unidos = state.metodosPago.join("|");
+      writeJson(KEYS.payments, state.metodosPago);
       const texto = customMsg || (silencioso ? "Payment methods updated." : "Payment methods saved.");
-      try {
-        await postApi({
-          action: "updateConfig",
-          patch: { metodos_pago: unidos }
-        });
-        mostrarMsg($("msgAdminPagos"), texto, true);
-      } catch (_) {
-        mostrarMsg($("msgAdminPagos"), "Payment methods saved.", true);
-      }
+      try { await postApi({ action: "updateConfig", patch: { metodos_pago: state.metodosPago.join("|") } }); } catch (_) {}
+      mostrarMsg($("msgAdminPagos"), texto, true);
     }
 
     function actualizarAvisoEnvioCheckout() {
       const esExpress = String($("cliEntrega")?.value || "").includes("Express");
-      const box = $("expressShippingNotice");
-      if (box) box.style.display = esExpress ? "block" : "none";
+      if ($("expressShippingNotice")) $("expressShippingNotice").style.display = esExpress ? "block" : "none";
       if (!esExpress && $("chkExpressTerms")) $("chkExpressTerms").checked = false;
     }
 
     function agregarAlCarrito(id, cantSolicitada, colorElegido) {
       const prod = state.productos.find(x => String(x.id) === String(id));
-      const stock = Number(prod?.stock || 0);
-      const infinito = esStockInfinito(stock);
+      const stock = Number(prod?.stock || 0), infinito = esStockInfinito(stock);
       if (!prod || (!infinito && stock <= 0)) return;
-
       const esWatch = normalizarCategoriaIngles(prod.categoria) === "Watch";
       const maxStock = esWatch ? 1 : (infinito ? 99 : stock);
       const addCant = Math.max(1, Math.min(maxStock, parseInt(cantSolicitada, 10) || 1));
-      const coloresLista = esWatch ? [] : parsearListaColores(prod.colores);
-      const colorFinal = colorElegido || coloresLista[0] || "";
-      const etiquetaColor = colorFinal ? ` (${colorFinal})` : "";
+      const colorFinal = colorElegido || (esWatch ? "" : parsearListaColores(prod.colores)[0]) || "";
       const cartItemId = `${prod.id}__${colorFinal.toLowerCase()}`;
-
       const ex = state.carrito.find(x => x.cartItemId === cartItemId);
-      if (ex) {
-        ex.cantidad = Math.min(maxStock, ex.cantidad + addCant);
-      } else {
-        state.carrito.push({
-          cartItemId,
-          id: prod.id,
-          color: colorFinal,
-          nombre: `${prod.marca ? prod.marca + " " : ""}${prod.nombre}${etiquetaColor}`,
-          precio_usd: Number(prod.precio_usd || 0),
-          cantidad: addCant
-        });
-      }
+      if (ex) ex.cantidad = Math.min(maxStock, ex.cantidad + addCant);
+      else state.carrito.push({ cartItemId, id: prod.id, color: colorFinal, nombre: `${prod.marca ? prod.marca + " " : ""}${prod.nombre}${colorFinal ? ` (${colorFinal})` : ""}`, precio_usd: Number(prod.precio_usd || 0), cantidad: addCant });
       actualizarBadgeCarrito();
     }
 
@@ -2026,70 +797,31 @@
       const idx = state.carrito.findIndex(x => x.cartItemId === cartItemId);
       if (idx === -1) return;
       const next = state.carrito[idx].cantidad + delta;
-      if (next <= 0) state.carrito.splice(idx, 1);
-      else state.carrito[idx].cantidad = next;
+      if (next <= 0) state.carrito.splice(idx, 1); else state.carrito[idx].cantidad = next;
       actualizarBadgeCarrito();
       renderModalCarrito();
     }
 
     function actualizarBadgeCarrito() {
-      const totalCant = state.carrito.reduce((s, x) => s + x.cantidad, 0);
-      const totalUsd = state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0);
-      $("cartCountBadge").textContent = String(totalCant);
-      $("cartTotalUsdBadge").textContent = `$${totalUsd.toFixed(2)}`;
+      $("cartCountBadge").textContent = String(state.carrito.reduce((s, x) => s + x.cantidad, 0));
+      $("cartTotalUsdBadge").textContent = `$${state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0).toFixed(2)}`;
     }
 
-    function abrirCarrito() {
-      renderSelectorMetodosPagoCheckout();
-      actualizarAvisoEnvioCheckout();
-      renderModalCarrito();
-      $("modalCarrito").classList.add("open");
-    }
+    function abrirCarrito() { renderSelectorMetodosPagoCheckout(); actualizarAvisoEnvioCheckout(); renderModalCarrito(); $("modalCarrito").classList.add("open"); }
 
     function renderModalCarrito() {
-      const box = $("cartItemsList");
-      if (!state.carrito.length) {
-        box.innerHTML = `<p style="color:var(--texto-suave);">Your cart is empty.</p>`;
-        return;
-      }
-      box.innerHTML = state.carrito.map(it => `
-        <div class="cart-item">
-          <div>
-            <b>${escHtml(it.nombre)}</b><br>
-            <small style="color:var(--texto-suave);">$${it.precio_usd.toFixed(2)} USD each</small>
-          </div>
-          <div class="qty-controls">
-            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.cartItemId)}', -1)">-</button>
-            <span>${it.cantidad}</span>
-            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.cartItemId)}', 1)">+</button>
-          </div>
-        </div>
-      `).join("");
+      $("cartItemsList").innerHTML = state.carrito.length ? state.carrito.map(it => `<div class="cart-item"><div><b>${escHtml(it.nombre)}</b><br><small style="color:var(--texto-suave);">$${it.precio_usd.toFixed(2)} USD each</small></div><div class="qty-controls"><button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.cartItemId)}', -1)">-</button><span>${it.cantidad}</span><button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.cartItemId)}', 1)">+</button></div></div>`).join("") : `<p style="color:var(--texto-suave);">Your cart is empty.</p>`;
     }
 
     async function postApi(payload) {
       const bodyStr = JSON.stringify({ pin: ADMIN_PIN, ...payload });
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          redirect: "follow",
-          body: bodyStr
-        });
+        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", body: bodyStr });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const txt = await res.text();
-        try {
-          return JSON.parse(txt);
-        } catch (_) {
-          return { ok: true, raw: txt };
-        }
+        try { return JSON.parse(txt); } catch (_) { return { ok: true, raw: txt }; }
       } catch (_) {
-        await fetch(API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: bodyStr
-        });
+        await fetch(API_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: bodyStr });
         return { ok: true, fallbackNoCors: true };
       }
     }
@@ -2097,75 +829,34 @@
     async function enviarPedido(ev) {
       ev.preventDefault();
       if (!state.carrito.length) return mostrarMsg($("msgPedido"), "Please add an item to your cart first.", false);
-
       const digitosTel = String($("cliTelefono").value || "").replace(/\D+/g, "");
-      if (!digitosTel) {
-        return mostrarMsg($("msgPedido"), "Please enter a valid phone number using digits only.", false);
-      }
-
-      const codigoPais = $("cliCodigoPais").value || "+1";
-      const telefonoCompleto = `${codigoPais}${digitosTel}`;
-      const tipoEnvio = $("cliEntrega").value;
-      const esExpress = String(tipoEnvio).includes("Express");
-
-      if (esExpress && !$("chkExpressTerms").checked) {
-        return mostrarMsg($("msgPedido"), "Please accept the Express Shipping terms and conditions before confirming.", false);
-      }
+      if (!digitosTel) return mostrarMsg($("msgPedido"), "Please enter a valid phone number using digits only.", false);
+      const telefonoCompleto = `${$("cliCodigoPais").value || "+1"}${digitosTel}`;
+      const tipoEnvio = $("cliEntrega").value, esExpress = String(tipoEnvio).includes("Express");
+      if (esExpress && !$("chkExpressTerms").checked) return mostrarMsg($("msgPedido"), "Please accept the Express Shipping terms and conditions before confirming.", false);
 
       const direccionCliente = String($("cliDireccion").value || "").trim();
-      const notaExpress = esExpress ? " [Express Terms Accepted]" : "";
       const totalUsd = Number(state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0).toFixed(2));
-      const orderRef = generarReferenciaOrdenHoy();
-      const clienteNombre = $("cliNombre").value.trim();
-      const detalleResumen = state.carrito.map(x => `${x.cantidad}x ${x.nombre}`).join(", ");
+      const orderRef = generarReferenciaOrdenHoy(), clienteNombre = $("cliNombre").value.trim(), detalleResumen = state.carrito.map(x => `${x.cantidad}x ${x.nombre}`).join(", ");
       const btn = $("btnConfirmarPedido");
       if (btn) btn.disabled = true;
 
       try {
         const data = await postApi({
-          action: "createOrder",
-          pedido_id: orderRef,
-          direccion: direccionCliente,
-          cliente: clienteNombre,
-          telefono: telefonoCompleto,
-          modalidad_entrega: `${tipoEnvio}${notaExpress} • ${direccionCliente}`,
-          metodo_pago: $("cliPago").value,
-          total_usd: totalUsd,
-          items: state.carrito
+          action: "createOrder", pedido_id: orderRef, direccion: direccionCliente, cliente: clienteNombre,
+          telefono: telefonoCompleto, modalidad_entrega: `${tipoEnvio}${esExpress ? " [Express Terms Accepted]" : ""} • ${direccionCliente}`,
+          metodo_pago: $("cliPago").value, total_usd: totalUsd, items: state.carrito
         });
-
-        if (data && data.ok === false) {
-          throw new Error(data.error || data.message || "Backend rejected order.");
-        }
-
+        if (data?.ok === false) throw new Error(data.error || data.message || "Backend rejected order.");
         const idFinal = data?.pedido_id || orderRef;
-        const delOrderSet = new Set(leerPedidosEliminadosLocal());
-        delOrderSet.delete(String(idFinal).toUpperCase());
-        guardarPedidosEliminadosLocal(Array.from(delOrderSet));
-
-        const nuevaOrden = {
-          pedido_id: idFinal,
-          fecha: data?.fecha || new Date().toLocaleDateString("en-US"),
-          direccion: direccionCliente,
-          cliente: clienteNombre,
-          telefono: telefonoCompleto,
-          total_usd: totalUsd,
-          detalle_items: detalleResumen,
-          estado: "Recibida"
-        };
-
+        quitarEliminado(KEYS.deletedOrders, idFinal);
         const actuales = getOrdersList().filter(o => String(o.pedido_id) !== String(idFinal));
-        actuales.unshift(nuevaOrden);
+        actuales.unshift({ pedido_id: idFinal, fecha: data?.fecha || new Date().toLocaleDateString("en-US"), direccion: direccionCliente, cliente: clienteNombre, telefono: telefonoCompleto, total_usd: totalUsd, detalle_items: detalleResumen, estado: "Recibida" });
         setOrdersList(actuales);
-
         state.carrito = [];
         actualizarBadgeCarrito();
         renderModalCarrito();
-        mostrarMsg(
-          $("msgPedido"),
-          `Tu orden número ${idFinal} fue creada exitosamente. En breve te responderá uno de nuestros asesores de venta, para confirmar tu pedido y el monto exacto.`,
-          true
-        );
+        mostrarMsg($("msgPedido"), `Tu orden número ${idFinal} fue creada exitosamente. En breve te responderá uno de nuestros asesores de venta, para confirmar tu pedido y el monto exacto.`, true);
       } catch (err) {
         mostrarMsg($("msgPedido"), err.message || "Could not submit order to server.", false);
       } finally {
@@ -2176,68 +867,33 @@
     function cambiarTabAdmin(tabId, btnEl) {
       document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
       $(tabId).classList.add("active");
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => {
-        b.classList.remove("btn-primary");
-        b.classList.add("btn-silver");
-      });
-      if (btnEl) {
-        btnEl.classList.remove("btn-silver");
-        btnEl.classList.add("btn-primary");
-      }
-      if (tabId === "tabArticulos") {
-        aplicarReglasCategoriaAdmin();
-        renderPreviaFotosAdmin();
-        actualizarVistaPreviaLobby();
-      } else if (tabId === "tabPedidos") {
-        renderAdminTablas();
-      }
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-primary"); b.classList.add("btn-silver"); });
+      if (btnEl) { btnEl.classList.remove("btn-silver"); btnEl.classList.add("btn-primary"); }
+      if (tabId === "tabArticulos") { aplicarReglasCategoriaAdmin(); renderPreviaFotosAdmin(); actualizarVistaPreviaLobby(); }
+      else if (tabId === "tabPedidos") renderAdminTablas();
     }
 
     function alternarStockInfinito() {
-      const chk = $("chkStockInfinito");
-      const inputStock = $("prodStock");
-      if (!chk || !inputStock) return;
-      if (chk.checked) {
-        inputStock.value = String(STOCK_INFINITO_VALOR);
-        inputStock.disabled = true;
-      } else {
-        inputStock.disabled = false;
-        if (Number(inputStock.value) >= STOCK_INFINITO_VALOR) {
-          inputStock.value = "10";
-        }
-      }
+      const chk = $("chkStockInfinito"), inp = $("prodStock");
+      if (!chk || !inp) return;
+      if (chk.checked) { inp.value = String(STOCK_INFINITO_VALOR); inp.disabled = true; }
+      else { inp.disabled = false; if (Number(inp.value) >= STOCK_INFINITO_VALOR) inp.value = "10"; }
     }
 
     function aplicarReglasCategoriaAdmin() {
-      const cat = $("prodCategoria")?.value || "Watch";
-      const esWatch = cat === "Watch";
-      $("bloqueColoresStock").style.display = esWatch ? "none" : "block";
-      $("bloqueDetalleVariante").style.display = esWatch ? "none" : "block";
-      if (esWatch) {
-        $("prodDetalle").value = "Unique piece";
-        $("prodColores").value = "";
-      } else {
-        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece") {
-          $("prodDetalle").value = cat === "Stock" ? "Colors in stock" : "Spare parts";
-        }
-        renderOpcionesColorLupa();
-      }
+      const esWatch = ($("prodCategoria")?.value || "Watch") === "Watch";
+      $("bloqueColoresStock").style.display = $("bloqueDetalleVariante").style.display = esWatch ? "none" : "block";
+      if (esWatch) { $("prodDetalle").value = "Unique piece"; $("prodColores").value = ""; }
+      else { if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece") $("prodDetalle").value = $("prodCategoria").value === "Stock" ? "Colors in stock" : "Spare parts"; renderOpcionesColorLupa(); }
       actualizarVistaPreviaLobby();
     }
 
-    function parsearListaColores(raw) {
-      return String(raw || "")
-        .split(",")
-        .map(c => c.trim())
-        .filter(Boolean);
-    }
+    const parsearListaColores = (raw) => String(raw || "").split(",").map(c => c.trim()).filter(Boolean);
 
     function alternarColorEnCadena(color) {
-      const actuales = parsearListaColores($("prodColores").value);
-      const idx = actuales.findIndex(c => c.toLowerCase() === color.toLowerCase());
-      if (idx >= 0) actuales.splice(idx, 1);
-      else actuales.push(color);
-      $("prodColores").value = actuales.join(", ");
+      const arr = parsearListaColores($("prodColores").value), idx = arr.findIndex(c => c.toLowerCase() === color.toLowerCase());
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(color);
+      $("prodColores").value = arr.join(", ");
       renderOpcionesColorLupa();
       actualizarVistaPreviaLobby();
     }
@@ -2246,37 +902,26 @@
       const box = $("listaColoresLupa");
       if (!box) return;
       const filtro = ($("buscarColorLupa")?.value || "").trim().toLowerCase();
-      const seleccionados = parsearListaColores($("prodColores").value).map(c => c.toLowerCase());
-
-      box.innerHTML = CATALOGO_COLORES
-        .filter(c => !filtro || c.toLowerCase().includes(filtro))
-        .map(c => {
-          const activa = seleccionados.includes(c.toLowerCase());
-          return `<button type="button" class="color-choice-btn ${activa ? "selected" : ""}" onclick="alternarColorEnCadena('${escHtml(c)}')">${escHtml(c)}</button>`;
-        })
-        .join("");
+      const sel = parsearListaColores($("prodColores").value).map(c => c.toLowerCase());
+      box.innerHTML = CATALOGO_COLORES.filter(c => !filtro || c.toLowerCase().includes(filtro)).map(c => `<button type="button" class="color-choice-btn ${sel.includes(c.toLowerCase()) ? "selected" : ""}" onclick="alternarColorEnCadena('${escHtml(c)}')">${escHtml(c)}</button>`).join("");
     }
 
     function obtenerUrlsAdmin() {
-      const partes = String($("prodImagenesUrls")?.value || "").split(/[,|\n]/).map(u => u.trim()).filter(Boolean);
       const unicas = [];
-      partes.forEach(u => {
-        const resuelta = state.fotosTemporalesDataUrl[u] || u;
-        if (!unicas.includes(resuelta) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(resuelta);
+      String($("prodImagenesUrls")?.value || "").split(/[,|\n]/).map(u => u.trim()).filter(Boolean).forEach(u => {
+        const res = state.fotosTemporalesDataUrl[u] || u;
+        if (!unicas.includes(res) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(res);
       });
       return unicas;
     }
 
     function setUrlsAdmin(arr) {
-      const mostrables = arr.slice(0, MAX_FOTOS_PRODUCTO).map(u => {
-        if (String(u).startsWith("data:")) {
-          const clave = `local-photo-${Object.keys(state.fotosTemporalesDataUrl).length + 1}`;
-          state.fotosTemporalesDataUrl[clave] = u;
-          return clave;
-        }
-        return u;
-      });
-      $("prodImagenesUrls").value = mostrables.join(", ");
+      $("prodImagenesUrls").value = arr.slice(0, MAX_FOTOS_PRODUCTO).map(u => {
+        if (!String(u).startsWith("data:")) return u;
+        const clave = `local-photo-${Object.keys(state.fotosTemporalesDataUrl).length + 1}`;
+        state.fotosTemporalesDataUrl[clave] = u;
+        return clave;
+      }).join(", ");
       renderPreviaFotosAdmin();
       actualizarVistaPreviaLobby();
     }
@@ -2285,62 +930,30 @@
       const box = $("adminFotosPreview");
       if (!box) return;
       const urls = obtenerUrlsAdmin();
-      if (!urls.length) {
-        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No photos selected (0 photos is valid).</span>`;
-        return;
-      }
-      box.innerHTML = urls.map((u, idx) => `
-        <div class="upload-thumb-item" title="Photo ${idx + 1}">
-          <button type="button" class="upload-thumb-del" title="Remove photo" onclick="quitarFotoAdmin(${idx})">✕</button>
-          <img src="${escHtml(u)}" alt="Photo ${idx + 1}" />
-        </div>
-      `).join("");
+      box.innerHTML = urls.length ? urls.map((u, i) => `<div class="upload-thumb-item" title="Photo ${i + 1}"><button type="button" class="upload-thumb-del" title="Remove photo" onclick="quitarFotoAdmin(${i})">✕</button><img src="${escHtml(u)}" alt="Photo ${i + 1}" /></div>`).join("") : `<span style="font-size:12px; color:var(--texto-suave);">No photos selected (0 photos is valid).</span>`;
     }
 
-    function quitarFotoAdmin(idx) {
-      const urls = obtenerUrlsAdmin();
-      urls.splice(idx, 1);
-      setUrlsAdmin(urls);
-    }
+    function quitarFotoAdmin(idx) { const urls = obtenerUrlsAdmin(); urls.splice(idx, 1); setUrlsAdmin(urls); }
 
     function prepararImagenParaSubida(file, maxDim = 1100, quality = 0.82) {
-      return new Promise((resolve) => {
+      return new Promise(resolve => {
         const reader = new FileReader();
         reader.onload = () => {
-          const rawDataUrl = String(reader.result || "");
-          const img = new Image();
+          const rawDataUrl = String(reader.result || ""), img = new Image();
           img.onload = () => {
             let { width, height } = img;
             if (width > maxDim || height > maxDim) {
-              if (width >= height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
+              if (width >= height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+              else { width = Math.round((width * maxDim) / height); height = maxDim; }
             }
             const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = width; canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             const mimeOut = file.type === "image/png" ? "image/png" : "image/jpeg";
             const outDataUrl = canvas.toDataURL(mimeOut, quality);
-            resolve({
-              dataUrl: outDataUrl,
-              base64: outDataUrl.split(",")[1] || "",
-              mimeType: mimeOut,
-              fileName: file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg")
-            });
+            resolve({ dataUrl: outDataUrl, base64: outDataUrl.split(",")[1] || "", mimeType: mimeOut, fileName: file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg") });
           };
-          img.onerror = () => {
-            resolve({
-              dataUrl: rawDataUrl,
-              base64: rawDataUrl.split(",")[1] || "",
-              mimeType: file.type || "image/jpeg",
-              fileName: file.name
-            });
-          };
+          img.onerror = () => resolve({ dataUrl: rawDataUrl, base64: rawDataUrl.split(",")[1] || "", mimeType: file.type || "image/jpeg", fileName: file.name });
           img.src = rawDataUrl;
         };
         reader.readAsDataURL(file);
@@ -2348,110 +961,61 @@
     }
 
     async function subirFotosMultiplesAdmin(input) {
-      const archivos = Array.from(input.files || []);
+      const archivos = [...(input.files || [])];
       if (!archivos.length) return;
-
-      const actuales = obtenerUrlsAdmin();
-      const cupoDisponible = MAX_FOTOS_PRODUCTO - actuales.length;
-
-      if (cupoDisponible <= 0) {
-        input.value = "";
-        mostrarMsg($("msgAdminProd"), `Maximum of ${MAX_FOTOS_PRODUCTO} images allowed per item.`, false);
-        return;
-      }
-
-      if (archivos.length > cupoDisponible) {
-        mostrarMsg($("msgAdminProd"), `Only ${cupoDisponible} more photo(s) allowed (max ${MAX_FOTOS_PRODUCTO}).`, false);
-      }
-
-      const lote = archivos.slice(0, cupoDisponible);
+      const actuales = obtenerUrlsAdmin(), cupo = MAX_FOTOS_PRODUCTO - actuales.length;
+      if (cupo <= 0) { input.value = ""; return mostrarMsg($("msgAdminProd"), `Maximum of ${MAX_FOTOS_PRODUCTO} images allowed per item.`, false); }
+      if (archivos.length > cupo) mostrarMsg($("msgAdminProd"), `Only ${cupo} more photo(s) allowed (max ${MAX_FOTOS_PRODUCTO}).`, false);
+      const lote = archivos.slice(0, cupo);
       mostrarMsg($("msgAdminProd"), `Uploading ${lote.length} photo(s)...`, true);
-
       const preparadas = await Promise.all(lote.map(f => prepararImagenParaSubida(f)));
-
-      await Promise.all(preparadas.map(async (item) => {
+      await Promise.all(preparadas.map(async item => {
         let urlFinal = "";
         try {
-          const data = await postApi({
-            action: "uploadMedia",
-            fileName: item.fileName,
-            mimeType: item.mimeType,
-            base64: item.base64
-          });
-          if (data?.ok && data.url) {
-            urlFinal = String(data.url).trim();
-            await precargarImagen(urlFinal);
-          }
+          const data = await postApi({ action: "uploadMedia", fileName: item.fileName, mimeType: item.mimeType, base64: item.base64 });
+          if (data?.ok && data.url) { urlFinal = String(data.url).trim(); await precargarImagen(urlFinal); }
         } catch (_) {}
-
         if (!urlFinal) urlFinal = item.dataUrl;
-        if (urlFinal && !actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
-          actuales.push(urlFinal);
-        }
+        if (urlFinal && !actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) actuales.push(urlFinal);
       }));
-
       setUrlsAdmin(actuales);
       input.value = "";
       mostrarMsg($("msgAdminProd"), `Photos ready (${actuales.length}/${MAX_FOTOS_PRODUCTO}).`, true);
     }
 
-    function esNombreEnEspanol(val) {
-      return /tienda\s+del\s+reloj/i.test(String(val || ""));
-    }
+    const esNombreEnEspanol = (val) => /tienda\s+del\s+reloj/i.test(String(val || ""));
 
     async function cargarCatalogo() {
       try {
-        const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
-        const data = await res.json();
+        const data = await (await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" })).json();
         if (data?.ok) {
           if (Array.isArray(data.productos)) {
-            state.productos = mezclarProductosBackendYLocal(data.productos);
-            guardarProductosLocal(state.productos);
-            state.productos.forEach(p => {
-              const firstImg = obtenerImagenesProducto(p)[0];
-              if (firstImg) precargarImagen(firstImg, 3500);
-            });
+            state.productos = mezclarListaBackendYLocal(data.productos, leerProductosLocal(), KEYS.deletedProds, "id", null, DATOS_INICIALES);
+            writeJson(KEYS.products, state.productos);
+            state.productos.forEach(p => { const f = obtenerImagenesProducto(p)[0]; if (f) precargarImagen(f, 3500); });
           }
-          if (data.config?.nombre_tienda && !esNombreEnEspanol(data.config.nombre_tienda)) {
-            $("brandTitle").textContent = data.config.nombre_tienda;
-            document.title = data.config.nombre_tienda;
-          }
-          if (data.config?.subtitulo_tienda && !/curated\s+watches/i.test(data.config.subtitulo_tienda)) {
-            $("brandSub").textContent = data.config.subtitulo_tienda;
-          }
-          if (data.config?.metodos_pago) {
-            sincronizarMetodosPago(data.config.metodos_pago);
-          }
+          if (data.config?.nombre_tienda && !esNombreEnEspanol(data.config.nombre_tienda)) { $("brandTitle").textContent = document.title = data.config.nombre_tienda; }
+          if (data.config?.subtitulo_tienda && !/curated\s+watches/i.test(data.config.subtitulo_tienda)) $("brandSub").textContent = data.config.subtitulo_tienda;
+          if (data.config?.metodos_pago) sincronizarMetodosPago(data.config.metodos_pago);
         }
       } catch (_) {
-        state.productos = mezclarProductosBackendYLocal([]);
+        state.productos = mezclarListaBackendYLocal([], leerProductosLocal(), KEYS.deletedProds, "id", null, DATOS_INICIALES);
       }
       renderCatalogo();
       renderAdminTablas();
     }
 
     window.refrescarAdminData = async function () {
-      renderMetodosPagoAdmin();
-      renderAdminTablas();
-      aplicarReglasCategoriaAdmin();
-      renderPreviaFotosAdmin();
-      actualizarVistaPreviaLobby();
+      renderMetodosPagoAdmin(); renderAdminTablas(); aplicarReglasCategoriaAdmin(); renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();
       try {
-        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
-        const data = await res.json();
+        const data = await (await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" })).json();
         if (data?.ok) {
-          const mergedProds = Array.isArray(data.productos)
-            ? mezclarProductosBackendYLocal(data.productos)
-            : state.productos;
-          const mergedOrders = mezclarPedidosBackendYLocal(data.pedidos);
+          const mergedProds = Array.isArray(data.productos) ? mezclarListaBackendYLocal(data.productos, leerProductosLocal(), KEYS.deletedProds, "id", null, DATOS_INICIALES) : state.productos;
+          const mergedOrders = mezclarListaBackendYLocal(data.pedidos, leerPedidosLocal(), KEYS.deletedOrders, "pedido_id", o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }));
           state.productos = mergedProds;
-          guardarProductosLocal(mergedProds);
-          guardarPedidosLocal(mergedOrders);
-          state.adminData = {
-            ...data,
-            productos: mergedProds,
-            pedidos: mergedOrders
-          };
+          writeJson(KEYS.products, mergedProds);
+          writeJson(KEYS.orders, mergedOrders);
+          state.adminData = { ...data, productos: mergedProds, pedidos: mergedOrders };
           if (data.config?.metodos_pago) sincronizarMetodosPago(data.config.metodos_pago);
           renderCatalogo();
           renderAdminTablas();
@@ -2460,29 +1024,18 @@
     };
 
     async function cambiarEstadoOrdenRapido(orderId, nuevoEstado) {
-      const refStr = String(orderId || "").trim();
-      const estadoNormalizado = normalizarEstadoOrden(nuevoEstado);
-      const peds = getOrdersList().slice();
-      const idx = peds.findIndex(x => String(x.pedido_id) === refStr);
+      const refStr = String(orderId || "").trim(), estadoNormalizado = normalizarEstadoOrden(nuevoEstado);
+      const peds = getOrdersList().slice(), idx = peds.findIndex(x => String(x.pedido_id) === refStr);
       if (idx === -1) return;
-
       peds[idx] = { ...peds[idx], estado: estadoNormalizado };
       setOrdersList(peds);
-
-      try {
-        await postApi({
-          action: "updateOrder",
-          order: { pedido_id: refStr, estado: estadoNormalizado }
-        });
-      } catch (_) {}
-
+      try { await postApi({ action: "updateOrder", order: { pedido_id: refStr, estado: estadoNormalizado } }); } catch (_) {}
       mostrarMsg($("msgAdminPedidos"), `Order ${refStr} updated to "${estadoNormalizado}".`, true);
     }
 
     function abrirEditorOrden(orderId) {
       const ped = getOrdersList().find(x => String(x.pedido_id) === String(orderId));
       if (!ped) return;
-
       $("editOrderId").value = ped.pedido_id;
       $("tituloEditarOrden").textContent = `Modify Order — ${ped.pedido_id}`;
       $("editOrderCliente").value = ped.cliente || "";
@@ -2494,36 +1047,19 @@
       $("panelEditarOrden").style.display = "block";
     }
 
-    function cerrarEditorOrden() {
-      $("panelEditarOrden").style.display = "none";
-      $("editOrderId").value = "";
-    }
+    function cerrarEditorOrden() { $("panelEditarOrden").style.display = "none"; $("editOrderId").value = ""; }
 
     async function guardarEdicionOrden() {
       const orderId = String($("editOrderId")?.value || "").trim();
       if (!orderId) return;
-
       const updatedOrder = {
-        pedido_id: orderId,
-        cliente: ($("editOrderCliente")?.value || "").trim(),
-        telefono: ($("editOrderTelefono")?.value || "").trim(),
-        direccion: ($("editOrderDireccion")?.value || "").trim(),
-        total_usd: Number(parseFloat($("editOrderTotal")?.value) || 0),
-        detalle_items: ($("editOrderDetalle")?.value || "").trim(),
-        estado: normalizarEstadoOrden($("editOrderEstado")?.value)
+        pedido_id: orderId, cliente: ($("editOrderCliente")?.value || "").trim(), telefono: ($("editOrderTelefono")?.value || "").trim(),
+        direccion: ($("editOrderDireccion")?.value || "").trim(), total_usd: Number(parseFloat($("editOrderTotal")?.value) || 0),
+        detalle_items: ($("editOrderDetalle")?.value || "").trim(), estado: normalizarEstadoOrden($("editOrderEstado")?.value)
       };
-
-      const peds = getOrdersList().slice();
-      const idx = peds.findIndex(x => String(x.pedido_id) === orderId);
-      if (idx >= 0) {
-        peds[idx] = { ...peds[idx], ...updatedOrder };
-        setOrdersList(peds);
-      }
-
-      try {
-        await postApi({ action: "updateOrder", order: updatedOrder });
-      } catch (_) {}
-
+      const peds = getOrdersList().slice(), idx = peds.findIndex(x => String(x.pedido_id) === orderId);
+      if (idx >= 0) { peds[idx] = { ...peds[idx], ...updatedOrder }; setOrdersList(peds); }
+      try { await postApi({ action: "updateOrder", order: updatedOrder }); } catch (_) {}
       cerrarEditorOrden();
       mostrarMsg($("msgAdminPedidos"), `Order ${orderId} updated.`, true);
     }
@@ -2531,89 +1067,45 @@
     async function eliminarOrdenAdmin(orderId) {
       const refStr = String(orderId || "").trim();
       if (!refStr) return;
-
-      const delSet = new Set(leerPedidosEliminadosLocal());
-      delSet.add(refStr.toUpperCase());
-      guardarPedidosEliminadosLocal(Array.from(delSet));
-
-      const peds = getOrdersList().filter(x => String(x.pedido_id) !== refStr);
-      setOrdersList(peds);
-
-      try {
-        await postApi({ action: "deleteOrder", pedido_id: refStr });
-      } catch (_) {}
-
+      agregarEliminado(KEYS.deletedOrders, refStr);
+      setOrdersList(getOrdersList().filter(x => String(x.pedido_id) !== refStr));
+      try { await postApi({ action: "deleteOrder", pedido_id: refStr }); } catch (_) {}
       mostrarMsg($("msgAdminPedidos"), `Order ${refStr} deleted.`, true);
     }
 
     function renderAdminTablas() {
       const prods = getProductsList();
-      $("adminProdBody").innerHTML = prods.map((p, idx) => `
+      $("adminProdBody").innerHTML = prods.map((p, i) => `
         <tr>
-          <td><b>${escHtml(p.id)}</b></td>
-          <td>${escHtml(normalizarCategoriaIngles(p.categoria))}</td>
-          <td>${escHtml([p.marca, p.nombre].filter(Boolean).join(" — "))}</td>
-          <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
+          <td><b>${escHtml(p.id)}</b></td><td>${escHtml(normalizarCategoriaIngles(p.categoria))}</td>
+          <td>${escHtml([p.marca, p.nombre].filter(Boolean).join(" — "))}</td><td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
           <td>${escHtml(formatearStockTexto(p.stock))}</td>
-          <td>
-            <div class="action-cell-group">
-              <button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Edit</button>
-              <button type="button" class="btn btn-silver btn-sm" title="Move up" ${idx === 0 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', -1)">↑</button>
-              <button type="button" class="btn btn-silver btn-sm" title="Move down" ${idx === prods.length - 1 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', 1)">↓</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProductoAdmin('${escHtml(p.id)}')">Delete</button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
+          <td><div class="action-cell-group">
+            <button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Edit</button>
+            <button type="button" class="btn btn-silver btn-sm" title="Move up" ${i === 0 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', -1)">↑</button>
+            <button type="button" class="btn btn-silver btn-sm" title="Move down" ${i === prods.length - 1 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', 1)">↓</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProductoAdmin('${escHtml(p.id)}')">Delete</button>
+          </div></td>
+        </tr>`).join("");
 
       const peds = getOrdersList();
       $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => {
         const dirTexto = String(ped.direccion || "").trim() || "—";
-        const msgCliente = construirMensajeAsesorCliente(ped.pedido_id, ped.total_usd, ped.detalle_items);
-        const waHref = construirUrlWhatsApp(ped.telefono, msgCliente);
-        const telLabel = formatearTelefonoEtiquetaWa(ped.telefono);
-        const encodedDir = encodeURIComponent(dirTexto);
         const estadoActual = normalizarEstadoOrden(ped.estado);
-        const opcionesEstado = ESTADOS_ORDEN.map(st =>
-          `<option value="${escHtml(st)}" ${st === estadoActual ? "selected" : ""}>${escHtml(st)}</option>`
-        ).join("");
-
         return `
           <tr>
-            <td><b>${escHtml(ped.pedido_id)}</b></td>
-            <td>${escHtml(ped.fecha)}</td>
-            <td>
-              <div class="address-cell-box">
-                <span>${escHtml(dirTexto)}</span>
-                <button type="button" class="btn btn-silver btn-sm" onclick="copiarTextoPortapapeles(decodeURIComponent('${encodedDir}'), 'Address copied to clipboard.')">📋 Copy address</button>
-              </div>
-            </td>
-            <td>
-              <div><b>${escHtml(ped.cliente)}</b></div>
-              <a class="btn-wa-client" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp (${escHtml(telLabel)})</a>
-            </td>
-            <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
-            <td><small>${escHtml(ped.detalle_items)}</small></td>
-            <td>
-              <select class="status-select-cell" aria-label="Order status" onchange="cambiarEstadoOrdenRapido('${escHtml(ped.pedido_id)}', this.value)">
-                ${opcionesEstado}
-              </select>
-            </td>
-            <td>
-              <div class="action-cell-group">
-                <button type="button" class="btn btn-silver btn-sm" onclick="abrirEditorOrden('${escHtml(ped.pedido_id)}')">Modify</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="eliminarOrdenAdmin('${escHtml(ped.pedido_id)}')">Delete</button>
-              </div>
-            </td>
-          </tr>
-        `;
+            <td><b>${escHtml(ped.pedido_id)}</b></td><td>${escHtml(ped.fecha)}</td>
+            <td><div class="address-cell-box"><span>${escHtml(dirTexto)}</span><button type="button" class="btn btn-silver btn-sm" onclick="copiarTextoPortapapeles(decodeURIComponent('${encodeURIComponent(dirTexto)}'), 'Address copied to clipboard.')">📋 Copy address</button></div></td>
+            <td><div><b>${escHtml(ped.cliente)}</b></div><a class="btn-wa-client" href="${escHtml(construirUrlWhatsApp(ped.telefono, construirMensajeAsesorCliente(ped.pedido_id, ped.total_usd, ped.detalle_items)))}" target="_blank" rel="noopener noreferrer">WhatsApp (${escHtml(formatearTelefonoEtiquetaWa(ped.telefono))})</a></td>
+            <td>$${Number(ped.total_usd || 0).toFixed(2)}</td><td><small>${escHtml(ped.detalle_items)}</small></td>
+            <td><select class="status-select-cell" aria-label="Order status" onchange="cambiarEstadoOrdenRapido('${escHtml(ped.pedido_id)}', this.value)">${ESTADOS_ORDEN.map(st => `<option value="${escHtml(st)}" ${st === estadoActual ? "selected" : ""}>${escHtml(st)}</option>`).join("")}</select></td>
+            <td><div class="action-cell-group"><button type="button" class="btn btn-silver btn-sm" onclick="abrirEditorOrden('${escHtml(ped.pedido_id)}')">Modify</button><button type="button" class="btn btn-danger btn-sm" onclick="eliminarOrdenAdmin('${escHtml(ped.pedido_id)}')">Delete</button></div></td>
+          </tr>`;
       }).join("") : `<tr><td colspan="8">No orders recorded yet.</td></tr>`;
     }
 
     function moverProductoAdmin(id, delta) {
-      const lista = getProductsList().slice();
-      const idx = lista.findIndex(x => String(x.id) === String(id));
-      const target = idx + delta;
+      const lista = getProductsList().slice(), idx = lista.findIndex(x => String(x.id) === String(id)), target = idx + delta;
       if (idx < 0 || target < 0 || target >= lista.length) return;
       const [item] = lista.splice(idx, 1);
       lista.splice(target, 0, item);
@@ -2624,18 +1116,10 @@
     async function eliminarProductoAdmin(id) {
       try {
         const res = await postApi({ action: "deleteProduct", id });
-        if (res && res.ok === false) {
-          throw new Error(res.error || "Could not delete item in backend.");
-        }
-        const delSet = new Set(leerEliminadosLocal());
-        delSet.add(String(id || "").toUpperCase());
-        guardarEliminadosLocal(Array.from(delSet));
-
-        const lista = getProductsList().filter(x => String(x.id) !== String(id));
-        setProductsList(lista);
-        if (String(state.editandoId) === String(id)) {
-          limpiarFormularioProducto();
-        }
+        if (res?.ok === false) throw new Error(res.error || "Could not delete item in backend.");
+        agregarEliminado(KEYS.deletedProds, id);
+        setProductsList(getProductsList().filter(x => String(x.id) !== String(id)));
+        if (String(state.editandoId) === String(id)) limpiarFormularioProducto();
         mostrarMsg($("msgAdminProd"), `Item ${id} deleted.`, true);
       } catch (err) {
         mostrarMsg($("msgAdminProd"), err.message || "Error deleting item.", false);
@@ -2644,34 +1128,20 @@
 
     function limpiarFormularioProducto() {
       state.editandoId = "";
-      $("prodCategoria").value = "Watch";
-      $("prodMarca").value = "";
-      $("prodNombre").value = "";
-      $("prodPrecioUsd").value = "0.00";
-      $("chkStockInfinito").checked = false;
-      $("prodStock").disabled = false;
-      $("prodStock").value = "1";
-      $("prodDetalle").value = "Unique piece";
-      $("prodColores").value = "";
-      setUrlsAdmin([]);
-      $("prodDescripcion").value = "";
+      $("prodCategoria").value = "Watch"; $("prodMarca").value = ""; $("prodNombre").value = "";
+      $("prodPrecioUsd").value = "0.00"; $("chkStockInfinito").checked = false; $("prodStock").disabled = false;
+      $("prodStock").value = "1"; $("prodDetalle").value = "Unique piece"; $("prodColores").value = "";
+      setUrlsAdmin([]); $("prodDescripcion").value = "";
       aplicarReglasCategoriaAdmin();
     }
 
     function cargarEnFormulario(id) {
       const p = getProductsList().find(x => String(x.id) === String(id));
       if (!p) return;
-      const cat = normalizarCategoriaIngles(p.categoria) || "Watch";
-      const stockVal = Number(p.stock || 0);
-      const infinito = esStockInfinito(stockVal);
-
+      const cat = normalizarCategoriaIngles(p.categoria) || "Watch", stockVal = Number(p.stock || 0), infinito = esStockInfinito(stockVal);
       state.editandoId = p.id;
-      $("prodCategoria").value = cat;
-      $("prodMarca").value = p.marca || "";
-      $("prodNombre").value = p.nombre || "";
-      $("prodPrecioUsd").value = p.precio_usd || 0;
-      $("chkStockInfinito").checked = infinito;
-      $("prodStock").disabled = infinito;
+      $("prodCategoria").value = cat; $("prodMarca").value = p.marca || ""; $("prodNombre").value = p.nombre || "";
+      $("prodPrecioUsd").value = p.precio_usd || 0; $("chkStockInfinito").checked = infinito; $("prodStock").disabled = infinito;
       $("prodStock").value = infinito ? String(STOCK_INFINITO_VALOR) : String(stockVal);
       $("prodDetalle").value = cat === "Watch" ? "Unique piece" : (p.detalle_variante || "");
       $("prodColores").value = cat === "Watch" ? "" : (p.colores || "");
@@ -2684,20 +1154,14 @@
       const rawNombre = $("cfgNombreTienda").value.trim();
       const nombreLimpio = (!rawNombre || esNombreEnEspanol(rawNombre)) ? "Watch Store - JC" : rawNombre;
       const waInput = $("cfgWhatsapp").value.trim() || WHATSAPP_NUMBER;
-      const patch = {
-        nombre_tienda: nombreLimpio,
-        subtitulo_tienda: $("cfgSubtituloTienda").value.trim(),
-        whatsapp: waInput,
-        instagram: $("cfgInstagram").value.trim()
-      };
+      const patch = { nombre_tienda: nombreLimpio, subtitulo_tienda: $("cfgSubtituloTienda").value.trim(), whatsapp: waInput, instagram: $("cfgInstagram").value.trim() };
       $("cfgNombreTienda").value = nombreLimpio;
-      $("brandTitle").textContent = nombreLimpio;
-      document.title = nombreLimpio;
+      $("brandTitle").textContent = document.title = nombreLimpio;
       $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, straps & movements • USA (USD)";
       actualizarEnlacesWhatsApp(waInput);
       try {
         const res = await postApi({ action: "updateConfig", patch });
-        if (res && res.ok === false) throw new Error(res.error || "Could not save settings.");
+        if (res?.ok === false) throw new Error(res.error || "Could not save settings.");
         mostrarMsg($("msgAdminCfg"), "Settings saved.", true);
       } catch (err) {
         mostrarMsg($("msgAdminCfg"), err.message || "Error saving settings.", false);
@@ -2705,69 +1169,36 @@
     }
 
     function generarIdAutomatico(categoria) {
-      const prefijo = categoria === "Stock" ? "STK" : (categoria === "Movement" ? "MOV" : "WTC");
-      const existentes = new Set(getProductsList().map(x => String(x.id || "").toUpperCase()));
+      const pref = categoria === "Stock" ? "STK" : (categoria === "Movement" ? "MOV" : "WTC");
+      const ex = new Set(getProductsList().map(x => String(x.id || "").toUpperCase()));
       let n = getProductsList().length + 1;
-      while (existentes.has(`${prefijo}-${n}`)) {
-        n += 1;
-      }
-      return `${prefijo}-${n}`;
+      while (ex.has(`${pref}-${n}`)) n += 1;
+      return `${pref}-${n}`;
     }
 
     async function guardarProductoAdmin() {
       const btn = $("btnGuardarProducto");
       if (btn) btn.disabled = true;
-
-      const categoria = $("prodCategoria").value;
-      const esWatch = categoria === "Watch";
-      const urls = obtenerUrlsAdmin();
-      const idFinal = state.editandoId || generarIdAutomatico(categoria);
-      const stockFinal = $("chkStockInfinito").checked
-        ? STOCK_INFINITO_VALOR
-        : (parseInt($("prodStock").value, 10) || 0);
-
+      const categoria = $("prodCategoria").value, esWatch = categoria === "Watch", urls = obtenerUrlsAdmin();
       const prod = {
-        id: idFinal,
-        categoria,
-        marca: $("prodMarca").value.trim(),
-        nombre: $("prodNombre").value.trim() || "Untitled Item",
-        colores: esWatch ? "" : $("prodColores").value.trim(),
-        detalle_variante: esWatch ? "Unique piece" : $("prodDetalle").value.trim(),
-        precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
-        stock: stockFinal,
-        imagen_url: urls[0] || "",
-        imagen_url_2: urls[1] || "",
-        imagen_url_3: urls[2] || "",
-        descripcion: $("prodDescripcion").value.trim(),
-        activo: "SI"
+        id: state.editandoId || generarIdAutomatico(categoria), categoria, marca: $("prodMarca").value.trim(),
+        nombre: $("prodNombre").value.trim() || "Untitled Item", colores: esWatch ? "" : $("prodColores").value.trim(),
+        detalle_variante: esWatch ? "Unique piece" : $("prodDetalle").value.trim(), precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
+        stock: $("chkStockInfinito").checked ? STOCK_INFINITO_VALOR : (parseInt($("prodStock").value, 10) || 0),
+        imagen_url: urls[0] || "", imagen_url_2: urls[1] || "", imagen_url_3: urls[2] || "",
+        descripcion: $("prodDescripcion").value.trim(), activo: "SI"
       };
-
       try {
-        const delSet = new Set(leerEliminadosLocal());
-        delSet.delete(String(prod.id || "").toUpperCase());
-        guardarEliminadosLocal(Array.from(delSet));
-
+        quitarEliminado(KEYS.deletedProds, prod.id);
         const data = await postApi({ action: "saveProduct", product: prod });
-        if (data && data.ok === false) {
-          throw new Error(data.error || data.message || "Backend rejected product save.");
-        }
-
-        const productoGuardado = {
-          ...prod,
-          ...(data?.product && typeof data.product === "object" ? data.product : {}),
-          id: data?.id || data?.product?.id || prod.id
-        };
-
-        await Promise.all(obtenerImagenesProducto(productoGuardado).map(u => precargarImagen(u, 3500)));
-
-        const lista = getProductsList().slice();
-        const idx = lista.findIndex(x => String(x.id).toLowerCase() === String(productoGuardado.id).toLowerCase());
-        if (idx >= 0) lista[idx] = { ...lista[idx], ...productoGuardado };
-        else lista.push(productoGuardado);
-
-        state.editandoId = productoGuardado.id;
+        if (data?.ok === false) throw new Error(data.error || data.message || "Backend rejected product save.");
+        const guardado = { ...prod, ...(data?.product && typeof data.product === "object" ? data.product : {}), id: data?.id || data?.product?.id || prod.id };
+        await Promise.all(obtenerImagenesProducto(guardado).map(u => precargarImagen(u, 3500)));
+        const lista = getProductsList().slice(), idx = lista.findIndex(x => String(x.id).toLowerCase() === String(guardado.id).toLowerCase());
+        if (idx >= 0) lista[idx] = { ...lista[idx], ...guardado }; else lista.push(guardado);
+        state.editandoId = guardado.id;
         setProductsList(lista);
-        mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved.`, true);
+        mostrarMsg($("msgAdminProd"), `Item ${guardado.id} saved.`, true);
       } catch (err) {
         mostrarMsg($("msgAdminProd"), err.message || "Error saving item.", false);
       } finally {
@@ -2776,17 +1207,13 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      hidratarIconosEstaticos();
+      if ($("waCapsuleIcon")) $("waCapsuleIcon").innerHTML = renderWhatsAppIcon();
+      if ($("fabWaCircle")) $("fabWaCircle").innerHTML = renderWhatsAppIcon();
+      document.querySelectorAll(".hermes-slot").forEach(el => { el.innerHTML = renderHermesIcon(); });
       actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
-      renderMetodosPagoAdmin();
-      renderSelectorMetodosPagoCheckout();
-      aplicarReglasCategoriaAdmin();
-      renderPreviaFotosAdmin();
-      actualizarVistaPreviaLobby();
-      renderCatalogo();
-      actualizarBadgeCarrito();
-      renderAdminTablas();
-      cargarCatalogo();
+      renderMetodosPagoAdmin(); renderSelectorMetodosPagoCheckout(); aplicarReglasCategoriaAdmin();
+      renderPreviaFotosAdmin(); actualizarVistaPreviaLobby(); renderCatalogo();
+      actualizarBadgeCarrito(); renderAdminTablas(); cargarCatalogo();
     });
   </script>
 </body>
