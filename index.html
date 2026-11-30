@@ -7,7 +7,7 @@
   <title>Watch Store - JC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     window.abrirAccesoAdminDirecto = function () {
       const modal = document.getElementById("modalAdmin");
@@ -34,19 +34,13 @@
       --pill-beige-borde: #dfd6cb;
       --peligro: #a62626;
       --exito: #1e6b3b;
-      --font-titulos: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-desc: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-cat: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --size-titulo-card: 15px;
-      --size-desc: 13px;
-      --size-cat: 12.5px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: var(--font-desc);
-      font-size: var(--size-desc);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
       background: var(--fondo);
       color: var(--texto);
       min-height: 100vh;
@@ -90,7 +84,6 @@
       z-index: 5;
       pointer-events: auto;
       display: inline-block;
-      font-family: var(--font-titulos);
       font-size: 25px;
       font-weight: 700;
       color: #ffffff;
@@ -160,10 +153,14 @@
       border-color: #9aa4b0;
     }
 
-    .cat-showcase {
+    .cat-showcase,
+    .card {
       background: var(--blanco);
       border: 1px solid var(--borde);
       border-radius: 12px;
+    }
+
+    .cat-showcase {
       padding: 16px 18px;
       margin: 16px 0 18px;
     }
@@ -176,7 +173,6 @@
     }
 
     .cat-showcase-title {
-      font-family: var(--font-titulos);
       font-size: 18px;
       font-weight: 700;
       color: var(--texto);
@@ -194,8 +190,7 @@
       border: 1px solid var(--borde);
       background: #f5f7f9;
       color: var(--texto);
-      font-family: var(--font-cat);
-      font-size: var(--size-cat);
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -213,9 +208,6 @@
     }
 
     .card {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -260,7 +252,6 @@
       left: 10px;
       background: var(--oscuro);
       color: #ffffff;
-      font-family: var(--font-cat);
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.4px;
@@ -276,8 +267,7 @@
     }
 
     .card-title {
-      font-family: var(--font-titulos);
-      font-size: var(--size-titulo-card);
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.3;
       color: var(--texto);
@@ -319,30 +309,28 @@
     .btn-add-dark:hover:not(:disabled) { background: #17191d; }
     .btn-add-dark:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .btn-outline-action {
+    .btn-outline-action,
+    .btn-buy-now {
       width: 100%;
       padding: 11px 14px;
       border-radius: 9px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: var(--texto);
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
+    .btn-outline-action {
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      color: var(--texto);
+    }
+
     .btn-outline-action:hover:not(:disabled) { background: #f5f7f9; }
 
     .btn-buy-now {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 9px;
       border: none;
       background: var(--acento-rojo);
       color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
       margin-top: 8px;
     }
 
@@ -393,18 +381,22 @@
       z-index: 50;
     }
 
-    .btn {
+    .btn,
+    .btn-wa-client {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
       gap: 6px;
       padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid transparent;
-      font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
@@ -413,9 +405,6 @@
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
 
     .btn-wa-client {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       margin-top: 6px;
       padding: 6px 12px;
       border-radius: 7px;
@@ -426,7 +415,6 @@
       font-weight: 700;
       line-height: 1.25;
       border: none;
-      cursor: pointer;
     }
     .btn-wa-client:hover { background: #16a34a; }
 
@@ -567,12 +555,16 @@
       color: var(--texto-suave);
     }
 
-    .buyer-color-box {
-      margin-top: 12px;
-      padding: 12px 14px;
+    .buyer-color-box,
+    .color-picker-panel {
       border-radius: 10px;
       border: 1px solid var(--borde);
       background: #f9fafb;
+    }
+
+    .buyer-color-box {
+      margin-top: 12px;
+      padding: 12px 14px;
     }
 
     .buyer-color-title {
@@ -767,8 +759,6 @@
 
     .color-picker-panel {
       background: #f8f9fb;
-      border: 1px solid var(--borde);
-      border-radius: 10px;
       padding: 10px 12px;
       margin-top: 6px;
     }
