@@ -97,9 +97,7 @@
       cursor: pointer;
     }
 
-    .brand-title:hover {
-      text-decoration: underline;
-    }
+    .brand-title:hover { text-decoration: underline; }
 
     .brand-sub {
       font-size: 12.5px;
@@ -304,9 +302,7 @@
       margin-top: 6px;
     }
 
-    .card-footer {
-      padding: 8px 14px 14px;
-    }
+    .card-footer { padding: 8px 14px 14px; }
 
     .btn-add-dark {
       width: 100%;
@@ -320,14 +316,8 @@
       cursor: pointer;
     }
 
-    .btn-add-dark:hover:not(:disabled) {
-      background: #17191d;
-    }
-
-    .btn-add-dark:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .btn-add-dark:hover:not(:disabled) { background: #17191d; }
+    .btn-add-dark:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-outline-action {
       width: 100%;
@@ -341,9 +331,7 @@
       cursor: pointer;
     }
 
-    .btn-outline-action:hover:not(:disabled) {
-      background: #f5f7f9;
-    }
+    .btn-outline-action:hover:not(:disabled) { background: #f5f7f9; }
 
     .btn-buy-now {
       width: 100%;
@@ -358,9 +346,7 @@
       margin-top: 8px;
     }
 
-    .btn-buy-now:hover:not(:disabled) {
-      background: #841b1b;
-    }
+    .btn-buy-now:hover:not(:disabled) { background: #841b1b; }
 
     .fab-wa-circle {
       position: fixed;
@@ -425,6 +411,7 @@
     .btn-primary { background: var(--oscuro); color: #ffffff; }
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
+
     .btn-wa-client {
       display: inline-flex;
       align-items: center;
@@ -441,9 +428,7 @@
       border: none;
       cursor: pointer;
     }
-    .btn-wa-client:hover {
-      background: #16a34a;
-    }
+    .btn-wa-client:hover { background: #16a34a; }
 
     .status-select-cell {
       padding: 5px 8px;
@@ -559,9 +544,7 @@
       justify-content: center;
     }
 
-    .detail-thumb-btn.active {
-      border-color: var(--acento-rojo);
-    }
+    .detail-thumb-btn.active { border-color: var(--acento-rojo); }
 
     .detail-thumb-btn img {
       max-width: 100%;
@@ -780,9 +763,7 @@
       color: var(--texto);
     }
 
-    .lobby-preview-card-wrap {
-      max-width: 280px;
-    }
+    .lobby-preview-card-wrap { max-width: 280px; }
 
     .color-picker-panel {
       background: #f8f9fb;
@@ -951,9 +932,7 @@
       </div>
 
       <a class="wa-capsule" id="waCapsuleLink" href="https://wa.me/16159849636?text=hola%2C%20vengo%20del%20portal%20web%20quisiera%20tu%20ayuda%20en%20un%20caso" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +1 (615) 984-9636">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-        </svg>
+        <span id="waCapsuleIcon"></span>
         <span>+1 (615) 984-9636</span>
       </a>
     </div>
@@ -979,11 +958,7 @@
     <section class="grid-productos" id="gridProductos"></section>
   </main>
 
-  <a class="fab-wa-circle" id="fabWaCircle" href="https://wa.me/16159849636?text=hola%2C%20vengo%20del%20portal%20web%20quisiera%20tu%20ayuda%20en%20un%20caso" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp: +1 (615) 984-9636" aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
-  </a>
+  <a class="fab-wa-circle" id="fabWaCircle" href="https://wa.me/16159849636?text=hola%2C%20vengo%20del%20portal%20web%20quisiera%20tu%20ayuda%20en%20un%20caso" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp: +1 (615) 984-9636" aria-label="Chat on WhatsApp"></a>
 
   <button class="fab-cart" type="button" onclick="abrirCarrito()">
     🛒 Cart (<span id="cartCountBadge">0</span>) • <span id="cartTotalUsdBadge">$0.00</span>
@@ -1080,11 +1055,7 @@
         <div id="expressShippingNotice" class="express-notice-box" style="display:none; margin-bottom:12px;">
           <div class="shipping-badge-inline">
             <span>⏱️</span>
-            <svg class="hermes-wing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Hermes winged shoe">
-              <path d="M12 7c2.2-2.6 5.4-4 9-3.8-1.3 2.2-3.3 3.7-5.8 4.4 1.5.2 3 .1 4.4-.4-1.2 1.8-3.1 2.9-5.5 3.1" />
-              <path d="M5 12h5l2 3 4 1.2c1.5.4 2.5 1.5 2.5 2.8H5v-7z" />
-              <path d="M7 12l1.5 3" />
-            </svg>
+            <span class="hermes-slot"></span>
             <strong>Express Shipping Note:</strong>
             <span>Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.</span>
           </div>
@@ -1150,11 +1121,7 @@
             <span class="soft-pill">📅 Standard Shipping</span>
             <span class="soft-pill">
               <span>⏱️</span>
-              <svg class="hermes-wing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Hermes winged shoe">
-                <path d="M12 7c2.2-2.6 5.4-4 9-3.8-1.3 2.2-3.3 3.7-5.8 4.4 1.5.2 3 .1 4.4-.4-1.2 1.8-3.1 2.9-5.5 3.1" />
-                <path d="M5 12h5l2 3 4 1.2c1.5.4 2.5 1.5 2.5 2.8H5v-7z" />
-                <path d="M7 12l1.5 3" />
-              </svg>
+              <span class="hermes-slot"></span>
               <span>Express Shipping</span>
             </span>
           </div>
@@ -1388,72 +1355,77 @@
       }
     ];
 
-    function leerMetodosGuardadosLocal() {
+    const $ = (id) => document.getElementById(id);
+    const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const cerrarModal = (id) => $(id)?.classList.remove("open");
+
+    function renderWhatsAppIcon() {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>`;
+    }
+
+    function renderHermesIcon() {
+      return `<svg class="hermes-wing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Hermes winged shoe"><path d="M12 7c2.2-2.6 5.4-4 9-3.8-1.3 2.2-3.3 3.7-5.8 4.4 1.5.2 3 .1 4.4-.4-1.2 1.8-3.1 2.9-5.5 3.1" /><path d="M5 12h5l2 3 4 1.2c1.5.4 2.5 1.5 2.5 2.8H5v-7z" /><path d="M7 12l1.5 3" /></svg>`;
+    }
+
+    function hidratarIconosEstaticos() {
+      if ($("waCapsuleIcon")) $("waCapsuleIcon").innerHTML = renderWhatsAppIcon();
+      if ($("fabWaCircle")) $("fabWaCircle").innerHTML = renderWhatsAppIcon();
+      document.querySelectorAll(".hermes-slot").forEach(el => {
+        el.innerHTML = renderHermesIcon();
+      });
+    }
+
+    function readStorageJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_PAYMENTS);
+        const raw = localStorage.getItem(key);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+          if (parsed !== null && parsed !== undefined) return parsed;
         }
       } catch (_) {}
-      return ["Zelle"];
+      return fallback;
+    }
+
+    function writeStorageJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function leerMetodosGuardadosLocal() {
+      const parsed = readStorageJson(STORAGE_KEY_PAYMENTS, null);
+      return Array.isArray(parsed) && parsed.length ? parsed : ["Zelle"];
     }
 
     function guardarMetodosLocal(arr) {
-      try {
-        localStorage.setItem(STORAGE_KEY_PAYMENTS, JSON.stringify(arr));
-      } catch (_) {}
+      writeStorageJson(STORAGE_KEY_PAYMENTS, arr);
     }
 
     function leerEliminadosLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_DELETED);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed.map(x => String(x).toUpperCase());
-        }
-      } catch (_) {}
-      return [];
+      const parsed = readStorageJson(STORAGE_KEY_DELETED, []);
+      return Array.isArray(parsed) ? parsed.map(x => String(x).toUpperCase()) : [];
     }
 
     function guardarEliminadosLocal(arr) {
-      try {
-        localStorage.setItem(STORAGE_KEY_DELETED, JSON.stringify(arr));
-      } catch (_) {}
+      writeStorageJson(STORAGE_KEY_DELETED, arr);
     }
 
     function leerProductosLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
-      } catch (_) {}
-      return DATOS_INICIALES.slice();
+      const parsed = readStorageJson(STORAGE_KEY_PRODUCTS, null);
+      return Array.isArray(parsed) && parsed.length ? parsed : DATOS_INICIALES.slice();
     }
 
     function guardarProductosLocal(arr) {
-      try {
-        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(arr));
-      } catch (_) {}
+      writeStorageJson(STORAGE_KEY_PRODUCTS, arr);
     }
 
     function leerPedidosEliminadosLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_DELETED_ORDERS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed.map(x => String(x).toUpperCase());
-        }
-      } catch (_) {}
-      return [];
+      const parsed = readStorageJson(STORAGE_KEY_DELETED_ORDERS, []);
+      return Array.isArray(parsed) ? parsed.map(x => String(x).toUpperCase()) : [];
     }
 
     function guardarPedidosEliminadosLocal(arr) {
-      try {
-        localStorage.setItem(STORAGE_KEY_DELETED_ORDERS, JSON.stringify(arr));
-      } catch (_) {}
+      writeStorageJson(STORAGE_KEY_DELETED_ORDERS, arr);
     }
 
     function normalizarEstadoOrden(estadoRaw) {
@@ -1467,22 +1439,14 @@
     }
 
     function leerPedidosLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_ORDERS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            return parsed.map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }));
-          }
-        }
-      } catch (_) {}
-      return [];
+      const parsed = readStorageJson(STORAGE_KEY_ORDERS, []);
+      return Array.isArray(parsed)
+        ? parsed.map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }))
+        : [];
     }
 
     function guardarPedidosLocal(arr) {
-      try {
-        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(arr));
-      } catch (_) {}
+      writeStorageJson(STORAGE_KEY_ORDERS, arr);
     }
 
     function mezclarPedidosBackendYLocal(backendList) {
@@ -1572,9 +1536,33 @@
       }
     };
 
-    const $ = (id) => document.getElementById(id);
-    const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const cerrarModal = (id) => $(id)?.classList.remove("open");
+    function getProductsList() {
+      return state.adminData?.productos || state.productos;
+    }
+
+    function setProductsList(nuevaLista) {
+      state.productos = nuevaLista;
+      guardarProductosLocal(nuevaLista);
+      if (state.adminData) {
+        state.adminData.productos = nuevaLista;
+      }
+      renderCatalogo();
+      renderAdminTablas();
+    }
+
+    function getOrdersList() {
+      return Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
+    }
+
+    function setOrdersList(nuevaLista) {
+      if (!state.adminData) {
+        state.adminData = { productos: state.productos.slice(), pedidos: nuevaLista };
+      } else {
+        state.adminData.pedidos = nuevaLista;
+      }
+      guardarPedidosLocal(nuevaLista);
+      renderAdminTablas();
+    }
 
     function sanitizarTelefonoSoloNumeros(inputEl) {
       if (!inputEl) return;
@@ -1583,18 +1571,14 @@
 
     function obtenerFechaCompactaHoy() {
       const d = new Date();
-      const yyyy = String(d.getFullYear());
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const dd = String(d.getDate()).padStart(2, "0");
-      return `${yyyy}${mm}${dd}`;
+      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function generarReferenciaOrdenHoy() {
       const prefijo = `ORD-${obtenerFechaCompactaHoy()}-`;
-      const pedidosExistentes = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
       let maxCorrelativo = 0;
 
-      pedidosExistentes.forEach((ped) => {
+      getOrdersList().forEach((ped) => {
         const ref = String(ped?.pedido_id || "").trim().toUpperCase();
         if (ref.startsWith(prefijo)) {
           const parteNum = parseInt(ref.slice(prefijo.length), 10);
@@ -1604,8 +1588,7 @@
         }
       });
 
-      const siguiente = String(maxCorrelativo + 1).padStart(3, "0");
-      return `${prefijo}${siguiente}`;
+      return `${prefijo}${String(maxCorrelativo + 1).padStart(3, "0")}`;
     }
 
     function construirUrlWhatsApp(numeroRaw, textoMensaje) {
@@ -1684,13 +1667,13 @@
     }
 
     function obtenerImagenesProducto(p) {
-      const candidatos = [p.imagen_url, p.imagen_url_2, p.imagen_url_3]
-        .map(u => String(u || "").trim())
-        .filter(Boolean);
       const unicas = [];
-      candidatos.forEach(url => {
-        if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
-      });
+      [p.imagen_url, p.imagen_url_2, p.imagen_url_3]
+        .map(u => String(u || "").trim())
+        .filter(Boolean)
+        .forEach(url => {
+          if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
+        });
       return unicas;
     }
 
@@ -1869,17 +1852,18 @@
         ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" />`
         : `<div class="no-photo-box">No photo</div>`;
 
-      const clickImg = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
-      const clickBody = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
-      const clickBtn = esPreview ? `type="button" disabled` : `type="button" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')"`;
+      const clickAttr = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
+      const clickBtn = esPreview
+        ? `type="button" disabled`
+        : `type="button" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')"`;
 
       return `
         <article class="card">
-          <div class="card-img" ${clickImg}>
+          <div class="card-img" ${clickAttr}>
             <span class="card-badge">${escHtml(catLabel)}</span>
             ${visualMedia}
           </div>
-          <div class="card-body" ${clickBody}>
+          <div class="card-body" ${clickAttr}>
             <div class="card-title">${escHtml(p.nombre || "Untitled Item")}</div>
             <div class="card-sub">${escHtml(subInfo)}</div>
             <div class="price-main">USD ${precio}</div>
@@ -1972,19 +1956,22 @@
       }
     }
 
+    async function aplicarCambioMetodosPago(mutatorFn, mensajeExito) {
+      mutatorFn(state.metodosPago);
+      guardarMetodosLocal(state.metodosPago);
+      renderMetodosPagoAdmin();
+      renderSelectorMetodosPagoCheckout();
+      await guardarMetodosPagoEnSheet(true, mensajeExito);
+    }
+
     async function agregarMetodoPago() {
       const input = $("nuevoMetodoPagoInput");
       const val = (input?.value || "").trim();
       if (!val) return;
-      const existe = state.metodosPago.some(m => m.toLowerCase() === val.toLowerCase());
-      if (!existe) {
-        state.metodosPago.push(val);
-      }
       input.value = "";
-      guardarMetodosLocal(state.metodosPago);
-      renderMetodosPagoAdmin();
-      renderSelectorMetodosPagoCheckout();
-      await guardarMetodosPagoEnSheet(true);
+      await aplicarCambioMetodosPago((arr) => {
+        if (!arr.some(m => m.toLowerCase() === val.toLowerCase())) arr.push(val);
+      }, "Payment methods updated.");
     }
 
     async function editarMetodoPago(idx) {
@@ -1994,11 +1981,9 @@
       if (nuevo === null) return;
       const limpio = nuevo.trim();
       if (!limpio) return;
-      state.metodosPago[idx] = limpio;
-      guardarMetodosLocal(state.metodosPago);
-      renderMetodosPagoAdmin();
-      renderSelectorMetodosPagoCheckout();
-      await guardarMetodosPagoEnSheet(true);
+      await aplicarCambioMetodosPago((arr) => {
+        arr[idx] = limpio;
+      }, "Payment methods updated.");
     }
 
     async function eliminarMetodoPago(idx) {
@@ -2006,22 +1991,21 @@
         mostrarMsg($("msgAdminPagos"), "At least one payment method must remain active (e.g. Zelle).", false);
         return;
       }
-      state.metodosPago.splice(idx, 1);
-      guardarMetodosLocal(state.metodosPago);
-      renderMetodosPagoAdmin();
-      renderSelectorMetodosPagoCheckout();
-      await guardarMetodosPagoEnSheet(true);
+      await aplicarCambioMetodosPago((arr) => {
+        arr.splice(idx, 1);
+      }, "Payment methods updated.");
     }
 
-    async function guardarMetodosPagoEnSheet(silencioso) {
+    async function guardarMetodosPagoEnSheet(silencioso, customMsg) {
       guardarMetodosLocal(state.metodosPago);
       const unidos = state.metodosPago.join("|");
+      const texto = customMsg || (silencioso ? "Payment methods updated." : "Payment methods saved.");
       try {
         await postApi({
           action: "updateConfig",
           patch: { metodos_pago: unidos }
         });
-        mostrarMsg($("msgAdminPagos"), silencioso ? "Payment methods updated." : "Payment methods saved.", true);
+        mostrarMsg($("msgAdminPagos"), texto, true);
       } catch (_) {
         mostrarMsg($("msgAdminPagos"), "Payment methods saved.", true);
       }
@@ -2030,12 +2014,8 @@
     function actualizarAvisoEnvioCheckout() {
       const esExpress = String($("cliEntrega")?.value || "").includes("Express");
       const box = $("expressShippingNotice");
-      if (box) {
-        box.style.display = esExpress ? "block" : "none";
-      }
-      if (!esExpress && $("chkExpressTerms")) {
-        $("chkExpressTerms").checked = false;
-      }
+      if (box) box.style.display = esExpress ? "block" : "none";
+      if (!esExpress && $("chkExpressTerms")) $("chkExpressTerms").checked = false;
     }
 
     function agregarAlCarrito(id, cantSolicitada, colorElegido) {
@@ -2122,9 +2102,7 @@
           redirect: "follow",
           body: bodyStr
         });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const txt = await res.text();
         try {
           return JSON.parse(txt);
@@ -2202,12 +2180,9 @@
           estado: "Recibida"
         };
 
-        if (!state.adminData) state.adminData = { productos: state.productos.slice(), pedidos: [] };
-        if (!Array.isArray(state.adminData.pedidos)) state.adminData.pedidos = [];
-        state.adminData.pedidos = state.adminData.pedidos.filter(o => String(o.pedido_id) !== String(idFinal));
-        state.adminData.pedidos.unshift(nuevaOrden);
-        guardarPedidosLocal(state.adminData.pedidos);
-        renderAdminTablas();
+        const actuales = getOrdersList().filter(o => String(o.pedido_id) !== String(idFinal));
+        actuales.unshift(nuevaOrden);
+        setOrdersList(actuales);
 
         state.carrito = [];
         actualizarBadgeCarrito();
@@ -2286,11 +2261,8 @@
     function alternarColorEnCadena(color) {
       const actuales = parsearListaColores($("prodColores").value);
       const idx = actuales.findIndex(c => c.toLowerCase() === color.toLowerCase());
-      if (idx >= 0) {
-        actuales.splice(idx, 1);
-      } else {
-        actuales.push(color);
-      }
+      if (idx >= 0) actuales.splice(idx, 1);
+      else actuales.push(color);
       $("prodColores").value = actuales.join(", ");
       renderOpcionesColorLupa();
       actualizarVistaPreviaLobby();
@@ -2302,16 +2274,17 @@
       const filtro = ($("buscarColorLupa")?.value || "").trim().toLowerCase();
       const seleccionados = parsearListaColores($("prodColores").value).map(c => c.toLowerCase());
 
-      const candidatos = CATALOGO_COLORES.filter(c => !filtro || c.toLowerCase().includes(filtro));
-      box.innerHTML = candidatos.map(c => {
-        const activa = seleccionados.includes(c.toLowerCase());
-        return `<button type="button" class="color-choice-btn ${activa ? "selected" : ""}" onclick="alternarColorEnCadena('${escHtml(c)}')">${escHtml(c)}</button>`;
-      }).join("");
+      box.innerHTML = CATALOGO_COLORES
+        .filter(c => !filtro || c.toLowerCase().includes(filtro))
+        .map(c => {
+          const activa = seleccionados.includes(c.toLowerCase());
+          return `<button type="button" class="color-choice-btn ${activa ? "selected" : ""}" onclick="alternarColorEnCadena('${escHtml(c)}')">${escHtml(c)}</button>`;
+        })
+        .join("");
     }
 
     function obtenerUrlsAdmin() {
-      const raw = String($("prodImagenesUrls")?.value || "");
-      const partes = raw.split(/[,|\n]/).map(u => u.trim()).filter(Boolean);
+      const partes = String($("prodImagenesUrls")?.value || "").split(/[,|\n]/).map(u => u.trim()).filter(Boolean);
       const unicas = [];
       partes.forEach(u => {
         const resuelta = state.fotosTemporalesDataUrl[u] || u;
@@ -2376,8 +2349,7 @@
             const canvas = document.createElement("canvas");
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             const mimeOut = file.type === "image/png" ? "image/png" : "image/jpeg";
             const outDataUrl = canvas.toDataURL(mimeOut, quality);
             resolve({
@@ -2513,31 +2485,15 @@
       } catch (_) {}
     };
 
-    function getListaAdminProductos() {
-      return state.adminData?.productos || state.productos;
-    }
-
-    function syncListaAdminProductos(nuevaLista) {
-      state.productos = nuevaLista;
-      guardarProductosLocal(nuevaLista);
-      if (state.adminData) {
-        state.adminData.productos = nuevaLista;
-      }
-      renderCatalogo();
-      renderAdminTablas();
-    }
-
     async function cambiarEstadoOrdenRapido(orderId, nuevoEstado) {
       const refStr = String(orderId || "").trim();
       const estadoNormalizado = normalizarEstadoOrden(nuevoEstado);
-      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos.slice() : [];
+      const peds = getOrdersList().slice();
       const idx = peds.findIndex(x => String(x.pedido_id) === refStr);
       if (idx === -1) return;
 
       peds[idx] = { ...peds[idx], estado: estadoNormalizado };
-      state.adminData.pedidos = peds;
-      guardarPedidosLocal(peds);
-      renderAdminTablas();
+      setOrdersList(peds);
 
       try {
         await postApi({
@@ -2550,8 +2506,7 @@
     }
 
     function abrirEditorOrden(orderId) {
-      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
-      const ped = peds.find(x => String(x.pedido_id) === String(orderId));
+      const ped = getOrdersList().find(x => String(x.pedido_id) === String(orderId));
       if (!ped) return;
 
       $("editOrderId").value = ped.pedido_id;
@@ -2584,13 +2539,11 @@
         estado: normalizarEstadoOrden($("editOrderEstado")?.value)
       };
 
-      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos.slice() : [];
+      const peds = getOrdersList().slice();
       const idx = peds.findIndex(x => String(x.pedido_id) === orderId);
       if (idx >= 0) {
         peds[idx] = { ...peds[idx], ...updatedOrder };
-        state.adminData.pedidos = peds;
-        guardarPedidosLocal(peds);
-        renderAdminTablas();
+        setOrdersList(peds);
       }
 
       try {
@@ -2609,13 +2562,8 @@
       delSet.add(refStr.toUpperCase());
       guardarPedidosEliminadosLocal(Array.from(delSet));
 
-      const peds = Array.isArray(state.adminData?.pedidos)
-        ? state.adminData.pedidos.filter(x => String(x.pedido_id) !== refStr)
-        : [];
-      if (!state.adminData) state.adminData = { productos: state.productos.slice(), pedidos: peds };
-      else state.adminData.pedidos = peds;
-      guardarPedidosLocal(peds);
-      renderAdminTablas();
+      const peds = getOrdersList().filter(x => String(x.pedido_id) !== refStr);
+      setOrdersList(peds);
 
       try {
         await postApi({ action: "deleteOrder", pedido_id: refStr });
@@ -2625,7 +2573,7 @@
     }
 
     function renderAdminTablas() {
-      const prods = getListaAdminProductos();
+      const prods = getProductsList();
       $("adminProdBody").innerHTML = prods.map((p, idx) => `
         <tr>
           <td><b>${escHtml(p.id)}</b></td>
@@ -2644,7 +2592,7 @@
         </tr>
       `).join("");
 
-      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
+      const peds = getOrdersList();
       $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => {
         const dirTexto = String(ped.direccion || "").trim() || "—";
         const msgCliente = construirMensajeAsesorCliente(ped.pedido_id, ped.total_usd, ped.detalle_items);
@@ -2689,13 +2637,13 @@
     }
 
     function moverProductoAdmin(id, delta) {
-      const lista = getListaAdminProductos().slice();
+      const lista = getProductsList().slice();
       const idx = lista.findIndex(x => String(x.id) === String(id));
       const target = idx + delta;
       if (idx < 0 || target < 0 || target >= lista.length) return;
       const [item] = lista.splice(idx, 1);
       lista.splice(target, 0, item);
-      syncListaAdminProductos(lista);
+      setProductsList(lista);
       mostrarMsg($("msgAdminProd"), `Catalog order updated for ${id}.`, true);
     }
 
@@ -2709,8 +2657,8 @@
         delSet.add(String(id || "").toUpperCase());
         guardarEliminadosLocal(Array.from(delSet));
 
-        const lista = getListaAdminProductos().filter(x => String(x.id) !== String(id));
-        syncListaAdminProductos(lista);
+        const lista = getProductsList().filter(x => String(x.id) !== String(id));
+        setProductsList(lista);
         if (String(state.editandoId) === String(id)) {
           limpiarFormularioProducto();
         }
@@ -2737,7 +2685,7 @@
     }
 
     function cargarEnFormulario(id) {
-      const p = getListaAdminProductos().find(x => String(x.id) === String(id));
+      const p = getProductsList().find(x => String(x.id) === String(id));
       if (!p) return;
       const cat = normalizarCategoriaIngles(p.categoria) || "Watch";
       const stockVal = Number(p.stock || 0);
@@ -2784,8 +2732,8 @@
 
     function generarIdAutomatico(categoria) {
       const prefijo = categoria === "Stock" ? "STK" : (categoria === "Movement" ? "MOV" : "WTC");
-      const existentes = new Set(getListaAdminProductos().map(x => String(x.id || "").toUpperCase()));
-      let n = getListaAdminProductos().length + 1;
+      const existentes = new Set(getProductsList().map(x => String(x.id || "").toUpperCase()));
+      let n = getProductsList().length + 1;
       while (existentes.has(`${prefijo}-${n}`)) {
         n += 1;
       }
@@ -2838,13 +2786,13 @@
 
         await Promise.all(obtenerImagenesProducto(productoGuardado).map(u => precargarImagen(u, 3500)));
 
-        const lista = getListaAdminProductos().slice();
+        const lista = getProductsList().slice();
         const idx = lista.findIndex(x => String(x.id).toLowerCase() === String(productoGuardado.id).toLowerCase());
         if (idx >= 0) lista[idx] = { ...lista[idx], ...productoGuardado };
         else lista.push(productoGuardado);
 
         state.editandoId = productoGuardado.id;
-        syncListaAdminProductos(lista);
+        setProductsList(lista);
         mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved.`, true);
       } catch (err) {
         mostrarMsg($("msgAdminProd"), err.message || "Error saving item.", false);
@@ -2854,6 +2802,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      hidratarIconosEstaticos();
       actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
       renderMetodosPagoAdmin();
       renderSelectorMetodosPagoCheckout();
