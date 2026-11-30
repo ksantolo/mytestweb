@@ -1,2602 +1,706 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tienda del Reloj - JC</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primario: #17191C;
-      --plata-claro: #F4F6F8;
-      --plata-base: #E2E7EC;
-      --plata-fuerte: #B8C2CC;
-      --plata-oscuro: #5A626A;
-      --fondo: #ECEFF2;
-      --blanco: #FFFFFF;
-      --texto: #14171A;
-      --texto-suave: #555E68;
-      --borde: #CFD6DE;
-      --peligro: #A62626;
-      --exito: #1E6B3B;
-      --font-titulos: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-desc: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-cat: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --size-titulo-card: 16px;
-      --size-titulo-tienda: 26px;
-      --size-titulo-seccion: 20px;
-      --size-desc: 13px;
-      --size-cat: 12.5px;
+const ADMIN_PIN = "JC.2027";
+const DRIVE_FOLDER_NAME = "Tienda_Reloj_JC_Media";
+
+const HOJAS = {
+  CONFIG: "Config",
+  CATEGORIAS: "Categorias",
+  PRODUCTOS: "Productos",
+  PEDIDOS: "Pedidos",
+  MOVIMIENTOS: "Movimientos"
+};
+
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) || {};
+    const action = String(params.action || "catalog").trim();
+
+    if (action === "catalog") {
+      const data = construirCatalogoPublico();
+      return jsonResponse({ ok: true, ...data });
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font-desc);
-      font-size: var(--size-desc);
-      background: linear-gradient(180deg, #E3E7EB 0%, #F2F4F7 32%, #E6EAEE 100%);
-      color: var(--texto);
-      min-height: 100vh;
-      padding-bottom: 92px;
-    }
-
-    .topbar {
-      background: linear-gradient(135deg, #23272C 0%, #3E454D 35%, #C8D0D8 70%, #2B3036 100%);
-      color: var(--blanco);
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--plata-fuerte);
-      box-shadow: 0 4px 16px rgba(23, 25, 28, 0.14);
-    }
-    .topbar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .brand-logo-wrap {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #FFFFFF 0%, #D5DCE2 100%);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 8px rgba(0,0,0,0.22);
-    }
-    .brand-logo-wrap:not(.has-logo) { display: none; }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title {
-      font-family: var(--font-titulos);
-      font-size: var(--size-titulo-tienda);
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: #FFFFFF;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      display: inline-block;
-    }
-    .brand-title:hover { text-decoration: underline; }
-    .brand-sub { font-size: 12.5px; color: #F1F4F8; margin-top: 2px; }
-    .brand-delivery { font-size: 11.5px; color: #E2E8F0; margin-top: 4px; line-height: 1.35; }
-
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .top-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #DCE2E8 100%);
-      color: #14171A;
-      border: 1px solid #9AA5B1;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.14);
-    }
-    .top-pill:hover { filter: brightness(1.03); }
-
-    .container { max-width: 1240px; margin: 20px auto 0; padding: 0 18px; }
-    .banner-pausa {
-      display: none;
-      background: #FFF4E5;
-      color: #663C00;
-      border: 1px solid #F3C677;
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    .portada-box {
-      display: none;
-      width: 100%;
-      max-height: 290px;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 18px;
-      border: 1px solid var(--plata-fuerte);
-      background: var(--plata-claro);
-      box-shadow: 0 6px 18px rgba(23, 25, 28, 0.08);
-    }
-    .portada-box img { width: 100%; height: 100%; max-height: 290px; object-fit: cover; display: block; }
-
-    .controls-bar { margin-bottom: 16px; }
-    .search-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--plata-fuerte);
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);
-      color: var(--texto);
-      font-size: 14px;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
-    }
-    .search-input:focus {
-      outline: none;
-      border-color: var(--plata-oscuro);
-      box-shadow: 0 0 0 3px rgba(154, 165, 177, 0.25);
-    }
-
-    .cat-showcase {
-      background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F5 100%);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(23, 25, 28, 0.05);
-    }
-    .cat-showcase-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 10px;
-    }
-    .cat-showcase-title {
-      font-family: var(--font-titulos);
-      font-size: var(--size-titulo-seccion);
-      font-weight: 700;
-      color: var(--texto);
-    }
-    .cat-showcase-track {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 10px;
-    }
-    .cat-visual-card {
-      display: flex;
-      flex-direction: column;
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      background: linear-gradient(180deg, #FFFFFF 0%, #E5EBEF 100%);
-      overflow: hidden;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .cat-visual-card:hover { transform: translateY(-2px); border-color: var(--plata-oscuro); }
-    .cat-visual-card.active {
-      border-color: var(--primario);
-      box-shadow: 0 0 0 2px rgba(23, 25, 28, 0.22);
-    }
-    .cat-visual-thumb {
-      height: 82px;
-      background: linear-gradient(135deg, #D5DCE2 0%, #F5F7F9 55%, #B8C2CC 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .cat-visual-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cat-visual-fallback { font-family: var(--font-titulos); font-weight: 700; font-size: 15px; color: var(--primario); }
-    .cat-visual-label {
-      padding: 8px 10px;
-      font-family: var(--font-cat);
-      font-size: var(--size-cat);
-      font-weight: 600;
-      color: var(--texto);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .cats-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cat-chip {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: linear-gradient(180deg, #FFFFFF 0%, #E4E9EE 100%);
-      color: var(--texto);
-      font-family: var(--font-cat);
-      font-size: var(--size-cat);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cat-chip.active {
-      background: linear-gradient(180deg, #2D3238 0%, #14171A 100%);
-      color: #FFFFFF;
-      border-color: #14171A;
-    }
-
-    .grid-productos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(23, 25, 28, 0.06);
-    }
-    .card-img {
-      position: relative;
-      height: 185px;
-      background: linear-gradient(145deg, #DCE2E8 0%, #F4F6F8 50%, #C5CED7 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .card-img.clickable { cursor: pointer; }
-    .card-img img { width: 100%; height: 100%; object-fit: contain; padding: 8px; display: block; }
-    .card-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(23, 25, 28, 0.85);
-      color: #FFFFFF;
-      font-family: var(--font-cat);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
-    .card-brand { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--plata-oscuro); }
-    .card-title { font-family: var(--font-titulos); font-size: var(--size-titulo-card); font-weight: 700; color: var(--texto); line-height: 1.25; }
-    .card-var { font-size: 12px; color: var(--texto-suave); }
-    .card-colors-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-    .color-pill-mini {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #E8EDF2;
-      border: 1px solid #C6CFD8;
-      color: #17191C;
-    }
-    .price-box { margin-top: 6px; }
-    .price-usd { font-size: 17px; font-weight: 700; color: var(--primario); }
-    .card-footer { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .stock-txt { font-size: 12px; font-weight: 600; color: var(--exito); }
-    .stock-txt.stock-siempre { color: var(--plata-oscuro); }
-    .stock-txt.stock-out { color: var(--peligro); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.14s ease;
-    }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
-    .btn-primary {
-      background: linear-gradient(180deg, #2E333A 0%, #14171A 100%);
-      color: #FFFFFF;
-      border-color: #14171A;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
-    }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
-    .btn-silver {
-      background: linear-gradient(180deg, #FFFFFF 0%, #DCE2E8 100%);
-      color: #14171A;
-      border-color: #A8B3BE;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
-    }
-    .btn-silver:hover:not(:disabled) { background: linear-gradient(180deg, #FFFFFF 0%, #CFD6DE 100%); }
-    .btn-outline {
-      background: #FFFFFF;
-      color: #14171A;
-      border-color: #8E99A4;
-    }
-    .btn-outline:hover:not(:disabled) { background: #EEF2F5; }
-    .btn-soft {
-      background: #E8EDF2;
-      color: #14171A;
-      border-color: var(--borde);
-    }
-    .btn-danger {
-      background: #F9E6E6;
-      color: var(--peligro);
-      border-color: #E2B4B4;
-    }
-    .btn-qty-on { background: #E6F3EB; color: #14171A; border-color: #B4DBC3; }
-    .btn-qty-off { background: #E4E9EE; color: #14171A; border-color: #AAB4BF; }
-    .btn-wa-mini {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--exito);
-      text-decoration: underline;
-    }
-
-    .fab-cart {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 40;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: 1px solid #9AA5B1;
-      background: linear-gradient(180deg, #2C3137 0%, #121518 100%);
-      color: #FFFFFF;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    }
-    .fab-social {
-      position: fixed;
-      left: 18px;
-      z-index: 40;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(180deg, #FFFFFF 0%, #D5DCE2 100%);
-      color: #14171A;
-      border: 1px solid #9AA5B1;
-      text-decoration: none;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.18);
-    }
-    .fab-wa { bottom: 18px; }
-    .fab-ig { bottom: 74px; }
-
-    .dev-watermark {
-      max-width: 1240px;
-      margin: 28px auto 0;
-      padding: 0 18px;
-      font-size: 12px;
-      color: var(--texto-suave);
-    }
-    .dev-watermark a { color: var(--primario); font-weight: 600; }
-    .type-cursor { display: inline-block; width: 7px; height: 13px; background: var(--plata-oscuro); margin-left: 2px; animation: blink 1s infinite; }
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 18, 22, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 620px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F8 100%);
-      border: 1px solid var(--plata-fuerte);
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.28);
-    }
-    .modal-box.wide { max-width: 1020px; }
-    .lightbox-box { max-width: 780px; }
-    .book-sheet-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-    .gallery-column { display: flex; flex-direction: column; gap: 10px; }
-    .lightbox-img-wrap {
-      position: relative;
-      min-height: 250px;
-      background: linear-gradient(145deg, #DCE2E8 0%, #F5F7F9 55%, #C5CED7 100%);
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .lightbox-img-wrap img { max-width: 100%; max-height: 260px; object-fit: contain; display: block; }
-    .gallery-nav-btn {
-      display: none;
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--borde);
-      background: rgba(255,255,255,0.9);
-      color: var(--texto);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .gallery-nav-btn.visible { display: flex; align-items: center; justify-content: center; }
-    .gallery-nav-prev { left: 8px; }
-    .gallery-nav-next { right: 8px; }
-    .gallery-thumbs-strip { display: flex; gap: 8px; flex-wrap: wrap; }
-    .gallery-thumb-btn {
-      width: 54px;
-      height: 54px;
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: #FFFFFF;
-      cursor: pointer;
-    }
-    .gallery-thumb-btn.active {
-      border-color: var(--primario);
-      box-shadow: 0 0 0 2px rgba(26, 29, 32, 0.20);
-    }
-    .gallery-thumb-btn img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
-
-    .book-sheet-info { display: flex; flex-direction: column; gap: 12px; }
-    .lb-meta-below { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; }
-    .lb-editorial-row { font-size: 13px; font-weight: 600; color: var(--primario); }
-    .lb-editorial-row span.val { color: var(--plata-oscuro); }
-    .lb-specs-row { font-family: var(--font-desc); font-size: calc(var(--size-desc) - 0.5px); font-weight: 500; color: var(--texto); }
-    .lb-desc-text { font-family: var(--font-desc); font-size: var(--size-desc); line-height: 1.45; color: var(--texto-suave); white-space: pre-line; max-height: 125px; overflow-y: auto; }
-    .lb-colors-box { display: none; flex-direction: column; gap: 8px; padding: 11px 13px; border-radius: 8px; background: var(--blanco); border: 1px solid var(--borde); }
-    .lb-colors-label { font-size: 12.5px; font-weight: 700; color: var(--texto); }
-    .lb-colors-options { display: flex; flex-wrap: wrap; gap: 7px; }
-    .color-choice-btn {
-      padding: 6px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: linear-gradient(180deg, #FFFFFF 0%, #E7ECF1 100%);
-      color: var(--texto);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .color-choice-btn:hover { border-color: var(--plata-fuerte); }
-    .color-choice-btn.active {
-      background: linear-gradient(180deg, #2B3036 0%, #17191C 100%);
-      color: var(--blanco);
-      border-color: #17191C;
-      font-weight: 600;
-    }
-    .lb-purchase-bar { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
-    .lb-price-qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .lb-qty-box { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--borde); border-radius: 8px; padding: 4px 10px; background: var(--fondo); }
-    .lb-qty-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--borde); background: var(--blanco); color: var(--texto); font-weight: 700; font-size: 15px; cursor: pointer; }
-    .lb-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 680px) {
-      .book-sheet-body { grid-template-columns: 1fr; gap: 12px; }
-      .lightbox-img-wrap { min-height: 195px; padding: 10px; }
-      .lightbox-img-wrap img { max-height: 195px; }
-    }
-    @media (max-width: 480px) { .lb-actions-row { grid-template-columns: 1fr; } }
-
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); gap: 10px; text-align: left; flex-wrap: wrap; }
-    .modal-head h3 { font-family: var(--font-titulos); font-size: 20px; font-weight: 700; color: #111315; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--texto); }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--plata-fuerte);
-      font-size: 13.5px;
-      color: var(--texto);
-      background: var(--blanco);
-    }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--plata-oscuro);
-      box-shadow: 0 0 0 3px rgba(154, 165, 177, 0.25);
-      outline: none;
-    }
-    .phone-split { display: flex; gap: 8px; align-items: stretch; }
-    .phone-split select { width: 148px; flex-shrink: 0; }
-    .phone-split input { flex: 1; min-width: 0; }
-
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13.5px; }
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: var(--fondo); font-weight: 700; cursor: pointer; }
-    .paypal-note { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: #F1F4F7; border: 1px solid var(--plata-fuerte); color: var(--primario); font-size: 12.5px; font-weight: 500; line-height: 1.4; display: none; }
-    .order-desc-box { margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--fondo); border: 1px solid var(--borde); font-size: 13px; }
-    .order-desc-title { font-family: var(--font-titulos); font-size: 15px; font-weight: 700; color: var(--texto); margin-bottom: 8px; }
-    .order-desc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--texto-suave); margin-bottom: 8px; }
-    .order-desc-total { font-weight: 700; color: var(--texto); border-top: 1px dashed var(--borde); padding-top: 8px; line-height: 1.5; }
-    .order-desc-sub { font-size: 12.5px; color: var(--texto-suave); font-weight: 400; }
-
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .admin-panel { display: none; color: #111315; }
-    .admin-panel.active { display: block; }
-    .admin-panel label,
-    .admin-panel th,
-    .admin-panel td,
-    .admin-panel small,
-    .admin-panel p { color: #111315; }
-    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .typo-admin-box {
-      background: var(--fondo);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 14px;
-      margin: 14px 0;
-    }
-    .typo-admin-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--borde);
-    }
-    .typo-admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .typo-card {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .typo-card-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #111315;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .typo-row-pair {
-      display: grid;
-      grid-template-columns: 1fr 96px;
-      gap: 8px;
-    }
-    .typo-preview-pill {
-      margin-top: 4px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      background: var(--fondo);
-      border: 1px dashed var(--borde);
-      color: #111315;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .book-form-card { background: var(--fondo); padding: 14px; border-radius: 8px; border: 1px solid var(--borde); margin-bottom: 14px; display: grid; grid-template-columns: minmax(190px, 235px) 1fr; gap: 16px; align-items: start; }
-    @media (max-width: 720px) { .book-form-card { grid-template-columns: 1fr; } }
-    .book-photo-panel { display: flex; flex-direction: column; gap: 8px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 8px; padding: 10px; }
-    .book-photo-preview { width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--fondo); border: 1px dashed var(--borde); display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; padding: 6px; color: #111315; font-size: 12px; font-weight: 500; }
-    .book-photo-preview img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .admin-photos-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .admin-photo-chip {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      border-radius: 6px;
-      border: 1px solid var(--borde);
-      overflow: hidden;
-      background: var(--fondo);
-    }
-    .admin-photo-chip img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .admin-photo-del {
-      position: absolute;
-      top: 1px;
-      right: 1px;
-      width: 18px;
-      height: 18px;
-      border: none;
-      border-radius: 4px;
-      background: rgba(166, 38, 38, 0.92);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .book-fields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .check-inline { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #111315; background: var(--blanco); border: 1px solid var(--borde); padding: 9px 11px; border-radius: 8px; cursor: pointer; }
-    .check-inline input { width: 16px; height: 16px; accent-color: var(--primario); cursor: pointer; }
-
-    .admin-quick-search { display: flex; align-items: center; gap: 8px; background: var(--blanco); border: 1px solid var(--plata-fuerte); border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; }
-    .admin-quick-search:focus-within { border-color: var(--plata-oscuro); box-shadow: 0 0 0 3px rgba(154, 165, 177, 0.25); }
-    .admin-quick-search input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; color: #111315; }
-    .cat-manager-box { background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
-    .cat-manager-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .cat-manager-title { font-size: 13.5px; font-weight: 700; color: #111315; }
-    .cat-create-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cat-create-row input { flex: 1; min-width: 190px; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--plata-fuerte); font-size: 13px; color: #111315; background: var(--blanco); }
-    .cat-media-editor { background: var(--blanco); border: 1px solid var(--plata-fuerte); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .cat-media-preview { width: 54px; height: 70px; border-radius: 6px; border: 1px solid var(--borde); background: var(--fondo); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-family: var(--font-titulos); font-size: 13px; font-weight: 700; color: #111315; }
-    .cat-media-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cat-order-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 240px; overflow-y: auto; }
-    .cat-order-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
-    .cat-order-item.is-hidden, .prod-row-hidden { opacity: 0.72; background: var(--fondo); }
-    .cat-order-name { font-weight: 500; color: #111315; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .badge-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
-    .cat-badge-hidden { background: #EEF1F4; color: #111315; border: 1px solid var(--plata-fuerte); }
-    .cat-badge-qty-off { background: #E6F3EB; color: #111315; border: 1px solid #B4DBC3; }
-    .cat-badge-img { background: #E6F3EB; color: #111315; border: 1px solid #B4DBC3; }
-    .cat-order-actions, .prod-actions-cell { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-
-    .mov-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; padding: 3px 8px; border-radius: 4px; font-size: 12px; color: #111315; }
-    .mov-in { color: #111315; background: #E6F3EB; }
-    .mov-out { color: #111315; background: #F9E6E6; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--borde); color: #111315; }
-    th { background: #E4E9EE; font-weight: 700; color: #111315; font-size: 12px; }
-    .status-msg { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; margin-top: 10px; display: none; }
-    .status-msg.ok { display: block; background: #E6F3EB; color: #111315; border: 1px solid #B4DBC3; }
-    .status-msg.err { display: block; background: #F9E6E6; color: #111315; border: 1px solid #E5BDBD; }
-  </style>
-</head>
-<body>
-
-  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
-    <symbol id="ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></symbol>
-    <symbol id="ico-wa" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.73 6.49L3.5 28.5l6.22-1.63A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.57 18.47c-.32.9-1.85 1.72-2.58 1.83-.67.1-1.52.14-2.45-.16-.56-.18-1.29-.42-2.22-.82-3.91-1.69-6.46-5.63-6.66-5.89-.2-.26-1.59-2.12-1.59-4.04 0-1.92 1.01-2.87 1.37-3.26.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.39.65-.2.23-.41.51-.59.69-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.75 3.16 1.95.39.2.62.16.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.32.88-.19.36.13 2.29 1.08 2.68 1.28.39.2.65.29.75.46.1.16.1.94-.22 1.84z"/></symbol>
-    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></symbol>
-    <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
-    <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-6.94"></path><path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></symbol>
-    <symbol id="ico-qty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></symbol>
-    <symbol id="ico-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></symbol>
-    <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></symbol>
-  </svg>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo-wrap" id="brandLogoWrap">
-          <div class="brand-logo" id="brandLogo"></div>
-        </div>
-        <div>
-          <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Ir al menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Tienda del Reloj - JC</div>
-          <div class="brand-sub" id="brandSub">Curated Watches, Straps &amp; Movements • USA (USD)</div>
-          <div class="brand-delivery">
-            <div>US shipping &amp; local pickup by arrangement</div>
-            <div>-Reloj (modelo único) • Stock (colores exactos) • Maquinaria-</div>
-          </div>
-        </div>
-      </div>
-      <div class="top-actions">
-        <a id="headerInstagram" class="top-pill" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram" style="display:none;">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg><span id="headerIgText"></span>
-        </a>
-        <a id="headerWhatsApp" class="top-pill" href="https://wa.me/10000000000" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="display:none;">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-wa"></use></svg><span id="headerWaText"></span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="banner-pausa" id="bannerPausa">The store is temporarily paused. You can still browse watches, stock items, and movements.</div>
-    <div class="portada-box" id="portadaBox"><img id="portadaImg" src="" alt="Tienda del Reloj - JC" /></div>
-
-    <section class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, colors, movements, brand, model..." oninput="renderCatalogo()" />
-    </section>
-
-    <section class="cat-showcase" id="catShowcase" aria-label="Categorías">
-      <div class="cat-showcase-head">
-        <h2 class="cat-showcase-title">Categorías</h2>
-        <button class="btn btn-silver btn-sm" type="button" onclick="seleccionarCategoria('TODAS')">Total</button>
-      </div>
-      <div class="cat-showcase-track" id="catShowcaseTrack" style="margin-bottom:12px;"></div>
-      <div class="cats-row" id="catsRow"></div>
-    </section>
-
-    <section class="grid-productos" id="gridProductos"><p style="color: var(--texto-suave);">Loading Tienda del Reloj - JC...</p></section>
-  </main>
-
-  <div class="dev-watermark" aria-label="Créditos de desarrollo">
-    <span class="type-text" id="devWatermarkType"></span><span class="type-cursor" id="devWatermarkCursor" aria-hidden="true"></span>
-  </div>
-
-  <a id="fabInstagram" class="fab-social fab-ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" style="display:none;">
-    <svg width="24" height="24" aria-hidden="true"><use href="#ico-ig"></use></svg>
-  </a>
-  <a id="fabWhatsApp" class="fab-social fab-wa" href="https://wa.me/10000000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style="display:none;">
-    <svg width="26" height="26" aria-hidden="true"><use href="#ico-wa"></use></svg>
-  </a>
-  <button class="fab-cart" type="button" onclick="abrirCarrito()">
-    <span>Cart</span><span id="cartCountBadge">(0)</span><span>•</span><span id="cartTotalUsdBadge">$0.00</span>
-  </button>
-
-  <div class="modal-backdrop" id="modalLightbox" onclick="cerrarBackdrop(event,'modalLightbox')">
-    <div class="modal-box lightbox-box">
-      <div class="modal-head">
-        <div><h3 id="lbTitulo"></h3><small style="color:var(--texto-suave);" id="lbDetalle"></small></div>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalLightbox')">✕</button>
-      </div>
-      <div class="book-sheet-body" id="lbSheetBody">
-        <div class="gallery-column">
-          <div class="lightbox-img-wrap">
-            <button type="button" class="gallery-nav-btn gallery-nav-prev" id="btnGalleryPrev" onclick="navegarFotoLightbox(-1)" aria-label="Foto anterior">‹</button>
-            <img id="lbImg" src="" alt="" />
-            <button type="button" class="gallery-nav-btn gallery-nav-next" id="btnGalleryNext" onclick="navegarFotoLightbox(1)" aria-label="Foto siguiente">›</button>
-          </div>
-          <div class="gallery-thumbs-strip" id="lbThumbsStrip"></div>
-        </div>
-        <div class="book-sheet-info">
-          <div class="lb-meta-below">
-            <div class="lb-editorial-row"><span>Brand / Origin:</span> <span class="val" id="lbMarca"></span></div>
-            <div class="lb-specs-row" id="lbCaracteristicas" style="display:none;"></div>
-            <div class="lb-desc-text" id="lbDescripcion"></div>
-          </div>
-          <div class="lb-colors-box" id="lbColorsBox">
-            <div class="lb-colors-label" id="lbColorsLabel">Select exact color *</div>
-            <div class="lb-colors-options" id="lbColorsOptions"></div>
-          </div>
-          <div class="lb-purchase-bar">
-            <div class="lb-price-qty-row">
-              <div>
-                <div class="price-usd" id="lbPrecioUsd"></div>
-                <div class="stock-txt" id="lbStockTxt" style="margin-bottom:0;margin-top:2px;"></div>
-              </div>
-              <div class="lb-qty-box" id="lbQtyBox" aria-label="Cantidad">
-                <button class="lb-qty-btn" type="button" onclick="ajustarCantidadLightbox(-1)">−</button>
-                <span id="lbQtyValue" style="font-weight:700;min-width:22px;text-align:center;">1</span>
-                <button class="lb-qty-btn" type="button" onclick="ajustarCantidadLightbox(1)">+</button>
-              </div>
-            </div>
-            <div class="lb-actions-row">
-              <button class="btn btn-outline" type="button" id="lbBtnAgregar">Add to cart</button>
-              <button class="btn btn-primary" type="button" id="lbBtnComprar">Buy now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modalCarrito">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Tienda del Reloj - JC • Order (USD)</h3>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
-      </div>
-      <div id="cartItemsList"></div>
-      <div class="paypal-note" id="paypalAvisoBox">Shipping/processing fees are covered by the buyer when applicable.</div>
-      <div id="orderDescriptionBox"></div>
-
-      <form id="formPedido" style="margin-top:14px;" onsubmit="enviarPedido(event)">
-        <div class="field"><label>Full Name *</label><input type="text" id="cliNombre" required placeholder="e.g. Michael Rivera" /></div>
-        <div class="field">
-          <label>Country Code &amp; WhatsApp / Phone *</label>
-          <div class="phone-split">
-            <select id="cliCodigoPais" aria-label="Código de país"></select>
-            <input type="tel" id="cliTelefono" required pattern="[0-9\s\-]{6,15}" placeholder="e.g. 3055550199" />
-          </div>
-        </div>
-        <div class="admin-grid-2">
-          <div class="field">
-            <label>Delivery / Shipping *</label>
-            <select id="cliEntrega" required>
-              <option value="US Shipping">US Shipping</option>
-              <option value="Local pickup">Local pickup</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Payment Method (USD) *</label>
-            <select id="cliPago" required onchange="renderModalCarrito()"></select>
-          </div>
-        </div>
-        <div class="field">
-          <label>Shipping / Delivery Address *</label>
-          <textarea id="cliDireccion" rows="2" required placeholder="Street, city, state, ZIP code or pickup notes..."></textarea>
-        </div>
-        <button class="btn btn-primary" style="width:100%;padding:12px;" type="submit" id="btnConfirmarPedido">Confirm &amp; Reserve Order</button>
-        <div class="status-msg" id="msgPedido"></div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modalAdmin">
-    <div class="modal-box wide">
-      <div class="modal-head">
-        <h3>Panel Administrativo — Tienda del Reloj - JC</h3>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-silver" type="button" onclick="toggleEstadoTiendaAdmin()" id="btnEstadoTienda">Estado: ACTIVO</button>
-          <button class="btn btn-danger" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
-        </div>
-      </div>
-
-      <div class="admin-tabs">
-        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Ajustes, Tipografía y Pagos (USD)</button>
-        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabProductos', this)">Reloj, Stock y Maquinaria</button>
-        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
-        <button class="btn btn-silver" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
-      </div>
-
-      <div class="admin-panel active" id="tabTasa">
-        <div class="admin-grid-2">
-          <div class="field"><label>Nombre de la Tienda</label><input type="text" id="cfgNombreTienda" /></div>
-          <div class="field"><label>Subtítulo de la Tienda</label><input type="text" id="cfgSubtituloTienda" /></div>
-          <div class="field"><label>WhatsApp Oficial (ej. 13055550199)</label><input type="text" id="cfgWhatsapp" /></div>
-          <div class="field"><label>Instagram (ej. @tiendadelreloj.jc)</label><input type="text" id="cfgInstagram" /></div>
-          <div class="field"><label>Comisión PayPal (%)</label><input type="number" step="0.01" min="0" id="cfgPaypalPct" /></div>
-          <div class="field"><label>Comisión PayPal Fija (USD)</label><input type="number" step="0.01" min="0" id="cfgPaypalFija" /></div>
-          <div class="field">
-            <label>Adjuntar Logo (Google Drive + Sheet)</label>
-            <input type="file" accept="image/*" onchange="subirArchivoConfig(this,'logo_url')" />
-            <input type="text" id="cfgLogoUrl" placeholder="URL del logo" style="margin-top:6px;" oninput="aplicarTemaYMarca()" />
-          </div>
-          <div class="field">
-            <label>Adjuntar Portada (Google Drive + Sheet)</label>
-            <input type="file" accept="image/*" onchange="subirArchivoConfig(this,'portada_url')" />
-            <input type="text" id="cfgPortadaUrl" placeholder="URL de portada" style="margin-top:6px;" oninput="aplicarTemaYMarca()" />
-          </div>
-          <div class="field" style="grid-column:1 / -1;">
-            <label>Métodos de Pago en USD (Añadir o Quitar — base: Zelle)</label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              <input type="text" id="nuevoMetodoPagoInput" placeholder="Ej. Zelle, PayPal, Cash App, Venmo..." style="flex:1;min-width:200px;" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarMetodoPagoAdmin();}" />
-              <button class="btn btn-silver btn-sm" type="button" onclick="agregarMetodoPagoAdmin()">+ Añadir método</button>
-            </div>
-            <div id="adminMetodosPagoList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-            <input type="hidden" id="cfgMetodosPago" />
-          </div>
-        </div>
-
-        <div class="typo-admin-box">
-          <div class="typo-admin-head">
-            <div>
-              <div style="font-size:14px;font-weight:700;color:#111315;">Tipografía y Tamaños de Letra</div>
-              <small style="color:#111315;">Elige tipo de letra y tamaño (px) para títulos, descripciones y categorías.</small>
-            </div>
-            <button class="btn btn-silver btn-sm" type="button" onclick="restaurarTipografiaDefault()">Restaurar tipografía</button>
-          </div>
-
-          <div class="typo-admin-grid">
-            <div class="typo-card">
-              <div class="typo-card-title">1. Títulos</div>
-              <div class="typo-row-pair">
-                <div class="field" style="margin-bottom:0;">
-                  <label for="cfgFontTitulos">Tipo de letra</label>
-                  <select id="cfgFontTitulos" onchange="previsualizarTipografiaAdmin()"></select>
-                </div>
-                <div class="field" style="margin-bottom:0;">
-                  <label for="cfgSizeTitulos">Tamaño (px)</label>
-                  <input type="number" id="cfgSizeTitulos" min="12" max="32" step="0.5" value="16" oninput="previsualizarTipografiaAdmin()" />
-                </div>
-              </div>
-              <div class="typo-preview-pill" id="previewTypoTitulos" style="font-weight:600;">Datejust Silver Oyster</div>
-            </div>
-
-            <div class="typo-card">
-              <div class="typo-card-title">2. Descripciones y Detalles</div>
-              <div class="typo-row-pair">
-                <div class="field" style="margin-bottom:0;">
-                  <label for="cfgFontDesc">Tipo de letra</label>
-                  <select id="cfgFontDesc" onchange="previsualizarTipografiaAdmin()"></select>
-                </div>
-                <div class="field" style="margin-bottom:0;">
-                  <label for="cfgSizeDesc">Tamaño (px)</label>
-                  <input type="number" id="cfgSizeDesc" min="10" max="22" step="0.5" value="13" oninput="previsualizarTipografiaAdmin()" />
-                </div>
-              </div>
-              <div class="typo-preview-pill" id="previewTypoDesc">Brushed steel • Exact color selection in Stock</div>
-            </div>
-
-            <div class="typo-card">
-              <div class="typo-card-title">3. Categorías</div>
-              <div class="typo-row-pair">
-                <div class="field" style="margin-bottom:0;">
-                  <label for="cfgFontCat">Tipo de letra</label>
-                  <select id="cfgFontCat" onchange="previsualizarTipografiaAdmin()"></select>
-                </div>
-                <div class="field" style="margin-bottom:0;">
-                  <label for="cfgSizeCat">Tamaño (px)</label>
-                  <input type="number" id="cfgSizeCat" min="10" max="20" step="0.5" value="12.5" oninput="previsualizarTipografiaAdmin()" />
-                </div>
-              </div>
-              <div class="typo-preview-pill" id="previewTypoCat" style="font-weight:500;">Total • Reloj • Stock • Maquinaria</div>
-            </div>
-          </div>
-        </div>
-
-        <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Guardar Configuración</button>
-        <div class="status-msg" id="msgAdminCfg"></div>
-      </div>
-
-      <div class="admin-panel" id="tabProductos">
-        <div class="admin-quick-search">
-          <svg width="18" height="18" style="color:#111315;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
-          <input type="search" id="adminSearchInput" placeholder="Buscar por categoría (Reloj, Stock, Maquinaria), marca, modelo, color exacto o ID..." oninput="filtrarAdminCatalogo()" />
-          <button class="btn btn-silver btn-sm" type="button" id="btnLimpiarAdminSearch" onclick="limpiarBusquedaAdmin()" style="display:none;">Limpiar</button>
-        </div>
-
-        <div class="cat-manager-box">
-          <div class="cat-manager-head">
-            <div class="cat-manager-title">Categorías (Reloj, Stock, Maquinaria — HTML + Drive + Sheet)</div>
-            <div class="cat-create-row">
-              <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría (se guarda en HTML y Sheet)..." onkeydown="if(event.key==='Enter'){event.preventDefault();crearCategoriaAdmin();}" />
-              <button class="btn btn-primary btn-sm" type="button" id="btnCrearCategoria" onclick="crearCategoriaAdmin()">+ Crear</button>
-            </div>
-          </div>
-
-          <div class="cat-media-editor" id="catMediaEditor" style="display:none;">
-            <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:240px;">
-              <div class="cat-media-preview" id="catMediaPreview">CAT</div>
-              <div style="flex:1;min-width:180px;">
-                <div style="font-size:12.5px;font-weight:700;color:#111315;margin-bottom:4px;">Foto en Drive y Sheet para: <span id="catMediaNombreLbl"></span></div>
-                <input type="text" id="catMediaUrlInput" placeholder="Se llena al subir foto a Drive o pega una URL" style="padding:6px 9px;font-size:12px;" oninput="actualizarPreviewCategoriaAdmin()" />
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <label class="btn btn-silver btn-sm" style="cursor:pointer;margin:0;">Subir foto a Drive<input type="file" accept="image/*" style="display:none;" onchange="subirFotoCategoriaAdmin(this)" /></label>
-              <button class="btn btn-primary btn-sm" type="button" onclick="guardarImagenCategoriaAdmin()">Guardar en Sheet</button>
-              <button class="btn btn-silver btn-sm" type="button" onclick="quitarImagenCategoriaAdmin()">Quitar foto</button>
-              <button class="btn btn-silver btn-sm" type="button" onclick="cerrarEditorImagenCategoria()">Listo</button>
-            </div>
-          </div>
-
-          <div class="cat-order-list" id="adminCatOrderList"></div>
-          <div class="status-msg" id="msgAdminCat"></div>
-        </div>
-
-        <div class="book-form-card">
-          <div class="book-photo-panel">
-            <div class="book-photo-preview" id="prodPreviewBox">
-              <span id="prodPreviewPlaceholder">Portada (hasta 3 fotos sin duplicar)</span>
-              <img id="prodPreviewImg" src="" alt="Vista previa" style="display:none;" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="prodFotoFile">Subir fotos a Drive (máx. 3)</label>
-              <input id="prodFotoFile" type="file" accept="image/*" multiple onchange="subirFotoProducto(this)" style="padding:6px;font-size:12px;" />
-            </div>
-            <div id="adminFotosLista" class="admin-photos-list"></div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="prodImagenUrl">URLs (máx. 3, separadas por | o coma)</label>
-              <textarea id="prodImagenUrl" rows="2" placeholder="https://foto1.jpg | https://foto2.jpg | https://foto3.jpg" oninput="actualizarPreviewLibro()" style="padding:7px 9px;font-size:11.5px;"></textarea>
-            </div>
-          </div>
-
-          <div>
-            <div class="book-fields-grid">
-              <div class="field"><label>ID (vacío para crear nuevo)</label><input type="text" id="prodId" placeholder="Ej. REL-1, STK-1, MAQ-1" /></div>
-              <div class="field">
-                <label>Categoría *</label>
-                <select id="prodCategoria" onchange="sincronizarModoCategoriaForm()"></select>
-              </div>
-              <div class="field"><label id="lblProdMarca">Marca *</label><input type="text" id="prodMarca" placeholder="Ej. Rolex, Seiko, Omega..." /></div>
-              <div class="field"><label id="lblProdNombre">Modelo único *</label><input type="text" id="prodNombre" placeholder="Ej. Datejust 36 Referencia 16234" /></div>
-              <div class="field" id="fieldColoresExactos">
-                <label id="lblProdColores">Colores exactos (separados por coma)</label>
-                <input type="text" id="prodColores" placeholder="Ej. Silver Steel, Matte Black, Navy Blue" />
-              </div>
-              <div class="field" id="fieldDetalleStockMaquina">
-                <label id="lblProdDetalle">Detalle / Medida (correa o maquinaria)</label>
-                <input type="text" id="prodDetalle" placeholder="Ej. 20mm strap / Calibre ETA 2824-2" />
-              </div>
-              <div class="field"><label>Precio (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" placeholder="Ej. 250.00" /></div>
-              <div class="field" id="fieldStockUnidades">
-                <label>Stock (unidades)</label>
-                <input type="number" step="1" id="prodStock" value="1" />
-              </div>
-              <div class="field" id="fieldStockSiempre" style="display:flex;align-items:flex-end;">
-                <label class="check-inline" style="width:100%;">
-                  <input type="checkbox" id="prodStockSiempre" />
-                  <span>Stock permanente</span>
-                </label>
-              </div>
-              <div class="field" style="grid-column:1 / -1;"><label>Descripción / Notas</label><textarea id="prodDescripcion" rows="2" placeholder="Detalles técnicos, estado o indicaciones del modelo..."></textarea></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
-              <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Guardar Artículo</button>
-              <button class="btn btn-silver" type="button" onclick="limpiarFormProducto()">Limpiar</button>
-            </div>
-          </div>
-        </div>
-        <div class="status-msg" id="msgAdminProd"></div>
-
-        <div class="table-wrap" style="margin-top:12px;">
-          <table>
-            <thead><tr><th>ID</th><th>Categoría</th><th>Marca / Modelo</th><th>Colores / Detalle</th><th>USD</th><th>Stock</th><th>Acciones</th></tr></thead>
-            <tbody id="adminProdBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="admin-panel" id="tabPedidos">
-        <div class="admin-quick-search">
-          <svg width="18" height="18" style="color:#111315;flex-shrink:0;" aria-hidden="true"><use href="#ico-search"></use></svg>
-          <input type="search" id="pedidosSearchInput" placeholder="Buscar pedido por ID, cliente, teléfono, dirección, artículo, color, estado..." oninput="filtrarPedidosAdmin()" />
-          <button class="btn btn-silver btn-sm" type="button" id="btnLimpiarPedidosSearch" onclick="limpiarBusquedaPedidos()" style="display:none;">Limpiar</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp</th><th>Total USD</th><th>Detalle</th><th>Estado</th></tr></thead>
-            <tbody id="adminPedidosBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="admin-panel" id="tabMovs">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Fecha</th><th>Ref</th><th>Artículo (ID)</th><th>Tipo</th><th>Cant.</th><th>Stock Ant. → Nuevo</th><th>Motivo</th></tr></thead>
-            <tbody id="adminMovsBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const MAX_FOTOS_PRODUCTO = 3;
-    const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
-    const DEV_WA_URL = "https://wa.me/573000000000?text=Hola%20Kevin%2C%20vi%20Tienda%20del%20Reloj%20-%20JC%20y%20quiero%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const ADMIN_PIN_PRUEBAS = "JC.2027";
-    const STORAGE_CATS_KEY = "tdr_jc_categorias_v1";
-
-    const CATEGORIAS_TRES_PRINCIPALES = [
-      { categoria: "Reloj", orden: 1, oculta: "NO", prefijo_id: "REL", imagen_url: "", control_cantidad: "SI" },
-      { categoria: "Stock", orden: 2, oculta: "NO", prefijo_id: "STK", imagen_url: "", control_cantidad: "SI" },
-      { categoria: "Maquinaria", orden: 3, oculta: "NO", prefijo_id: "MAQ", imagen_url: "", control_cantidad: "SI" }
-    ];
-
-    const FUENTES_DISPONIBLES = [
-      { key: "INTER", label: "Inter (Moderna / Precisa)", css: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif' },
-      { key: "MONTSERRAT", label: "Montserrat (Geométrica)", css: '"Montserrat", sans-serif' },
-      { key: "POPPINS", label: "Poppins (Suave / Comercial)", css: '"Poppins", sans-serif' },
-      { key: "ROBOTO", label: "Roboto (Clásica / Neutra)", css: '"Roboto", Arial, sans-serif' },
-      { key: "CORMORANT", label: "Cormorant Garamond (Relojería)", css: '"Cormorant Garamond", Georgia, serif' },
-      { key: "PLAYFAIR", label: "Playfair Display (Editorial)", css: '"Playfair Display", Georgia, serif' },
-      { key: "LORA", label: "Lora (Serif Elegante)", css: '"Lora", Georgia, serif' }
-    ];
-
-    const PAISES = [
-      ["1","+1 (US/CA)"],["58","+58 (VE)"],["57","+57 (CO)"],["34","+34 (ES)"],["52","+52 (MX)"],["54","+54 (AR)"],
-      ["56","+56 (CL)"],["51","+51 (PE)"],["593","+593 (EC)"],["507","+507 (PA)"],["598","+598 (UY)"],["595","+595 (PY)"],
-      ["591","+591 (BO)"],["506","+506 (CR)"],["502","+502 (GT)"],["503","+503 (SV)"],["504","+504 (HN)"],["505","+505 (NI)"],
-      ["53","+53 (CU)"],["1809","+1-809 (DO)"],["44","+44 (UK)"],["33","+33 (FR)"],["49","+49 (DE)"],["39","+39 (IT)"],
-      ["351","+351 (PT)"],["55","+55 (BR)"]
-    ];
-
-    const PROD_FIELDS = [
-      ["prodId","id",""],["prodCategoria","categoria","Reloj"],["prodMarca","marca",""],
-      ["prodNombre","nombre",""],["prodColores","colores",""],["prodDetalle","detalle_variante",""],
-      ["prodPrecioUsd","precio_usd",0],["prodStock","stock",1],["prodImagenUrl","imagen_url",""],
-      ["prodDescripcion","descripcion",""]
-    ];
-
-    const TYPO_CONFIGS = [
-      { fontId: "cfgFontTitulos", sizeId: "cfgSizeTitulos", previewId: "previewTypoTitulos", fontKey: "font_titulos", sizeKey: "size_titulos", defFont: "INTER", defSize: 16, min: 12, max: 32, prevMin: 12, prevMax: 28 },
-      { fontId: "cfgFontDesc", sizeId: "cfgSizeDesc", previewId: "previewTypoDesc", fontKey: "font_desc", sizeKey: "size_desc", defFont: "INTER", defSize: 13, min: 10, max: 22, prevMin: 10, prevMax: 20 },
-      { fontId: "cfgFontCat", sizeId: "cfgSizeCat", previewId: "previewTypoCat", fontKey: "font_cat", sizeKey: "size_cat", defFont: "INTER", defSize: 12.5, min: 10, max: 20, prevMin: 10, prevMax: 19 }
-    ];
-
-    function cargarCategoriasGuardadasHtml() {
-      try {
-        const raw = localStorage.getItem(STORAGE_CATS_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : null;
-      } catch (_) {
-        return null;
+    if (action === "adminData") {
+      const pin = String(params.pin || "").trim();
+      if (!validarPin(pin)) {
+        return jsonResponse({ ok: false, error: "PIN de administrador inválido." });
       }
+      const data = construirDatosAdmin();
+      return jsonResponse({ ok: true, ...data });
     }
 
-    function guardarCategoriasEnHtml(lista) {
-      try {
-        localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(asegurarCategoriasPrincipales(lista)));
-      } catch (_) {}
+    return jsonResponse({ ok: false, error: "Acción GET no soportada: " + action });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message || String(err) });
+  }
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "";
+    const body = raw ? JSON.parse(raw) : {};
+    const action = String(body.action || "").trim();
+
+    if (action === "createOrder") {
+      return jsonResponse(crearPedido(body));
     }
 
-    const state = {
-      config: {
-        estado_servicio: "ACTIVO",
-        nombre_tienda: "Tienda del Reloj - JC",
-        subtitulo_tienda: "Curated Watches, Straps & Movements • USA (USD)",
-        whatsapp: "",
-        instagram: "",
-        metodos_pago: "Zelle|PayPal|Cash App|Venmo",
-        paypal_comision_pct: 5.4,
-        paypal_comision_fija: 0.30,
-        logo_url: "",
-        portada_url: "",
-        font_titulos: "INTER",
-        size_titulos: 16,
-        font_desc: "INTER",
-        size_desc: 13,
-        font_cat: "INTER",
-        size_cat: 12.5
-      },
-      categorias: asegurarCategoriasPrincipales(cargarCategoriasGuardadasHtml() || CATEGORIAS_TRES_PRINCIPALES),
-      productos: [],
-      prodMap: new Map(),
-      categoriaActiva: "TODAS",
-      carrito: [],
-      lightboxProdId: null,
-      lightboxQty: 1,
-      lightboxColor: "",
-      lightboxFotos: [],
-      lightboxFotoIdx: 0,
-      adminFotosDraft: [],
-      catEditandoNombre: "",
-      adminPin: ADMIN_PIN_PRUEBAS,
-      adminData: null
-    };
-
-    const $ = (id) => document.getElementById(id);
-    const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const escAttr = (s) => escHtml(s).replace(/'/g,"&#39;");
-    const cerrarModal = (id) => $(id)?.classList.remove("open");
-    const mostrarMsg = (el, txt, ok) => {
-      if (!el) return;
-      el.textContent = txt;
-      el.className = `status-msg ${ok ? "ok" : "err"}`;
-      el.style.display = "block";
-    };
-
-    const esCategoriaRelojUnico = (catName) => String(catName || "").trim().toLowerCase() === "reloj";
-
-    function renombrarTituloLegacyCategoria(nombre) {
-      const clean = String(nombre || "").trim();
-      const low = clean.toLowerCase();
-      if (low === "existencias") return "Stock";
-      if (low === "maquina" || low === "máquina") return "Maquinaria";
-      return clean;
+    const pin = String(body.pin || "").trim();
+    if (!validarPin(pin)) {
+      return jsonResponse({ ok: false, error: "PIN de administrador inválido." });
     }
 
-    function deduplicarUrls(lista, maxCount = MAX_FOTOS_PRODUCTO) {
-      const seen = new Set();
-      const out = [];
-      for (const item of (Array.isArray(lista) ? lista : [])) {
-        const clean = String(item || "").trim();
-        if (!clean || seen.has(clean)) continue;
-        seen.add(clean);
-        out.push(clean);
-        if (out.length >= maxCount) break;
-      }
-      return out;
+    switch (action) {
+      case "uploadMedia":
+        return jsonResponse(subirArchivoDrive(body));
+
+      case "updateConfig":
+        return jsonResponse(actualizarConfig(body.patch || {}));
+
+      case "toggleService":
+        return jsonResponse(actualizarConfig({ estado_servicio: body.estado === "PAUSADO" ? "PAUSADO" : "ACTIVO" }));
+
+      case "addCategory":
+        return jsonResponse(agregarCategoria(body.categoria));
+
+      case "renameCategory":
+        return jsonResponse(renombrarCategoria(body.old_categoria, body.new_categoria, body.imagen_url));
+
+      case "updateCategoryImage":
+        return jsonResponse(actualizarImagenCategoria(body.categoria, body.imagen_url || body.imagen || body.foto_url || ""));
+
+      case "toggleCategoryQtyControl":
+        return jsonResponse(actualizarControlCantidadCategoria(body.categoria, body.control_cantidad, body.desactivar_cantidad));
+
+      case "toggleCategoryHidden":
+        return jsonResponse(actualizarOcultaCategoria(body.categoria, body.oculta));
+
+      case "reorderCategory":
+        return jsonResponse(reordenarCategoria(body.categoria, body.direction));
+
+      case "deleteCategory":
+        return jsonResponse(eliminarCategoria(body.categoria));
+
+      case "saveProduct":
+        return jsonResponse(guardarProducto(body.product || {}));
+
+      case "toggleProductQtyControl":
+        return jsonResponse(actualizarControlCantidadProducto(body.id, body.control_cantidad, body.desactivar_cantidad));
+
+      case "toggleProductHidden":
+        return jsonResponse(actualizarOcultaProducto(body.id, body.activo, body.oculta));
+
+      case "reorderProduct":
+        return jsonResponse(reordenarProducto(body.id, body.direction));
+
+      case "deleteProduct":
+        return jsonResponse(eliminarProducto(body.id));
+
+      case "updateOrderStatus":
+        return jsonResponse(actualizarEstadoPedido(body.pedido_id, body.estado));
+
+      default:
+        return jsonResponse({ ok: false, error: "Acción POST no soportada: " + action });
     }
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message || String(err) });
+  }
+}
 
-    function parseImagenesProducto(raw) {
-      if (Array.isArray(raw)) return deduplicarUrls(raw, MAX_FOTOS_PRODUCTO);
-      const str = String(raw || "").trim();
-      if (!str) return [];
-      const matches = str.match(/(?:https?:\/\/|data:image\/[^;\s]+;base64,)[^\s|,]+/gi);
-      if (matches && matches.length) {
-        return deduplicarUrls(matches.map(s => s.replace(/[|,]+$/g, "").trim()), MAX_FOTOS_PRODUCTO);
-      }
-      return deduplicarUrls(str.split(/\s*\|\s*|\s*,\s*/), MAX_FOTOS_PRODUCTO);
-    }
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
-    const parseColoresExactos = (raw) => String(raw || "").split(/[,|/;]+/).map(s => s.trim()).filter(Boolean);
+function validarPin(pin) {
+  return String(pin || "").trim() === ADMIN_PIN;
+}
 
-    function resolverCssFuente(keyOrCss) {
-      const val = String(keyOrCss || "").trim();
-      if (!val) return FUENTES_DISPONIBLES[0].css;
-      const found = FUENTES_DISPONIBLES.find(f => f.key.toUpperCase() === val.toUpperCase() || f.label.toLowerCase() === val.toLowerCase());
-      return found ? found.css : (val.includes(",") || val.includes('"') ? val : FUENTES_DISPONIBLES[0].css);
-    }
+function getSpreadsheet() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("SPREADSHEET_ID");
+  if (id) {
+    return SpreadsheetApp.openById(id);
+  }
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) {
+    props.setProperty("SPREADSHEET_ID", active.getId());
+    return active;
+  }
+  throw new Error("No se encontró una hoja de cálculo vinculada.");
+}
 
-    function normalizarKeyFuente(keyOrCss) {
-      const val = String(keyOrCss || "").trim();
-      const found = FUENTES_DISPONIBLES.find(f => f.key.toUpperCase() === val.toUpperCase() || f.css === val);
-      return found ? found.key : "INTER";
-    }
-
-    function aplicarTipografiaGlobal(override) {
-      const cfg = { ...state.config, ...(override || {}) };
-      const root = document.documentElement.style;
-      const sizeCard = Math.min(32, Math.max(12, parseFloat(cfg.size_titulos) || 16));
-      const sizeDesc = Math.min(22, Math.max(10, parseFloat(cfg.size_desc) || 13));
-      const sizeCat = Math.min(20, Math.max(10, parseFloat(cfg.size_cat) || 12.5));
-
-      root.setProperty("--font-titulos", resolverCssFuente(cfg.font_titulos));
-      root.setProperty("--size-titulo-card", `${sizeCard}px`);
-      root.setProperty("--size-titulo-tienda", `${Math.round(sizeCard * 1.62)}px`);
-      root.setProperty("--size-titulo-seccion", `${Math.round(sizeCard * 1.25)}px`);
-      root.setProperty("--font-desc", resolverCssFuente(cfg.font_desc));
-      root.setProperty("--size-desc", `${sizeDesc}px`);
-      root.setProperty("--font-cat", resolverCssFuente(cfg.font_cat));
-      root.setProperty("--size-cat", `${sizeCat}px`);
-    }
-
-    function poblarSelectoresTipografiaAdmin() {
-      const optionsHtml = FUENTES_DISPONIBLES.map(f => `<option value="${escAttr(f.key)}">${escHtml(f.label)}</option>`).join("");
-      TYPO_CONFIGS.forEach(({ fontId }) => {
-        const el = $(fontId);
-        if (el) el.innerHTML = optionsHtml;
+function getOrCreateSheet(ss, name, headers) {
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+  }
+  if (headers && headers.length > 0) {
+    if (sheet.getLastRow() === 0) {
+      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    } else {
+      const lastCol = Math.max(sheet.getLastColumn(), headers.length);
+      const currentHeaders = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+      const headerMap = {};
+      currentHeaders.forEach((h, idx) => {
+        const key = String(h || "").trim();
+        if (key) headerMap[key] = idx + 1;
       });
-    }
-
-    function previsualizarTipografiaAdmin() {
-      const patch = {};
-      TYPO_CONFIGS.forEach(({ fontId, sizeId, previewId, fontKey, sizeKey, defFont, defSize, prevMin, prevMax }) => {
-        const f = $(fontId)?.value || defFont;
-        const s = parseFloat($(sizeId)?.value) || defSize;
-        patch[fontKey] = f;
-        patch[sizeKey] = s;
-        const prev = $(previewId);
-        if (prev) {
-          prev.style.fontFamily = resolverCssFuente(f);
-          prev.style.fontSize = `${Math.min(prevMax, Math.max(prevMin, s))}px`;
+      let nextCol = currentHeaders.length + 1;
+      headers.forEach(h => {
+        if (!headerMap[h]) {
+          sheet.getRange(1, nextCol).setValue(h);
+          nextCol++;
         }
       });
-      aplicarTipografiaGlobal(patch);
     }
+  }
+  return sheet;
+}
 
-    function restaurarTipografiaDefault() {
-      TYPO_CONFIGS.forEach(({ fontId, sizeId, defFont, defSize }) => {
-        if ($(fontId)) $(fontId).value = defFont;
-        if ($(sizeId)) $(sizeId).value = defSize;
+function asegurarEstructuraBase() {
+  const ss = getSpreadsheet();
+  const cfgSheet = getOrCreateSheet(ss, HOJAS.CONFIG, ["clave", "valor"]);
+  const catSheet = getOrCreateSheet(
+    ss,
+    HOJAS.CATEGORIAS,
+    ["categoria", "orden", "oculta", "prefijo_id", "imagen_url", "control_cantidad"]
+  );
+  const prodSheet = getOrCreateSheet(
+    ss,
+    HOJAS.PRODUCTOS,
+    ["id", "categoria", "marca", "nombre", "colores", "detalle_variante", "precio_usd", "stock", "control_cantidad", "imagen_url", "descripcion", "activo", "orden"]
+  );
+  const pedSheet = getOrCreateSheet(
+    ss,
+    HOJAS.PEDIDOS,
+    ["pedido_id", "fecha", "cliente", "telefono", "modalidad_entrega", "metodo_pago", "total_usd", "detalle_items", "estado"]
+  );
+  const movSheet = getOrCreateSheet(
+    ss,
+    HOJAS.MOVIMIENTOS,
+    ["fecha", "referencia", "producto_id", "tipo", "cantidad", "stock_anterior", "stock_nuevo", "motivo"]
+  );
+
+  const defaultsConfig = {
+    estado_servicio: "ACTIVO",
+    nombre_tienda: "Tienda del Reloj - JC",
+    subtitulo_tienda: "Relojes, correas y mecanismos seleccionados • EE. UU. (USD)",
+    whatsapp: "13055550199",
+    instagram: "@tiendadelreloj.jc",
+    metodos_pago: "Zelle|PayPal|Cash App|Venmo",
+    paypal_comision_pct: "5.4",
+    paypal_comision_fija: "0.30",
+    logo_url: "",
+    portada_url: "",
+    font_titulos: "INTER",
+    size_titulos: "15",
+    font_desc: "INTER",
+    size_desc: "13",
+    font_cat: "INTER",
+    size_cat: "12.5"
+  };
+
+  const cfgMap = leerMapaConfig(cfgSheet);
+  const filasNuevasCfg = [];
+  Object.keys(defaultsConfig).forEach(k => {
+    if (!(k in cfgMap)) {
+      filasNuevasCfg.push([k, defaultsConfig[k]]);
+    }
+  });
+  if (filasNuevasCfg.length > 0) {
+    cfgSheet.getRange(cfgSheet.getLastRow() + 1, 1, filasNuevasCfg.length, 2).setValues(filasNuevasCfg);
+  }
+
+  const existentesCats = leerFilasObjetos(catSheet);
+  if (existentesCats.length === 0) {
+    const catsBase = [
+      ["Reloj", 1, "NO", "REL", "", "SI"],
+      ["Stock", 2, "NO", "STK", "", "SI"],
+      ["Maquinaria", 3, "NO", "MAQ", "", "SI"]
+    ];
+    catSheet.getRange(2, 1, catsBase.length, 6).setValues(catsBase);
+  }
+
+  const existentesProds = leerFilasObjetos(prodSheet);
+  if (existentesProds.length === 0) {
+    const prodsSemilla = [
+      [
+        "REL-1", "Reloj", "Rolex", "Daytona Oystersteel Chronograph", "", "",
+        147.00, 1, "SI",
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        "Reloj modelo único en acero inoxidable con cronógrafo y bisel taquimétrico.",
+        "SI", 1
+      ],
+      [
+        "STK-1", "Stock", "Banda & Cierre", "Correa Cuero Cognac con Hebilla", "Cognac, Negro Mate, Azul Marino", "20mm • Hebilla acero",
+        66.00, 8, "SI",
+        "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+        "Selecciona el color exacto disponible en stock antes de agregar al carrito.",
+        "SI", 2
+      ],
+      [
+        "MAQ-1", "Maquinaria", "Calibre Suizo", "Movimiento Automático Skeleton 2824", "Acero Cepillado, Oro Rosa", "28,800 vph • 25 rubíes",
+        75.00, 1, "SI",
+        "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
+        "Mecanismo automático de carga bidireccional revisado y calibrado.",
+        "SI", 3
+      ],
+      [
+        "REL-2", "Reloj", "Omega", "Seamaster Diver 300M Negro", "", "",
+        164.00, 1, "SI",
+        "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
+        "Pieza única de colección con esfera negra y brazalete metálico.",
+        "SI", 4
+      ]
+    ];
+    prodSheet.getRange(2, 1, prodsSemilla.length, 13).setValues(prodsSemilla);
+  }
+
+  return { ss, cfgSheet, catSheet, prodSheet, pedSheet, movSheet };
+}
+
+function leerMapaConfig(cfgSheet) {
+  const map = {};
+  const lastRow = cfgSheet.getLastRow();
+  if (lastRow < 2) return map;
+  const rows = cfgSheet.getRange(2, 1, lastRow - 1, 2).getValues();
+  rows.forEach(([k, v]) => {
+    const key = String(k || "").trim();
+    if (key) map[key] = v !== undefined && v !== null ? String(v) : "";
+  });
+  return map;
+}
+
+function leerFilasObjetos(sheet) {
+  const lastRow = sheet.getLastRow();
+  const lastCol = sheet.getLastColumn();
+  if (lastRow < 2 || lastCol < 1) return [];
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || "").trim());
+  const data = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
+
+  return data
+    .filter(row => row.some(cell => String(cell || "").trim() !== ""))
+    .map((row, idx) => {
+      const obj = { _rowIndex: idx + 2 };
+      headers.forEach((h, cIdx) => {
+        if (h) obj[h] = row[cIdx];
       });
-      previsualizarTipografiaAdmin();
-    }
-
-    function deduplicarBloquesPrincipales() {
-      ["header.topbar", "main.container", ".portada-box", ".dev-watermark", ".fab-cart"].forEach(sel => {
-        document.querySelectorAll(sel).forEach((el, idx) => { if (idx > 0) el.remove(); });
-      });
-    }
-
-    function limpiarDatosLocalesViejos() {
-      try {
-        Object.keys(localStorage).forEach(k => { if (/samurai|paos_world/i.test(k)) localStorage.removeItem(k); });
-        sessionStorage.clear();
-      } catch (_) {}
-    }
-
-    const obtenerImagenCategoria = (catObj) => catObj ? String(catObj.imagen_url ?? catObj.imagen ?? catObj.foto_url ?? catObj.foto ?? catObj.url_imagen ?? "").trim() : "";
-
-    function normalizarCategoriaSheet(c) {
-      if (!c) return c;
-      const url = obtenerImagenCategoria(c);
-      const rawNombre = String(c.categoria ?? c.nombre ?? "").trim();
-      return {
-        ...c,
-        categoria: renombrarTituloLegacyCategoria(rawNombre),
-        imagen_url: url,
-        imagen: url,
-        oculta: String(c.oculta || "NO").trim().toUpperCase()
-      };
-    }
-
-    function asegurarCategoriasPrincipales(lista) {
-      const base = (Array.isArray(lista) ? lista : []).map(normalizarCategoriaSheet).filter(c => c.categoria);
-      const porNombre = new Map();
-      for (const item of base) {
-        const key = item.categoria.toLowerCase();
-        if (!porNombre.has(key)) {
-          porNombre.set(key, item);
-        } else {
-          const prev = porNombre.get(key);
-          porNombre.set(key, {
-            ...prev,
-            imagen_url: prev.imagen_url || item.imagen_url || "",
-            imagen: prev.imagen || item.imagen || "",
-            oculta: item.oculta === "NO" ? "NO" : prev.oculta
-          });
-        }
-      }
-      for (const def of CATEGORIAS_TRES_PRINCIPALES) {
-        const key = def.categoria.toLowerCase();
-        if (!porNombre.has(key)) {
-          porNombre.set(key, { ...def });
-        }
-      }
-      return Array.from(porNombre.values()).sort((a, b) => (Number(a.orden) || 99) - (Number(b.orden) || 99));
-    }
-
-    function fusionarCategoriasRemotasYLocales(remotas) {
-      const locales = asegurarCategoriasPrincipales(cargarCategoriasGuardadasHtml() || state.categorias || []);
-      const combinadas = asegurarCategoriasPrincipales([...(remotas || []), ...locales]);
-      guardarCategoriasEnHtml(combinadas);
-      return combinadas;
-    }
-
-    function normalizarRelojSheet(p) {
-      if (!p) return p;
-      const precioUsd = Number(p.precio_usd ?? p.precio_bcv_usd) || 0;
-      const marca = String(p.marca ?? p.editorial ?? "").trim();
-      const categoria = renombrarTituloLegacyCategoria(String(p.categoria || "Reloj").trim() || "Reloj");
-      const esRelojUnico = esCategoriaRelojUnico(categoria);
-      let colores = esRelojUnico ? "" : String(p.colores ?? p.colores_disponibles ?? "").trim();
-      let detalle = esRelojUnico ? "" : String(p.detalle_variante ?? p.caracteristicas ?? "").trim();
-
-      if (!esRelojUnico) {
-        const matchCol = detalle.match(/(?:^|\|\s*)Colores:\s*([^|]+)/i);
-        if (matchCol) {
-          if (!colores) colores = matchCol[1].trim();
-          detalle = detalle.replace(/(?:^|\|\s*)Colores:\s*[^|]+/i, "").replace(/^\s*\|\s*|\s*\|\s*$/g, "").trim();
-        }
-      }
-
-      const rawFotos = Array.isArray(p.fotos) && p.fotos.length
-        ? p.fotos.join(" | ")
-        : [p.imagen_url, p.imagen, p.foto_url, p.imagenes, p.fotos, p.galeria].filter(Boolean).join(" | ");
-      const fotos = parseImagenesProducto(rawFotos);
-
-      return {
-        ...p,
-        categoria,
-        precio_usd: precioUsd,
-        marca,
-        editorial: marca,
-        colores,
-        detalle_variante: detalle,
-        descripcion: String(p.descripcion ?? "").trim(),
-        fotos,
-        imagen_url: fotos[0] || ""
-      };
-    }
-
-    const isOffFlag = (v) => ["NO","DESACTIVADA","OFF","FALSE","0","SIEMPRE"].includes(String(v ?? "").trim().toUpperCase());
-    const esCantidadDesactivadaCategoria = (catObj) => isOffFlag(catObj?.control_cantidad ?? catObj?.cantidad_activa);
-
-    function esCantidadDesactivadaProducto(prodObj, cats) {
-      const vp = String(prodObj?.control_cantidad ?? prodObj?.cantidad_activa ?? "").trim();
-      if (vp) return isOffFlag(vp);
-      const ck = String(prodObj?.categoria || "").trim().toLowerCase();
-      const found = (cats || state.categorias || []).find(c => String(c.categoria || "").trim().toLowerCase() === ck);
-      return found ? esCantidadDesactivadaCategoria(found) : false;
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      deduplicarBloquesPrincipales();
-      limpiarDatosLocalesViejos();
-      poblarSelectoresTipografiaAdmin();
-      aplicarTipografiaGlobal();
-      iniciarSecuenciaMarcaAgua();
-      $("cliCodigoPais").innerHTML = PAISES.map(([c, l]) => `<option value="${c}" ${c === "1" ? "selected" : ""}>${l}</option>`).join("");
-      poblarSelectorMetodosPago();
-      renderCategorias();
-      renderCatalogo();
-      actualizarPreviewLibro();
-      sincronizarModoCategoriaForm();
-      cargarCatalogo();
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") cerrarModal("modalLightbox");
-      });
+      return obj;
     });
-
-    function sincronizarModoCategoriaForm() {
-      const catActual = String($("prodCategoria")?.value || "Reloj").trim();
-      const esReloj = esCategoriaRelojUnico(catActual);
-
-      if ($("lblProdMarca")) $("lblProdMarca").textContent = esReloj ? "Marca *" : "Marca / Fabricante *";
-      if ($("lblProdNombre")) $("lblProdNombre").textContent = esReloj ? "Modelo único *" : "Nombre / Referencia *";
-      if ($("prodNombre")) $("prodNombre").placeholder = esReloj ? "Ej. Submariner Date 126610LN (Modelo único)" : "Ej. Oysterflex / Jubilee / Calibre 3135";
-
-      if ($("fieldColoresExactos")) $("fieldColoresExactos").style.display = esReloj ? "none" : "block";
-      if ($("fieldDetalleStockMaquina")) $("fieldDetalleStockMaquina").style.display = esReloj ? "none" : "block";
-      if ($("fieldStockSiempre")) $("fieldStockSiempre").style.display = esReloj ? "none" : "flex";
-
-      if (esReloj) {
-        if ($("prodColores")) $("prodColores").value = "";
-        if ($("prodDetalle")) $("prodDetalle").value = "";
-        if ($("prodStockSiempre")) $("prodStockSiempre").checked = false;
-        if ($("prodStock") && (parseInt($("prodStock").value, 10) || 0) < 1) $("prodStock").value = "1";
-      } else {
-        if ($("lblProdColores")) $("lblProdColores").textContent = catActual.toLowerCase() === "stock"
-          ? "Colores exactos (el cliente elige el color exacto)"
-          : "Colores / Acabados exactos";
-        if ($("lblProdDetalle")) $("lblProdDetalle").textContent = catActual.toLowerCase() === "maquinaria"
-          ? "Calibre / Especificación de maquinaria"
-          : "Medida / Compatibilidad (ej. 20mm)";
-      }
-    }
-
-    function sincronizarFotosAdmin(urls) {
-      state.adminFotosDraft = deduplicarUrls(urls, MAX_FOTOS_PRODUCTO);
-      const ta = $("prodImagenUrl");
-      if (ta) ta.value = state.adminFotosDraft.join(" | ");
-      renderListaFotosAdmin(state.adminFotosDraft);
-      const img = $("prodPreviewImg"), ph = $("prodPreviewPlaceholder");
-      if (!img || !ph) return;
-      const first = state.adminFotosDraft[0] || "";
-      img.src = first;
-      img.style.display = first ? "block" : "none";
-      ph.style.display = first ? "none" : "block";
-      ph.textContent = first ? "" : "Portada (hasta 3 fotos sin duplicar)";
-    }
-
-    function renderListaFotosAdmin(urls) {
-      const box = $("adminFotosLista");
-      if (!box) return;
-      box.innerHTML = urls.length ? urls.map((u, idx) => `
-        <div class="admin-photo-chip" title="${idx === 0 ? "Portada (Foto 1)" : `Foto ${idx + 1}`}">
-          <img src="${escAttr(u)}" alt="Foto ${idx + 1}" />
-          <button type="button" class="admin-photo-del" title="Quitar foto ${idx + 1}" onclick="quitarFotoAdmin(${idx})">✕</button>
-        </div>
-      `).join("") : "";
-    }
-
-    function quitarFotoAdmin(idx) {
-      const current = state.adminFotosDraft.length ? state.adminFotosDraft.slice() : parseImagenesProducto($("prodImagenUrl")?.value || "");
-      if (idx < 0 || idx >= current.length) return;
-      current.splice(idx, 1);
-      sincronizarFotosAdmin(current);
-    }
-
-    function actualizarPreviewLibro() {
-      const urls = parseImagenesProducto($("prodImagenUrl")?.value || "");
-      sincronizarFotosAdmin(urls);
-    }
-
-    function iniciarSecuenciaMarcaAgua() {
-      const box = $("devWatermarkType"), cursor = $("devWatermarkCursor");
-      if (!box) return;
-      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-      const write = async (t, d) => { for (let i = 1; i <= t.length; i++) { box.textContent = t.slice(0, i); await sleep(d); } };
-      const erase = async (d) => { let cur = box.textContent || ""; while (cur.length > 0) { cur = cur.slice(0, -1); box.textContent = cur; await sleep(d); } };
-      (async () => {
-        await write("Diseño · Kevin Santolo · Tienda del Reloj - JC", 24); await sleep(650); await erase(12);
-        await write("Diseño · Kevin Santolo", 28); await sleep(320);
-        box.textContent = "";
-        box.appendChild(document.createTextNode("Diseño · "));
-        const a = document.createElement("a");
-        a.href = DEV_WA_URL; a.target = "_blank"; a.rel = "noopener noreferrer";
-        a.title = "Contactar a Kevin Santolo por WhatsApp"; a.textContent = "Kevin Santolo";
-        box.appendChild(a);
-        if (cursor) cursor.style.display = "none";
-      })();
-    }
-
-    const parseMetodos = (raw) => { const a = String(raw || "").split("|").map(s => s.trim()).filter(Boolean); return a.length ? a : ["Zelle"]; };
-    function renderListaMetodosPagoAdmin(lista) {
-      const metodos = parseMetodos(Array.isArray(lista) ? lista.join("|") : lista);
-      if ($("cfgMetodosPago")) $("cfgMetodosPago").value = metodos.join("|");
-      const box = $("adminMetodosPagoList");
-      if (box) box.innerHTML = metodos.map((m, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:#E2E8EE;color:#111315;border:1px solid var(--borde);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500;"><span>${escHtml(m)}</span><button type="button" title="Quitar método" style="border:none;background:transparent;color:var(--peligro);font-weight:700;cursor:pointer;padding:0 2px;" onclick="quitarMetodoPagoAdmin(${i})">✕</button></span>`).join("");
-    }
-    function agregarMetodoPagoAdmin() {
-      const inp = $("nuevoMetodoPagoInput"), nombre = String(inp?.value || "").trim();
-      if (!nombre) return;
-      const cur = parseMetodos($("cfgMetodosPago")?.value);
-      if (!cur.some(x => x.toLowerCase() === nombre.toLowerCase())) { cur.push(nombre); renderListaMetodosPagoAdmin(cur); }
-      inp.value = "";
-    }
-    function quitarMetodoPagoAdmin(idx) {
-      const cur = parseMetodos($("cfgMetodosPago")?.value);
-      if (cur.length <= 1) return alert("Debe quedar al menos un método de pago activo.");
-      cur.splice(idx, 1); renderListaMetodosPagoAdmin(cur);
-    }
-    function poblarSelectorMetodosPago() {
-      const sel = $("cliPago");
-      if (!sel) return;
-      const metodos = parseMetodos(state.config.metodos_pago), prev = sel.value;
-      sel.innerHTML = metodos.map(m => `<option value="${escAttr(m)}">${escHtml(m)}</option>`).join("");
-      if (prev && metodos.includes(prev)) sel.value = prev;
-      renderModalCarrito();
-    }
-
-    const esMetodoPayPal = (m) => /paypal/i.test(String(m || "").trim());
-    function calcularComisionPayPal(netoUsd) {
-      const neto = Number(netoUsd) || 0;
-      if (neto <= 0) return { comisionUsd: 0, totalEnviarUsd: 0, pct: 5.4, fija: 0.30 };
-      const pRaw = parseFloat(state.config.paypal_comision_pct), fRaw = parseFloat(state.config.paypal_comision_fija);
-      const pct = (!isNaN(pRaw) && pRaw >= 0 && pRaw < 100) ? pRaw : 5.4;
-      const fija = (!isNaN(fRaw) && fRaw >= 0) ? fRaw : 0.30;
-      const totalEnviarUsd = Number(((neto + fija) / (1 - pct / 100)).toFixed(2));
-      return { comisionUsd: Number(Math.max(0, totalEnviarUsd - neto).toFixed(2)), totalEnviarUsd, pct, fija };
-    }
-
-    function obtenerCategoriasOcultasSet() {
-      const hidden = new Set();
-      [...(state.categorias || []), ...(state.adminData?.categorias || [])].forEach(c => {
-        if (String(c.oculta || "NO").toUpperCase() === "SI") hidden.add(String(c.categoria || "").trim().toLowerCase());
-      });
-      return hidden;
-    }
-
-    function aplicarDatosCatalogo(data) {
-      const cleanCfg = { ...(data.config || {}) };
-      delete cleanCfg.horas_expiracion_carrito;
-      delete cleanCfg.tasa_bcv;
-      delete cleanCfg.bcv_ultima_actualizacion;
-      Object.assign(state.config, cleanCfg);
-      const catsFusionadas = fusionarCategoriasRemotasYLocales(data.categorias || []);
-      state.categorias = catsFusionadas.filter(c => c.oculta !== "SI");
-      state.productos = (data.productos || []).map(normalizarRelojSheet);
-      state.prodMap = new Map(state.productos.map(p => [String(p.id), p]));
-      if (state.categoriaActiva !== "TODAS" && !state.categorias.some(c => c.categoria === state.categoriaActiva)) state.categoriaActiva = "TODAS";
-      aplicarTemaYMarca(); renderCategorias(); renderCatalogo(); actualizarBadgeCarrito();
-    }
-
-    async function cargarCatalogo() {
-      try {
-        const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Error al cargar catálogo");
-        aplicarDatosCatalogo(data);
-      } catch (err) {
-        if (!state.productos.length) $("gridProductos").innerHTML = `<p style="color:var(--texto-suave);">Could not load catalog: ${escHtml(err.message)}</p>`;
-      }
-    }
-
-    function formatearTelefonoVisible(raw) {
-      const d = String(raw || "").replace(/\D/g, "");
-      if (!d) return "";
-      return (d.length === 10) ? `+1 (${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : `+${d}`;
-    }
-    const normalizarHandleInstagram = (raw) => { const l = String(raw || "").trim().replace(/^@+/, ""); return l ? `@${l}` : ""; };
-
-    function aplicarTemaYMarca() {
-      deduplicarBloquesPrincipales();
-      const c = state.config;
-      aplicarTipografiaGlobal(c);
-
-      const nombreTienda = String(c.nombre_tienda || "").trim() || "Tienda del Reloj - JC";
-      const subtituloTienda = String(c.subtitulo_tienda || "").trim() || "Curated Watches, Straps & Movements • USA (USD)";
-
-      $("brandTitle").textContent = nombreTienda;
-      $("brandSub").textContent = subtituloTienda;
-      document.title = nombreTienda;
-
-      const igHandle = normalizarHandleInstagram(c.instagram), igClean = igHandle.replace(/^@+/, "");
-      if (igClean) {
-        const igUrl = `https://www.instagram.com/${encodeURIComponent(igClean)}/`;
-        $("headerInstagram").href = igUrl; $("headerInstagram").style.display = "inline-flex";
-        $("fabInstagram").href = igUrl; $("fabInstagram").style.display = "flex";
-        $("headerIgText").textContent = igHandle;
-      } else {
-        $("headerInstagram").style.display = "none";
-        $("fabInstagram").style.display = "none";
-      }
-
-      const waNum = String(c.whatsapp || "").replace(/\D/g, "");
-      if (waNum) {
-        const waVisible = formatearTelefonoVisible(waNum), waUrl = `https://wa.me/${waNum}`;
-        $("headerWhatsApp").href = waUrl; $("headerWhatsApp").style.display = "inline-flex";
-        $("headerWhatsApp").title = `WhatsApp: ${waVisible}`;
-        $("fabWhatsApp").href = waUrl; $("fabWhatsApp").style.display = "flex";
-        $("fabWhatsApp").title = `WhatsApp: ${waVisible}`;
-        $("headerWaText").textContent = waVisible;
-      } else {
-        $("headerWhatsApp").style.display = "none";
-        $("fabWhatsApp").style.display = "none";
-      }
-
-      $("bannerPausa").style.display = String(c.estado_servicio).toUpperCase() === "ACTIVO" ? "none" : "block";
-
-      const logoUrl = String(c.logo_url || "").trim(), logoWrap = $("brandLogoWrap"), logoBox = $("brandLogo");
-      if (logoUrl) {
-        logoBox.innerHTML = `<img src="${escAttr(logoUrl)}" alt="Logo ${escAttr(nombreTienda)}" />`;
-        logoWrap?.classList.add("has-logo");
-      } else {
-        logoBox.innerHTML = "";
-        logoWrap?.classList.remove("has-logo");
-      }
-
-      const portadaUrl = String(c.portada_url || "").trim();
-      const portadaBoxes = Array.from(document.querySelectorAll(".portada-box"));
-      portadaBoxes.forEach((box, idx) => {
-        const img = box.querySelector("img");
-        if (idx > 0 || !portadaUrl) {
-          box.style.display = "none";
-          if (img) img.removeAttribute("src");
-        } else {
-          if (img && img.getAttribute("src") !== portadaUrl) img.setAttribute("src", portadaUrl);
-          box.style.display = "block";
-        }
-      });
-      poblarSelectorMetodosPago();
-    }
-
-    function obtenerCategoriasVisiblesTres() {
-      const hidden = obtenerCategoriasOcultasSet();
-      const todas = asegurarCategoriasPrincipales(state.categorias).filter(
-        c => c.oculta !== "SI" && !hidden.has(String(c.categoria || "").trim().toLowerCase())
-      );
-      const principales = ["reloj", "stock", "maquinaria"]
-        .map(nombre => todas.find(c => c.categoria.toLowerCase() === nombre))
-        .filter(Boolean);
-      return principales.length ? principales : CATEGORIAS_TRES_PRINCIPALES;
-    }
-
-    function renderCategorias() {
-      const hidden = obtenerCategoriasOcultasSet();
-      const catsVis = obtenerCategoriasVisiblesTres();
-      const prodsVis = (state.productos || []).filter(p => !hidden.has(String(p.categoria || "").trim().toLowerCase()));
-
-      $("catsRow").innerHTML = [
-        `<button class="cat-chip ${state.categoriaActiva === "TODAS" ? "active" : ""}" onclick="seleccionarCategoria('TODAS')">Total (${prodsVis.length})</button>`,
-        ...catsVis.map(cat => `<button class="cat-chip ${state.categoriaActiva === cat.categoria ? "active" : ""}" onclick="seleccionarCategoria('${escAttr(cat.categoria)}')">${escHtml(cat.categoria)}</button>`)
-      ].join("");
-
-      const showcase = $("catShowcase"), track = $("catShowcaseTrack");
-      if (!showcase || !track) return;
-      showcase.style.display = "block";
-
-      const totalCard = `
-        <button type="button" class="cat-visual-card ${state.categoriaActiva === "TODAS" ? "active" : ""}" onclick="seleccionarCategoria('TODAS')">
-          <div class="cat-visual-thumb"><span class="cat-visual-fallback">TOTAL</span></div>
-          <div class="cat-visual-label"><span>Total (${prodsVis.length})</span><span>→</span></div>
-        </button>
-      `;
-
-      const catCards = catsVis.map(cat => {
-        const imgUrl = obtenerImagenCategoria(cat), active = state.categoriaActiva === cat.categoria ? "active" : "";
-        const init = escHtml((cat.categoria || "CAT").trim().slice(0, 3).toUpperCase());
-        const thumb = imgUrl
-          ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(cat.categoria)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" /><span class="cat-visual-fallback" style="display:none;">${init}</span>`
-          : `<span class="cat-visual-fallback">${init}</span>`;
-        return `<button type="button" class="cat-visual-card ${active}" onclick="seleccionarCategoria('${escAttr(cat.categoria)}')"><div class="cat-visual-thumb">${thumb}</div><div class="cat-visual-label"><span>${escHtml(cat.categoria)}</span><span>→</span></div></button>`;
-      }).join("");
-
-      track.innerHTML = totalCard + catCards;
-    }
-
-    function seleccionarCategoria(cat) { state.categoriaActiva = cat; renderCategorias(); renderCatalogo(); }
-
-    function renderCatalogo() {
-      const q = ($("searchInput").value || "").trim().toLowerCase();
-      const hidden = obtenerCategoriasOcultasSet();
-      const filtrados = state.productos.filter(p => {
-        if (hidden.has(String(p.categoria || "").trim().toLowerCase())) return false;
-        return (state.categoriaActiva === "TODAS" || p.categoria.toLowerCase() === state.categoriaActiva.toLowerCase()) &&
-          (!q || `${p.marca || ""} ${p.nombre} ${p.colores || ""} ${p.detalle_variante || ""} ${p.descripcion || ""} ${p.categoria}`.toLowerCase().includes(q));
-      });
-
-      const grid = $("gridProductos");
-      if (!filtrados.length) { grid.innerHTML = `<p style="color:var(--texto-suave);">No matching items found.</p>`; return; }
-
-      grid.innerHTML = filtrados.map(p => {
-        const esRelojUnico = esCategoriaRelojUnico(p.categoria);
-        const usd = Number(p.precio_usd) || 0;
-        const stock = esRelojUnico ? Math.max(0, Number(p.stock) || 0) : (Number(p.stock) || 0);
-        const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(p, state.categorias);
-        const sinStock = !stockSiempre && stock <= 0;
-        const stockTxt = esRelojUnico
-          ? (sinStock ? "Sold" : "Unique model • 1 available")
-          : (stockSiempre ? "In stock" : (sinStock ? "Out of stock" : `In stock: ${stock}`));
-        const coloresArr = esRelojUnico ? [] : parseColoresExactos(p.colores);
-        const tieneColores = coloresArr.length > 0;
-        const fotosArr = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO);
-        const imgPrincipal = fotosArr[0] || "";
-        const btnTexto = sinStock ? "Unavailable" : (tieneColores ? "Select exact color" : "Add to cart");
-        const btnAction = tieneColores ? `abrirLightbox('${escAttr(p.id)}')` : `agregarAlCarrito('${escAttr(p.id)}', 1, '')`;
-
-        return `
-          <article class="card">
-            <div class="card-img clickable" onclick="abrirLightbox('${escAttr(p.id)}')" title="View gallery & details">
-              <img src="${escAttr(imgPrincipal)}" alt="${escAttr(p.nombre)}" style="${imgPrincipal ? "" : "display:none;"}" loading="lazy" decoding="async" />
-              ${!imgPrincipal ? `<span style="font-family:var(--font-titulos);font-size:24px;font-weight:700;color:var(--plata-oscuro);">${escHtml(p.categoria.slice(0,2).toUpperCase())}</span>` : ""}
-              <span class="card-badge">${escHtml(p.categoria)}</span>
-            </div>
-            <div class="card-body">
-              ${p.marca ? `<div class="card-brand">${escHtml(p.marca)}</div>` : ""}
-              <div class="card-title">${escHtml(p.nombre)}</div>
-              <div class="card-var">${escHtml(esRelojUnico ? "Unique watch model" : (p.detalle_variante || ""))}</div>
-              ${coloresArr.length ? `<div class="card-colors-row">${coloresArr.map(c => `<span class="color-pill-mini">${escHtml(c)}</span>`).join("")}</div>` : ""}
-              <div class="price-box">
-                <div class="price-usd">$${usd.toFixed(2)}</div>
-              </div>
-            </div>
-            <div class="card-footer">
-              <div class="stock-txt ${stockSiempre ? "stock-siempre" : (sinStock ? "stock-out" : "")}">${stockTxt}</div>
-              <button class="btn btn-primary" style="width:100%;" type="button" ${sinStock ? "disabled" : ""} onclick="${btnAction}">${btnTexto}</button>
-            </div>
-          </article>`;
-      }).join("");
-    }
-
-    function renderGaleriaLightbox() {
-      const fotos = deduplicarUrls(state.lightboxFotos || [], MAX_FOTOS_PRODUCTO);
-      state.lightboxFotos = fotos;
-      const imgEl = $("lbImg"), prevBtn = $("btnGalleryPrev"), nextBtn = $("btnGalleryNext"), strip = $("lbThumbsStrip");
-      if (!fotos.length) {
-        if (imgEl) { imgEl.src = ""; imgEl.style.display = "none"; }
-        prevBtn?.classList.remove("visible"); nextBtn?.classList.remove("visible");
-        if (strip) strip.innerHTML = "";
-        return;
-      }
-      const idx = Math.max(0, Math.min(fotos.length - 1, state.lightboxFotoIdx || 0));
-      state.lightboxFotoIdx = idx;
-      if (imgEl) { imgEl.src = fotos[idx]; imgEl.alt = `${$("lbTitulo")?.textContent || "Item"} — Photo ${idx + 1}`; imgEl.style.display = "block"; }
-      const multi = fotos.length > 1;
-      prevBtn?.classList.toggle("visible", multi); nextBtn?.classList.toggle("visible", multi);
-      if (strip) {
-        strip.innerHTML = multi ? fotos.map((u, i) => `
-          <button type="button" class="gallery-thumb-btn ${i === idx ? "active" : ""}" onclick="seleccionarFotoLightbox(${i})" title="${i === 0 ? "Cover photo" : `Photo ${i + 1}`}">
-            <img src="${escAttr(u)}" alt="Photo ${i + 1}" />
-          </button>
-        `).join("") : "";
-      }
-    }
-
-    function seleccionarFotoLightbox(idx) {
-      if (!state.lightboxFotos.length) return;
-      state.lightboxFotoIdx = (idx + state.lightboxFotos.length) % state.lightboxFotos.length;
-      renderGaleriaLightbox();
-    }
-
-    const navegarFotoLightbox = (delta) => seleccionarFotoLightbox((state.lightboxFotoIdx || 0) + delta);
-
-    function seleccionarColorLightbox(color) {
-      state.lightboxColor = String(color || "").trim();
-      document.querySelectorAll("#lbColorsOptions .color-choice-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.color === state.lightboxColor));
-    }
-
-    function abrirLightbox(prodId) {
-      const prod = normalizarRelojSheet(state.prodMap.get(String(prodId)));
-      if (!prod) return;
-      const esRelojUnico = esCategoriaRelojUnico(prod.categoria);
-      state.lightboxProdId = String(prod.id);
-      state.lightboxQty = 1;
-      const coloresArr = esRelojUnico ? [] : parseColoresExactos(prod.colores);
-      state.lightboxColor = coloresArr.length === 1 ? coloresArr[0] : "";
-      state.lightboxFotos = deduplicarUrls(prod.fotos?.length ? prod.fotos : parseImagenesProducto(prod.imagen_url), MAX_FOTOS_PRODUCTO);
-      state.lightboxFotoIdx = 0;
-
-      const usd = Number(prod.precio_usd) || 0;
-      const stock = Number(prod.stock) || 0;
-      const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(prod, state.categorias);
-      const sinStock = !stockSiempre && stock <= 0;
-
-      $("lbTitulo").textContent = prod.nombre || "";
-      $("lbDetalle").textContent = [prod.categoria, prod.marca, esRelojUnico ? "Unique Model" : ""].filter(Boolean).join(" • ");
-      renderGaleriaLightbox();
-
-      $("lbMarca").textContent = prod.marca || "Tienda del Reloj - JC";
-
-      const specsEl = $("lbCaracteristicas");
-      if (!esRelojUnico && prod.detalle_variante) { specsEl.textContent = `Details: ${prod.detalle_variante}`; specsEl.style.display = "block"; }
-      else specsEl.style.display = "none";
-
-      $("lbDescripcion").textContent = prod.descripcion || (esRelojUnico ? "Unique watch model." : "Specify exact color when ordering.");
-
-      const colorsBox = $("lbColorsBox"), colorsOpts = $("lbColorsOptions");
-      if (coloresArr.length) {
-        colorsBox.style.display = "flex";
-        $("lbColorsLabel").textContent = "Select exact color *";
-        colorsOpts.innerHTML = coloresArr.map(c => `<button type="button" class="color-choice-btn ${state.lightboxColor === c ? "active" : ""}" data-color="${escAttr(c)}" onclick="seleccionarColorLightbox('${escAttr(c)}')">${escHtml(c)}</button>`).join("");
-      } else {
-        colorsBox.style.display = "none";
-        colorsOpts.innerHTML = "";
-      }
-
-      $("lbPrecioUsd").textContent = `$${usd.toFixed(2)}`;
-      $("lbQtyValue").textContent = "1";
-      $("lbQtyBox").style.display = esRelojUnico ? "none" : "inline-flex";
-
-      const stockEl = $("lbStockTxt");
-      stockEl.className = `stock-txt ${stockSiempre ? "stock-siempre" : (sinStock ? "stock-out" : "")}`;
-      stockEl.textContent = esRelojUnico
-        ? (sinStock ? "Sold" : "Unique model")
-        : (stockSiempre ? "In stock" : (sinStock ? "Out of stock" : `Available: ${stock}`));
-
-      const btnAdd = $("lbBtnAgregar"), btnBuy = $("lbBtnComprar");
-      btnAdd.disabled = btnBuy.disabled = sinStock;
-      btnAdd.textContent = sinStock ? "Unavailable" : "Add to cart";
-      btnBuy.textContent = sinStock ? "Unavailable" : "Buy now";
-
-      const validarYAgregar = (irAlCarrito) => {
-        if (coloresArr.length > 0 && !state.lightboxColor) {
-          return alert("Please select the exact color before continuing.");
-        }
-        if (agregarAlCarrito(prod.id, state.lightboxQty, state.lightboxColor)) {
-          cerrarModal("modalLightbox");
-          if (irAlCarrito) abrirCarrito();
-        }
-      };
-
-      btnAdd.onclick = () => validarYAgregar(false);
-      btnBuy.onclick = () => validarYAgregar(true);
-      $("modalLightbox").classList.add("open");
-    }
-
-    function ajustarCantidadLightbox(delta) {
-      const prod = state.prodMap.get(String(state.lightboxProdId));
-      if (!prod || esCategoriaRelojUnico(prod.categoria)) return;
-      const maxQty = esCantidadDesactivadaProducto(prod, state.categorias) ? 99 : Math.max(1, Number(prod.stock) || 1);
-      const next = (state.lightboxQty || 1) + delta;
-      if (next >= 1 && next <= maxQty) { state.lightboxQty = next; $("lbQtyValue").textContent = String(next); }
-    }
-
-    function calcularTotalesCarrito(metodoPago) {
-      let subtotalUsd = 0, totalUnidades = 0;
-      for (const it of state.carrito) {
-        const unit = Number(it.precio_usd) || 0;
-        totalUnidades += it.cantidad;
-        subtotalUsd += it.cantidad * unit;
-      }
-      const usaPayPal = esMetodoPayPal(metodoPago) && subtotalUsd > 0;
-      const pp = usaPayPal ? calcularComisionPayPal(subtotalUsd) : { comisionUsd: 0, totalEnviarUsd: subtotalUsd, pct: 5.4, fija: 0.30 };
-      return {
-        subtotalUsd: Number(subtotalUsd.toFixed(2)),
-        comisionPayPalUsd: pp.comisionUsd,
-        totalUsd: usaPayPal ? pp.totalEnviarUsd : Number(subtotalUsd.toFixed(2)),
-        paypalPct: pp.pct,
-        paypalFija: pp.fija,
-        usaPayPal,
-        totalUnidades
-      };
-    }
-
-    function agregarAlCarrito(prodId, cantidadSolicitada = 1, colorElegido = "") {
-      const prod = state.prodMap.get(String(prodId));
-      const esRelojUnico = prod ? esCategoriaRelojUnico(prod.categoria) : false;
-      const stock = Number(prod?.stock) || 0;
-      const stockSiempre = !esRelojUnico && prod ? esCantidadDesactivadaProducto(prod, state.categorias) : false;
-      if (!prod || (!stockSiempre && stock <= 0)) return false;
-
-      const color = esRelojUnico ? "" : String(colorElegido || "").trim();
-      const cartKey = `${prod.id}::${color.toLowerCase()}`;
-      const cant = esRelojUnico ? 1 : Math.max(1, parseInt(cantidadSolicitada, 10) || 1);
-      const totalMismoProd = state.carrito.filter(x => String(x.id) === String(prod.id)).reduce((acc, x) => acc + x.cantidad, 0);
-
-      if (esRelojUnico && totalMismoProd >= 1) {
-        alert(`"${prod.nombre}" is a unique model and is already in your cart.`);
-        return false;
-      }
-      if (!stockSiempre && totalMismoProd + cant > stock) {
-        alert(`Only ${stock} units available for "${prod.nombre}".`);
-        return false;
-      }
-
-      const ex = state.carrito.find(x => x.cartKey === cartKey);
-      if (ex) {
-        if (esRelojUnico) return false;
-        ex.qtySinControl = stockSiempre;
-        ex.maxStock = stockSiempre ? Infinity : stock;
-        ex.cantidad += cant;
-      } else {
-        const nombreEtiqueta = [prod.marca, prod.nombre].filter(Boolean).join(" ") + (color ? ` [Color: ${color}]` : "");
-        state.carrito.push({
-          cartKey,
-          id: prod.id,
-          nombre: nombreEtiqueta,
-          color,
-          unico: esRelojUnico,
-          precio_usd: Number(prod.precio_usd) || 0,
-          cantidad: cant,
-          qtySinControl: stockSiempre,
-          maxStock: esRelojUnico ? 1 : (stockSiempre ? Infinity : stock)
-        });
-      }
-      actualizarBadgeCarrito();
-      return true;
-    }
-
-    function cambiarCantidadCarrito(cartKey, delta) {
-      const idx = state.carrito.findIndex(x => x.cartKey === cartKey);
-      if (idx === -1) return;
-      const item = state.carrito[idx];
-      if (item.unico && delta > 0) return;
-      const next = item.cantidad + delta;
-      if (next <= 0) state.carrito.splice(idx, 1);
-      else if (delta > 0 && !item.qtySinControl) {
-        const totalMismoProd = state.carrito.filter(x => String(x.id) === String(item.id)).reduce((acc, x) => acc + x.cantidad, 0);
-        if (totalMismoProd + delta <= item.maxStock) item.cantidad = next;
-      } else item.cantidad = next;
-      actualizarBadgeCarrito(); renderModalCarrito();
-    }
-
-    function actualizarBadgeCarrito() {
-      const { totalUsd, totalUnidades } = calcularTotalesCarrito($("cliPago")?.value || "Zelle");
-      $("cartCountBadge").textContent = `(${totalUnidades})`; $("cartTotalUsdBadge").textContent = `$${totalUsd.toFixed(2)}`;
-    }
-    function abrirCarrito() { renderModalCarrito(); $("modalCarrito").classList.add("open"); }
-
-    function renderModalCarrito() {
-      const list = $("cartItemsList"), descBox = $("orderDescriptionBox"), paypalAviso = $("paypalAvisoBox");
-      const metodoPago = $("cliPago")?.value || "Zelle";
-      if (!state.carrito.length) {
-        list.innerHTML = `<p style="color:var(--texto-suave);padding:12px 0;">Your cart is empty.</p>`;
-        if (paypalAviso) paypalAviso.style.display = "none";
-        descBox.innerHTML = "";
-        actualizarBadgeCarrito();
-        return;
-      }
-      list.innerHTML = state.carrito.map(it => {
-        const unit = Number(it.precio_usd) || 0;
-        return `<div class="cart-item"><div><div style="font-weight:700;">${escHtml(it.nombre)}</div><div style="font-size:12px;color:var(--texto-suave);">$${unit.toFixed(2)} USD each</div></div><div class="qty-controls"><button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',-1)">-</button><span style="font-weight:700;min-width:20px;text-align:center;">${it.cantidad}</span>${it.unico ? "" : `<button class="qty-btn" type="button" onclick="cambiarCantidadCarrito('${escAttr(it.cartKey)}',1)">+</button>`}</div></div>`;
-      }).join("");
-
-      const { subtotalUsd, comisionPayPalUsd, totalUsd, paypalPct, paypalFija, usaPayPal } = calcularTotalesCarrito(metodoPago);
-      if (paypalAviso) {
-        if (esMetodoPayPal(metodoPago)) {
-          paypalAviso.textContent = `PayPal estimate (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD.`;
-          paypalAviso.style.display = "block";
-        } else {
-          paypalAviso.style.display = "none";
-        }
-      }
-      const itemsHtml = state.carrito.map(it => {
-        const u = Number(it.precio_usd) || 0;
-        return `<li>• ${it.cantidad}x ${escHtml(it.nombre)} — $${u.toFixed(2)} each (<b>$${(u * it.cantidad).toFixed(2)}</b>)</li>`;
-      }).join("");
-      descBox.innerHTML = `<div class="order-desc-box"><div class="order-desc-title">Order summary (USD)</div><ul class="order-desc-list">${itemsHtml}</ul><div class="order-desc-total">${usaPayPal ? `<div class="order-desc-sub">Items subtotal: $${subtotalUsd.toFixed(2)} USD</div><div class="order-desc-sub">PayPal fee (${paypalPct}% + $${paypalFija.toFixed(2)}): +$${comisionPayPalUsd.toFixed(2)} USD</div>` : ""}Total: $${totalUsd.toFixed(2)} USD</div></div>`;
-      actualizarBadgeCarrito();
-    }
-
-    function construirTelefonoCompleto(codPais, numLocal) {
-      const c = String(codPais || "").replace(/\D/g, "");
-      let n = String(numLocal || "").replace(/\D/g, "");
-      if (!n) return "";
-      if (c === "58" && n.startsWith("0")) n = n.slice(1);
-      return `${c}${n}`;
-    }
-
-    async function enviarPedido(ev) {
-      ev.preventDefault();
-      const msg = $("msgPedido"); msg.className = "status-msg"; msg.style.display = "none";
-      if (!state.carrito.length) return mostrarMsg(msg, "Please add at least one item to your cart.", false);
-      const tel = construirTelefonoCompleto($("cliCodigoPais").value, $("cliTelefono").value.trim());
-      if (!tel || tel.length < 8) return mostrarMsg(msg, "Please enter a valid phone / WhatsApp number.", false);
-      const direccion = String($("cliDireccion")?.value || "").trim();
-      if (!direccion) return mostrarMsg(msg, "Please enter a shipping or delivery address.", false);
-
-      const metodoPago = $("cliPago").value;
-      const { totalUsd, comisionPayPalUsd, usaPayPal } = calcularTotalesCarrito(metodoPago);
-      const items = state.carrito.map(it => ({
-        id: it.id, nombre: it.nombre, color: it.color || "", cantidad: it.cantidad,
-        precio_usd: Number((Number(it.precio_usd) || 0).toFixed(2)), sin_control_cantidad: Boolean(it.qtySinControl)
-      }));
-      if (usaPayPal && comisionPayPalUsd > 0) items.push({ id: "COM-PAYPAL", nombre: `PayPal fee (${state.config.paypal_comision_pct || 5.4}% + $${Number(state.config.paypal_comision_fija || 0.30).toFixed(2)})`, cantidad: 1, precio_usd: Number(comisionPayPalUsd.toFixed(2)) });
-
-      const btn = $("btnConfirmarPedido"); btn.disabled = true; btn.textContent = "Submitting order...";
-      try {
-        const data = await postAdmin({
-          action: "createOrder", cliente: $("cliNombre").value.trim(), telefono: `+${tel}`,
-          modalidad_entrega: `${$("cliEntrega").value} • Address: ${direccion}`, direccion_entrega: direccion,
-          metodo_pago: metodoPago, total_usd: Number(totalUsd.toFixed(2)), items
-        });
-        if (!data.ok) throw new Error(data.error || "Could not submit order");
-        state.carrito = []; actualizarBadgeCarrito(); renderModalCarrito(); $("formPedido").reset(); $("cliCodigoPais").value = "1";
-        await cargarCatalogo();
-        mostrarMsg(msg, `Order ${data.pedido_id} reserved successfully.`, true);
-      } catch (err) { mostrarMsg(msg, err.message, false); }
-      finally { btn.disabled = false; btn.textContent = "Confirm & Reserve Order"; }
-    }
-
-    const normalizarWhatsAppAdmin = (t) => String(t || "").replace(/\D/g, "");
-    const construirDatosAdminLocales = () => ({
-      config: { ...state.config },
-      categorias: asegurarCategoriasPrincipales(state.categorias),
-      productos: state.productos.map(normalizarRelojSheet),
-      pedidos: state.adminData?.pedidos || [],
-      movimientos: state.adminData?.movimientos || []
+}
+
+function garantizarCategoriasPrincipales(categorias) {
+  const base = (Array.isArray(categorias) ? categorias : []).map((c, i) => ({
+    categoria: String(c.categoria || c.nombre || "").trim(),
+    orden: Number(c.orden) || (i + 1),
+    oculta: String(c.oculta || "NO").trim().toUpperCase() === "SI" ? "SI" : "NO",
+    prefijo_id: String(c.prefijo_id || "").trim(),
+    imagen_url: String(c.imagen_url || c.imagen || c.foto_url || "").trim(),
+    control_cantidad: String(c.control_cantidad || "SI").trim().toUpperCase()
+  })).filter(c => c.categoria);
+
+  const porClave = new Map();
+  base.forEach(c => {
+    const k = c.categoria.toLowerCase();
+    if (!porClave.has(k)) porClave.set(k, c);
+  });
+
+  [
+    { categoria: "Reloj", orden: 1, oculta: "NO", prefijo_id: "REL", imagen_url: "", control_cantidad: "SI" },
+    { categoria: "Stock", orden: 2, oculta: "NO", prefijo_id: "STK", imagen_url: "", control_cantidad: "SI" },
+    { categoria: "Maquinaria", orden: 3, oculta: "NO", prefijo_id: "MAQ", imagen_url: "", control_cantidad: "SI" }
+  ].forEach(req => {
+    const k = req.categoria.toLowerCase();
+    if (!porClave.has(k)) porClave.set(k, { ...req });
+  });
+
+  return Array.from(porClave.values()).sort((a, b) => (Number(a.orden) || 99) - (Number(b.orden) || 99));
+}
+
+function construirCatalogoPublico() {
+  const { cfgSheet, catSheet, prodSheet } = asegurarEstructuraBase();
+  const config = leerMapaConfig(cfgSheet);
+  const todasCats = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const categorias = todasCats.filter(c => c.oculta !== "SI");
+  const ocultasSet = new Set(todasCats.filter(c => c.oculta === "SI").map(c => c.categoria.toLowerCase()));
+
+  const productos = leerFilasObjetos(prodSheet)
+    .map((p, idx) => ({
+      id: String(p.id || "").trim(),
+      categoria: String(p.categoria || "Reloj").trim(),
+      marca: String(p.marca || "").trim(),
+      nombre: String(p.nombre || "").trim(),
+      colores: String(p.colores || "").trim(),
+      detalle_variante: String(p.detalle_variante || "").trim(),
+      precio_usd: Number(p.precio_usd) || 0,
+      stock: Number(p.stock) || 0,
+      control_cantidad: String(p.control_cantidad || "SI").trim().toUpperCase(),
+      imagen_url: String(p.imagen_url || "").trim(),
+      descripcion: String(p.descripcion || "").trim(),
+      activo: String(p.activo || "SI").trim().toUpperCase(),
+      orden: Number(p.orden) || (idx + 1)
+    }))
+    .filter(p => p.id && p.nombre && p.activo === "SI" && !ocultasSet.has(p.categoria.toLowerCase()))
+    .sort((a, b) => a.orden - b.orden);
+
+  return { config, categorias, productos };
+}
+
+function construirDatosAdmin() {
+  const { cfgSheet, catSheet, prodSheet, pedSheet, movSheet } = asegurarEstructuraBase();
+  const config = leerMapaConfig(cfgSheet);
+  const categorias = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const productos = leerFilasObjetos(prodSheet)
+    .map((p, idx) => ({
+      id: String(p.id || "").trim(),
+      categoria: String(p.categoria || "Reloj").trim(),
+      marca: String(p.marca || "").trim(),
+      nombre: String(p.nombre || "").trim(),
+      colores: String(p.colores || "").trim(),
+      detalle_variante: String(p.detalle_variante || "").trim(),
+      precio_usd: Number(p.precio_usd) || 0,
+      stock: Number(p.stock) || 0,
+      control_cantidad: String(p.control_cantidad || "SI").trim().toUpperCase(),
+      imagen_url: String(p.imagen_url || "").trim(),
+      descripcion: String(p.descripcion || "").trim(),
+      activo: String(p.activo || "SI").trim().toUpperCase(),
+      orden: Number(p.orden) || (idx + 1)
+    }))
+    .filter(p => p.id || p.nombre)
+    .sort((a, b) => a.orden - b.orden);
+
+  return {
+    config,
+    categorias,
+    productos,
+    pedidos: leerFilasObjetos(pedSheet).reverse(),
+    movimientos: leerFilasObjetos(movSheet).reverse()
+  };
+}
+
+function subirArchivoDrive(body) {
+  const base64 = String(body.base64 || "").trim();
+  if (!base64) {
+    return { ok: false, error: "No se recibió contenido base64." };
+  }
+  const mimeType = String(body.mimeType || "image/jpeg").trim();
+  const fileName = String(body.fileName || ("img_" + Date.now() + ".jpg")).trim();
+
+  const folders = DriveApp.getFoldersByName(DRIVE_FOLDER_NAME);
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(DRIVE_FOLDER_NAME);
+
+  const bytes = Utilities.base64Decode(base64);
+  const blob = Utilities.newBlob(bytes, mimeType, fileName);
+  const file = folder.createFile(blob);
+
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (_) {}
+
+  const id = file.getId();
+  const url = "https://lh3.googleusercontent.com/d/" + id;
+  return { ok: true, id: id, url: url, imagen_url: url };
+}
+
+function actualizarConfig(patch) {
+  const { cfgSheet } = asegurarEstructuraBase();
+  const lastRow = cfgSheet.getLastRow();
+  const filaPorClave = {};
+  if (lastRow >= 2) {
+    cfgSheet.getRange(2, 1, lastRow - 1, 2).getValues().forEach((r, idx) => {
+      const k = String(r[0] || "").trim();
+      if (k) filaPorClave[k] = idx + 2;
     });
+  }
+  const nuevas = [];
+  Object.keys(patch || {}).forEach(k => {
+    const clave = String(k || "").trim();
+    if (!clave) return;
+    const valor = patch[k] !== undefined && patch[k] !== null ? String(patch[k]) : "";
+    if (filaPorClave[clave]) cfgSheet.getRange(filaPorClave[clave], 2).setValue(valor);
+    else nuevas.push([clave, valor]);
+  });
+  if (nuevas.length > 0) {
+    cfgSheet.getRange(cfgSheet.getLastRow() + 1, 1, nuevas.length, 2).setValues(nuevas);
+  }
+  return { ok: true };
+}
 
-    function aplicarDatosAdmin(data, pin) {
-      data.categorias = fusionarCategoriasRemotasYLocales(data.categorias || []);
-      data.productos = (data.productos || []).map(normalizarRelojSheet);
-      state.adminPin = pin || state.adminPin || ADMIN_PIN_PRUEBAS;
-      state.adminData = data;
-      poblarPanelAdmin();
+function escribirListaCategorias(catSheet, lista) {
+  const normalizadas = garantizarCategoriasPrincipales(lista).map((c, idx) => ({ ...c, orden: idx + 1 }));
+  const lastRow = catSheet.getLastRow();
+  if (lastRow >= 2) catSheet.getRange(2, 1, lastRow - 1, 6).clearContent();
+  if (normalizadas.length > 0) {
+    catSheet.getRange(2, 1, normalizadas.length, 6).setValues(
+      normalizadas.map(c => [
+        c.categoria,
+        c.orden,
+        c.oculta || "NO",
+        c.prefijo_id || c.categoria.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase() || "CAT",
+        c.imagen_url || "",
+        c.control_cantidad || "SI"
+      ])
+    );
+  }
+  return normalizadas;
+}
+
+function agregarCategoria(nombreCategoria) {
+  const { catSheet } = asegurarEstructuraBase();
+  const limpio = String(nombreCategoria || "").trim();
+  if (!limpio) return { ok: false, error: "Nombre de categoría vacío." };
+  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const existe = lista.find(c => c.categoria.toLowerCase() === limpio.toLowerCase());
+  if (existe) {
+    existe.oculta = "NO";
+    escribirListaCategorias(catSheet, lista);
+    return { ok: true, categoria: existe.categoria };
+  }
+  lista.push({
+    categoria: limpio,
+    orden: lista.length + 1,
+    oculta: "NO",
+    prefijo_id: limpio.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase() || "CAT",
+    imagen_url: "",
+    control_cantidad: "SI"
+  });
+  escribirListaCategorias(catSheet, lista);
+  return { ok: true, categoria: limpio };
+}
+
+function renombrarCategoria(oldNombre, newNombre, imagenUrl) {
+  const { catSheet, prodSheet } = asegurarEstructuraBase();
+  const anterior = String(oldNombre || "").trim();
+  const nuevo = String(newNombre || "").trim();
+  if (!anterior || !nuevo) return { ok: false, error: "Nombre inválido." };
+  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const idx = lista.findIndex(c => c.categoria.toLowerCase() === anterior.toLowerCase());
+  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
+  lista[idx].categoria = nuevo;
+  if (imagenUrl !== undefined && imagenUrl !== null) lista[idx].imagen_url = String(imagenUrl).trim();
+  escribirListaCategorias(catSheet, lista);
+
+  if (prodSheet.getLastRow() >= 2) {
+    const headers = prodSheet.getRange(1, 1, 1, prodSheet.getLastColumn()).getValues()[0];
+    const colCat = headers.indexOf("categoria") + 1;
+    if (colCat > 0) {
+      const rng = prodSheet.getRange(2, colCat, prodSheet.getLastRow() - 1, 1);
+      rng.setValues(rng.getValues().map(r => [String(r[0] || "").trim().toLowerCase() === anterior.toLowerCase() ? nuevo : r[0]]));
     }
+  }
+  return { ok: true, categoria: nuevo };
+}
 
-    async function abrirAccesoAdminDirecto() {
-      const pin = state.adminPin || ADMIN_PIN_PRUEBAS;
-      if (!state.adminData) {
-        aplicarDatosAdmin(construirDatosAdminLocales(), pin);
+function actualizarImagenCategoria(categoria, url) {
+  const { catSheet } = asegurarEstructuraBase();
+  const target = String(categoria || "").trim();
+  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const idx = lista.findIndex(c => c.categoria.toLowerCase() === target.toLowerCase());
+  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
+  lista[idx].imagen_url = String(url || "").trim();
+  escribirListaCategorias(catSheet, lista);
+  return { ok: true, imagen_url: lista[idx].imagen_url };
+}
+
+function actualizarControlCantidadCategoria(categoria, controlCantidad, desactivarCantidad) {
+  const { catSheet } = asegurarEstructuraBase();
+  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const idx = lista.findIndex(c => c.categoria.toLowerCase() === String(categoria || "").trim().toLowerCase());
+  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
+  const sinControl = Boolean(desactivarCantidad) || String(controlCantidad || "").trim().toUpperCase() === "NO";
+  lista[idx].control_cantidad = sinControl ? "NO" : "SI";
+  escribirListaCategorias(catSheet, lista);
+  return { ok: true };
+}
+
+function actualizarOcultaCategoria(categoria, oculta) {
+  const { catSheet } = asegurarEstructuraBase();
+  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const idx = lista.findIndex(c => c.categoria.toLowerCase() === String(categoria || "").trim().toLowerCase());
+  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
+  lista[idx].oculta = String(oculta || "NO").trim().toUpperCase() === "SI" ? "SI" : "NO";
+  escribirListaCategorias(catSheet, lista);
+  return { ok: true };
+}
+
+function reordenarCategoria(categoria, direction) {
+  const { catSheet } = asegurarEstructuraBase();
+  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
+  const idx = lista.findIndex(c => c.categoria.toLowerCase() === String(categoria || "").trim().toLowerCase());
+  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
+  const swapIdx = direction === "up" ? idx - 1 : idx + 1;
+  if (swapIdx < 0 || swapIdx >= lista.length) return { ok: true, moved: false };
+  const tmp = lista[idx];
+  lista[idx] = lista[swapIdx];
+  lista[swapIdx] = tmp;
+  escribirListaCategorias(catSheet, lista);
+  return { ok: true, moved: true };
+}
+
+function eliminarCategoria(categoria) {
+  const { catSheet } = asegurarEstructuraBase();
+  const target = String(categoria || "").trim();
+  if (["reloj", "stock", "maquinaria"].includes(target.toLowerCase())) {
+    return { ok: false, error: "Reloj, Stock y Maquinaria son las categorías principales." };
+  }
+  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet))
+    .filter(c => c.categoria.toLowerCase() !== target.toLowerCase());
+  escribirListaCategorias(catSheet, lista);
+  return { ok: true };
+}
+
+function guardarProducto(prod) {
+  const { prodSheet, movSheet } = asegurarEstructuraBase();
+  const categoria = String(prod.categoria || "Reloj").trim();
+  const marca = String(prod.marca || "").trim();
+  const nombre = String(prod.nombre || "").trim();
+  const colores = String(prod.colores || "").trim();
+  const detalle = String(prod.detalle_variante || "").trim();
+  const precioUsd = Number(prod.precio_usd) || 0;
+  const stockNuevo = Number(prod.stock) || 0;
+  const controlCantidad = String(prod.control_cantidad || "SI").trim().toUpperCase() === "NO" ? "NO" : "SI";
+  const imagenUrl = String(prod.imagen_url || "").trim();
+  const descripcion = String(prod.descripcion || "").trim();
+  const activo = String(prod.activo || "SI").trim().toUpperCase() === "NO" ? "NO" : "SI";
+
+  if (!nombre) return { ok: false, error: "El nombre/modelo es obligatorio." };
+  if (precioUsd <= 0) return { ok: false, error: "El precio en USD debe ser mayor a 0." };
+
+  const existentes = leerFilasObjetos(prodSheet);
+  let id = String(prod.id || "").trim();
+  let rowIndex = -1;
+  let stockAnterior = 0;
+
+  if (id) {
+    const found = existentes.find(p => String(p.id || "").trim().toLowerCase() === id.toLowerCase());
+    if (found) {
+      rowIndex = found._rowIndex;
+      stockAnterior = Number(found.stock) || 0;
+    }
+  } else {
+    const prefijo = categoria.toLowerCase() === "reloj" ? "REL" : (categoria.toLowerCase() === "stock" ? "STK" : "MAQ");
+    let maxNum = 0;
+    existentes.forEach(p => {
+      const m = String(p.id || "").match(new RegExp("^" + prefijo + "-(\\d+)$", "i"));
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (n > maxNum) maxNum = n;
       }
-      $("modalAdmin").classList.add("open");
+    });
+    id = prefijo + "-" + (maxNum + 1);
+  }
 
-      try {
-        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
-        const data = await res.json();
-        if (data?.ok) {
-          aplicarDatosAdmin(data, pin);
-        }
-      } catch (_) {}
+  const orden = rowIndex > 0 ? (Number(existentes.find(p => p._rowIndex === rowIndex)?.orden) || (rowIndex - 1)) : (existentes.length + 1);
+  const fila = [id, categoria, marca, nombre, colores, detalle, precioUsd, stockNuevo, controlCantidad, imagenUrl, descripcion, activo, orden];
+
+  if (rowIndex > 0) {
+    prodSheet.getRange(rowIndex, 1, 1, 13).setValues([fila]);
+    if (stockNuevo !== stockAnterior) {
+      registrarMovimiento(movSheet, "EDICION", id, stockNuevo > stockAnterior ? "DEBE" : "HABER", Math.abs(stockNuevo - stockAnterior), stockAnterior, stockNuevo, "Ajuste desde panel admin");
     }
+  } else {
+    prodSheet.getRange(prodSheet.getLastRow() + 1, 1, 1, 13).setValues([fila]);
+    registrarMovimiento(movSheet, "ALTA", id, "DEBE", stockNuevo, 0, stockNuevo, "Alta de artículo");
+  }
+  return { ok: true, id: id };
+}
 
-    async function refrescarAdminData() {
-      try {
-        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(state.adminPin)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
-        const data = await res.json();
-        if (data?.ok) aplicarDatosAdmin(data, state.adminPin);
-      } catch (_) {}
-      await cargarCatalogo();
-    }
+function actualizarControlCantidadProducto(id, controlCantidad, desactivarCantidad) {
+  const { prodSheet } = asegurarEstructuraBase();
+  const found = leerFilasObjetos(prodSheet).find(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
+  if (!found) return { ok: false, error: "Artículo no encontrado." };
+  const sinControl = Boolean(desactivarCantidad) || String(controlCantidad || "").trim().toUpperCase() === "NO";
+  prodSheet.getRange(found._rowIndex, 9).setValue(sinControl ? "NO" : "SI");
+  return { ok: true };
+}
 
-    const obtenerFiltroAdmin = () => String($("adminSearchInput")?.value || "").trim().toLowerCase();
-    function filtrarAdminCatalogo() {
-      const q = obtenerFiltroAdmin();
-      if ($("btnLimpiarAdminSearch")) $("btnLimpiarAdminSearch").style.display = q ? "inline-flex" : "none";
-      if (!state.adminData) return;
-      renderListaCategoriasAdmin(state.adminData.categorias || []); renderTablaProductosAdmin(state.adminData.productos || []);
-    }
-    const limpiarBusquedaAdmin = () => { if ($("adminSearchInput")) $("adminSearchInput").value = ""; filtrarAdminCatalogo(); };
-    const obtenerFiltroPedidos = () => String($("pedidosSearchInput")?.value || "").trim().toLowerCase();
-    function filtrarPedidosAdmin() {
-      const q = obtenerFiltroPedidos();
-      if ($("btnLimpiarPedidosSearch")) $("btnLimpiarPedidosSearch").style.display = q ? "inline-flex" : "none";
-      if (!state.adminData) return;
-      renderTablaPedidosAdmin(state.adminData.pedidos || [], state.adminData.config || {});
-    }
-    const limpiarBusquedaPedidos = () => { if ($("pedidosSearchInput")) $("pedidosSearchInput").value = ""; filtrarPedidosAdmin(); };
+function actualizarOcultaProducto(id, activo, oculta) {
+  const { prodSheet } = asegurarEstructuraBase();
+  const found = leerFilasObjetos(prodSheet).find(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
+  if (!found) return { ok: false, error: "Artículo no encontrado." };
+  const esActivo = activo !== undefined ? String(activo).trim().toUpperCase() === "SI" : String(oculta || "NO").trim().toUpperCase() !== "SI";
+  prodSheet.getRange(found._rowIndex, 12).setValue(esActivo ? "SI" : "NO");
+  return { ok: true };
+}
 
-    function renderMovimientoBadge(m) {
-      const t = String(m.tipo || "").trim().toUpperCase(), ref = String(m.referencia || "").trim().toUpperCase(), mot = String(m.motivo || "").trim().toLowerCase();
-      const ant = Number(m.stock_anterior), nue = Number(m.stock_nuevo);
-      let inc = null;
-      if (t === "DEBE") inc = true; else if (t === "HABER") inc = false;
-      else if (!isNaN(ant) && !isNaN(nue) && ant !== nue) inc = nue > ant;
-      else if (ref.startsWith("ORD-") || ref.startsWith("PED-") || mot.includes("venta") || mot.includes("reserva")) inc = false;
-      else if (ref.startsWith("ALTA") || mot.includes("aumento") || mot.includes("inventario inicial")) inc = true;
-      if (inc === true) return `<span class="mov-badge mov-in"><span aria-hidden="true">←</span><span>${escHtml(m.tipo || "DEBE")}</span></span>`;
-      if (inc === false) return `<span class="mov-badge mov-out"><span>${escHtml(m.tipo || "HABER")}</span><span aria-hidden="true">→</span></span>`;
-      return `<b style="color:#111315;">${escHtml(m.tipo || "")}</b>`;
-    }
+function reordenarProducto(id, direction) {
+  const { prodSheet } = asegurarEstructuraBase();
+  const lista = leerFilasObjetos(prodSheet).map((p, idx) => ({ ...p, orden: Number(p.orden) || (idx + 1) })).sort((a, b) => a.orden - b.orden);
+  const idx = lista.findIndex(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
+  if (idx === -1) return { ok: false, error: "Artículo no encontrado." };
+  const swapIdx = direction === "up" ? idx - 1 : idx + 1;
+  if (swapIdx < 0 || swapIdx >= lista.length) return { ok: true, moved: false };
+  const tmp = lista[idx];
+  lista[idx] = lista[swapIdx];
+  lista[swapIdx] = tmp;
+  lista.forEach((item, i) => prodSheet.getRange(item._rowIndex, 13).setValue(i + 1));
+  return { ok: true, moved: true };
+}
 
-    function renderTablaPedidosAdmin(pedidos, cfg) {
-      const q = obtenerFiltroPedidos();
-      const list = q ? (pedidos || []).filter(p => [p.pedido_id,p.fecha,p.cliente,p.telefono,p.modalidad_entrega,p.metodo_pago,p.total_usd,p.detalle_items,p.estado].join(" ").toLowerCase().includes(q)) : (pedidos || []);
-      if (!list.length) { $("adminPedidosBody").innerHTML = `<tr><td colspan="6" style="color:#111315;">${q ? "No se encontraron pedidos con ese filtro." : "No hay pedidos registrados."}</td></tr>`; return; }
+function eliminarProducto(id) {
+  const { prodSheet } = asegurarEstructuraBase();
+  const found = leerFilasObjetos(prodSheet).find(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
+  if (!found) return { ok: false, error: "Artículo no encontrado." };
+  prodSheet.deleteRow(found._rowIndex);
+  return { ok: true };
+}
 
-      $("adminPedidosBody").innerHTML = list.map(ped => {
-        const wa = normalizarWhatsAppAdmin(ped.telefono), usd = Number(ped.total_usd || 0), met = String(ped.metodo_pago || "").trim();
-        const cli = String(ped.cliente || "").trim(), tienda = String(cfg?.nombre_tienda || "Tienda del Reloj - JC").trim();
-        const detLines = String(ped.detalle_items || "").split(/\s*(?:\||;|\n)\s*/).map(s => s.replace(/^\s*\[[^\]]+\]\s*/g, "").replace(/\s*\[[^\]]+\]\s*/g, " ").trim()).filter(Boolean).map(s => `- ${s}`).join("\n");
-        const cab = [cli ? `Hola ${cli}, te escribimos de ${tienda}` : `Te escribimos de ${tienda}`, ped.pedido_id ? `respecto a tu orden ${ped.pedido_id}.` : ".", `Total: $${usd.toFixed(2)} USD`, met ? `Método de pago: ${met}.` : "", ped.modalidad_entrega ? `Entrega: ${ped.modalidad_entrega}.` : ""].filter(Boolean).join(" ").replace(" .", ".");
-        const cuerpo = [cab, "", "Detalle de la orden", detLines].join("\n").trim();
-        return `
-          <tr>
-            <td><b>${escHtml(ped.pedido_id)}</b></td>
-            <td>${escHtml(ped.fecha)}</td>
-            <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${wa ? `<br><a class="btn-wa-mini" href="https://wa.me/${wa}?text=${encodeURIComponent(cuerpo)}" target="_blank" rel="noopener noreferrer">WhatsApp (+${wa})</a>` : ""}</td>
-            <td><b>$${usd.toFixed(2)} USD</b></td>
-            <td><small>${escHtml(ped.modalidad_entrega ? `${ped.modalidad_entrega} | ` : "")}${escHtml(ped.detalle_items)}</small></td>
-            <td><select style="color:#111315;background:var(--blanco);border:1px solid var(--plata-fuerte);border-radius:6px;padding:5px 8px;" onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}',this.value)">${["EN_PROCESO","APROBADO","COMPLETADO","CANCELADO"].map(st => `<option value="${st}" ${ped.estado === st ? "selected" : ""}>${st}</option>`).join("")}</select></td>
-          </tr>`;
-      }).join("");
-    }
+function crearPedido(body) {
+  const { prodSheet, pedSheet, movSheet } = asegurarEstructuraBase();
+  const cliente = String(body.cliente || "").trim();
+  const telefono = String(body.telefono || "").trim();
+  const modalidadEntrega = String(body.modalidad_entrega || "").trim();
+  const metodoPago = String(body.metodo_pago || "Zelle").trim();
+  const totalUsd = Number(body.total_usd) || 0;
+  const items = Array.isArray(body.items) ? body.items : [];
 
-    async function renombrarCategoriaAdmin(categoriaActual) {
-      const msg = $("msgAdminCat"), actual = String(categoriaActual || "").trim();
-      if (!actual) return;
-      const sugerido = prompt(`Editar nombre de la categoría "${actual}":`, actual);
-      if (sugerido === null) return;
-      const nuevo = String(sugerido || "").trim();
-      if (!nuevo) return mostrarMsg(msg, "El nombre de la categoría no puede quedar vacío.", false);
-      if (nuevo === actual) return;
+  if (!cliente || !telefono || items.length === 0) return { ok: false, error: "Datos incompletos." };
 
-      const catObj = (state.adminData?.categorias || []).find(c => String(c.categoria || "").trim().toLowerCase() === actual.toLowerCase());
-      const imgUrl = obtenerImagenCategoria(catObj);
+  const prodPorId = new Map();
+  leerFilasObjetos(prodSheet).forEach(p => prodPorId.set(String(p.id || "").trim().toLowerCase(), p));
 
-      const actualizadaLocal = asegurarCategoriasPrincipales(
-        (state.adminData?.categorias || state.categorias || []).map(c =>
-          String(c.categoria || "").trim().toLowerCase() === actual.toLowerCase()
-            ? { ...c, categoria: nuevo, imagen_url: imgUrl || c.imagen_url || "", imagen: imgUrl || c.imagen || "" }
-            : c
-        )
-      );
-      guardarCategoriasEnHtml(actualizadaLocal);
-      state.categorias = actualizadaLocal.filter(c => c.oculta !== "SI");
-      if (state.adminData) state.adminData.categorias = actualizadaLocal;
-      renderCategorias();
-      renderListaCategoriasAdmin(actualizadaLocal, nuevo);
+  const tz = Session.getScriptTimeZone() || "America/Bogota";
+  const pedidoId = "ORD-" + Utilities.formatDate(new Date(), tz, "yyyyMMdd-HHmmss") + "-" + Math.floor(10 + Math.random() * 89);
+  const fechaStr = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd HH:mm");
+  const resumen = [];
 
-      try {
-        const data = await postAdmin({ action: "renameCategory", old_categoria: actual, new_categoria: nuevo, imagen_url: imgUrl, imagen: imgUrl });
-        if (data && data.ok === false) return mostrarMsg(msg, `Guardada en HTML; Sheet indicó: ${data.error || "revisa Apps Script"}.`, true);
-        mostrarMsg(msg, `Categoría "${actual}" → "${nuevo}" guardada en HTML y Sheet.`, true);
-        await refrescarAdminData();
-      } catch (err) { mostrarMsg(msg, `Guardada en HTML. Error al sincronizar Sheet: ${err.message}`, true); }
-    }
+  items.forEach(it => {
+    const idStr = String(it.id || "").trim();
+    const cant = Math.max(1, parseInt(it.cantidad, 10) || 1);
+    const precio = Number(it.precio_usd) || 0;
+    const nomTxt = String(it.nombre || idStr).trim();
+    resumen.push(`${cant}x ${nomTxt} ($${precio.toFixed(2)})`);
 
-    function abrirEditorImagenCategoria(categoria) {
-      const catObj = asegurarCategoriasPrincipales([...(state.adminData?.categorias || []), ...(state.categorias || [])])
-        .find(c => String(c.categoria || "").trim().toLowerCase() === String(categoria || "").trim().toLowerCase()) || { categoria };
-      state.catEditandoNombre = catObj.categoria;
-      $("catMediaNombreLbl").textContent = catObj.categoria;
-      $("catMediaUrlInput").value = obtenerImagenCategoria(catObj);
-      $("catMediaEditor").style.display = "flex";
-      actualizarPreviewCategoriaAdmin();
-      $("catMediaUrlInput")?.focus();
-    }
-
-    function cerrarEditorImagenCategoria() { state.catEditandoNombre = ""; $("catMediaEditor").style.display = "none"; }
-
-    function actualizarPreviewCategoriaAdmin() {
-      const box = $("catMediaPreview"); if (!box) return;
-      const url = String($("catMediaUrlInput")?.value || "").trim(), init = escHtml((state.catEditandoNombre || "CAT").trim().slice(0, 3).toUpperCase());
-      box.innerHTML = url ? `<img src="${escAttr(url)}" alt="Vista categoría" onerror="this.parentElement.textContent='${init}'" />` : init;
-    }
-
-    async function subirFotoCategoriaAdmin(input) {
-      const file = input.files?.[0]; if (!file) return;
-      const cat = state.catEditandoNombre, msg = $("msgAdminCat"); if (!cat) return;
-      mostrarMsg(msg, `Subiendo foto de "${cat}" a Google Drive...`, true);
-      const subida = await subirBase64Drive(file);
-      input.value = "";
-      if (!subida.url) return mostrarMsg(msg, `No se pudo subir a Drive${subida.error ? `: ${subida.error}` : ""}.`, false);
-      $("catMediaUrlInput").value = subida.url;
-      actualizarPreviewCategoriaAdmin();
-      await aplicarYGuardarImagenCategoria(cat, subida.url, true);
-    }
-
-    async function aplicarYGuardarImagenCategoria(categoria, url, desdeAdjunto = false) {
-      const msg = $("msgAdminCat"), limpio = String(url || "").trim();
-      const baseCats = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
-      const actualizada = baseCats.map(c =>
-        String(c.categoria || "").trim().toLowerCase() === String(categoria || "").trim().toLowerCase()
-          ? { ...c, imagen_url: limpio, imagen: limpio }
-          : c
-      );
-      guardarCategoriasEnHtml(actualizada);
-      state.categorias = actualizada.filter(c => c.oculta !== "SI");
-      if (state.adminData) state.adminData.categorias = actualizada;
-      renderCategorias();
-      renderListaCategoriasAdmin(actualizada, categoria);
-
-      mostrarMsg(msg, `Guardando foto de "${categoria}" en HTML y Google Sheets...`, true);
-      try {
-        const data = await postAdmin({ action: "updateCategoryImage", categoria, imagen_url: limpio, imagen: limpio, foto_url: limpio });
-        if (data && data.ok === false) return mostrarMsg(msg, `Guardada en HTML; Sheet indicó: ${data.error || "revisa Apps Script"}.`, true);
-        await refrescarAdminData();
-        mostrarMsg(msg, limpio ? (desdeAdjunto ? `Foto subida a Drive y guardada en HTML y Sheet para "${categoria}".` : `Imagen guardada en HTML y Sheet para "${categoria}".`) : `Foto eliminada para "${categoria}".`, true);
-      } catch (err) { mostrarMsg(msg, `Guardada en HTML. Error al sincronizar Sheet: ${err.message}`, true); }
-    }
-
-    const guardarImagenCategoriaAdmin = () => state.catEditandoNombre && aplicarYGuardarImagenCategoria(state.catEditandoNombre, String($("catMediaUrlInput")?.value || "").trim(), false);
-    const quitarImagenCategoriaAdmin = () => {
-      if (!state.catEditandoNombre) return;
-      if ($("catMediaUrlInput")) $("catMediaUrlInput").value = "";
-      actualizarPreviewCategoriaAdmin();
-      return aplicarYGuardarImagenCategoria(state.catEditandoNombre, "", false);
-    };
-
-    function renderListaCategoriasAdmin(categorias, selActual) {
-      const todas = asegurarCategoriasPrincipales(categorias);
-      const sel = $("prodCategoria");
-      if (sel) {
-        const prev = selActual || sel.value;
-        sel.innerHTML = todas.map(c => `<option value="${escAttr(c.categoria)}">${escHtml(c.categoria)}</option>`).join("");
-        if (prev && todas.some(c => c.categoria === prev)) sel.value = prev;
-        else sel.value = "Reloj";
-        sincronizarModoCategoriaForm();
+    const prodRow = prodPorId.get(idStr.toLowerCase());
+    if (prodRow && !it.sin_control_cantidad && String(prodRow.control_cantidad || "SI").trim().toUpperCase() !== "NO") {
+      const ant = Number(prodRow.stock) || 0;
+      const nue = Math.max(0, ant - cant);
+      prodSheet.getRange(prodRow._rowIndex, 8).setValue(nue);
+      if (String(prodRow.categoria || "").trim().toLowerCase() === "reloj" && nue <= 0) {
+        prodSheet.getRange(prodRow._rowIndex, 12).setValue("NO");
       }
-      const listEl = $("adminCatOrderList"); if (!listEl) return;
-      const q = obtenerFiltroAdmin(), vis = q ? todas.filter(c => `${c.categoria} ${c.prefijo_id || ""}`.toLowerCase().includes(q)) : todas;
-      if (!vis.length) { listEl.innerHTML = `<p style="color:#111315;font-size:12.5px;">${q ? "No hay categorías que coincidan con la búsqueda." : "No hay categorías registradas aún."}</p>`; return; }
-
-      listEl.innerHTML = vis.map(c => {
-        const idx = todas.findIndex(x => x.categoria === c.categoria), oculta = c.oculta === "SI";
-        const esReloj = esCategoriaRelojUnico(c.categoria);
-        const stockSiempre = !esReloj && esCantidadDesactivadaCategoria(c), imgUrl = obtenerImagenCategoria(c);
-        return `
-          <div class="cat-order-item ${oculta ? "is-hidden" : ""}">
-            <span class="cat-order-name">${imgUrl ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(c.categoria)}" style="width:24px;height:30px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);" />` : ""}<span>${idx + 1}. ${escHtml(c.categoria)}</span>${esReloj ? `<span class="badge-tag cat-badge-hidden">MODELO ÚNICO</span>` : ""}${imgUrl ? `<span class="badge-tag cat-badge-img">FOTO OK</span>` : ""}${stockSiempre ? `<span class="badge-tag cat-badge-qty-off">STOCK ∞</span>` : ""}${oculta ? `<span class="badge-tag cat-badge-hidden">OCULTA</span>` : ""}</span>
-            <div class="cat-order-actions">
-              <button class="btn btn-silver btn-sm" type="button" title="Editar nombre de categoría" onclick="renombrarCategoriaAdmin('${escAttr(c.categoria)}')"><svg width="13" height="13" aria-hidden="true"><use href="#ico-edit"></use></svg><span>Editar</span></button>
-              <button class="btn btn-silver btn-sm" type="button" title="Imagen de categoría (Drive + Sheet)" onclick="abrirEditorImagenCategoria('${escAttr(c.categoria)}')"><svg width="14" height="14" aria-hidden="true"><use href="#ico-img"></use></svg><span>Foto</span></button>
-              <button class="btn btn-silver btn-sm" type="button" title="Ascender categoría" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','up')">↑</button>
-              <button class="btn btn-silver btn-sm" type="button" title="Descender categoría" ${idx >= todas.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('cat','${escAttr(c.categoria)}','down')">↓</button>
-              ${!esReloj ? `<button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Volver a stock limitado" : "Marcar categoría con stock permanente"}" onclick="toggleCantidadAdmin('cat','${escAttr(c.categoria)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>` : ""}
-              <button class="btn btn-silver btn-sm" type="button" title="${oculta ? "Mostrar categoría en catálogo" : "Ocultar categoría en catálogo"}" onclick="toggleOcultarAdmin('cat','${escAttr(c.categoria)}',${!oculta})"><svg width="14" height="14" aria-hidden="true"><use href="${oculta ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
-              <button class="btn btn-danger btn-sm" type="button" title="Eliminar categoría" onclick="eliminarItemAdmin('cat','${escAttr(c.categoria)}')">✕</button>
-            </div>
-          </div>`;
-      }).join("");
+      registrarMovimiento(movSheet, pedidoId, idStr, "HABER", cant, ant, nue, "Reserva pedido " + pedidoId);
     }
+  });
 
-    function renderTablaProductosAdmin(productos) {
-      const todos = (Array.isArray(productos) ? productos : []).map(normalizarRelojSheet), q = obtenerFiltroAdmin();
-      const filtrados = q ? todos.filter(p => `${p.id} ${p.categoria} ${p.marca || ""} ${p.nombre} ${p.colores || ""} ${p.detalle_variante || ""}`.toLowerCase().includes(q)) : todos;
-      if (!filtrados.length) { $("adminProdBody").innerHTML = `<tr><td colspan="7" style="color:#111315;">${q ? "No se encontraron artículos con ese filtro." : "No hay artículos registrados."}</td></tr>`; return; }
-      const catsRef = state.adminData?.categorias || state.categorias || [];
+  pedSheet.getRange(pedSheet.getLastRow() + 1, 1, 1, 9).setValues([[
+    pedidoId, fechaStr, cliente, telefono, modalidadEntrega, metodoPago, totalUsd, resumen.join(" | "), "EN_PROCESO"
+  ]]);
+  return { ok: true, pedido_id: pedidoId };
+}
 
-      $("adminProdBody").innerHTML = filtrados.map(p => {
-        const idx = todos.findIndex(x => String(x.id) === String(p.id)), oculto = String(p.activo || "SI").toUpperCase() !== "SI";
-        const esRelojUnico = esCategoriaRelojUnico(p.categoria);
-        const stockSiempre = !esRelojUnico && esCantidadDesactivadaProducto(p, catsRef);
-        const nFotos = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO).length;
-        const detalleCols = esRelojUnico ? "Modelo único" : ([p.colores, p.detalle_variante].filter(Boolean).join(" • ") || "-");
-        return `
-          <tr class="${oculto ? "prod-row-hidden" : ""}">
-            <td><b>${escHtml(p.id)}</b></td>
-            <td>${escHtml(p.categoria)}</td>
-            <td>${p.marca ? `<b>${escHtml(p.marca)}</b> — ` : ""}${escHtml(p.nombre)}${nFotos ? ` <span class="badge-tag cat-badge-img">${nFotos}/3 FOTOS</span>` : ""}${stockSiempre ? ` <span class="badge-tag cat-badge-qty-off">STOCK ∞</span>` : ""}${oculto ? ` <span class="badge-tag cat-badge-hidden">OCULTO</span>` : ""}</td>
-            <td><small>${escHtml(detalleCols)}</small></td>
-            <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
-            <td>${esRelojUnico ? `Único (${Number(p.stock || 1)})` : (stockSiempre ? `Siempre (${Number(p.stock || 0)})` : Number(p.stock || 0))}</td>
-            <td>
-              <div class="prod-actions-cell">
-                <button class="btn btn-silver btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar</button>
-                <button class="btn btn-silver btn-sm" type="button" title="Ascender artículo" ${idx <= 0 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','up')">↑</button>
-                <button class="btn btn-silver btn-sm" type="button" title="Descender artículo" ${idx >= todos.length - 1 ? "disabled" : ""} onclick="moverItemAdmin('prod','${escAttr(p.id)}','down')">↓</button>
-                ${!esRelojUnico ? `<button class="btn ${stockSiempre ? "btn-qty-off" : "btn-qty-on"} btn-sm" type="button" title="${stockSiempre ? "Cambiar a stock limitado" : "Marcar con stock permanente"}" onclick="toggleCantidadAdmin('prod','${escAttr(p.id)}',${!stockSiempre})"><svg width="14" height="14" aria-hidden="true"><use href="#ico-qty"></use></svg><span>${stockSiempre ? "Stock ∞" : "Stock Ltd."}</span></button>` : ""}
-                <button class="btn btn-silver btn-sm" type="button" title="${oculto ? "Mostrar en catálogo" : "Ocultar en catálogo"}" onclick="toggleOcultarAdmin('prod','${escAttr(p.id)}',${!oculto})"><svg width="14" height="14" aria-hidden="true"><use href="${oculto ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
-                <button class="btn btn-danger btn-sm" type="button" title="Eliminar artículo" onclick="eliminarItemAdmin('prod','${escAttr(p.id)}','${escAttr(p.nombre)}')">✕</button>
-              </div>
-            </td>
-          </tr>`;
-      }).join("");
-    }
+function actualizarEstadoPedido(pedidoId, estado) {
+  const { pedSheet } = asegurarEstructuraBase();
+  const found = leerFilasObjetos(pedSheet).find(p => String(p.pedido_id || "").trim() === String(pedidoId || "").trim());
+  if (!found) return { ok: false, error: "Pedido no encontrado." };
+  pedSheet.getRange(found._rowIndex, 9).setValue(String(estado || "EN_PROCESO").trim());
+  return { ok: true };
+}
 
-    async function toggleCantidadAdmin(kind, target, activarStockSiempre) {
-      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
-      const baseCats = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
-      if (esCat) {
-        const act = baseCats.map(c => c.categoria.toLowerCase() === String(target).toLowerCase() ? { ...c, control_cantidad: activarStockSiempre ? "NO" : "SI" } : c);
-        guardarCategoriasEnHtml(act);
-        state.categorias = act.filter(c => c.oculta !== "SI");
-        if (state.adminData) state.adminData.categorias = act;
-        renderListaCategoriasAdmin(act, target);
-      }
-      try {
-        const data = await postAdmin(esCat
-          ? { action: "toggleCategoryQtyControl", categoria: target, control_cantidad: activarStockSiempre ? "NO" : "SI", desactivar_cantidad: Boolean(activarStockSiempre) }
-          : { action: "toggleProductQtyControl", id: target, control_cantidad: activarStockSiempre ? "NO" : "SI", desactivar_cantidad: Boolean(activarStockSiempre) });
-        if (data && data.ok === false) return mostrarMsg(msg, data.error || "No se pudo guardar en Sheet.", false);
-        mostrarMsg(msg, activarStockSiempre ? `Stock permanente activado en "${target}".` : `Stock limitado activado en "${target}".`, true);
-        await refrescarAdminData();
-      } catch (err) { mostrarMsg(msg, `Error al guardar en Sheet: ${err.message}`, true); }
-    }
-
-    async function crearCategoriaAdmin() {
-      const inp = $("nuevaCategoriaInput"), msg = $("msgAdminCat"), btn = $("btnCrearCategoria"), nombre = String(inp?.value || "").trim();
-      if (!nombre) return mostrarMsg(msg, "Escribe un nombre para la nueva categoría.", false);
-      btn.disabled = true;
-
-      const baseCats = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
-      const existe = baseCats.find(c => c.categoria.toLowerCase() === nombre.toLowerCase());
-      const catFinal = existe ? existe.categoria : nombre;
-      const listaActualizada = existe ? baseCats : asegurarCategoriasPrincipales([
-        ...baseCats,
-        { categoria: catFinal, orden: baseCats.length + 1, oculta: "NO", prefijo_id: catFinal.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase() || "CAT", imagen_url: "", control_cantidad: "SI" }
-      ]);
-
-      guardarCategoriasEnHtml(listaActualizada);
-      state.categorias = listaActualizada.filter(c => c.oculta !== "SI");
-      if (state.adminData) state.adminData.categorias = listaActualizada;
-      renderCategorias();
-      renderListaCategoriasAdmin(listaActualizada, catFinal);
-      if ($("prodCategoria")) { $("prodCategoria").value = catFinal; sincronizarModoCategoriaForm(); }
-      inp.value = "";
-
-      try {
-        const data = await postAdmin({ action: "addCategory", categoria: catFinal });
-        if (data && data.ok === false) {
-          mostrarMsg(msg, `Categoría "${catFinal}" guardada en HTML. Sheet respondió: ${data.error || "revisa Apps Script"}.`, true);
-        } else {
-          mostrarMsg(msg, `Categoría "${catFinal}" guardada en el HTML y en la Sheet.`, true);
-          await refrescarAdminData();
-        }
-      } catch (err) {
-        mostrarMsg(msg, `Categoría "${catFinal}" guardada en el HTML. Sin conexión a Sheet: ${err.message}`, true);
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function moverItemAdmin(kind, target, direction) {
-      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
-      if (esCat) {
-        const list = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []);
-        const idx = list.findIndex(c => c.categoria.toLowerCase() === String(target).toLowerCase());
-        const swap = direction === "up" ? idx - 1 : idx + 1;
-        if (idx >= 0 && swap >= 0 && swap < list.length) {
-          const tmp = list[idx]; list[idx] = list[swap]; list[swap] = tmp;
-          const reord = list.map((c, i) => ({ ...c, orden: i + 1 }));
-          guardarCategoriasEnHtml(reord);
-          state.categorias = reord.filter(c => c.oculta !== "SI");
-          if (state.adminData) state.adminData.categorias = reord;
-          renderCategorias();
-          renderListaCategoriasAdmin(reord, target);
-        }
-      }
-      try {
-        const data = await postAdmin(esCat ? { action: "reorderCategory", categoria: target, direction } : { action: "reorderProduct", id: target, direction });
-        if (!data?.ok) return mostrarMsg(msg, data?.error || "No se pudo cambiar el orden.", false);
-        mostrarMsg(msg, data.moved === false ? `"${target}" ya está en el límite del orden.` : `"${target}" ${direction === "up" ? "ascendió" : "descendió"} en el orden.`, true);
-        await refrescarAdminData();
-      } catch (err) { mostrarMsg(msg, err.message || "Error al reordenar.", false); }
-    }
-
-    async function toggleOcultarAdmin(kind, target, ocultar) {
-      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
-      if (esCat) {
-        const list = asegurarCategoriasPrincipales(state.adminData?.categorias || state.categorias || []).map(c =>
-          c.categoria.toLowerCase() === String(target).toLowerCase() ? { ...c, oculta: ocultar ? "SI" : "NO" } : c
-        );
-        guardarCategoriasEnHtml(list);
-        state.categorias = list.filter(c => c.oculta !== "SI");
-        if (state.adminData) state.adminData.categorias = list;
-        renderCategorias();
-        renderListaCategoriasAdmin(list, target);
-      }
-      try {
-        const data = await postAdmin(esCat ? { action: "toggleCategoryHidden", categoria: target, oculta: ocultar ? "SI" : "NO" } : { action: "toggleProductHidden", id: target, activo: ocultar ? "NO" : "SI", oculta: ocultar ? "SI" : "NO" });
-        if (!data?.ok) return mostrarMsg(msg, data?.error || "No se pudo cambiar la visibilidad en la Sheet.", false);
-        mostrarMsg(msg, ocultar ? `"${target}" oculto/a en el catálogo público.` : `"${target}" visible nuevamente en el catálogo público.`, true);
-        await refrescarAdminData();
-      } catch (err) { mostrarMsg(msg, err.message || "Error al actualizar visibilidad.", false); }
-    }
-
-    async function eliminarItemAdmin(kind, target, nombreExtra) {
-      const esCat = kind === "cat", msg = $(esCat ? "msgAdminCat" : "msgAdminProd");
-      if (!confirm(esCat ? `¿Eliminar la categoría "${target}"?` : `¿Eliminar "${nombreExtra || target}" (${target})?`)) return;
-      if (esCat) {
-        const filtradas = asegurarCategoriasPrincipales((state.adminData?.categorias || state.categorias || []).filter(c => c.categoria.toLowerCase() !== String(target).toLowerCase()));
-        guardarCategoriasEnHtml(filtradas);
-        state.categorias = filtradas.filter(c => c.oculta !== "SI");
-        if (state.adminData) state.adminData.categorias = filtradas;
-        renderCategorias();
-        renderListaCategoriasAdmin(filtradas);
-      }
-      try {
-        const data = await postAdmin(esCat ? { action: "deleteCategory", categoria: target } : { action: "deleteProduct", id: target });
-        if (!data?.ok) return mostrarMsg(msg, data?.error || "No se pudo eliminar.", false);
-        mostrarMsg(msg, `"${target}" eliminado.`, true);
-        await refrescarAdminData();
-      } catch (err) { mostrarMsg(msg, err.message || "Error al eliminar.", false); }
-    }
-
-    function poblarPanelAdmin() {
-      const d = state.adminData || construirDatosAdminLocales(), cfg = d.config || {};
-      $("cfgNombreTienda").value = String(cfg.nombre_tienda || "").trim() || "Tienda del Reloj - JC";
-      $("cfgSubtituloTienda").value = String(cfg.subtitulo_tienda || "").trim() || "Curated Watches, Straps & Movements • USA (USD)";
-      $("cfgWhatsapp").value = cfg.whatsapp || "";
-      $("cfgInstagram").value = cfg.instagram || "";
-      $("cfgPaypalPct").value = cfg.paypal_comision_pct ?? state.config.paypal_comision_pct ?? "5.4";
-      $("cfgPaypalFija").value = cfg.paypal_comision_fija ?? state.config.paypal_comision_fija ?? "0.30";
-      $("cfgLogoUrl").value = cfg.logo_url || ""; $("cfgPortadaUrl").value = cfg.portada_url || "";
-      renderListaMetodosPagoAdmin(cfg.metodos_pago || state.config.metodos_pago);
-      $("btnEstadoTienda").textContent = `Estado: ${String(cfg.estado_servicio || "ACTIVO").toUpperCase()}`;
-
-      TYPO_CONFIGS.forEach(({ fontId, sizeId, fontKey, sizeKey, defSize }) => {
-        if ($(fontId)) $(fontId).value = normalizarKeyFuente(cfg[fontKey] || state.config[fontKey]);
-        if ($(sizeId)) $(sizeId).value = cfg[sizeKey] ?? state.config[sizeKey] ?? defSize;
-      });
-      previsualizarTipografiaAdmin();
-
-      renderListaCategoriasAdmin(asegurarCategoriasPrincipales(d.categorias || []));
-      renderTablaProductosAdmin((d.productos || []).map(normalizarRelojSheet));
-      renderTablaPedidosAdmin(d.pedidos || [], cfg);
-      $("adminMovsBody").innerHTML = (d.movimientos || []).map(m => `<tr><td>${escHtml(m.fecha)}</td><td>${escHtml(m.referencia)}</td><td><b>${escHtml(m.producto_id)}</b></td><td>${renderMovimientoBadge(m)}</td><td>${escHtml(m.cantidad)}</td><td>${escHtml(m.stock_anterior)} → ${escHtml(m.stock_nuevo)}</td><td>${escHtml(m.motivo)}</td></tr>`).join("");
-    }
-
-    const postAdmin = async (payload) => {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        redirect: "follow",
-        body: JSON.stringify({ pin: state.adminPin || ADMIN_PIN_PRUEBAS, ...payload })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    };
-
-    async function guardarConfigAdmin() {
-      const patch = {
-        nombre_tienda: $("cfgNombreTienda").value.trim() || "Tienda del Reloj - JC",
-        subtitulo_tienda: $("cfgSubtituloTienda").value.trim() || "Curated Watches, Straps & Movements • USA (USD)",
-        whatsapp: $("cfgWhatsapp").value.trim(),
-        instagram: $("cfgInstagram").value.trim(),
-        paypal_comision_pct: $("cfgPaypalPct")?.value.trim() || "5.4",
-        paypal_comision_fija: $("cfgPaypalFija")?.value.trim() || "0.30",
-        logo_url: $("cfgLogoUrl").value.trim(),
-        portada_url: $("cfgPortadaUrl").value.trim(),
-        metodos_pago: $("cfgMetodosPago")?.value || "Zelle",
-        font_titulos: $("cfgFontTitulos")?.value || "INTER",
-        size_titulos: String(parseFloat($("cfgSizeTitulos")?.value) || 16),
-        font_desc: $("cfgFontDesc")?.value || "INTER",
-        size_desc: String(parseFloat($("cfgSizeDesc")?.value) || 13),
-        font_cat: $("cfgFontCat")?.value || "INTER",
-        size_cat: String(parseFloat($("cfgSizeCat")?.value) || 12.5)
-      };
-
-      const data = await postAdmin({ action: "updateConfig", patch });
-      if (data.ok) {
-        Object.assign(state.config, patch);
-        aplicarTipografiaGlobal(patch);
-        mostrarMsg($("msgAdminCfg"), "Configuración guardada en la Sheet.", true);
-        await refrescarAdminData();
-      } else {
-        mostrarMsg($("msgAdminCfg"), data.error || "Error al guardar", false);
-      }
-    }
-
-    async function toggleEstadoTiendaAdmin() {
-      const act = String(state.adminData?.config?.estado_servicio || "ACTIVO").toUpperCase();
-      const data = await postAdmin({ action: "toggleService", estado: act === "ACTIVO" ? "PAUSADO" : "ACTIVO" });
-      if (data.ok) await refrescarAdminData();
-    }
-
-    function editarProductoPorId(prodId) {
-      const p = normalizarRelojSheet((state.adminData?.productos || []).find(x => String(x.id) === String(prodId)));
-      if (!p) return;
-      const fotosLimpias = deduplicarUrls(p.fotos?.length ? p.fotos : parseImagenesProducto(p.imagen_url), MAX_FOTOS_PRODUCTO);
-      for (const [elId, prop, def] of PROD_FIELDS) {
-        $(elId).value = prop === "imagen_url" ? fotosLimpias.join(" | ") : (p[prop] ?? def);
-      }
-      sincronizarModoCategoriaForm();
-      if (!esCategoriaRelojUnico(p.categoria) && $("prodStockSiempre")) {
-        $("prodStockSiempre").checked = isOffFlag(p.control_cantidad ?? p.cantidad_activa);
-      }
-      if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      sincronizarFotosAdmin(fotosLimpias);
-    }
-
-    function limpiarFormProducto() {
-      for (const [elId, , def] of PROD_FIELDS) $(elId).value = def;
-      $("prodCategoria").value = "Reloj";
-      if ($("prodStockSiempre")) $("prodStockSiempre").checked = false;
-      if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      $("prodStock").value = "1";
-      sincronizarModoCategoriaForm();
-      sincronizarFotosAdmin([]);
-    }
-
-    async function guardarProductoAdmin() {
-      const msg = $("msgAdminProd"), idActual = $("prodId").value.trim();
-      const catVal = $("prodCategoria")?.value || "Reloj";
-      const esRelojUnico = esCategoriaRelojUnico(catVal);
-      const marcaVal = $("prodMarca")?.value.trim() || "", nombreVal = $("prodNombre")?.value.trim() || "";
-      const coloresVal = esRelojUnico ? "" : ($("prodColores")?.value.trim() || "");
-      const detalleVal = esRelojUnico ? "" : ($("prodDetalle")?.value.trim() || "");
-      const descVal = $("prodDescripcion")?.value.trim() || "", precioNum = parseFloat($("prodPrecioUsd").value);
-      const stockSiempre = !esRelojUnico && Boolean($("prodStockSiempre")?.checked);
-      const stockNum = esRelojUnico ? Math.max(1, parseInt($("prodStock").value, 10) || 1) : (parseInt($("prodStock").value, 10) || 0);
-      const fotosArr = deduplicarUrls(parseImagenesProducto($("prodImagenUrl").value), MAX_FOTOS_PRODUCTO);
-      const imagenSerializada = fotosArr.join(" | ");
-
-      if (!nombreVal) { $("prodNombre")?.focus(); return mostrarMsg(msg, "Completa el campo Modelo antes de guardar.", false); }
-      if (!marcaVal) { $("prodMarca")?.focus(); return mostrarMsg(msg, "Completa el campo Marca antes de guardar.", false); }
-      if (isNaN(precioNum) || precioNum <= 0) { $("prodPrecioUsd")?.focus(); return mostrarMsg(msg, "Ingresa un Precio (USD) mayor a 0.", false); }
-
-      const detalleCombinado = esRelojUnico ? "" : [detalleVal, coloresVal ? `Colores: ${coloresVal}` : ""].filter(Boolean).join(" | ");
-      const ex = idActual ? (state.adminData?.productos || []).find(x => String(x.id) === idActual) : null;
-
-      const data = await postAdmin({
-        action: "saveProduct",
-        product: {
-          id: idActual, categoria: catVal, nombre: nombreVal, marca: marcaVal, editorial: marcaVal,
-          colores: coloresVal, descripcion: descVal, detalle_variante: detalleCombinado,
-          precio_usd: precioNum, stock: stockNum, control_cantidad: stockSiempre ? "NO" : "SI",
-          imagen_url: imagenSerializada, imagenes: imagenSerializada, activo: ex ? String(ex.activo || "SI") : "SI"
-        }
-      });
-      if (data.ok) {
-        const savedId = data.id || idActual;
-        if (savedId && !esRelojUnico) {
-          await postAdmin({ action: "toggleProductQtyControl", id: savedId, control_cantidad: stockSiempre ? "NO" : "SI", desactivar_cantidad: stockSiempre }).catch(() => {});
-        }
-        mostrarMsg(msg, `Guardado en Sheet (${savedId || "OK"}) con ${fotosArr.length}/${MAX_FOTOS_PRODUCTO} foto(s) sin duplicados.`, true);
-        limpiarFormProducto(); await refrescarAdminData();
-      } else mostrarMsg(msg, data.error || "Error al guardar artículo", false);
-    }
-
-    async function cambiarEstadoPedido(pedidoId, estado) { const d = await postAdmin({ action: "updateOrderStatus", pedido_id: pedidoId, estado }); if (d.ok) await refrescarAdminData(); }
-
-    async function subirArchivoConfig(inp, dest) {
-      const f = inp.files?.[0]; if (!f) return;
-      const r = await subirBase64Drive(f);
-      inp.value = "";
-      if (r.url) {
-        const targetEl = $(dest === "logo_url" ? "cfgLogoUrl" : "cfgPortadaUrl");
-        if (targetEl) targetEl.value = r.url;
-        if (dest === "logo_url") { state.config.logo_url = r.url; aplicarTemaYMarca(); }
-        else { state.config.portada_url = r.url; aplicarTemaYMarca(); }
-      }
-    }
-
-    async function subirFotoProducto(inp) {
-      const files = Array.from(inp.files || []);
-      if (!files.length) return;
-      const msg = $("msgAdminProd");
-      const actuales = deduplicarUrls(state.adminFotosDraft.length ? state.adminFotosDraft.slice() : parseImagenesProducto($("prodImagenUrl")?.value || ""), MAX_FOTOS_PRODUCTO);
-      const cupoRestante = MAX_FOTOS_PRODUCTO - actuales.length;
-
-      if (cupoRestante <= 0) {
-        inp.value = "";
-        return mostrarMsg(msg, `Ya tienes el máximo de ${MAX_FOTOS_PRODUCTO} fotos para este producto. Elimina alguna para agregar otra.`, false);
-      }
-
-      const filesAProcesar = files.slice(0, cupoRestante);
-      mostrarMsg(msg, `Subiendo ${filesAProcesar.length} foto(s) a Google Drive (máx. ${MAX_FOTOS_PRODUCTO})...`, true);
-      let agregadas = 0;
-      let ultimoError = "";
-
-      for (const f of filesAProcesar) {
-        const r = await subirBase64Drive(f);
-        if (r.url && !actuales.includes(r.url) && actuales.length < MAX_FOTOS_PRODUCTO) {
-          actuales.push(r.url);
-          agregadas++;
-        } else if (r.error) {
-          ultimoError = r.error;
-        }
-      }
-
-      inp.value = "";
-      sincronizarFotosAdmin(actuales);
-      const avisoLimite = files.length > cupoRestante ? ` Se limitó a ${MAX_FOTOS_PRODUCTO} fotos máximo.` : "";
-      mostrarMsg(
-        msg,
-        agregadas > 0
-          ? `${agregadas} foto(s) agregada(s) (${actuales.length}/${MAX_FOTOS_PRODUCTO}).${avisoLimite} Pulsa "Guardar Artículo".`
-          : `No se pudieron subir las fotos a Drive${ultimoError ? `: ${ultimoError}` : ""}.`,
-        agregadas > 0
-      );
-    }
-
-    function prepararImagenParaSubida(file, maxDim = 900, quality = 0.72) {
-      return new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = String(reader.result || ""), origB64 = dataUrl.split(",")[1] || "", origName = file.name || `imagen_${Date.now()}.jpg`;
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width || maxDim, h = img.height || maxDim;
-            if (w > maxDim || h > maxDim) { if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; } else { w = Math.round((w * maxDim) / h); h = maxDim; } }
-            const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) return resolve({ base64: origB64, mimeType: file.type || "image/jpeg", fileName: origName });
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve({ base64: canvas.toDataURL("image/jpeg", quality).split(",")[1] || origB64, mimeType: "image/jpeg", fileName: origName.replace(/\.[^.]+$/, "") + ".jpg" });
-          };
-          img.onerror = () => resolve({ base64: origB64, mimeType: file.type || "image/jpeg", fileName: origName });
-          img.src = dataUrl;
-        };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function subirBase64Drive(file) {
-      const prep = await prepararImagenParaSubida(file);
-      if (!prep?.base64) return { url: "", error: "No se pudo leer el archivo" };
-      const payload = { action: "uploadMedia", fileName: prep.fileName, mimeType: prep.mimeType, base64: prep.base64 };
-      let errMsg = "Error de red";
-      for (let i = 1; i <= 3; i++) {
-        try {
-          const data = await postAdmin(payload);
-          if (data?.ok && (data.url || data.imagen_url)) return { url: data.url || data.imagen_url, error: "" };
-          errMsg = data?.error || "Respuesta sin URL desde Apps Script"; break;
-        } catch (err) {
-          errMsg = err.message || "Failed to fetch";
-          if (i < 3) await new Promise(r => setTimeout(r, i * 1000));
-        }
-      }
-      return { url: "", error: errMsg };
-    }
-
-    function cambiarTabAdmin(tabId, btnEl) {
-      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active")); $(tabId).classList.add("active");
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-primary"); b.classList.add("btn-silver"); });
-      if (btnEl) { btnEl.classList.remove("btn-silver"); btnEl.classList.add("btn-primary"); }
-    }
-  </script>
-</body>
-</html>
+function registrarMovimiento(movSheet, referencia, productoId, tipo, cantidad, stockAnterior, stockNuevo, motivo) {
+  const fechaStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || "America/Bogota", "yyyy-MM-dd HH:mm");
+  movSheet.getRange(movSheet.getLastRow() + 1, 1, 1, 8).setValues([[
+    fechaStr, referencia, productoId, tipo, cantidad, stockAnterior, stockNuevo, motivo
+  ]]);
+}
