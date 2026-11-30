@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>Watch Store - JC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +28,8 @@
       --borde: #d8dde4;
       --oscuro: #23262b;
       --acento-rojo: #9e2222;
+      --whatsapp: #25d366;
+      --whatsapp-oscuro: #1da851;
       --pill-beige: #ece6de;
       --pill-beige-borde: #dfd6cb;
       --peligro: #a62626;
@@ -47,7 +50,7 @@
       background: var(--fondo);
       color: var(--texto);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 128px;
     }
 
     .topbar {
@@ -60,6 +63,11 @@
     .topbar-inner {
       max-width: 1220px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand-title {
@@ -89,6 +97,33 @@
       color: #b4bcc8;
       margin-top: 4px;
       line-height: 1.4;
+    }
+
+    .wa-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .wa-capsule:hover {
+      background: var(--whatsapp-oscuro);
+      transform: translateY(-1px);
+    }
+
+    .wa-capsule svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: currentColor;
     }
 
     .container {
@@ -191,6 +226,21 @@
       object-fit: contain;
     }
 
+    .no-photo-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: #eef1f5;
+      color: var(--texto-suave);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+
     .card-badge {
       position: absolute;
       top: 10px;
@@ -204,6 +254,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       text-transform: uppercase;
+      z-index: 2;
     }
 
     .card-body {
@@ -296,6 +347,35 @@
       background: #841b1b;
     }
 
+    .fab-wa-circle {
+      position: fixed;
+      right: 22px;
+      bottom: 68px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      z-index: 50;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .fab-wa-circle:hover {
+      background: var(--whatsapp-oscuro);
+      transform: scale(1.05);
+    }
+
+    .fab-wa-circle svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
     .fab-cart {
       position: fixed;
       right: 18px;
@@ -325,7 +405,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
     .btn-primary { background: var(--oscuro); color: #ffffff; }
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
@@ -458,6 +538,45 @@
       color: var(--texto-suave);
     }
 
+    .buyer-color-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: #f9fafb;
+    }
+
+    .buyer-color-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--texto);
+    }
+
+    .buyer-color-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .buyer-color-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .buyer-color-check input {
+      width: auto;
+      margin: 0;
+    }
+
     .detail-purchase-bar {
       display: flex;
       align-items: center;
@@ -508,10 +627,44 @@
       background: var(--blanco);
     }
 
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .phone-code-select {
+      width: 126px !important;
+      flex-shrink: 0;
+    }
+
+    .field-note {
+      font-size: 11.5px;
+      color: var(--texto-suave);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+
+    .always-stock-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--texto);
+      cursor: pointer;
+    }
+
+    .always-stock-row input {
+      width: auto;
+      margin: 0;
+    }
 
     .upload-single-box {
       background: #f8f9fb;
@@ -530,8 +683,8 @@
 
     .upload-thumb-item {
       position: relative;
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       border-radius: 8px;
       border: 1px solid var(--borde);
       background: #ffffff;
@@ -598,7 +751,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      max-height: 92px;
+      max-height: 110px;
       overflow-y: auto;
     }
 
@@ -617,6 +770,12 @@
       background: var(--oscuro);
       color: #ffffff;
       border-color: var(--oscuro);
+    }
+
+    .action-cell-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
@@ -707,6 +866,13 @@
           <div>Unique piece • Colors in stock • Spare parts</div>
         </div>
       </div>
+
+      <a class="wa-capsule" id="waCapsuleLink" href="https://wa.me/16159849636?text=hola%2C%20vengo%20del%20portal%20web%20quisiera%20tu%20ayuda%20en%20un%20caso" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +1 (615) 984-9636">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        <span>+1 (615) 984-9636</span>
+      </a>
     </div>
   </header>
 
@@ -730,11 +896,17 @@
     <section class="grid-productos" id="gridProductos"></section>
   </main>
 
+  <a class="fab-wa-circle" id="fabWaCircle" href="https://wa.me/16159849636?text=hola%2C%20vengo%20del%20portal%20web%20quisiera%20tu%20ayuda%20en%20un%20caso" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp: +1 (615) 984-9636" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
   <button class="fab-cart" type="button" onclick="abrirCarrito()">
     🛒 Cart (<span id="cartCountBadge">0</span>) • <span id="cartTotalUsdBadge">$0.00</span>
   </button>
 
-  <!-- Modal Detalle Ampliado del Producto con 3 Fotos sin Duplicar Portada -->
+  <!-- Modal Detalle Ampliado del Producto -->
   <div class="modal-backdrop" id="modalProductoDetalle" onclick="if(event.target===this)cerrarModal('modalProductoDetalle')">
     <div class="modal-box detail-modal">
       <div class="modal-head">
@@ -745,15 +917,20 @@
         <button class="btn btn-silver btn-sm" type="button" onclick="cerrarModal('modalProductoDetalle')">✕</button>
       </div>
 
-      <div class="detail-stage">
-        <button type="button" class="detail-nav-btn prev" onclick="navegarImagenDetalle(-1)" aria-label="Previous photo">‹</button>
+      <div class="detail-stage" id="detStage">
+        <button type="button" class="detail-nav-btn prev" id="detBtnPrev" onclick="navegarImagenDetalle(-1)" aria-label="Previous photo">‹</button>
         <img id="detImagenPrincipal" src="" alt="" />
-        <button type="button" class="detail-nav-btn next" onclick="navegarImagenDetalle(1)" aria-label="Next photo">›</button>
+        <button type="button" class="detail-nav-btn next" id="detBtnNext" onclick="navegarImagenDetalle(1)" aria-label="Next photo">›</button>
       </div>
 
       <div class="detail-thumbs" id="detMiniaturas"></div>
 
       <div class="detail-info-card" id="detFicha"></div>
+
+      <div class="buyer-color-box" id="detSelectorColoresBox" style="display:none;">
+        <div class="buyer-color-title">Select color:</div>
+        <div class="buyer-color-checks" id="detListaColoresCheck"></div>
+      </div>
 
       <div class="detail-purchase-bar">
         <div>
@@ -788,15 +965,25 @@
           <input type="text" id="cliNombre" value="Kevin Santolo" required />
         </div>
         <div class="field">
-          <label>Phone / WhatsApp *</label>
-          <input type="tel" id="cliTelefono" value="+13055550199" required />
+          <label>Phone / WhatsApp (numbers only) *</label>
+          <div class="phone-row">
+            <select id="cliCodigoPais" class="phone-code-select" aria-label="Country code">
+              <option value="+1" selected>🇺🇸 +1 (US/CA)</option>
+              <option value="+58">🇻🇪 +58 (VEN)</option>
+              <option value="+57">🇨🇴 +57 (COL)</option>
+              <option value="+52">🇲🇽 +52 (MEX)</option>
+              <option value="+34">🇪🇸 +34 (ESP)</option>
+            </select>
+            <input type="tel" id="cliTelefono" inputmode="numeric" pattern="[0-9]*" placeholder="3055550199" oninput="sanitizarTelefonoSoloNumeros(this)" required />
+          </div>
+          <div class="field-note">Enter digits only (0–9).</div>
         </div>
         <div class="admin-grid-2">
           <div class="field">
             <label>Shipping option *</label>
             <select id="cliEntrega" onchange="actualizarAvisoEnvioCheckout()">
-              <option value="Standard Shipping">Standard Shipping</option>
-              <option value="Express Shipping">Express Shipping</option>
+              <option value="📅 Standard Shipping">📅 Standard Shipping</option>
+              <option value="⏱️ Express Shipping">⏱️ Express Shipping</option>
             </select>
           </div>
           <div class="field">
@@ -809,7 +996,7 @@
 
         <div id="expressShippingNotice" class="express-notice-box" style="display:none; margin-bottom:12px;">
           <div>
-            <strong>Express Shipping Note:</strong> Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.
+            <strong>⏱️ Express Shipping Note:</strong> Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.
           </div>
           <label class="terms-check-row">
             <input type="checkbox" id="chkExpressTerms" />
@@ -819,7 +1006,8 @@
 
         <div class="field">
           <label>Shipping address *</label>
-          <input type="text" id="cliDireccion" value="Brickell Ave, Miami, FL 33131" required />
+          <input type="text" id="cliDireccion" placeholder="Street, apartment/suite, city, state, ZIP" required />
+          <div class="field-note">Please fill in this field accurately with your preferred delivery address.</div>
         </div>
         <button class="btn btn-primary" style="width:100%;" type="submit">Confirm order</button>
         <div class="status-msg" id="msgPedido"></div>
@@ -854,7 +1042,7 @@
           </div>
           <div class="field">
             <label>WhatsApp</label>
-            <input type="text" id="cfgWhatsapp" value="13055550199" />
+            <input type="text" id="cfgWhatsapp" value="16159849636" />
           </div>
           <div class="field">
             <label>Instagram</label>
@@ -869,11 +1057,11 @@
         <div class="pills-section">
           <div class="pills-section-title">Shipping Options (Fixed)</div>
           <div class="pills-wrap">
-            <span class="soft-pill">Standard Shipping</span>
-            <span class="soft-pill">Express Shipping</span>
+            <span class="soft-pill">📅 Standard Shipping</span>
+            <span class="soft-pill">⏱️ Express Shipping</span>
           </div>
           <div class="express-notice-box">
-            <strong>Express Shipping Note:</strong> Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.
+            <strong>⏱️ Express Shipping Note:</strong> Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.
           </div>
         </div>
 
@@ -892,10 +1080,6 @@
 
       <div class="admin-panel" id="tabArticulos">
         <div class="admin-grid-2">
-          <div class="field">
-            <label>ID (leave blank to create)</label>
-            <input type="text" id="prodId" placeholder="WTC-1 / STK-1 / MOV-1" />
-          </div>
           <div class="field">
             <label>Category</label>
             <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin()">
@@ -919,12 +1103,16 @@
           <div class="field">
             <label>Stock (units)</label>
             <input type="number" step="1" id="prodStock" value="1" />
+            <label class="always-stock-row">
+              <input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito()" />
+              <span>Always in stock (unlimited store accessory)</span>
+            </label>
           </div>
         </div>
 
         <div class="field" id="bloqueDetalleVariante">
           <label>Variant / specs note</label>
-          <input type="text" id="prodDetalle" value="Unique model" />
+          <input type="text" id="prodDetalle" value="Colors in stock" />
         </div>
 
         <div class="field" id="bloqueColoresStock">
@@ -941,10 +1129,10 @@
 
         <div class="upload-single-box">
           <div class="field" style="margin-bottom:8px;">
-            <label>Photos (Max 3 images per item — upload files or enter up to 3 URLs separated by commas)</label>
+            <label>Photos (0 required, up to 3 max — upload files or paste URLs separated by commas)</label>
             <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
           </div>
-          <input type="text" id="prodImagenesUrls" placeholder="https://url1.jpg, https://url2.jpg, https://url3.jpg" oninput="renderPreviaFotosAdmin()" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
+          <input type="text" id="prodImagenesUrls" placeholder="Optional: https://photo1.jpg, https://photo2.jpg, https://photo3.jpg" oninput="renderPreviaFotosAdmin()" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
           <div class="upload-preview-row" id="adminFotosPreview"></div>
         </div>
 
@@ -952,7 +1140,10 @@
           <label>Description</label>
           <textarea id="prodDescripcion" rows="2">Selected timepiece in great condition.</textarea>
         </div>
-        <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Save item</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Save item</button>
+          <button class="btn btn-silver" type="button" onclick="limpiarFormularioProducto()">New item</button>
+        </div>
         <div class="status-msg" id="msgAdminProd"></div>
 
         <div class="table-wrap">
@@ -983,11 +1174,15 @@
     const ADMIN_PIN = "JC.2027";
     const STORAGE_KEY_PAYMENTS = "tdr_jc_payment_methods_v1";
     const MAX_FOTOS_PRODUCTO = 3;
+    const STOCK_INFINITO_VALOR = 999999;
+    const WHATSAPP_NUMBER = "16159849636";
+    const WHATSAPP_MESSAGE = "hola, vengo del portal web quisiera tu ayuda en un caso";
 
     const CATALOGO_COLORES = [
       "red", "blue", "pink", "black", "white", "silver", "gold", "rose gold",
       "green", "navy blue", "cognac", "matte black", "brushed steel", "brown",
-      "grey", "beige", "burgundy", "orange", "yellow", "purple"
+      "grey", "beige", "burgundy", "orange", "yellow", "purple", "emerald",
+      "olive", "bronze", "champagne", "turquoise", "ivory", "charcoal", "cobalt"
     ];
 
     const DATOS_INICIALES = [
@@ -997,12 +1192,12 @@
         marca: "Rolex",
         nombre: "Daytona Oystersteel Chronograph",
         colores: "",
-        detalle_variante: "Unique model",
+        detalle_variante: "Unique piece",
         precio_usd: 147.00,
         stock: 1,
         imagen_url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
-        imagen_url_3: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
+        imagen_url_2: "",
+        imagen_url_3: "",
         descripcion: "Unique piece with tachymeter bezel and stainless steel case."
       },
       {
@@ -1011,12 +1206,12 @@
         marca: "Band & Clasp",
         nombre: "Leather Strap with Clasp",
         colores: "cognac, matte black, navy blue",
-        detalle_variante: "20mm • Steel clasp",
+        detalle_variante: "Colors in stock",
         precio_usd: 66.00,
         stock: 8,
         imagen_url: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
-        imagen_url_3: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        imagen_url_2: "",
+        imagen_url_3: "",
         descripcion: "Exact colors available in stock with quick-release hardware."
       },
       {
@@ -1025,27 +1220,13 @@
         marca: "Swiss Caliber",
         nombre: "Automatic Skeleton Movement 2824",
         colores: "brushed steel, rose gold",
-        detalle_variante: "28,800 vph • 25 jewels",
+        detalle_variante: "Spare parts",
         precio_usd: 75.00,
         stock: 1,
         imagen_url: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
-        imagen_url_3: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+        imagen_url_2: "",
+        imagen_url_3: "",
         descripcion: "Calibrated automatic movement inspected and ready for assembly."
-      },
-      {
-        id: "WTC-2",
-        categoria: "Watch",
-        marca: "Omega",
-        nombre: "Seamaster Diver 300M Black",
-        colores: "",
-        detalle_variante: "Unique model",
-        precio_usd: 164.00,
-        stock: 1,
-        imagen_url: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
-        imagen_url_3: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Unique watch model in great condition with ceramic bezel styling."
       }
     ];
 
@@ -1072,17 +1253,62 @@
       metodosPago: leerMetodosGuardadosLocal(),
       carrito: [],
       adminData: null,
+      editandoId: "",
       detalle: {
         productoId: null,
         imagenes: [],
         indiceFoto: 0,
-        cantidad: 1
+        cantidad: 1,
+        colorSeleccionado: ""
       }
     };
 
     const $ = (id) => document.getElementById(id);
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const cerrarModal = (id) => $(id)?.classList.remove("open");
+
+    function sanitizarTelefonoSoloNumeros(inputEl) {
+      if (!inputEl) return;
+      inputEl.value = String(inputEl.value || "").replace(/\D+/g, "");
+    }
+
+    function obtenerFechaCompactaHoy() {
+      const d = new Date();
+      const yyyy = String(d.getFullYear());
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}${mm}${dd}`;
+    }
+
+    function generarReferenciaOrdenHoy() {
+      const prefijo = `ORD-${obtenerFechaCompactaHoy()}-`;
+      const pedidosExistentes = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
+      let maxCorrelativo = 0;
+
+      pedidosExistentes.forEach((ped) => {
+        const ref = String(ped?.pedido_id || "").trim().toUpperCase();
+        if (ref.startsWith(prefijo)) {
+          const parteNum = parseInt(ref.slice(prefijo.length), 10);
+          if (!Number.isNaN(parteNum) && parteNum > maxCorrelativo) {
+            maxCorrelativo = parteNum;
+          }
+        }
+      });
+
+      const siguiente = String(maxCorrelativo + 1).padStart(3, "0");
+      return `${prefijo}${siguiente}`;
+    }
+
+    function construirUrlWhatsApp(numeroRaw) {
+      const digits = String(numeroRaw || "").replace(/\D/g, "") || WHATSAPP_NUMBER;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+    }
+
+    function actualizarEnlacesWhatsApp(numeroRaw) {
+      const url = construirUrlWhatsApp(numeroRaw || WHATSAPP_NUMBER);
+      if ($("waCapsuleLink")) $("waCapsuleLink").href = url;
+      if ($("fabWaCircle")) $("fabWaCircle").href = url;
+    }
 
     function mostrarMsg(el, txt, ok) {
       if (!el) return;
@@ -1091,11 +1317,19 @@
       el.style.display = "block";
     }
 
+    function esStockInfinito(stock) {
+      return Number(stock || 0) >= STOCK_INFINITO_VALOR;
+    }
+
+    function formatearStockTexto(stock) {
+      return esStockInfinito(stock) ? "Always in stock" : `${Number(stock || 0)} units`;
+    }
+
     function normalizarCategoriaIngles(cat) {
       const low = String(cat || "ALL").trim().toLowerCase();
       if (low === "all" || low === "todas" || low === "total" || low === "todo") return "ALL";
       if (low === "watch" || low === "reloj") return "Watch";
-      if (low === "stock") return "Stock";
+      if (low === "stock" || low === "existencias") return "Stock";
       if (low === "movement" || low === "maquinaria" || low === "movimiento") return "Movement";
       return cat;
     }
@@ -1116,7 +1350,7 @@
       candidatos.forEach(url => {
         if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
       });
-      return unicas.length ? unicas : ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"];
+      return unicas;
     }
 
     function abrirDetalleProducto(id) {
@@ -1127,44 +1361,61 @@
       const imgs = obtenerImagenesProducto(p);
       const precio = Number(p.precio_usd || 0).toFixed(2);
       const stock = Number(p.stock || 0);
+      const infinito = esStockInfinito(stock);
       const esWatch = catLabel === "Watch";
+      const coloresDisponibles = esWatch ? [] : parsearListaColores(p.colores);
 
       state.detalle.productoId = p.id;
       state.detalle.imagenes = imgs;
       state.detalle.indiceFoto = 0;
-      state.detalle.cantidad = stock > 0 ? 1 : 0;
+      state.detalle.cantidad = (infinito || stock > 0) ? 1 : 0;
+      state.detalle.colorSeleccionado = coloresDisponibles[0] || "";
 
       $("detNombre").textContent = p.nombre;
       $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique piece" : p.detalle_variante, p.marca].filter(Boolean).join(" • ");
       $("detPrecio").textContent = `$${precio}`;
-      $("detStock").textContent = `Available inventory: ${stock} units`;
+      $("detStock").textContent = `Available inventory: ${formatearStockTexto(stock)}`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
 
       const lineasFicha = [
         p.marca ? `<div><strong>Brand:</strong> ${escHtml(p.marca)}</div>` : "",
         esWatch
           ? `<div><strong>Edition:</strong> Unique piece</div>`
-          : (p.colores ? `<div><strong>Colors:</strong> ${escHtml(p.colores)}</div>` : ""),
+          : (coloresDisponibles.length ? `<div><strong>Colors:</strong> ${escHtml(coloresDisponibles.join(", "))}</div>` : ""),
         (!esWatch && p.detalle_variante) ? `<div><strong>Specifications:</strong> ${escHtml(p.detalle_variante)}</div>` : "",
         `<p>${escHtml(p.descripcion || "Consult specifications and availability for this item.")}</p>`
       ].filter(Boolean);
       $("detFicha").innerHTML = lineasFicha.join("");
 
+      const boxColores = $("detSelectorColoresBox");
+      if (coloresDisponibles.length > 0) {
+        boxColores.style.display = "block";
+        $("detListaColoresCheck").innerHTML = coloresDisponibles.map((col, idx) => `
+          <label class="buyer-color-check">
+            <input type="checkbox" name="detColorCheck" ${idx === 0 ? "checked" : ""} onchange="seleccionarColorComprador(this, '${escHtml(col)}')" />
+            <span>${escHtml(col)}</span>
+          </label>
+        `).join("");
+      } else {
+        boxColores.style.display = "none";
+        $("detListaColoresCheck").innerHTML = "";
+      }
+
       renderGaleriaDetalle();
 
-      const sinStock = stock <= 0;
+      const sinStock = !infinito && stock <= 0;
       $("detBtnAdd").disabled = sinStock;
       $("detBtnBuyNow").disabled = sinStock;
 
       $("detBtnAdd").onclick = () => {
         if (sinStock) return;
-        agregarAlCarrito(p.id, state.detalle.cantidad);
+        agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado);
         cerrarModal("modalProductoDetalle");
       };
 
       $("detBtnBuyNow").onclick = () => {
         if (sinStock) return;
-        agregarAlCarrito(p.id, state.detalle.cantidad);
+        agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado);
         cerrarModal("modalProductoDetalle");
         abrirCarrito();
       };
@@ -1172,10 +1423,42 @@
       $("modalProductoDetalle").classList.add("open");
     }
 
+    function seleccionarColorComprador(checkboxEl, color) {
+      const checks = Array.from(document.querySelectorAll('input[name="detColorCheck"]'));
+      if (checkboxEl.checked) {
+        checks.forEach(ch => {
+          if (ch !== checkboxEl) ch.checked = false;
+        });
+        state.detalle.colorSeleccionado = color;
+      } else {
+        const algunoMarcado = checks.find(ch => ch.checked);
+        if (!algunoMarcado) {
+          checkboxEl.checked = true;
+          state.detalle.colorSeleccionado = color;
+        }
+      }
+    }
+
     function renderGaleriaDetalle() {
       const { imagenes, indiceFoto } = state.detalle;
-      const actualUrl = imagenes[indiceFoto] || imagenes[0];
-      $("detImagenPrincipal").src = actualUrl;
+      const tieneFotos = imagenes.length > 0;
+      const imgEl = $("detImagenPrincipal");
+      const btnPrev = $("detBtnPrev");
+      const btnNext = $("detBtnNext");
+
+      if (!tieneFotos) {
+        imgEl.style.display = "none";
+        btnPrev.style.display = "none";
+        btnNext.style.display = "none";
+        $("detMiniaturas").innerHTML = `<div class="no-photo-box" style="height:68px;">No photo uploaded</div>`;
+        return;
+      }
+
+      imgEl.style.display = "block";
+      imgEl.src = imagenes[indiceFoto] || imagenes[0];
+      const mostrarFlechas = imagenes.length > 1;
+      btnPrev.style.display = mostrarFlechas ? "inline-flex" : "none";
+      btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
 
       $("detMiniaturas").innerHTML = imagenes.map((url, idx) => `
         <button type="button" class="detail-thumb-btn ${idx === indiceFoto ? "active" : ""}" onclick="seleccionarFotoDetalle(${idx})" aria-label="Photo ${idx + 1}">
@@ -1198,8 +1481,9 @@
     function ajustarCantidadDetalle(delta) {
       const p = state.productos.find(x => String(x.id) === String(state.detalle.productoId));
       const stock = Number(p?.stock || 0);
-      if (stock <= 0) return;
-      const maxPermitido = normalizarCategoriaIngles(p.categoria) === "Watch" ? 1 : stock;
+      const infinito = esStockInfinito(stock);
+      if (!infinito && stock <= 0) return;
+      const maxPermitido = normalizarCategoriaIngles(p.categoria) === "Watch" ? 1 : (infinito ? 99 : stock);
       const siguiente = state.detalle.cantidad + delta;
       if (siguiente >= 1 && siguiente <= maxPermitido) {
         state.detalle.cantidad = siguiente;
@@ -1227,27 +1511,34 @@
         const esWatch = catLabel === "Watch";
         const precio = Number(p.precio_usd || 0).toFixed(2);
         const stock = Number(p.stock || 0);
-        const mainImg = obtenerImagenesProducto(p)[0];
+        const infinito = esStockInfinito(stock);
+        const sinStock = !infinito && stock <= 0;
+        const fotos = obtenerImagenesProducto(p);
+        const mainImg = fotos[0] || "";
         const subInfo = [
           p.marca,
           esWatch ? "Unique piece" : (p.colores || p.detalle_variante)
         ].filter(Boolean).join(" • ");
 
+        const visualMedia = mainImg
+          ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" />`
+          : `<div class="no-photo-box">No photo</div>`;
+
         return `
           <article class="card">
             <div class="card-img" onclick="abrirDetalleProducto('${escHtml(p.id)}')">
               <span class="card-badge">${escHtml(catLabel)}</span>
-              <img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" />
+              ${visualMedia}
             </div>
             <div class="card-body" onclick="abrirDetalleProducto('${escHtml(p.id)}')">
               <div class="card-title">${escHtml(p.nombre)}</div>
               <div class="card-sub">${escHtml(subInfo)}</div>
               <div class="price-main">USD ${precio}</div>
-              <div class="stock-label">Available: ${stock} units</div>
+              <div class="stock-label">Available: ${escHtml(formatearStockTexto(stock))}</div>
             </div>
             <div class="card-footer">
-              <button type="button" class="btn-add-dark" ${stock <= 0 ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1)">
-                ${stock <= 0 ? "Out of stock" : "Add to cart"}
+              <button type="button" class="btn-add-dark" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')">
+                ${sinStock ? "Out of stock" : "Add to cart"}
               </button>
             </div>
           </article>
@@ -1344,7 +1635,7 @@
     }
 
     function actualizarAvisoEnvioCheckout() {
-      const esExpress = $("cliEntrega")?.value === "Express Shipping";
+      const esExpress = String($("cliEntrega")?.value || "").includes("Express");
       const box = $("expressShippingNotice");
       if (box) {
         box.style.display = esExpress ? "block" : "none";
@@ -1354,22 +1645,29 @@
       }
     }
 
-    function agregarAlCarrito(id, cantSolicitada) {
+    function agregarAlCarrito(id, cantSolicitada, colorElegido) {
       const prod = state.productos.find(x => String(x.id) === String(id));
       const stock = Number(prod?.stock || 0);
-      if (!prod || stock <= 0) return;
+      const infinito = esStockInfinito(stock);
+      if (!prod || (!infinito && stock <= 0)) return;
 
       const esWatch = normalizarCategoriaIngles(prod.categoria) === "Watch";
-      const maxStock = esWatch ? 1 : stock;
+      const maxStock = esWatch ? 1 : (infinito ? 99 : stock);
       const addCant = Math.max(1, Math.min(maxStock, parseInt(cantSolicitada, 10) || 1));
+      const coloresLista = esWatch ? [] : parsearListaColores(prod.colores);
+      const colorFinal = colorElegido || coloresLista[0] || "";
+      const etiquetaColor = colorFinal ? ` (${colorFinal})` : "";
+      const cartItemId = `${prod.id}__${colorFinal.toLowerCase()}`;
 
-      const ex = state.carrito.find(x => x.id === prod.id);
+      const ex = state.carrito.find(x => x.cartItemId === cartItemId);
       if (ex) {
         ex.cantidad = Math.min(maxStock, ex.cantidad + addCant);
       } else {
         state.carrito.push({
+          cartItemId,
           id: prod.id,
-          nombre: `${prod.marca ? prod.marca + " " : ""}${prod.nombre}`,
+          color: colorFinal,
+          nombre: `${prod.marca ? prod.marca + " " : ""}${prod.nombre}${etiquetaColor}`,
           precio_usd: Number(prod.precio_usd || 0),
           cantidad: addCant
         });
@@ -1377,8 +1675,8 @@
       actualizarBadgeCarrito();
     }
 
-    function cambiarCantidadCarrito(id, delta) {
-      const idx = state.carrito.findIndex(x => x.id === id);
+    function cambiarCantidadCarrito(cartItemId, delta) {
+      const idx = state.carrito.findIndex(x => x.cartItemId === cartItemId);
       if (idx === -1) return;
       const next = state.carrito[idx].cantidad + delta;
       if (next <= 0) state.carrito.splice(idx, 1);
@@ -1414,9 +1712,9 @@
             <small style="color:var(--texto-suave);">$${it.precio_usd.toFixed(2)} USD each</small>
           </div>
           <div class="qty-controls">
-            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.id)}', -1)">-</button>
+            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.cartItemId)}', -1)">-</button>
             <span>${it.cantidad}</span>
-            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.id)}', 1)">+</button>
+            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.cartItemId)}', 1)">+</button>
           </div>
         </div>
       `).join("");
@@ -1448,24 +1746,51 @@
       ev.preventDefault();
       if (!state.carrito.length) return mostrarMsg($("msgPedido"), "Please add an item to your cart first.", false);
 
+      const digitosTel = String($("cliTelefono").value || "").replace(/\D+/g, "");
+      if (!digitosTel) {
+        return mostrarMsg($("msgPedido"), "Please enter a valid phone number using digits only.", false);
+      }
+
+      const codigoPais = $("cliCodigoPais").value || "+1";
+      const telefonoCompleto = `${codigoPais}${digitosTel}`;
       const tipoEnvio = $("cliEntrega").value;
-      if (tipoEnvio === "Express Shipping" && !$("chkExpressTerms").checked) {
+      const esExpress = String(tipoEnvio).includes("Express");
+
+      if (esExpress && !$("chkExpressTerms").checked) {
         return mostrarMsg($("msgPedido"), "Please accept the Express Shipping terms and conditions before confirming.", false);
       }
 
-      const notaExpress = tipoEnvio === "Express Shipping" ? " [Express Terms Accepted]" : "";
+      const notaExpress = esExpress ? " [Express Terms Accepted]" : "";
       const totalUsd = state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0);
+      const orderRef = generarReferenciaOrdenHoy();
+      const clienteNombre = $("cliNombre").value.trim();
+      const detalleResumen = state.carrito.map(x => `${x.cantidad}x ${x.nombre}`).join(", ");
+
       try {
-        const data = await postApi({
+        await postApi({
           action: "createOrder",
-          cliente: $("cliNombre").value.trim(),
-          telefono: $("cliTelefono").value.trim(),
+          pedido_id: orderRef,
+          cliente: clienteNombre,
+          telefono: telefonoCompleto,
           modalidad_entrega: `${tipoEnvio}${notaExpress} • ${$("cliDireccion").value.trim()}`,
           metodo_pago: $("cliPago").value,
           total_usd: Number(totalUsd.toFixed(2)),
           items: state.carrito
         });
-        const orderRef = data?.pedido_id || ("ORD-" + Date.now().toString().slice(-6));
+
+        if (!state.adminData) state.adminData = { productos: state.productos.slice(), pedidos: [] };
+        if (!Array.isArray(state.adminData.pedidos)) state.adminData.pedidos = [];
+        state.adminData.pedidos.unshift({
+          pedido_id: orderRef,
+          fecha: new Date().toLocaleDateString("en-US"),
+          cliente: clienteNombre,
+          telefono: telefonoCompleto,
+          total_usd: Number(totalUsd.toFixed(2)),
+          detalle_items: detalleResumen,
+          estado: "Pending"
+        });
+        renderAdminTablas();
+
         state.carrito = [];
         actualizarBadgeCarrito();
         renderModalCarrito();
@@ -1492,6 +1817,21 @@
       }
     }
 
+    function alternarStockInfinito() {
+      const chk = $("chkStockInfinito");
+      const inputStock = $("prodStock");
+      if (!chk || !inputStock) return;
+      if (chk.checked) {
+        inputStock.value = String(STOCK_INFINITO_VALOR);
+        inputStock.disabled = true;
+      } else {
+        inputStock.disabled = false;
+        if (Number(inputStock.value) >= STOCK_INFINITO_VALOR) {
+          inputStock.value = "10";
+        }
+      }
+    }
+
     function aplicarReglasCategoriaAdmin() {
       const cat = $("prodCategoria")?.value || "Watch";
       const esWatch = cat === "Watch";
@@ -1501,7 +1841,7 @@
         $("prodDetalle").value = "Unique piece";
         $("prodColores").value = "";
       } else {
-        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece" || $("prodDetalle").value === "Unique model") {
+        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece") {
           $("prodDetalle").value = cat === "Stock" ? "Colors in stock" : "Spare parts";
         }
         renderOpcionesColorLupa();
@@ -1559,8 +1899,12 @@
       const box = $("adminFotosPreview");
       if (!box) return;
       const urls = obtenerUrlsAdmin();
+      if (!urls.length) {
+        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No photos selected (0 photos is valid).</span>`;
+        return;
+      }
       box.innerHTML = urls.map((u, idx) => `
-        <div class="upload-thumb-item">
+        <div class="upload-thumb-item" title="Photo ${idx + 1}">
           <button type="button" class="upload-thumb-del" title="Remove photo" onclick="quitarFotoAdmin(${idx})">✕</button>
           <img src="${escHtml(u)}" alt="Photo ${idx + 1}" />
         </div>
@@ -1606,16 +1950,16 @@
             mimeType: file.type || "image/jpeg",
             base64
           });
-          if (data?.ok && data.url) urlFinal = data.url;
+          if (data?.ok && data.url) urlFinal = String(data.url).trim();
         } catch (_) {}
-        if (!actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
+        if (urlFinal && !actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
           actuales.push(urlFinal);
         }
       }
 
       setUrlsAdmin(actuales);
       input.value = "";
-      mostrarMsg($("msgAdminProd"), `Photos updated (${actuales.length}/${MAX_FOTOS_PRODUCTO}).`, true);
+      mostrarMsg($("msgAdminProd"), `Preview updated (${actuales.length}/${MAX_FOTOS_PRODUCTO} photos).`, true);
     }
 
     function esNombreEnEspanol(val) {
@@ -1663,16 +2007,36 @@
       } catch (_) {}
     };
 
+    function getListaAdminProductos() {
+      return state.adminData?.productos || state.productos;
+    }
+
+    function syncListaAdminProductos(nuevaLista) {
+      state.productos = nuevaLista;
+      if (state.adminData) {
+        state.adminData.productos = nuevaLista;
+      }
+      renderCatalogo();
+      renderAdminTablas();
+    }
+
     function renderAdminTablas() {
-      const prods = state.adminData?.productos || state.productos;
-      $("adminProdBody").innerHTML = prods.map(p => `
+      const prods = getListaAdminProductos();
+      $("adminProdBody").innerHTML = prods.map((p, idx) => `
         <tr>
           <td><b>${escHtml(p.id)}</b></td>
           <td>${escHtml(normalizarCategoriaIngles(p.categoria))}</td>
           <td>${escHtml([p.marca, p.nombre].filter(Boolean).join(" — "))}</td>
           <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
-          <td>${Number(p.stock || 0)}</td>
-          <td><button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Edit</button></td>
+          <td>${escHtml(formatearStockTexto(p.stock))}</td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Edit</button>
+              <button type="button" class="btn btn-silver btn-sm" title="Move up" ${idx === 0 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', -1)">↑</button>
+              <button type="button" class="btn btn-silver btn-sm" title="Move down" ${idx === prods.length - 1 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', 1)">↓</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProductoAdmin('${escHtml(p.id)}')">Delete</button>
+            </div>
+          </td>
         </tr>
       `).join("");
 
@@ -1689,16 +2053,60 @@
       `).join("") : `<tr><td colspan="6">No orders recorded yet.</td></tr>`;
     }
 
+    function moverProductoAdmin(id, delta) {
+      const lista = getListaAdminProductos().slice();
+      const idx = lista.findIndex(x => String(x.id) === String(id));
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= lista.length) return;
+      const [item] = lista.splice(idx, 1);
+      lista.splice(target, 0, item);
+      syncListaAdminProductos(lista);
+      mostrarMsg($("msgAdminProd"), `Catalog order updated for ${id}.`, true);
+    }
+
+    async function eliminarProductoAdmin(id) {
+      const lista = getListaAdminProductos().filter(x => String(x.id) !== String(id));
+      syncListaAdminProductos(lista);
+      if (String(state.editandoId) === String(id)) {
+        limpiarFormularioProducto();
+      }
+      try {
+        await postApi({ action: "deleteProduct", id });
+      } catch (_) {}
+      mostrarMsg($("msgAdminProd"), `Item ${id} deleted.`, true);
+    }
+
+    function limpiarFormularioProducto() {
+      state.editandoId = "";
+      $("prodCategoria").value = "Watch";
+      $("prodMarca").value = "";
+      $("prodNombre").value = "";
+      $("prodPrecioUsd").value = "0.00";
+      $("chkStockInfinito").checked = false;
+      $("prodStock").disabled = false;
+      $("prodStock").value = "1";
+      $("prodDetalle").value = "Unique piece";
+      $("prodColores").value = "";
+      setUrlsAdmin([]);
+      $("prodDescripcion").value = "";
+      aplicarReglasCategoriaAdmin();
+    }
+
     function cargarEnFormulario(id) {
-      const p = (state.adminData?.productos || state.productos).find(x => String(x.id) === String(id));
+      const p = getListaAdminProductos().find(x => String(x.id) === String(id));
       if (!p) return;
       const cat = normalizarCategoriaIngles(p.categoria) || "Watch";
-      $("prodId").value = p.id || "";
+      const stockVal = Number(p.stock || 0);
+      const infinito = esStockInfinito(stockVal);
+
+      state.editandoId = p.id;
       $("prodCategoria").value = cat;
       $("prodMarca").value = p.marca || "";
       $("prodNombre").value = p.nombre || "";
       $("prodPrecioUsd").value = p.precio_usd || 0;
-      $("prodStock").value = p.stock || 1;
+      $("chkStockInfinito").checked = infinito;
+      $("prodStock").disabled = infinito;
+      $("prodStock").value = infinito ? String(STOCK_INFINITO_VALOR) : String(stockVal);
       $("prodDetalle").value = cat === "Watch" ? "Unique piece" : (p.detalle_variante || "");
       $("prodColores").value = cat === "Watch" ? "" : (p.colores || "");
       setUrlsAdmin(obtenerImagenesProducto(p));
@@ -1709,36 +2117,52 @@
     async function guardarConfigAdmin() {
       const rawNombre = $("cfgNombreTienda").value.trim();
       const nombreLimpio = (!rawNombre || esNombreEnEspanol(rawNombre)) ? "Watch Store - JC" : rawNombre;
+      const waInput = $("cfgWhatsapp").value.trim() || WHATSAPP_NUMBER;
       const patch = {
         nombre_tienda: nombreLimpio,
         subtitulo_tienda: $("cfgSubtituloTienda").value.trim(),
-        whatsapp: $("cfgWhatsapp").value.trim(),
+        whatsapp: waInput,
         instagram: $("cfgInstagram").value.trim()
       };
       $("cfgNombreTienda").value = nombreLimpio;
       $("brandTitle").textContent = nombreLimpio;
       document.title = nombreLimpio;
       $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, straps & movements • USA (USD)";
+      actualizarEnlacesWhatsApp(waInput);
       try {
         await postApi({ action: "updateConfig", patch });
       } catch (_) {}
       mostrarMsg($("msgAdminCfg"), "Settings saved.", true);
     }
 
+    function generarIdAutomatico(categoria) {
+      const prefijo = categoria === "Stock" ? "STK" : (categoria === "Movement" ? "MOV" : "WTC");
+      const existentes = new Set(getListaAdminProductos().map(x => String(x.id || "").toUpperCase()));
+      let n = getListaAdminProductos().length + 1;
+      while (existentes.has(`${prefijo}-${n}`)) {
+        n += 1;
+      }
+      return `${prefijo}-${n}`;
+    }
+
     async function guardarProductoAdmin() {
       const categoria = $("prodCategoria").value;
       const esWatch = categoria === "Watch";
       const urls = obtenerUrlsAdmin();
+      const idFinal = state.editandoId || generarIdAutomatico(categoria);
+      const stockFinal = $("chkStockInfinito").checked
+        ? STOCK_INFINITO_VALOR
+        : (parseInt($("prodStock").value, 10) || 0);
 
       const prod = {
-        id: $("prodId").value.trim() || ("WTC-" + (state.productos.length + 1)),
+        id: idFinal,
         categoria,
         marca: $("prodMarca").value.trim(),
-        nombre: $("prodNombre").value.trim(),
+        nombre: $("prodNombre").value.trim() || "Untitled Item",
         colores: esWatch ? "" : $("prodColores").value.trim(),
         detalle_variante: esWatch ? "Unique piece" : $("prodDetalle").value.trim(),
         precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
-        stock: parseInt($("prodStock").value, 10) || 0,
+        stock: stockFinal,
         imagen_url: urls[0] || "",
         imagen_url_2: urls[1] || "",
         imagen_url_3: urls[2] || "",
@@ -1748,15 +2172,19 @@
       try {
         await postApi({ action: "saveProduct", product: prod });
       } catch (_) {}
-      const idx = state.productos.findIndex(x => String(x.id).toLowerCase() === String(prod.id).toLowerCase());
-      if (idx >= 0) state.productos[idx] = { ...state.productos[idx], ...prod };
-      else state.productos.push(prod);
-      renderCatalogo();
-      renderAdminTablas();
+
+      const lista = getListaAdminProductos().slice();
+      const idx = lista.findIndex(x => String(x.id).toLowerCase() === String(prod.id).toLowerCase());
+      if (idx >= 0) lista[idx] = { ...lista[idx], ...prod };
+      else lista.push(prod);
+
+      state.editandoId = prod.id;
+      syncListaAdminProductos(lista);
       mostrarMsg($("msgAdminProd"), `Item ${prod.id} saved.`, true);
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
       renderMetodosPagoAdmin();
       renderSelectorMetodosPagoCheckout();
       aplicarReglasCategoriaAdmin();
