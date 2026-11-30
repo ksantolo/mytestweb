@@ -465,8 +465,8 @@
             </div>
 
             <div class="field">
-              <label>Description</label>
-              <textarea id="prodDescripcion" rows="2"></textarea>
+              <label>Product details (specs, dial, bezel, bracelet, movement, condition)</label>
+              <textarea id="prodDescripcion" rows="2" placeholder="E.g. 36mm case, fluted bezel, green dial, jubilee bracelet, automatic movement"></textarea>
             </div>
           </div>
 
@@ -587,6 +587,42 @@
     const $ = (id) => document.getElementById(id);
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const cerrarModal = (id) => $(id)?.classList.remove("open");
+
+    function esRutaOUrl(texto) {
+      const s = String(texto || "").trim();
+      if (!s) return false;
+      return /^(https?:\/\/|www\.|data:image\/|file:\/\/|\/|[a-zA-Z]:\\)/i.test(s) ||
+        /drive\.google\.com|lh3\.googleusercontent\.com|\/thumbnail\?/i.test(s);
+    }
+
+    function limpiarTextoDetalle(texto) {
+      const limpio = String(texto || "")
+        .split(/[\n\r]+/)
+        .map(linea => linea.trim())
+        .filter(linea => linea && !esRutaOUrl(linea))
+        .map(linea => linea.replace(/(https?:\/\/\S+|www\.\S+|data:image\/[^\s]+)/gi, "").trim())
+        .filter(Boolean)
+        .join(" • ");
+      return limpio;
+    }
+
+    function normalizarUrlImagen(rawUrl) {
+      const u = String(rawUrl || "").trim();
+      if (!u) return "";
+      if (u.startsWith("data:image/")) return u;
+
+      const matchFile = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (matchFile && matchFile[1]) {
+        return `https://lh3.googleusercontent.com/d/${matchFile[1]}=w1000`;
+      }
+
+      const matchThumb = u.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+      if (/drive\.google\.com\/thumbnail/i.test(u) && matchThumb && matchThumb[1]) {
+        return `https://lh3.googleusercontent.com/d/${matchThumb[1]}=w1000`;
+      }
+
+      return u;
+    }
 
     function renderWhatsAppIcon() {
       return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>`;
@@ -766,7 +802,7 @@
     function obtenerImagenesProducto(p) {
       const unicas = [];
       [p.imagen_url, p.imagen_url_2, p.imagen_url_3]
-        .map(u => String(u || "").trim())
+        .map(u => normalizarUrlImagen(u))
         .filter(Boolean)
         .forEach(url => {
           if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
@@ -804,6 +840,9 @@
       const infinito = esStockInfinito(stock);
       const esWatch = catLabel === "Watch";
       const coloresDisponibles = esWatch ? [] : parsearListaColores(p.colores);
+      const marcaLimpia = limpiarTextoDetalle(p.marca);
+      const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
+      const descLimpia = limpiarTextoDetalle(p.descripcion);
 
       state.detalle.productoId = p.id;
       state.detalle.imagenes = imgs;
@@ -811,19 +850,19 @@
       state.detalle.cantidad = (infinito || stock > 0) ? 1 : 0;
       state.detalle.colorSeleccionado = coloresDisponibles[0] || "";
 
-      $("detNombre").textContent = p.nombre;
-      $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique piece" : p.detalle_variante, p.marca].filter(Boolean).join(" • ");
+      $("detNombre").textContent = limpiarTextoDetalle(p.nombre) || p.nombre;
+      $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique piece" : varianteLimpia, marcaLimpia].filter(Boolean).join(" • ");
       $("detPrecio").textContent = `$${precio}`;
       $("detStock").textContent = `Available inventory: ${formatearStockTexto(stock)}`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
 
       const lineasFicha = [
-        p.marca ? `<div><strong>Brand:</strong> ${escHtml(p.marca)}</div>` : "",
+        marcaLimpia ? `<div><strong>Brand:</strong> ${escHtml(marcaLimpia)}</div>` : "",
         esWatch
           ? `<div><strong>Edition:</strong> Unique piece</div>`
           : (coloresDisponibles.length ? `<div><strong>Colors:</strong> ${escHtml(coloresDisponibles.join(", "))}</div>` : ""),
-        (!esWatch && p.detalle_variante) ? `<div><strong>Specifications:</strong> ${escHtml(p.detalle_variante)}</div>` : "",
-        `<p>${escHtml(p.descripcion || "Consult specifications and availability for this item.")}</p>`
+        (!esWatch && varianteLimpia) ? `<div><strong>Specifications:</strong> ${escHtml(varianteLimpia)}</div>` : "",
+        descLimpia ? `<p>${escHtml(descLimpia)}</p>` : ""
       ].filter(Boolean);
       $("detFicha").innerHTML = lineasFicha.join("");
 
@@ -901,6 +940,9 @@
 
       imgEl.style.display = "block";
       imgEl.src = imagenes[idxSeguro] || imagenes[0];
+      imgEl.onerror = function () {
+        this.style.display = "none";
+      };
       const mostrarFlechas = imagenes.length > 1;
       btnPrev.style.display = mostrarFlechas ? "inline-flex" : "none";
       btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
@@ -953,13 +995,16 @@
       const sinStock = !infinito && stock <= 0;
       const fotos = obtenerImagenesProducto(p);
       const mainImg = fotos[0] || "";
+      const marcaLimpia = limpiarTextoDetalle(p.marca);
+      const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
+      const coloresLimpios = limpiarTextoDetalle(p.colores);
       const subInfo = [
-        p.marca,
-        esWatch ? "Unique piece" : (p.colores || p.detalle_variante)
+        marcaLimpia,
+        esWatch ? "Unique piece" : (coloresLimpios || varianteLimpia)
       ].filter(Boolean).join(" • ");
 
       const visualMedia = mainImg
-        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" />`
+        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><div class="no-photo-box" style="display:none;">No photo</div>`
         : `<div class="no-photo-box">No photo</div>`;
 
       const clickAttr = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
@@ -992,7 +1037,7 @@
       const lista = state.productos.filter(p => {
         const catItem = normalizarCategoriaIngles(p.categoria);
         const matchCat = state.categoriaActiva === "ALL" || catItem.toLowerCase() === state.categoriaActiva.toLowerCase();
-        const texto = `${catItem} ${p.marca} ${p.nombre} ${p.colores} ${p.detalle_variante} ${p.descripcion}`.toLowerCase();
+        const texto = `${catItem} ${p.marca} ${p.nombre} ${p.colores} ${p.detalle_variante} ${limpiarTextoDetalle(p.descripcion)}`.toLowerCase();
         return matchCat && (!q || texto.includes(q));
       });
 
@@ -1433,7 +1478,7 @@
       const partes = String($("prodImagenesUrls")?.value || "").split(/[,|\n]/).map(u => u.trim()).filter(Boolean);
       const unicas = [];
       partes.forEach(u => {
-        const resuelta = state.fotosTemporalesDataUrl[u] || u;
+        const resuelta = state.fotosTemporalesDataUrl[u] || normalizarUrlImagen(u);
         if (!unicas.includes(resuelta) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(resuelta);
       });
       return unicas;
@@ -1583,7 +1628,7 @@
             throw new Error(data?.error || `Failed to upload photo ${i + 1}.`);
           }
 
-          const urlFinal = String(data.url).trim();
+          const urlFinal = normalizarUrlImagen(String(data.url).trim());
           await precargarImagen(urlFinal, 3000);
 
           if (!actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
@@ -1885,7 +1930,7 @@
       $("prodDetalle").value = cat === "Watch" ? "Unique piece" : (p.detalle_variante || "");
       $("prodColores").value = cat === "Watch" ? "" : (p.colores || "");
       setUrlsAdmin(obtenerImagenesProducto(p));
-      $("prodDescripcion").value = p.descripcion || "";
+      $("prodDescripcion").value = limpiarTextoDetalle(p.descripcion || "");
       aplicarReglasCategoriaAdmin();
     }
 
@@ -1947,7 +1992,7 @@
         imagen_url: urls[0] || "",
         imagen_url_2: urls[1] || "",
         imagen_url_3: urls[2] || "",
-        descripcion: $("prodDescripcion").value.trim(),
+        descripcion: limpiarTextoDetalle($("prodDescripcion").value.trim()),
         activo: "SI"
       };
 
