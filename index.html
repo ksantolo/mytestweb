@@ -428,19 +428,21 @@
     .btn-wa-client {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
+      justify-content: center;
+      margin-top: 6px;
+      padding: 6px 12px;
       border-radius: 7px;
-      background: var(--whatsapp);
+      background: #22c55e;
       color: #ffffff;
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
+      line-height: 1.25;
       border: none;
       cursor: pointer;
     }
     .btn-wa-client:hover {
-      background: var(--whatsapp-oscuro);
+      background: #16a34a;
     }
 
     .modal-backdrop {
@@ -842,24 +844,6 @@
     .status-msg.ok { display: block; background: #e6f3eb; color: var(--exito); border: 1px solid #b4dbc3; }
     .status-msg.err { display: block; background: #f9e6e6; color: var(--peligro); border: 1px solid #e5bdbd; }
 
-    .order-confirm-box {
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #e6f3eb;
-      border: 1px solid #b4dbc3;
-      color: #164b2a;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .order-confirm-actions {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
     .address-cell-box {
       display: flex;
       flex-direction: column;
@@ -1106,7 +1090,6 @@
         </div>
         <button class="btn btn-primary" id="btnConfirmarPedido" style="width:100%;" type="submit">Confirm order</button>
         <div class="status-msg" id="msgPedido"></div>
-        <div id="confirmacionOrdenDetalle"></div>
       </form>
     </div>
   </div>
@@ -1314,7 +1297,7 @@
                 <th>Order</th>
                 <th>Date</th>
                 <th>Address</th>
-                <th>Customer</th>
+                <th>Customer / WhatsApp</th>
                 <th>Total USD</th>
                 <th>Details</th>
                 <th>Status</th>
@@ -1602,6 +1585,11 @@
       const digits = String(numeroRaw || "").replace(/\D/g, "") || WHATSAPP_NUMBER;
       const msg = textoMensaje !== undefined ? textoMensaje : WHATSAPP_MESSAGE;
       return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function formatearTelefonoEtiquetaWa(numeroRaw) {
+      const digits = String(numeroRaw || "").replace(/\D/g, "");
+      return digits ? `+${digits}` : `+${WHATSAPP_NUMBER}`;
     }
 
     function construirMensajeAsesorCliente(orderId, totalUsd, detalleProductos) {
@@ -2127,26 +2115,6 @@
       }
     }
 
-    function renderConfirmacionOrden(orderObj) {
-      const box = $("confirmacionOrdenDetalle");
-      if (!box || !orderObj) return;
-      const msgCliente = construirMensajeAsesorCliente(
-        orderObj.pedido_id,
-        orderObj.total_usd,
-        orderObj.detalle_items
-      );
-      const waClientUrl = construirUrlWhatsApp(orderObj.telefono, msgCliente);
-
-      box.innerHTML = `
-        <div class="order-confirm-box">
-          <div><strong>Tu orden número ${escHtml(orderObj.pedido_id)} fue creada exitosamente.</strong> En breve te responderá uno de nuestros asesores de venta, para confirmar tu pedido y el monto exacto.</div>
-          <div class="order-confirm-actions">
-            <a class="btn-wa-client" href="${escHtml(waClientUrl)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp directo al cliente</a>
-          </div>
-        </div>
-      `;
-    }
-
     async function enviarPedido(ev) {
       ev.preventDefault();
       if (!state.carrito.length) return mostrarMsg($("msgPedido"), "Please add an item to your cart first.", false);
@@ -2217,11 +2185,11 @@
         state.carrito = [];
         actualizarBadgeCarrito();
         renderModalCarrito();
-        if ($("msgPedido")) {
-          $("msgPedido").style.display = "none";
-          $("msgPedido").textContent = "";
-        }
-        renderConfirmacionOrden(nuevaOrden);
+        mostrarMsg(
+          $("msgPedido"),
+          `Tu orden número ${idFinal} fue creada exitosamente. En breve te responderá uno de nuestros asesores de venta, para confirmar tu pedido y el monto exacto.`,
+          true
+        );
       } catch (err) {
         mostrarMsg($("msgPedido"), err.message || "Could not submit order to server.", false);
       } finally {
@@ -2632,6 +2600,7 @@
         const dirTexto = String(ped.direccion || "").trim() || "—";
         const msgCliente = construirMensajeAsesorCliente(ped.pedido_id, ped.total_usd, ped.detalle_items);
         const waHref = construirUrlWhatsApp(ped.telefono, msgCliente);
+        const telLabel = formatearTelefonoEtiquetaWa(ped.telefono);
         const encodedDir = encodeURIComponent(dirTexto);
 
         return `
@@ -2644,13 +2613,16 @@
                 <button type="button" class="btn btn-silver btn-sm" onclick="copiarTextoPortapapeles(decodeURIComponent('${encodedDir}'), 'Address copied to clipboard.')">📋 Copy address</button>
               </div>
             </td>
-            <td>${escHtml(ped.cliente)}<br><small>${escHtml(ped.telefono)}</small></td>
+            <td>
+              <div><b>${escHtml(ped.cliente)}</b></div>
+              <div><small>${escHtml(ped.telefono)}</small></div>
+              <a class="btn-wa-client" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp (${escHtml(telLabel)})</a>
+            </td>
             <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
             <td><small>${escHtml(ped.detalle_items)}</small></td>
             <td>${escHtml(ped.estado)}</td>
             <td>
               <div class="action-cell-group">
-                <a class="btn-wa-client" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 <button type="button" class="btn btn-silver btn-sm" onclick="abrirEditorOrden('${escHtml(ped.pedido_id)}')">Modify</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="eliminarOrdenAdmin('${escHtml(ped.pedido_id)}')">Delete</button>
               </div>
