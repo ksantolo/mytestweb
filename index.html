@@ -717,6 +717,28 @@
       line-height: 1;
     }
 
+    .lobby-preview-box {
+      background: #f4f6f9;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .lobby-preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--texto);
+    }
+
+    .lobby-preview-card-wrap {
+      max-width: 280px;
+    }
+
     .color-picker-panel {
       background: #f8f9fb;
       border: 1px solid var(--borde);
@@ -1083,7 +1105,7 @@
         <div class="admin-grid-2">
           <div class="field">
             <label>Category</label>
-            <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin()">
+            <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin(); actualizarVistaPreviaLobby();">
               <option value="Watch">Watch</option>
               <option value="Stock">Stock</option>
               <option value="Movement">Movement</option>
@@ -1091,21 +1113,21 @@
           </div>
           <div class="field">
             <label>Brand</label>
-            <input type="text" id="prodMarca" value="Rolex" />
+            <input type="text" id="prodMarca" value="Rolex" oninput="actualizarVistaPreviaLobby()" />
           </div>
           <div class="field">
             <label>Name / Model</label>
-            <input type="text" id="prodNombre" value="Daytona Oystersteel Chronograph" />
+            <input type="text" id="prodNombre" value="Daytona Oystersteel Chronograph" oninput="actualizarVistaPreviaLobby()" />
           </div>
           <div class="field">
             <label>Price (USD)</label>
-            <input type="number" step="0.01" id="prodPrecioUsd" value="147.00" />
+            <input type="number" step="0.01" id="prodPrecioUsd" value="147.00" oninput="actualizarVistaPreviaLobby()" />
           </div>
           <div class="field">
             <label>Stock (units)</label>
-            <input type="number" step="1" id="prodStock" value="1" />
+            <input type="number" step="1" id="prodStock" value="1" oninput="actualizarVistaPreviaLobby()" />
             <label class="always-stock-row">
-              <input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito()" />
+              <input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito(); actualizarVistaPreviaLobby();" />
               <span>Always in stock (unlimited store accessory)</span>
             </label>
           </div>
@@ -1113,12 +1135,12 @@
 
         <div class="field" id="bloqueDetalleVariante">
           <label>Variant / specs note</label>
-          <input type="text" id="prodDetalle" value="Colors in stock" />
+          <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
         </div>
 
         <div class="field" id="bloqueColoresStock">
           <label>Colors string (comma-separated, e.g. red, blue, pink)</label>
-          <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa()" />
+          <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa(); actualizarVistaPreviaLobby();" />
           <div class="color-picker-panel">
             <div class="color-search-wrap">
               <span class="color-search-icon">🔍</span>
@@ -1133,8 +1155,15 @@
             <label>Photos (0 required, up to 3 max — upload files or paste URLs separated by commas)</label>
             <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
           </div>
-          <input type="text" id="prodImagenesUrls" placeholder="Optional: https://photo1.jpg, https://photo2.jpg, https://photo3.jpg" oninput="renderPreviaFotosAdmin()" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
+          <input type="text" id="prodImagenesUrls" placeholder="Optional: https://photo1.jpg, https://photo2.jpg, https://photo3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
           <div class="upload-preview-row" id="adminFotosPreview"></div>
+        </div>
+
+        <div class="lobby-preview-box">
+          <div class="lobby-preview-header">
+            <span>Lobby Preview (How it will look in the catalog)</span>
+          </div>
+          <div class="lobby-preview-card-wrap" id="lobbyCardPreview"></div>
         </div>
 
         <div class="field">
@@ -1255,6 +1284,7 @@
       carrito: [],
       adminData: null,
       editandoId: "",
+      fotosTemporalesDataUrl: {},
       detalle: {
         productoId: null,
         imagenes: [],
@@ -1511,6 +1541,49 @@
       }
     }
 
+    function construirHtmlTarjetaLobby(p, esPreview) {
+      const catLabel = normalizarCategoriaIngles(p.categoria);
+      const esWatch = catLabel === "Watch";
+      const precio = Number(p.precio_usd || 0).toFixed(2);
+      const stock = Number(p.stock || 0);
+      const infinito = esStockInfinito(stock);
+      const sinStock = !infinito && stock <= 0;
+      const fotos = obtenerImagenesProducto(p);
+      const mainImg = fotos[0] || "";
+      const subInfo = [
+        p.marca,
+        esWatch ? "Unique piece" : (p.colores || p.detalle_variante)
+      ].filter(Boolean).join(" • ");
+
+      const visualMedia = mainImg
+        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" />`
+        : `<div class="no-photo-box">No photo</div>`;
+
+      const clickImg = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
+      const clickBody = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
+      const clickBtn = esPreview ? `type="button" disabled` : `type="button" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')"`;
+
+      return `
+        <article class="card">
+          <div class="card-img" ${clickImg}>
+            <span class="card-badge">${escHtml(catLabel)}</span>
+            ${visualMedia}
+          </div>
+          <div class="card-body" ${clickBody}>
+            <div class="card-title">${escHtml(p.nombre || "Untitled Item")}</div>
+            <div class="card-sub">${escHtml(subInfo)}</div>
+            <div class="price-main">USD ${precio}</div>
+            <div class="stock-label">Available: ${escHtml(formatearStockTexto(stock))}</div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-add-dark" ${clickBtn}>
+              ${sinStock ? "Out of stock" : "Add to cart"}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
     function renderCatalogo() {
       const q = ($("searchInput")?.value || "").trim().toLowerCase();
       const lista = state.productos.filter(p => {
@@ -1526,44 +1599,34 @@
         return;
       }
 
-      grid.innerHTML = lista.map(p => {
-        const catLabel = normalizarCategoriaIngles(p.categoria);
-        const esWatch = catLabel === "Watch";
-        const precio = Number(p.precio_usd || 0).toFixed(2);
-        const stock = Number(p.stock || 0);
-        const infinito = esStockInfinito(stock);
-        const sinStock = !infinito && stock <= 0;
-        const fotos = obtenerImagenesProducto(p);
-        const mainImg = fotos[0] || "";
-        const subInfo = [
-          p.marca,
-          esWatch ? "Unique piece" : (p.colores || p.detalle_variante)
-        ].filter(Boolean).join(" • ");
+      grid.innerHTML = lista.map(p => construirHtmlTarjetaLobby(p, false)).join("");
+    }
 
-        const visualMedia = mainImg
-          ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" />`
-          : `<div class="no-photo-box">No photo</div>`;
+    function actualizarVistaPreviaLobby() {
+      const box = $("lobbyCardPreview");
+      if (!box) return;
+      const categoria = $("prodCategoria")?.value || "Watch";
+      const esWatch = categoria === "Watch";
+      const urls = obtenerUrlsAdmin();
+      const stockFinal = $("chkStockInfinito")?.checked
+        ? STOCK_INFINITO_VALOR
+        : (parseInt($("prodStock")?.value, 10) || 0);
 
-        return `
-          <article class="card">
-            <div class="card-img" onclick="abrirDetalleProducto('${escHtml(p.id)}')">
-              <span class="card-badge">${escHtml(catLabel)}</span>
-              ${visualMedia}
-            </div>
-            <div class="card-body" onclick="abrirDetalleProducto('${escHtml(p.id)}')">
-              <div class="card-title">${escHtml(p.nombre)}</div>
-              <div class="card-sub">${escHtml(subInfo)}</div>
-              <div class="price-main">USD ${precio}</div>
-              <div class="stock-label">Available: ${escHtml(formatearStockTexto(stock))}</div>
-            </div>
-            <div class="card-footer">
-              <button type="button" class="btn-add-dark" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')">
-                ${sinStock ? "Out of stock" : "Add to cart"}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
+      const borrador = {
+        id: state.editandoId || "PREVIEW",
+        categoria,
+        marca: ($("prodMarca")?.value || "").trim(),
+        nombre: ($("prodNombre")?.value || "").trim() || "Untitled Item",
+        colores: esWatch ? "" : ($("prodColores")?.value || "").trim(),
+        detalle_variante: esWatch ? "Unique piece" : ($("prodDetalle")?.value || "").trim(),
+        precio_usd: parseFloat($("prodPrecioUsd")?.value) || 0,
+        stock: stockFinal,
+        imagen_url: urls[0] || "",
+        imagen_url_2: urls[1] || "",
+        imagen_url_3: urls[2] || ""
+      };
+
+      box.innerHTML = construirHtmlTarjetaLobby(borrador, true);
     }
 
     function sincronizarMetodosPago(rawStr) {
@@ -1841,6 +1904,7 @@
       if (tabId === "tabArticulos") {
         aplicarReglasCategoriaAdmin();
         renderPreviaFotosAdmin();
+        actualizarVistaPreviaLobby();
       }
     }
 
@@ -1873,6 +1937,7 @@
         }
         renderOpcionesColorLupa();
       }
+      actualizarVistaPreviaLobby();
     }
 
     function parsearListaColores(raw) {
@@ -1892,6 +1957,7 @@
       }
       $("prodColores").value = actuales.join(", ");
       renderOpcionesColorLupa();
+      actualizarVistaPreviaLobby();
     }
 
     function renderOpcionesColorLupa() {
@@ -1912,14 +1978,24 @@
       const partes = raw.split(/[,|\n]/).map(u => u.trim()).filter(Boolean);
       const unicas = [];
       partes.forEach(u => {
-        if (!unicas.includes(u) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(u);
+        const resuelta = state.fotosTemporalesDataUrl[u] || u;
+        if (!unicas.includes(resuelta) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(resuelta);
       });
       return unicas;
     }
 
     function setUrlsAdmin(arr) {
-      $("prodImagenesUrls").value = arr.slice(0, MAX_FOTOS_PRODUCTO).join(", ");
+      const mostrables = arr.slice(0, MAX_FOTOS_PRODUCTO).map(u => {
+        if (String(u).startsWith("data:")) {
+          const clave = `local-photo-${Object.keys(state.fotosTemporalesDataUrl).length + 1}`;
+          state.fotosTemporalesDataUrl[clave] = u;
+          return clave;
+        }
+        return u;
+      });
+      $("prodImagenesUrls").value = mostrables.join(", ");
       renderPreviaFotosAdmin();
+      actualizarVistaPreviaLobby();
     }
 
     function renderPreviaFotosAdmin() {
@@ -2073,6 +2149,7 @@
       renderAdminTablas();
       aplicarReglasCategoriaAdmin();
       renderPreviaFotosAdmin();
+      actualizarVistaPreviaLobby();
       try {
         const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
         const data = await res.json();
@@ -2295,6 +2372,7 @@
       renderSelectorMetodosPagoCheckout();
       aplicarReglasCategoriaAdmin();
       renderPreviaFotosAdmin();
+      actualizarVistaPreviaLobby();
       renderCatalogo();
       actualizarBadgeCarrito();
       renderAdminTablas();
