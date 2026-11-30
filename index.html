@@ -26,6 +26,7 @@
       --texto-suave: #5d6470;
       --borde: #d8dde4;
       --oscuro: #23262b;
+      --acento-rojo: #9e2222;
       --pill-beige: #ece6de;
       --pill-beige-borde: #dfd6cb;
       --peligro: #a62626;
@@ -205,32 +206,9 @@
       text-transform: uppercase;
     }
 
-    .card-fav {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: #6b7280;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 14px;
-      line-height: 1;
-    }
-
-    .card-fav.active {
-      color: #c62828;
-      border-color: #e5b8b8;
-      background: #fff5f5;
-    }
-
     .card-body {
       padding: 12px 14px 8px;
+      cursor: pointer;
     }
 
     .card-title {
@@ -283,6 +261,39 @@
     .btn-add-dark:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+
+    .btn-outline-action {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      color: var(--texto);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline-action:hover:not(:disabled) {
+      background: #f5f7f9;
+    }
+
+    .btn-buy-now {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: none;
+      background: var(--acento-rojo);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-buy-now:hover:not(:disabled) {
+      background: #841b1b;
     }
 
     .fab-cart {
@@ -338,22 +349,152 @@
       overflow-y: auto;
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-radius: 14px;
+      padding: 20px;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
     }
     .modal-box.wide { max-width: 980px; }
+    .modal-box.detail-modal { max-width: 620px; }
 
     .modal-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
+      gap: 12px;
+      padding-bottom: 12px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--borde);
     }
-    .modal-head h3 { font-size: 18px; font-weight: 700; }
+    .modal-head h3 { font-size: 19px; font-weight: 700; }
+
+    .detail-subtitle {
+      font-size: 12.5px;
+      color: var(--texto-suave);
+      margin-top: 3px;
+    }
+
+    .detail-stage {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 46px;
+    }
+
+    .detail-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .detail-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      color: var(--texto);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .detail-nav-btn.prev { left: 10px; }
+    .detail-nav-btn.next { right: 10px; }
+
+    .detail-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-thumb-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      border: 2px solid var(--borde);
+      background: #f9fafb;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-thumb-btn.active {
+      border-color: var(--acento-rojo);
+    }
+
+    .detail-thumb-btn img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .detail-info-card {
+      margin-top: 14px;
+      background: #f6f4f0;
+      border: 1px solid #e6e1d8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .detail-info-card p {
+      margin-top: 6px;
+      color: var(--texto-suave);
+    }
+
+    .detail-purchase-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .detail-qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .detail-qty-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: #ffffff;
+      color: var(--texto);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .detail-qty-val {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
@@ -371,6 +512,7 @@
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .admin-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -465,7 +607,7 @@
 
   <main class="container">
     <div class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, colors, movements, brands, models..." oninput="renderCatalogo()" />
+      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, movements, brands, models..." oninput="renderCatalogo()" />
     </div>
 
     <section class="cat-showcase" id="catShowcase" aria-label="Categories">
@@ -484,9 +626,50 @@
   </main>
 
   <button class="fab-cart" type="button" onclick="abrirCarrito()">
-    Cart (<span id="cartCountBadge">0</span>) • <span id="cartTotalUsdBadge">$0.00</span>
+    🛒 Cart (<span id="cartCountBadge">0</span>) • <span id="cartTotalUsdBadge">$0.00</span>
   </button>
 
+  <!-- Modal Detalle Ampliado del Producto con 3 Fotos sin Duplicar Portada -->
+  <div class="modal-backdrop" id="modalProductoDetalle" onclick="if(event.target===this)cerrarModal('modalProductoDetalle')">
+    <div class="modal-box detail-modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="detNombre">Item Details</h3>
+          <div class="detail-subtitle" id="detSubtitulo"></div>
+        </div>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cerrarModal('modalProductoDetalle')">✕</button>
+      </div>
+
+      <div class="detail-stage">
+        <button type="button" class="detail-nav-btn prev" onclick="navegarImagenDetalle(-1)" aria-label="Previous photo">‹</button>
+        <img id="detImagenPrincipal" src="" alt="" />
+        <button type="button" class="detail-nav-btn next" onclick="navegarImagenDetalle(1)" aria-label="Next photo">›</button>
+      </div>
+
+      <div class="detail-thumbs" id="detMiniaturas"></div>
+
+      <div class="detail-info-card" id="detFicha"></div>
+
+      <div class="detail-purchase-bar">
+        <div>
+          <div class="price-main" style="font-size:20px; margin-top:0;" id="detPrecio">$0.00</div>
+          <div class="stock-label" style="margin-top:2px;" id="detStock">Available inventory: 0 units</div>
+        </div>
+        <div class="detail-qty-box">
+          <button type="button" class="detail-qty-btn" onclick="ajustarCantidadDetalle(-1)">-</button>
+          <span class="detail-qty-val" id="detCantidad">1</span>
+          <button type="button" class="detail-qty-btn" onclick="ajustarCantidadDetalle(1)">+</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button type="button" class="btn-outline-action" id="detBtnAdd">Add to cart</button>
+        <button type="button" class="btn-buy-now" id="detBtnBuyNow">Buy now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Carrito / Checkout -->
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
     <div class="modal-box">
       <div class="modal-head">
@@ -539,6 +722,7 @@
     </div>
   </div>
 
+  <!-- Modal Admin -->
   <div class="modal-backdrop" id="modalAdmin" onclick="if(event.target===this)cerrarModal('modalAdmin')">
     <div class="modal-box wide">
       <div class="modal-head">
@@ -640,11 +824,29 @@
             <input type="number" step="1" id="prodStock" value="1" />
           </div>
           <div class="field">
-            <label>Upload photo to Drive or paste URL</label>
-            <input type="file" accept="image/*" onchange="subirFotoProducto(this)" />
-            <input type="text" id="prodImagenUrl" value="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" style="margin-top:6px;" />
+            <label>Variant / specs note</label>
+            <input type="text" id="prodDetalle" value="Unique model" />
           </div>
         </div>
+
+        <div class="admin-grid-3">
+          <div class="field">
+            <label>Cover Photo (Photo 1)</label>
+            <input type="file" accept="image/*" onchange="subirFotoProducto(this, 'prodImagenUrl')" />
+            <input type="text" id="prodImagenUrl" value="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" style="margin-top:6px;" />
+          </div>
+          <div class="field">
+            <label>Additional Photo 2</label>
+            <input type="file" accept="image/*" onchange="subirFotoProducto(this, 'prodImagenUrl2')" />
+            <input type="text" id="prodImagenUrl2" placeholder="Second distinct photo URL" style="margin-top:6px;" />
+          </div>
+          <div class="field">
+            <label>Additional Photo 3</label>
+            <input type="file" accept="image/*" onchange="subirFotoProducto(this, 'prodImagenUrl3')" />
+            <input type="text" id="prodImagenUrl3" placeholder="Third distinct photo URL" style="margin-top:6px;" />
+          </div>
+        </div>
+
         <div class="field">
           <label>Description</label>
           <textarea id="prodDescripcion" rows="2">Selected timepiece in great condition.</textarea>
@@ -691,7 +893,9 @@
         precio_usd: 147.00,
         stock: 1,
         imagen_url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Unique piece with tachymeter bezel."
+        imagen_url_2: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+        imagen_url_3: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Unique piece with tachymeter bezel and stainless steel case. Inspect specifications and availability before ordering."
       },
       {
         id: "STK-1",
@@ -703,7 +907,9 @@
         precio_usd: 66.00,
         stock: 8,
         imagen_url: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Exact colors available in stock."
+        imagen_url_2: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
+        imagen_url_3: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Exact colors available in stock with quick-release hardware and brushed buckle."
       },
       {
         id: "MOV-1",
@@ -715,7 +921,9 @@
         precio_usd: 75.00,
         stock: 1,
         imagen_url: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Calibrated automatic movement."
+        imagen_url_2: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
+        imagen_url_3: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Calibrated automatic movement inspected and ready for custom watch assembly."
       },
       {
         id: "WTC-2",
@@ -727,7 +935,9 @@
         precio_usd: 164.00,
         stock: 1,
         imagen_url: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
-        descripcion: "Unique watch model in great condition."
+        imagen_url_2: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
+        imagen_url_3: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Unique watch model in great condition with ceramic bezel styling and luminous markers."
       }
     ];
 
@@ -752,9 +962,14 @@
       categoriaActiva: "ALL",
       productos: DATOS_INICIALES.slice(),
       metodosPago: leerMetodosGuardadosLocal(),
-      favoritos: new Set(),
       carrito: [],
-      adminData: null
+      adminData: null,
+      detalle: {
+        productoId: null,
+        imagenes: [],
+        indiceFoto: 0,
+        cantidad: 1
+      }
     };
 
     const $ = (id) => document.getElementById(id);
@@ -785,11 +1000,100 @@
       renderCatalogo();
     }
 
-    function toggleFavorito(ev, id) {
-      ev.stopPropagation();
-      if (state.favoritos.has(id)) state.favoritos.delete(id);
-      else state.favoritos.add(id);
-      renderCatalogo();
+    function obtenerImagenesProducto(p) {
+      const candidatos = [p.imagen_url, p.imagen_url_2, p.imagen_url_3]
+        .map(u => String(u || "").trim())
+        .filter(Boolean);
+      const unicas = [];
+      candidatos.forEach(url => {
+        if (!unicas.includes(url)) unicas.push(url);
+      });
+      return unicas.length ? unicas : ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"];
+    }
+
+    function abrirDetalleProducto(id) {
+      const p = state.productos.find(x => String(x.id) === String(id));
+      if (!p) return;
+
+      const catLabel = normalizarCategoriaIngles(p.categoria);
+      const imgs = obtenerImagenesProducto(p);
+      const precio = Number(p.precio_usd || 0).toFixed(2);
+      const stock = Number(p.stock || 0);
+
+      state.detalle.productoId = p.id;
+      state.detalle.imagenes = imgs;
+      state.detalle.indiceFoto = 0;
+      state.detalle.cantidad = stock > 0 ? 1 : 0;
+
+      $("detNombre").textContent = p.nombre;
+      $("detSubtitulo").textContent = [catLabel, p.detalle_variante, p.marca].filter(Boolean).join(" • ");
+      $("detPrecio").textContent = `$${precio}`;
+      $("detStock").textContent = `Available inventory: ${stock} units`;
+      $("detCantidad").textContent = String(state.detalle.cantidad);
+
+      const lineasFicha = [
+        p.marca ? `<div><strong>Brand:</strong> ${escHtml(p.marca)}</div>` : "",
+        p.colores ? `<div><strong>Exact colors:</strong> ${escHtml(p.colores)}</div>` : "",
+        p.detalle_variante ? `<div><strong>Specifications:</strong> ${escHtml(p.detalle_variante)}</div>` : "",
+        `<p>${escHtml(p.descripcion || "Consult specifications and availability for this item.")}</p>`
+      ].filter(Boolean);
+      $("detFicha").innerHTML = lineasFicha.join("");
+
+      renderGaleriaDetalle();
+
+      const sinStock = stock <= 0;
+      $("detBtnAdd").disabled = sinStock;
+      $("detBtnBuyNow").disabled = sinStock;
+
+      $("detBtnAdd").onclick = () => {
+        if (sinStock) return;
+        agregarAlCarrito(p.id, state.detalle.cantidad);
+        cerrarModal("modalProductoDetalle");
+      };
+
+      $("detBtnBuyNow").onclick = () => {
+        if (sinStock) return;
+        agregarAlCarrito(p.id, state.detalle.cantidad);
+        cerrarModal("modalProductoDetalle");
+        abrirCarrito();
+      };
+
+      $("modalProductoDetalle").classList.add("open");
+    }
+
+    function renderGaleriaDetalle() {
+      const { imagenes, indiceFoto } = state.detalle;
+      const actualUrl = imagenes[indiceFoto] || imagenes[0];
+      $("detImagenPrincipal").src = actualUrl;
+
+      $("detMiniaturas").innerHTML = imagenes.map((url, idx) => `
+        <button type="button" class="detail-thumb-btn ${idx === indiceFoto ? "active" : ""}" onclick="seleccionarFotoDetalle(${idx})" aria-label="Photo ${idx + 1}">
+          <img src="${escHtml(url)}" alt="Photo ${idx + 1}" />
+        </button>
+      `).join("");
+    }
+
+    function seleccionarFotoDetalle(idx) {
+      const total = state.detalle.imagenes.length;
+      if (!total) return;
+      state.detalle.indiceFoto = ((idx % total) + total) % total;
+      renderGaleriaDetalle();
+    }
+
+    function navegarImagenDetalle(delta) {
+      seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
+    }
+
+    function ajustarCantidadDetalle(delta) {
+      const p = state.productos.find(x => String(x.id) === String(state.detalle.productoId));
+      const stock = Number(p?.stock || 0);
+      if (stock <= 0) return;
+      const maxPermitido = normalizarCategoriaIngles(p.categoria) === "Watch" ? 1 : stock;
+      const siguiente = state.detalle.cantidad + delta;
+      if (siguiente >= 1 && siguiente <= maxPermitido) {
+        state.detalle.cantidad = siguiente;
+        $("detCantidad").textContent = String(siguiente);
+      }
     }
 
     function renderCatalogo() {
@@ -811,24 +1115,23 @@
         const catLabel = normalizarCategoriaIngles(p.categoria);
         const precio = Number(p.precio_usd || 0).toFixed(2);
         const stock = Number(p.stock || 0);
-        const fav = state.favoritos.has(p.id);
+        const mainImg = obtenerImagenesProducto(p)[0];
         const subInfo = [p.marca, p.colores ? `Colors: ${p.colores}` : p.detalle_variante].filter(Boolean).join(" • ");
 
         return `
           <article class="card">
-            <div class="card-img" onclick="agregarAlCarrito('${escHtml(p.id)}')">
+            <div class="card-img" onclick="abrirDetalleProducto('${escHtml(p.id)}')">
               <span class="card-badge">${escHtml(catLabel)}</span>
-              <button type="button" class="card-fav ${fav ? "active" : ""}" onclick="toggleFavorito(event, '${escHtml(p.id)}')" aria-label="Favorite">♡</button>
-              <img src="${escHtml(p.imagen_url)}" alt="${escHtml(p.nombre)}" />
+              <img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" />
             </div>
-            <div class="card-body">
+            <div class="card-body" onclick="abrirDetalleProducto('${escHtml(p.id)}')">
               <div class="card-title">${escHtml(p.nombre)}</div>
               <div class="card-sub">${escHtml(subInfo)}</div>
               <div class="price-main">USD ${precio}</div>
               <div class="stock-label">Available: ${stock} units</div>
             </div>
             <div class="card-footer">
-              <button type="button" class="btn-add-dark" ${stock <= 0 ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}')">
+              <button type="button" class="btn-add-dark" ${stock <= 0 ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1)">
                 ${stock <= 0 ? "Out of stock" : "Add to cart"}
               </button>
             </div>
@@ -940,19 +1243,24 @@
       }
     }
 
-    function agregarAlCarrito(id) {
+    function agregarAlCarrito(id, cantSolicitada) {
       const prod = state.productos.find(x => String(x.id) === String(id));
-      if (!prod || Number(prod.stock || 0) <= 0) return;
+      const stock = Number(prod?.stock || 0);
+      if (!prod || stock <= 0) return;
+
+      const esWatch = normalizarCategoriaIngles(prod.categoria) === "Watch";
+      const maxStock = esWatch ? 1 : stock;
+      const addCant = Math.max(1, Math.min(maxStock, parseInt(cantSolicitada, 10) || 1));
+
       const ex = state.carrito.find(x => x.id === prod.id);
       if (ex) {
-        if (normalizarCategoriaIngles(prod.categoria) === "Watch") return;
-        if (ex.cantidad < Number(prod.stock)) ex.cantidad += 1;
+        ex.cantidad = Math.min(maxStock, ex.cantidad + addCant);
       } else {
         state.carrito.push({
           id: prod.id,
           nombre: `${prod.marca ? prod.marca + " " : ""}${prod.nombre}`,
           precio_usd: Number(prod.precio_usd || 0),
-          cantidad: 1
+          cantidad: addCant
         });
       }
       actualizarBadgeCarrito();
@@ -1148,7 +1456,10 @@
       $("prodColores").value = p.colores || "";
       $("prodPrecioUsd").value = p.precio_usd || 0;
       $("prodStock").value = p.stock || 1;
+      $("prodDetalle").value = p.detalle_variante || "";
       $("prodImagenUrl").value = p.imagen_url || "";
+      $("prodImagenUrl2").value = p.imagen_url_2 || "";
+      $("prodImagenUrl3").value = p.imagen_url_3 || "";
       $("prodDescripcion").value = p.descripcion || "";
     }
 
@@ -1171,7 +1482,7 @@
       mostrarMsg($("msgAdminCfg"), "Settings saved.", true);
     }
 
-    async function subirFotoProducto(input) {
+    async function subirFotoProducto(input, targetInputId) {
       const file = input.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1185,12 +1496,12 @@
             base64
           });
           if (data?.ok && data.url) {
-            $("prodImagenUrl").value = data.url;
+            $(targetInputId).value = data.url;
             mostrarMsg($("msgAdminProd"), "Photo uploaded to Google Drive.", true);
             return;
           }
         } catch (_) {}
-        $("prodImagenUrl").value = String(reader.result || "");
+        $(targetInputId).value = String(reader.result || "");
         mostrarMsg($("msgAdminProd"), "Photo preview attached.", true);
       };
       reader.readAsDataURL(file);
@@ -1203,9 +1514,12 @@
         marca: $("prodMarca").value.trim(),
         nombre: $("prodNombre").value.trim(),
         colores: $("prodColores").value.trim(),
+        detalle_variante: $("prodDetalle").value.trim(),
         precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
         stock: parseInt($("prodStock").value, 10) || 0,
         imagen_url: $("prodImagenUrl").value.trim(),
+        imagen_url_2: $("prodImagenUrl2").value.trim(),
+        imagen_url_3: $("prodImagenUrl3").value.trim(),
         descripcion: $("prodDescripcion").value.trim(),
         activo: "SI"
       };
