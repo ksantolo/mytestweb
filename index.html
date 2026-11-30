@@ -425,6 +425,23 @@
     .btn-primary { background: var(--oscuro); color: #ffffff; }
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
+    .btn-wa-client {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-wa-client:hover {
+      background: var(--whatsapp-oscuro);
+    }
 
     .modal-backdrop {
       position: fixed;
@@ -449,7 +466,7 @@
       padding: 20px;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
     }
-    .modal-box.wide { max-width: 980px; }
+    .modal-box.wide { max-width: 1120px; }
     .modal-box.detail-modal { max-width: 620px; }
 
     .modal-head {
@@ -817,13 +834,46 @@
     }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
     th { background: #f3f5f8; font-weight: 700; }
 
-    .status-msg { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12.5px; display: none; }
+    .status-msg { margin-top: 10px; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; display: none; }
     .status-msg.ok { display: block; background: #e6f3eb; color: var(--exito); border: 1px solid #b4dbc3; }
     .status-msg.err { display: block; background: #f9e6e6; color: var(--peligro); border: 1px solid #e5bdbd; }
+
+    .order-confirm-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #e6f3eb;
+      border: 1px solid #b4dbc3;
+      color: #164b2a;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .order-confirm-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .address-cell-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 210px;
+    }
+
+    .edit-order-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: #f8f9fb;
+    }
 
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
@@ -1056,6 +1106,7 @@
         </div>
         <button class="btn btn-primary" id="btnConfirmarPedido" style="width:100%;" type="submit">Confirm order</button>
         <div class="status-msg" id="msgPedido"></div>
+        <div id="confirmacionOrdenDetalle"></div>
       </form>
     </div>
   </div>
@@ -1214,10 +1265,61 @@
       </div>
 
       <div class="admin-panel" id="tabPedidos">
+        <div class="status-msg" id="msgAdminPedidos"></div>
+        <div id="panelEditarOrden" class="edit-order-card" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="tituloEditarOrden">Modify Order</strong>
+            <button type="button" class="btn btn-silver btn-sm" onclick="cerrarEditorOrden()">Cancel</button>
+          </div>
+          <input type="hidden" id="editOrderId" />
+          <div class="admin-grid-2">
+            <div class="field">
+              <label>Customer</label>
+              <input type="text" id="editOrderCliente" />
+            </div>
+            <div class="field">
+              <label>Phone / WhatsApp</label>
+              <input type="text" id="editOrderTelefono" />
+            </div>
+            <div class="field">
+              <label>Address</label>
+              <input type="text" id="editOrderDireccion" />
+            </div>
+            <div class="field">
+              <label>Total USD</label>
+              <input type="number" step="0.01" id="editOrderTotal" />
+            </div>
+            <div class="field">
+              <label>Product / Details</label>
+              <input type="text" id="editOrderDetalle" />
+            </div>
+            <div class="field">
+              <label>Status</label>
+              <select id="editOrderEstado">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="guardarEdicionOrden()">Save order changes</button>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Order</th><th>Date</th><th>Customer</th><th>Total USD</th><th>Details</th><th>Status</th></tr>
+              <tr>
+                <th>Order</th>
+                <th>Date</th>
+                <th>Address</th>
+                <th>Customer</th>
+                <th>Total USD</th>
+                <th>Details</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
             </thead>
             <tbody id="adminPedidosBody"></tbody>
           </table>
@@ -1232,6 +1334,8 @@
     const STORAGE_KEY_PAYMENTS = "tdr_jc_payment_methods_v1";
     const STORAGE_KEY_PRODUCTS = "tdr_jc_products_cache_v1";
     const STORAGE_KEY_DELETED = "tdr_jc_deleted_ids_v1";
+    const STORAGE_KEY_ORDERS = "tdr_jc_orders_cache_v1";
+    const STORAGE_KEY_DELETED_ORDERS = "tdr_jc_deleted_orders_v1";
     const MAX_FOTOS_PRODUCTO = 3;
     const STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
@@ -1340,6 +1444,69 @@
       } catch (_) {}
     }
 
+    function leerPedidosEliminadosLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DELETED_ORDERS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed.map(x => String(x).toUpperCase());
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    function guardarPedidosEliminadosLocal(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY_DELETED_ORDERS, JSON.stringify(arr));
+      } catch (_) {}
+    }
+
+    function leerPedidosLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ORDERS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    function guardarPedidosLocal(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(arr));
+      } catch (_) {}
+    }
+
+    function mezclarPedidosBackendYLocal(backendList) {
+      const deletedSet = new Set(leerPedidosEliminadosLocal());
+      const localList = leerPedidosLocal().filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()));
+      const remoteList = Array.isArray(backendList)
+        ? backendList.filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()))
+        : [];
+
+      const merged = remoteList.slice();
+      const mapIdx = new Map();
+      merged.forEach((o, idx) => mapIdx.set(String(o.pedido_id || "").toLowerCase(), idx));
+
+      localList.forEach(lo => {
+        const key = String(lo.pedido_id || "").toLowerCase();
+        if (mapIdx.has(key)) {
+          const idx = mapIdx.get(key);
+          const ro = merged[idx];
+          merged[idx] = {
+            ...ro,
+            ...lo,
+            direccion: lo.direccion || ro.direccion || ""
+          };
+        } else {
+          merged.unshift(lo);
+        }
+      });
+
+      return merged;
+    }
+
     function mezclarProductosBackendYLocal(backendList) {
       const deletedSet = new Set(leerEliminadosLocal());
       const localList = leerProductosLocal().filter(p => !deletedSet.has(String(p.id || "").toUpperCase()));
@@ -1380,7 +1547,10 @@
       productos: leerProductosLocal(),
       metodosPago: leerMetodosGuardadosLocal(),
       carrito: [],
-      adminData: null,
+      adminData: {
+        productos: leerProductosLocal(),
+        pedidos: leerPedidosLocal()
+      },
       editandoId: "",
       fotosTemporalesDataUrl: {},
       detalle: {
@@ -1428,13 +1598,20 @@
       return `${prefijo}${siguiente}`;
     }
 
-    function construirUrlWhatsApp(numeroRaw) {
+    function construirUrlWhatsApp(numeroRaw, textoMensaje) {
       const digits = String(numeroRaw || "").replace(/\D/g, "") || WHATSAPP_NUMBER;
-      return `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+      const msg = textoMensaje !== undefined ? textoMensaje : WHATSAPP_MESSAGE;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function construirMensajeAsesorCliente(orderId, totalUsd, detalleProductos) {
+      const montoTexto = `$${Number(totalUsd || 0).toFixed(2)} USD`;
+      const prodTexto = String(detalleProductos || "").trim() || "tu pedido";
+      return `hola , te escribo de JC relojes hemos recibido tu pedido, tu pedido el numero ${orderId} por el monto de ${montoTexto} refrente a ${prodTexto} ,`;
     }
 
     function actualizarEnlacesWhatsApp(numeroRaw) {
-      const url = construirUrlWhatsApp(numeroRaw || WHATSAPP_NUMBER);
+      const url = construirUrlWhatsApp(numeroRaw || WHATSAPP_NUMBER, WHATSAPP_MESSAGE);
       if ($("waCapsuleLink")) $("waCapsuleLink").href = url;
       if ($("fabWaCircle")) $("fabWaCircle").href = url;
     }
@@ -1444,6 +1621,26 @@
       el.textContent = txt;
       el.className = `status-msg ${ok ? "ok" : "err"}`;
       el.style.display = "block";
+    }
+
+    async function copiarTextoPortapapeles(texto, mensajeExito) {
+      const limpio = String(texto || "").trim();
+      if (!limpio) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(limpio);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = limpio;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if ($("msgAdminPedidos")) {
+          mostrarMsg($("msgAdminPedidos"), mensajeExito || `Copied: ${limpio}`, true);
+        }
+      } catch (_) {}
     }
 
     function esStockInfinito(stock) {
@@ -1930,6 +2127,26 @@
       }
     }
 
+    function renderConfirmacionOrden(orderObj) {
+      const box = $("confirmacionOrdenDetalle");
+      if (!box || !orderObj) return;
+      const msgCliente = construirMensajeAsesorCliente(
+        orderObj.pedido_id,
+        orderObj.total_usd,
+        orderObj.detalle_items
+      );
+      const waClientUrl = construirUrlWhatsApp(orderObj.telefono, msgCliente);
+
+      box.innerHTML = `
+        <div class="order-confirm-box">
+          <div><strong>Tu orden número ${escHtml(orderObj.pedido_id)} fue creada exitosamente.</strong> En breve te responderá uno de nuestros asesores de venta, para confirmar tu pedido y el monto exacto.</div>
+          <div class="order-confirm-actions">
+            <a class="btn-wa-client" href="${escHtml(waClientUrl)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp directo al cliente</a>
+          </div>
+        </div>
+      `;
+    }
+
     async function enviarPedido(ev) {
       ev.preventDefault();
       if (!state.carrito.length) return mostrarMsg($("msgPedido"), "Please add an item to your cart first.", false);
@@ -1948,8 +2165,9 @@
         return mostrarMsg($("msgPedido"), "Please accept the Express Shipping terms and conditions before confirming.", false);
       }
 
+      const direccionCliente = String($("cliDireccion").value || "").trim();
       const notaExpress = esExpress ? " [Express Terms Accepted]" : "";
-      const totalUsd = state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0);
+      const totalUsd = Number(state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0).toFixed(2));
       const orderRef = generarReferenciaOrdenHoy();
       const clienteNombre = $("cliNombre").value.trim();
       const detalleResumen = state.carrito.map(x => `${x.cantidad}x ${x.nombre}`).join(", ");
@@ -1960,11 +2178,12 @@
         const data = await postApi({
           action: "createOrder",
           pedido_id: orderRef,
+          direccion: direccionCliente,
           cliente: clienteNombre,
           telefono: telefonoCompleto,
-          modalidad_entrega: `${tipoEnvio}${notaExpress} • ${$("cliDireccion").value.trim()}`,
+          modalidad_entrega: `${tipoEnvio}${notaExpress} • ${direccionCliente}`,
           metodo_pago: $("cliPago").value,
-          total_usd: Number(totalUsd.toFixed(2)),
+          total_usd: totalUsd,
           items: state.carrito
         });
 
@@ -1973,24 +2192,36 @@
         }
 
         const idFinal = data?.pedido_id || orderRef;
+        const delOrderSet = new Set(leerPedidosEliminadosLocal());
+        delOrderSet.delete(String(idFinal).toUpperCase());
+        guardarPedidosEliminadosLocal(Array.from(delOrderSet));
+
+        const nuevaOrden = {
+          pedido_id: idFinal,
+          fecha: data?.fecha || new Date().toLocaleDateString("en-US"),
+          direccion: direccionCliente,
+          cliente: clienteNombre,
+          telefono: telefonoCompleto,
+          total_usd: totalUsd,
+          detalle_items: detalleResumen,
+          estado: "Pending"
+        };
 
         if (!state.adminData) state.adminData = { productos: state.productos.slice(), pedidos: [] };
         if (!Array.isArray(state.adminData.pedidos)) state.adminData.pedidos = [];
-        state.adminData.pedidos.unshift({
-          pedido_id: idFinal,
-          fecha: new Date().toLocaleDateString("en-US"),
-          cliente: clienteNombre,
-          telefono: telefonoCompleto,
-          total_usd: Number(totalUsd.toFixed(2)),
-          detalle_items: detalleResumen,
-          estado: "Pending"
-        });
+        state.adminData.pedidos = state.adminData.pedidos.filter(o => String(o.pedido_id) !== String(idFinal));
+        state.adminData.pedidos.unshift(nuevaOrden);
+        guardarPedidosLocal(state.adminData.pedidos);
         renderAdminTablas();
 
         state.carrito = [];
         actualizarBadgeCarrito();
         renderModalCarrito();
-        mostrarMsg($("msgPedido"), `Order ${idFinal} saved.`, true);
+        if ($("msgPedido")) {
+          $("msgPedido").style.display = "none";
+          $("msgPedido").textContent = "";
+        }
+        renderConfirmacionOrden(nuevaOrden);
       } catch (err) {
         mostrarMsg($("msgPedido"), err.message || "Could not submit order to server.", false);
       } finally {
@@ -2013,6 +2244,8 @@
         aplicarReglasCategoriaAdmin();
         renderPreviaFotosAdmin();
         actualizarVistaPreviaLobby();
+      } else if (tabId === "tabPedidos") {
+        renderAdminTablas();
       }
     }
 
@@ -2269,11 +2502,14 @@
           const mergedProds = Array.isArray(data.productos)
             ? mezclarProductosBackendYLocal(data.productos)
             : state.productos;
+          const mergedOrders = mezclarPedidosBackendYLocal(data.pedidos);
           state.productos = mergedProds;
           guardarProductosLocal(mergedProds);
+          guardarPedidosLocal(mergedOrders);
           state.adminData = {
             ...data,
-            productos: mergedProds
+            productos: mergedProds,
+            pedidos: mergedOrders
           };
           if (data.config?.metodos_pago) sincronizarMetodosPago(data.config.metodos_pago);
           renderCatalogo();
@@ -2296,6 +2532,81 @@
       renderAdminTablas();
     }
 
+    function abrirEditorOrden(orderId) {
+      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
+      const ped = peds.find(x => String(x.pedido_id) === String(orderId));
+      if (!ped) return;
+
+      $("editOrderId").value = ped.pedido_id;
+      $("tituloEditarOrden").textContent = `Modify Order — ${ped.pedido_id}`;
+      $("editOrderCliente").value = ped.cliente || "";
+      $("editOrderTelefono").value = ped.telefono || "";
+      $("editOrderDireccion").value = ped.direccion || "";
+      $("editOrderTotal").value = Number(ped.total_usd || 0).toFixed(2);
+      $("editOrderDetalle").value = ped.detalle_items || "";
+      $("editOrderEstado").value = ped.estado || "Pending";
+      $("panelEditarOrden").style.display = "block";
+    }
+
+    function cerrarEditorOrden() {
+      $("panelEditarOrden").style.display = "none";
+      $("editOrderId").value = "";
+    }
+
+    async function guardarEdicionOrden() {
+      const orderId = String($("editOrderId")?.value || "").trim();
+      if (!orderId) return;
+
+      const updatedOrder = {
+        pedido_id: orderId,
+        cliente: ($("editOrderCliente")?.value || "").trim(),
+        telefono: ($("editOrderTelefono")?.value || "").trim(),
+        direccion: ($("editOrderDireccion")?.value || "").trim(),
+        total_usd: Number(parseFloat($("editOrderTotal")?.value) || 0),
+        detalle_items: ($("editOrderDetalle")?.value || "").trim(),
+        estado: $("editOrderEstado")?.value || "Pending"
+      };
+
+      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos.slice() : [];
+      const idx = peds.findIndex(x => String(x.pedido_id) === orderId);
+      if (idx >= 0) {
+        peds[idx] = { ...peds[idx], ...updatedOrder };
+        state.adminData.pedidos = peds;
+        guardarPedidosLocal(peds);
+        renderAdminTablas();
+      }
+
+      try {
+        await postApi({ action: "updateOrder", order: updatedOrder });
+      } catch (_) {}
+
+      cerrarEditorOrden();
+      mostrarMsg($("msgAdminPedidos"), `Order ${orderId} updated.`, true);
+    }
+
+    async function eliminarOrdenAdmin(orderId) {
+      const refStr = String(orderId || "").trim();
+      if (!refStr) return;
+
+      const delSet = new Set(leerPedidosEliminadosLocal());
+      delSet.add(refStr.toUpperCase());
+      guardarPedidosEliminadosLocal(Array.from(delSet));
+
+      const peds = Array.isArray(state.adminData?.pedidos)
+        ? state.adminData.pedidos.filter(x => String(x.pedido_id) !== refStr)
+        : [];
+      if (!state.adminData) state.adminData = { productos: state.productos.slice(), pedidos: peds };
+      else state.adminData.pedidos = peds;
+      guardarPedidosLocal(peds);
+      renderAdminTablas();
+
+      try {
+        await postApi({ action: "deleteOrder", pedido_id: refStr });
+      } catch (_) {}
+
+      mostrarMsg($("msgAdminPedidos"), `Order ${refStr} deleted.`, true);
+    }
+
     function renderAdminTablas() {
       const prods = getListaAdminProductos();
       $("adminProdBody").innerHTML = prods.map((p, idx) => `
@@ -2316,17 +2627,37 @@
         </tr>
       `).join("");
 
-      const peds = state.adminData?.pedidos || [];
-      $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => `
-        <tr>
-          <td><b>${escHtml(ped.pedido_id)}</b></td>
-          <td>${escHtml(ped.fecha)}</td>
-          <td>${escHtml(ped.cliente)}<br><small>${escHtml(ped.telefono)}</small></td>
-          <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
-          <td><small>${escHtml(ped.detalle_items)}</small></td>
-          <td>${escHtml(ped.estado)}</td>
-        </tr>
-      `).join("") : `<tr><td colspan="6">No orders recorded yet.</td></tr>`;
+      const peds = Array.isArray(state.adminData?.pedidos) ? state.adminData.pedidos : [];
+      $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => {
+        const dirTexto = String(ped.direccion || "").trim() || "—";
+        const msgCliente = construirMensajeAsesorCliente(ped.pedido_id, ped.total_usd, ped.detalle_items);
+        const waHref = construirUrlWhatsApp(ped.telefono, msgCliente);
+        const encodedDir = encodeURIComponent(dirTexto);
+
+        return `
+          <tr>
+            <td><b>${escHtml(ped.pedido_id)}</b></td>
+            <td>${escHtml(ped.fecha)}</td>
+            <td>
+              <div class="address-cell-box">
+                <span>${escHtml(dirTexto)}</span>
+                <button type="button" class="btn btn-silver btn-sm" onclick="copiarTextoPortapapeles(decodeURIComponent('${encodedDir}'), 'Address copied to clipboard.')">📋 Copy address</button>
+              </div>
+            </td>
+            <td>${escHtml(ped.cliente)}<br><small>${escHtml(ped.telefono)}</small></td>
+            <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
+            <td><small>${escHtml(ped.detalle_items)}</small></td>
+            <td>${escHtml(ped.estado)}</td>
+            <td>
+              <div class="action-cell-group">
+                <a class="btn-wa-client" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <button type="button" class="btn btn-silver btn-sm" onclick="abrirEditorOrden('${escHtml(ped.pedido_id)}')">Modify</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="eliminarOrdenAdmin('${escHtml(ped.pedido_id)}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="8">No orders recorded yet.</td></tr>`;
     }
 
     function moverProductoAdmin(id, delta) {
