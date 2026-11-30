@@ -1,706 +1,988 @@
-const ADMIN_PIN = "JC.2027";
-const DRIVE_FOLDER_NAME = "Tienda_Reloj_JC_Media";
-
-const HOJAS = {
-  CONFIG: "Config",
-  CATEGORIAS: "Categorias",
-  PRODUCTOS: "Productos",
-  PEDIDOS: "Pedidos",
-  MOVIMIENTOS: "Movimientos"
-};
-
-function doGet(e) {
-  try {
-    const params = (e && e.parameter) || {};
-    const action = String(params.action || "catalog").trim();
-
-    if (action === "catalog") {
-      const data = construirCatalogoPublico();
-      return jsonResponse({ ok: true, ...data });
-    }
-
-    if (action === "adminData") {
-      const pin = String(params.pin || "").trim();
-      if (!validarPin(pin)) {
-        return jsonResponse({ ok: false, error: "PIN de administrador inválido." });
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda del Reloj - JC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    window.abrirAccesoAdminDirecto = function () {
+      const modal = document.getElementById("modalAdmin");
+      if (modal) {
+        modal.classList.add("open");
       }
-      const data = construirDatosAdmin();
-      return jsonResponse({ ok: true, ...data });
+      if (typeof window.refrescarAdminData === "function") {
+        window.refrescarAdminData();
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --fondo: #eef0f3;
+      --blanco: #ffffff;
+      --texto: #16181d;
+      --texto-suave: #5d6470;
+      --borde: #d8dde4;
+      --oscuro: #23262b;
+      --plata-fuerte: #b6c0ca;
+      --peligro: #a62626;
+      --exito: #1e6b3b;
+      --font-titulos: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-desc: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-cat: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --size-titulo-card: 15px;
+      --size-desc: 13px;
+      --size-cat: 12.5px;
     }
 
-    return jsonResponse({ ok: false, error: "Acción GET no soportada: " + action });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message || String(err) });
-  }
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-function doPost(e) {
-  try {
-    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "";
-    const body = raw ? JSON.parse(raw) : {};
-    const action = String(body.action || "").trim();
-
-    if (action === "createOrder") {
-      return jsonResponse(crearPedido(body));
+    body {
+      font-family: var(--font-desc);
+      font-size: var(--size-desc);
+      background: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+      padding-bottom: 88px;
     }
 
-    const pin = String(body.pin || "").trim();
-    if (!validarPin(pin)) {
-      return jsonResponse({ ok: false, error: "PIN de administrador inválido." });
+    .topbar {
+      background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%);
+      color: #ffffff;
+      padding: 18px 20px;
+      border-bottom: 1px solid #3f4651;
     }
 
-    switch (action) {
-      case "uploadMedia":
-        return jsonResponse(subirArchivoDrive(body));
-
-      case "updateConfig":
-        return jsonResponse(actualizarConfig(body.patch || {}));
-
-      case "toggleService":
-        return jsonResponse(actualizarConfig({ estado_servicio: body.estado === "PAUSADO" ? "PAUSADO" : "ACTIVO" }));
-
-      case "addCategory":
-        return jsonResponse(agregarCategoria(body.categoria));
-
-      case "renameCategory":
-        return jsonResponse(renombrarCategoria(body.old_categoria, body.new_categoria, body.imagen_url));
-
-      case "updateCategoryImage":
-        return jsonResponse(actualizarImagenCategoria(body.categoria, body.imagen_url || body.imagen || body.foto_url || ""));
-
-      case "toggleCategoryQtyControl":
-        return jsonResponse(actualizarControlCantidadCategoria(body.categoria, body.control_cantidad, body.desactivar_cantidad));
-
-      case "toggleCategoryHidden":
-        return jsonResponse(actualizarOcultaCategoria(body.categoria, body.oculta));
-
-      case "reorderCategory":
-        return jsonResponse(reordenarCategoria(body.categoria, body.direction));
-
-      case "deleteCategory":
-        return jsonResponse(eliminarCategoria(body.categoria));
-
-      case "saveProduct":
-        return jsonResponse(guardarProducto(body.product || {}));
-
-      case "toggleProductQtyControl":
-        return jsonResponse(actualizarControlCantidadProducto(body.id, body.control_cantidad, body.desactivar_cantidad));
-
-      case "toggleProductHidden":
-        return jsonResponse(actualizarOcultaProducto(body.id, body.activo, body.oculta));
-
-      case "reorderProduct":
-        return jsonResponse(reordenarProducto(body.id, body.direction));
-
-      case "deleteProduct":
-        return jsonResponse(eliminarProducto(body.id));
-
-      case "updateOrderStatus":
-        return jsonResponse(actualizarEstadoPedido(body.pedido_id, body.estado));
-
-      default:
-        return jsonResponse({ ok: false, error: "Acción POST no soportada: " + action });
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
     }
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message || String(err) });
-  }
-}
 
-function jsonResponse(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+    .brand-title {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+      display: inline-block;
+      font-family: var(--font-titulos);
+      font-size: 25px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+    }
 
-function validarPin(pin) {
-  return String(pin || "").trim() === ADMIN_PIN;
-}
+    .brand-title:hover {
+      text-decoration: underline;
+    }
 
-function getSpreadsheet() {
-  const props = PropertiesService.getScriptProperties();
-  const id = props.getProperty("SPREADSHEET_ID");
-  if (id) {
-    return SpreadsheetApp.openById(id);
-  }
-  const active = SpreadsheetApp.getActiveSpreadsheet();
-  if (active) {
-    props.setProperty("SPREADSHEET_ID", active.getId());
-    return active;
-  }
-  throw new Error("No se encontró una hoja de cálculo vinculada.");
-}
+    .brand-sub {
+      font-size: 12.5px;
+      color: #d6dbe2;
+      margin-top: 3px;
+    }
 
-function getOrCreateSheet(ss, name, headers) {
-  let sheet = ss.getSheetByName(name);
-  if (!sheet) {
-    sheet = ss.insertSheet(name);
-  }
-  if (headers && headers.length > 0) {
-    if (sheet.getLastRow() === 0) {
-      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-    } else {
-      const lastCol = Math.max(sheet.getLastColumn(), headers.length);
-      const currentHeaders = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
-      const headerMap = {};
-      currentHeaders.forEach((h, idx) => {
-        const key = String(h || "").trim();
-        if (key) headerMap[key] = idx + 1;
+    .brand-delivery {
+      font-size: 11.5px;
+      color: #b4bcc8;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 18px auto 0;
+      padding: 0 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      font-size: 13.5px;
+      color: var(--texto);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #9aa4b0;
+    }
+
+    .cat-showcase {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0 18px;
+    }
+
+    .cat-showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cat-showcase-title {
+      font-family: var(--font-titulos);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--texto);
+    }
+
+    .btn-total-right {
+      background: #f4f6f8;
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      font-family: var(--font-cat);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-total-right:hover {
+      background: #e9edf2;
+    }
+
+    .cats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: #f5f7f9;
+      color: var(--texto);
+      font-family: var(--font-cat);
+      font-size: var(--size-cat);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: var(--oscuro);
+      color: #ffffff;
+      border-color: var(--oscuro);
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img {
+      position: relative;
+      height: 185px;
+      background: #f7f8fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .card-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--oscuro);
+      color: #ffffff;
+      font-family: var(--font-cat);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card-fav {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      color: #6b7280;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .card-fav.active {
+      color: #c62828;
+      border-color: #e5b8b8;
+      background: #fff5f5;
+    }
+
+    .card-body {
+      padding: 12px 14px 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-titulos);
+      font-size: var(--size-titulo-card);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--texto);
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--texto-suave);
+      margin-top: 3px;
+    }
+
+    .price-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--texto);
+      margin-top: 8px;
+    }
+
+    .price-alt {
+      font-size: 12px;
+      color: var(--texto-suave);
+      margin-top: 2px;
+    }
+
+    .stock-label {
+      font-size: 11.5px;
+      color: var(--texto-suave);
+      margin-top: 6px;
+    }
+
+    .card-footer {
+      padding: 8px 14px 14px;
+    }
+
+    .btn-add-dark {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--oscuro);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add-dark:hover:not(:disabled) {
+      background: #17191d;
+    }
+
+    .btn-add-dark:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .fab-cart {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--oscuro);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      z-index: 50;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-primary { background: var(--oscuro); color: #ffffff; }
+    .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
+    .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 22, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+    }
+    .modal-box.wide { max-width: 980px; }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--borde);
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 700; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      font-size: 13px;
+      color: var(--texto);
+      background: var(--blanco);
+    }
+
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); }
+    th { background: #f3f5f8; font-weight: 700; }
+
+    .status-msg { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 12.5px; display: none; }
+    .status-msg.ok { display: block; background: #e6f3eb; color: var(--exito); border: 1px solid #b4dbc3; }
+    .status-msg.err { display: block; background: #f9e6e6; color: var(--peligro); border: 1px solid #e5bdbd; }
+
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #f4f6f8; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Tienda del Reloj - JC</div>
+        <div class="brand-sub" id="brandSub">Relojes, correas y mecanismos seleccionados • EE. UU. (USD)</div>
+        <div class="brand-delivery">
+          <div>Envíos dentro de EE. UU. y recogida local previa coordinación.</div>
+          <div>-Reloj (modelo único) • Stock (colores exactos) • Maquinaria-</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar relojes, correas, colores, movimientos, marcas, modelos..." oninput="renderCatalogo()" />
+    </div>
+
+    <section class="cat-showcase" id="catShowcase" aria-label="Categorías">
+      <div class="cat-showcase-head">
+        <h2 class="cat-showcase-title">Categorías</h2>
+        <button type="button" class="btn-total-right" onclick="seleccionarCategoria('TODAS')">Total</button>
+      </div>
+      <div class="cats-row" id="catsRow">
+        <button type="button" class="cat-chip active" data-cat="TODAS" onclick="seleccionarCategoria('TODAS')">Todas</button>
+        <button type="button" class="cat-chip" data-cat="Reloj" onclick="seleccionarCategoria('Reloj')">Reloj</button>
+        <button type="button" class="cat-chip" data-cat="Stock" onclick="seleccionarCategoria('Stock')">Stock</button>
+        <button type="button" class="cat-chip" data-cat="Maquinaria" onclick="seleccionarCategoria('Maquinaria')">Maquinaria</button>
+      </div>
+    </section>
+
+    <section class="grid-productos" id="gridProductos"></section>
+  </main>
+
+  <button class="fab-cart" type="button" onclick="abrirCarrito()">
+    Carro (<span id="cartCountBadge">0</span>) • <span id="cartTotalUsdBadge">$0.00</span>
+  </button>
+
+  <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Tienda del Reloj - JC • Pedido (USD)</h3>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <form id="formPedido" style="margin-top:12px;" onsubmit="enviarPedido(event)">
+        <div class="field">
+          <label>Nombre completo *</label>
+          <input type="text" id="cliNombre" value="Kevin Santolo" required />
+        </div>
+        <div class="field">
+          <label>Teléfono / WhatsApp *</label>
+          <input type="tel" id="cliTelefono" value="+13055550199" required />
+        </div>
+        <div class="admin-grid-2">
+          <div class="field">
+            <label>Entrega *</label>
+            <select id="cliEntrega">
+              <option value="Envío EE. UU.">Envío EE. UU.</option>
+              <option value="Recogida local">Recogida local</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Método de pago *</label>
+            <select id="cliPago">
+              <option value="Zelle">Zelle</option>
+              <option value="PayPal">PayPal</option>
+              <option value="Cash App">Cash App</option>
+              <option value="Venmo">Venmo</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Dirección de envío *</label>
+          <input type="text" id="cliDireccion" value="Brickell Ave, Miami, FL 33131" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Confirmar pedido</button>
+        <div class="status-msg" id="msgPedido"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalAdmin" onclick="if(event.target===this)cerrarModal('modalAdmin')">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3>Menú Admin — Tienda del Reloj - JC</h3>
+        <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Ajustes</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Reloj / Stock / Maquinaria</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
+      </div>
+
+      <div class="admin-panel active" id="tabAjustes">
+        <div class="admin-grid-2">
+          <div class="field">
+            <label>Nombre de la tienda</label>
+            <input type="text" id="cfgNombreTienda" value="Tienda del Reloj - JC" />
+          </div>
+          <div class="field">
+            <label>Subtítulo</label>
+            <input type="text" id="cfgSubtituloTienda" value="Relojes, correas y mecanismos seleccionados • EE. UU. (USD)" />
+          </div>
+          <div class="field">
+            <label>WhatsApp</label>
+            <input type="text" id="cfgWhatsapp" value="13055550199" />
+          </div>
+          <div class="field">
+            <label>Instagram</label>
+            <input type="text" id="cfgInstagram" value="@tiendadelreloj.jc" />
+          </div>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Guardar ajustes</button>
+        <div class="status-msg" id="msgAdminCfg"></div>
+      </div>
+
+      <div class="admin-panel" id="tabArticulos">
+        <div class="admin-grid-2">
+          <div class="field">
+            <label>ID (vacío para crear)</label>
+            <input type="text" id="prodId" placeholder="REL-1 / STK-1 / MAQ-1" />
+          </div>
+          <div class="field">
+            <label>Categoría</label>
+            <select id="prodCategoria">
+              <option value="Reloj">Reloj</option>
+              <option value="Stock">Stock</option>
+              <option value="Maquinaria">Maquinaria</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Marca</label>
+            <input type="text" id="prodMarca" value="Rolex" />
+          </div>
+          <div class="field">
+            <label>Nombre / Modelo</label>
+            <input type="text" id="prodNombre" value="Daytona Oystersteel" />
+          </div>
+          <div class="field">
+            <label>Colores exactos (Stock / Maquinaria)</label>
+            <input type="text" id="prodColores" value="Cognac, Negro Mate" />
+          </div>
+          <div class="field">
+            <label>Precio (USD)</label>
+            <input type="number" step="0.01" id="prodPrecioUsd" value="147.00" />
+          </div>
+          <div class="field">
+            <label>Stock (unidades)</label>
+            <input type="number" step="1" id="prodStock" value="1" />
+          </div>
+          <div class="field">
+            <label>Subir foto a Drive o pegar URL</label>
+            <input type="file" accept="image/*" onchange="subirFotoProducto(this)" />
+            <input type="text" id="prodImagenUrl" value="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" style="margin-top:6px;" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Descripción</label>
+          <textarea id="prodDescripcion" rows="2">Reloj seleccionado en excelente estado.</textarea>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Guardar artículo</button>
+        <div class="status-msg" id="msgAdminProd"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Categoría</th><th>Marca / Modelo</th><th>USD</th><th>Stock</th><th>Acción</th></tr>
+            </thead>
+            <tbody id="adminProdBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="tabPedidos">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Total USD</th><th>Detalle</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="adminPedidosBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
+    const ADMIN_PIN = "JC.2027";
+
+    const DATOS_INICIALES = [
+      {
+        id: "REL-1",
+        categoria: "Reloj",
+        marca: "Rolex",
+        nombre: "Daytona Oystersteel Chronograph",
+        colores: "",
+        detalle_variante: "Modelo único",
+        precio_usd: 147.00,
+        stock: 1,
+        imagen_url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Pieza única con bisel taquimétrico."
+      },
+      {
+        id: "STK-1",
+        categoria: "Stock",
+        marca: "Banda & Cierre",
+        nombre: "Correa Cuero Cognac con Hebilla",
+        colores: "Cognac, Negro Mate, Azul Marino",
+        detalle_variante: "20mm • Hebilla acero",
+        precio_usd: 66.00,
+        stock: 8,
+        imagen_url: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Colores exactos disponibles en stock."
+      },
+      {
+        id: "MAQ-1",
+        categoria: "Maquinaria",
+        marca: "Calibre Suizo",
+        nombre: "Movimiento Automático Skeleton 2824",
+        colores: "Acero Cepillado, Oro Rosa",
+        detalle_variante: "28,800 vph • 25 rubíes",
+        precio_usd: 75.00,
+        stock: 1,
+        imagen_url: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Mecanismo automático calibrado."
+      },
+      {
+        id: "REL-2",
+        categoria: "Reloj",
+        marca: "Omega",
+        nombre: "Seamaster Diver 300M Negro",
+        colores: "",
+        detalle_variante: "Modelo único",
+        precio_usd: 164.00,
+        stock: 1,
+        imagen_url: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Reloj modelo único en excelente estado."
+      }
+    ];
+
+    const state = {
+      categoriaActiva: "TODAS",
+      productos: DATOS_INICIALES.slice(),
+      favoritos: new Set(),
+      carrito: [],
+      adminData: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const cerrarModal = (id) => $(id)?.classList.remove("open");
+
+    function mostrarMsg(el, txt, ok) {
+      if (!el) return;
+      el.textContent = txt;
+      el.className = `status-msg ${ok ? "ok" : "err"}`;
+      el.style.display = "block";
+    }
+
+    function seleccionarCategoria(cat) {
+      state.categoriaActiva = cat || "TODAS";
+      document.querySelectorAll("#catsRow .cat-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === state.categoriaActiva);
       });
-      let nextCol = currentHeaders.length + 1;
-      headers.forEach(h => {
-        if (!headerMap[h]) {
-          sheet.getRange(1, nextCol).setValue(h);
-          nextCol++;
+      renderCatalogo();
+    }
+
+    function toggleFavorito(ev, id) {
+      ev.stopPropagation();
+      if (state.favoritos.has(id)) state.favoritos.delete(id);
+      else state.favoritos.add(id);
+      renderCatalogo();
+    }
+
+    function renderCatalogo() {
+      const q = ($("searchInput")?.value || "").trim().toLowerCase();
+      const lista = state.productos.filter(p => {
+        const matchCat = state.categoriaActiva === "TODAS" || String(p.categoria).toLowerCase() === state.categoriaActiva.toLowerCase();
+        const texto = `${p.categoria} ${p.marca} ${p.nombre} ${p.colores} ${p.detalle_variante} ${p.descripcion}`.toLowerCase();
+        return matchCat && (!q || texto.includes(q));
+      });
+
+      const grid = $("gridProductos");
+      if (!lista.length) {
+        grid.innerHTML = `<p style="color:var(--texto-suave);">No se encontraron artículos en esta categoría.</p>`;
+        return;
+      }
+
+      grid.innerHTML = lista.map(p => {
+        const precio = Number(p.precio_usd || 0).toFixed(2);
+        const stock = Number(p.stock || 0);
+        const fav = state.favoritos.has(p.id);
+        const subInfo = [p.marca, p.colores ? `Colores: ${p.colores}` : p.detalle_variante].filter(Boolean).join(" • ");
+
+        return `
+          <article class="card">
+            <div class="card-img" onclick="agregarAlCarrito('${escHtml(p.id)}')">
+              <span class="card-badge">${escHtml(p.categoria)}</span>
+              <button type="button" class="card-fav ${fav ? "active" : ""}" onclick="toggleFavorito(event, '${escHtml(p.id)}')" aria-label="Favorito">♡</button>
+              <img src="${escHtml(p.imagen_url)}" alt="${escHtml(p.nombre)}" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">${escHtml(p.nombre)}</div>
+              <div class="card-sub">${escHtml(subInfo)}</div>
+              <div class="price-main">USD ${precio}</div>
+              <div class="price-alt">Pago directo en USD</div>
+              <div class="stock-label">Disponible: ${stock} und.</div>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn-add-dark" ${stock <= 0 ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}')">
+                ${stock <= 0 ? "Agotado" : "Agregar al carrito"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function agregarAlCarrito(id) {
+      const prod = state.productos.find(x => String(x.id) === String(id));
+      if (!prod || Number(prod.stock || 0) <= 0) return;
+      const ex = state.carrito.find(x => x.id === prod.id);
+      if (ex) {
+        if (String(prod.categoria).toLowerCase() === "reloj") return;
+        if (ex.cantidad < Number(prod.stock)) ex.cantidad += 1;
+      } else {
+        state.carrito.push({
+          id: prod.id,
+          nombre: `${prod.marca ? prod.marca + " " : ""}${prod.nombre}`,
+          precio_usd: Number(prod.precio_usd || 0),
+          cantidad: 1
+        });
+      }
+      actualizarBadgeCarrito();
+    }
+
+    function cambiarCantidadCarrito(id, delta) {
+      const idx = state.carrito.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const next = state.carrito[idx].cantidad + delta;
+      if (next <= 0) state.carrito.splice(idx, 1);
+      else state.carrito[idx].cantidad = next;
+      actualizarBadgeCarrito();
+      renderModalCarrito();
+    }
+
+    function actualizarBadgeCarrito() {
+      const totalCant = state.carrito.reduce((s, x) => s + x.cantidad, 0);
+      const totalUsd = state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0);
+      $("cartCountBadge").textContent = String(totalCant);
+      $("cartTotalUsdBadge").textContent = `$${totalUsd.toFixed(2)}`;
+    }
+
+    function abrirCarrito() {
+      renderModalCarrito();
+      $("modalCarrito").classList.add("open");
+    }
+
+    function renderModalCarrito() {
+      const box = $("cartItemsList");
+      if (!state.carrito.length) {
+        box.innerHTML = `<p style="color:var(--texto-suave);">Tu carro está vacío.</p>`;
+        return;
+      }
+      box.innerHTML = state.carrito.map(it => `
+        <div class="cart-item">
+          <div>
+            <b>${escHtml(it.nombre)}</b><br>
+            <small style="color:var(--texto-suave);">$${it.precio_usd.toFixed(2)} USD c/u</small>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.id)}', -1)">-</button>
+            <span>${it.cantidad}</span>
+            <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.id)}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function postApi(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        redirect: "follow",
+        body: JSON.stringify({ pin: ADMIN_PIN, ...payload })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function enviarPedido(ev) {
+      ev.preventDefault();
+      if (!state.carrito.length) return mostrarMsg($("msgPedido"), "Agrega un artículo al carro primero.", false);
+      const totalUsd = state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0);
+      try {
+        const data = await postApi({
+          action: "createOrder",
+          cliente: $("cliNombre").value.trim(),
+          telefono: $("cliTelefono").value.trim(),
+          modalidad_entrega: `${$("cliEntrega").value} • ${$("cliDireccion").value.trim()}`,
+          metodo_pago: $("cliPago").value,
+          total_usd: Number(totalUsd.toFixed(2)),
+          items: state.carrito
+        });
+        if (!data.ok) throw new Error(data.error || "No se pudo crear el pedido");
+        state.carrito = [];
+        actualizarBadgeCarrito();
+        renderModalCarrito();
+        mostrarMsg($("msgPedido"), `Pedido ${data.pedido_id} registrado.`, true);
+      } catch (err) {
+        mostrarMsg($("msgPedido"), err.message, false);
+      }
+    }
+
+    function cambiarTabAdmin(tabId, btnEl) {
+      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+      $(tabId).classList.add("active");
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => {
+        b.classList.remove("btn-primary");
+        b.classList.add("btn-silver");
+      });
+      if (btnEl) {
+        btnEl.classList.remove("btn-silver");
+        btnEl.classList.add("btn-primary");
+      }
+    }
+
+    async function cargarCatalogo() {
+      try {
+        const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
+        const data = await res.json();
+        if (data?.ok && Array.isArray(data.productos) && data.productos.length) {
+          state.productos = data.productos;
+          if (data.config?.nombre_tienda) {
+            $("brandTitle").textContent = data.config.nombre_tienda;
+            document.title = data.config.nombre_tienda;
+          }
+          if (data.config?.subtitulo_tienda) {
+            $("brandSub").textContent = data.config.subtitulo_tienda;
+          }
         }
-      });
+      } catch (_) {}
+      renderCatalogo();
     }
-  }
-  return sheet;
-}
 
-function asegurarEstructuraBase() {
-  const ss = getSpreadsheet();
-  const cfgSheet = getOrCreateSheet(ss, HOJAS.CONFIG, ["clave", "valor"]);
-  const catSheet = getOrCreateSheet(
-    ss,
-    HOJAS.CATEGORIAS,
-    ["categoria", "orden", "oculta", "prefijo_id", "imagen_url", "control_cantidad"]
-  );
-  const prodSheet = getOrCreateSheet(
-    ss,
-    HOJAS.PRODUCTOS,
-    ["id", "categoria", "marca", "nombre", "colores", "detalle_variante", "precio_usd", "stock", "control_cantidad", "imagen_url", "descripcion", "activo", "orden"]
-  );
-  const pedSheet = getOrCreateSheet(
-    ss,
-    HOJAS.PEDIDOS,
-    ["pedido_id", "fecha", "cliente", "telefono", "modalidad_entrega", "metodo_pago", "total_usd", "detalle_items", "estado"]
-  );
-  const movSheet = getOrCreateSheet(
-    ss,
-    HOJAS.MOVIMIENTOS,
-    ["fecha", "referencia", "producto_id", "tipo", "cantidad", "stock_anterior", "stock_nuevo", "motivo"]
-  );
+    window.refrescarAdminData = async function () {
+      renderAdminTablas();
+      try {
+        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
+        const data = await res.json();
+        if (data?.ok) {
+          state.adminData = data;
+          if (Array.isArray(data.productos) && data.productos.length) state.productos = data.productos;
+          renderCatalogo();
+          renderAdminTablas();
+        }
+      } catch (_) {}
+    };
 
-  const defaultsConfig = {
-    estado_servicio: "ACTIVO",
-    nombre_tienda: "Tienda del Reloj - JC",
-    subtitulo_tienda: "Relojes, correas y mecanismos seleccionados • EE. UU. (USD)",
-    whatsapp: "13055550199",
-    instagram: "@tiendadelreloj.jc",
-    metodos_pago: "Zelle|PayPal|Cash App|Venmo",
-    paypal_comision_pct: "5.4",
-    paypal_comision_fija: "0.30",
-    logo_url: "",
-    portada_url: "",
-    font_titulos: "INTER",
-    size_titulos: "15",
-    font_desc: "INTER",
-    size_desc: "13",
-    font_cat: "INTER",
-    size_cat: "12.5"
-  };
+    function renderAdminTablas() {
+      const prods = state.adminData?.productos || state.productos;
+      $("adminProdBody").innerHTML = prods.map(p => `
+        <tr>
+          <td><b>${escHtml(p.id)}</b></td>
+          <td>${escHtml(p.categoria)}</td>
+          <td>${escHtml([p.marca, p.nombre].filter(Boolean).join(" — "))}</td>
+          <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
+          <td>${Number(p.stock || 0)}</td>
+          <td><button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Editar</button></td>
+        </tr>
+      `).join("");
 
-  const cfgMap = leerMapaConfig(cfgSheet);
-  const filasNuevasCfg = [];
-  Object.keys(defaultsConfig).forEach(k => {
-    if (!(k in cfgMap)) {
-      filasNuevasCfg.push([k, defaultsConfig[k]]);
+      const peds = state.adminData?.pedidos || [];
+      $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => `
+        <tr>
+          <td><b>${escHtml(ped.pedido_id)}</b></td>
+          <td>${escHtml(ped.fecha)}</td>
+          <td>${escHtml(ped.cliente)}<br><small>${escHtml(ped.telefono)}</small></td>
+          <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
+          <td><small>${escHtml(ped.detalle_items)}</small></td>
+          <td>${escHtml(ped.estado)}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="6">Sin pedidos cargados aún.</td></tr>`;
     }
-  });
-  if (filasNuevasCfg.length > 0) {
-    cfgSheet.getRange(cfgSheet.getLastRow() + 1, 1, filasNuevasCfg.length, 2).setValues(filasNuevasCfg);
-  }
 
-  const existentesCats = leerFilasObjetos(catSheet);
-  if (existentesCats.length === 0) {
-    const catsBase = [
-      ["Reloj", 1, "NO", "REL", "", "SI"],
-      ["Stock", 2, "NO", "STK", "", "SI"],
-      ["Maquinaria", 3, "NO", "MAQ", "", "SI"]
-    ];
-    catSheet.getRange(2, 1, catsBase.length, 6).setValues(catsBase);
-  }
-
-  const existentesProds = leerFilasObjetos(prodSheet);
-  if (existentesProds.length === 0) {
-    const prodsSemilla = [
-      [
-        "REL-1", "Reloj", "Rolex", "Daytona Oystersteel Chronograph", "", "",
-        147.00, 1, "SI",
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        "Reloj modelo único en acero inoxidable con cronógrafo y bisel taquimétrico.",
-        "SI", 1
-      ],
-      [
-        "STK-1", "Stock", "Banda & Cierre", "Correa Cuero Cognac con Hebilla", "Cognac, Negro Mate, Azul Marino", "20mm • Hebilla acero",
-        66.00, 8, "SI",
-        "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
-        "Selecciona el color exacto disponible en stock antes de agregar al carrito.",
-        "SI", 2
-      ],
-      [
-        "MAQ-1", "Maquinaria", "Calibre Suizo", "Movimiento Automático Skeleton 2824", "Acero Cepillado, Oro Rosa", "28,800 vph • 25 rubíes",
-        75.00, 1, "SI",
-        "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
-        "Mecanismo automático de carga bidireccional revisado y calibrado.",
-        "SI", 3
-      ],
-      [
-        "REL-2", "Reloj", "Omega", "Seamaster Diver 300M Negro", "", "",
-        164.00, 1, "SI",
-        "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=80",
-        "Pieza única de colección con esfera negra y brazalete metálico.",
-        "SI", 4
-      ]
-    ];
-    prodSheet.getRange(2, 1, prodsSemilla.length, 13).setValues(prodsSemilla);
-  }
-
-  return { ss, cfgSheet, catSheet, prodSheet, pedSheet, movSheet };
-}
-
-function leerMapaConfig(cfgSheet) {
-  const map = {};
-  const lastRow = cfgSheet.getLastRow();
-  if (lastRow < 2) return map;
-  const rows = cfgSheet.getRange(2, 1, lastRow - 1, 2).getValues();
-  rows.forEach(([k, v]) => {
-    const key = String(k || "").trim();
-    if (key) map[key] = v !== undefined && v !== null ? String(v) : "";
-  });
-  return map;
-}
-
-function leerFilasObjetos(sheet) {
-  const lastRow = sheet.getLastRow();
-  const lastCol = sheet.getLastColumn();
-  if (lastRow < 2 || lastCol < 1) return [];
-  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || "").trim());
-  const data = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
-
-  return data
-    .filter(row => row.some(cell => String(cell || "").trim() !== ""))
-    .map((row, idx) => {
-      const obj = { _rowIndex: idx + 2 };
-      headers.forEach((h, cIdx) => {
-        if (h) obj[h] = row[cIdx];
-      });
-      return obj;
-    });
-}
-
-function garantizarCategoriasPrincipales(categorias) {
-  const base = (Array.isArray(categorias) ? categorias : []).map((c, i) => ({
-    categoria: String(c.categoria || c.nombre || "").trim(),
-    orden: Number(c.orden) || (i + 1),
-    oculta: String(c.oculta || "NO").trim().toUpperCase() === "SI" ? "SI" : "NO",
-    prefijo_id: String(c.prefijo_id || "").trim(),
-    imagen_url: String(c.imagen_url || c.imagen || c.foto_url || "").trim(),
-    control_cantidad: String(c.control_cantidad || "SI").trim().toUpperCase()
-  })).filter(c => c.categoria);
-
-  const porClave = new Map();
-  base.forEach(c => {
-    const k = c.categoria.toLowerCase();
-    if (!porClave.has(k)) porClave.set(k, c);
-  });
-
-  [
-    { categoria: "Reloj", orden: 1, oculta: "NO", prefijo_id: "REL", imagen_url: "", control_cantidad: "SI" },
-    { categoria: "Stock", orden: 2, oculta: "NO", prefijo_id: "STK", imagen_url: "", control_cantidad: "SI" },
-    { categoria: "Maquinaria", orden: 3, oculta: "NO", prefijo_id: "MAQ", imagen_url: "", control_cantidad: "SI" }
-  ].forEach(req => {
-    const k = req.categoria.toLowerCase();
-    if (!porClave.has(k)) porClave.set(k, { ...req });
-  });
-
-  return Array.from(porClave.values()).sort((a, b) => (Number(a.orden) || 99) - (Number(b.orden) || 99));
-}
-
-function construirCatalogoPublico() {
-  const { cfgSheet, catSheet, prodSheet } = asegurarEstructuraBase();
-  const config = leerMapaConfig(cfgSheet);
-  const todasCats = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const categorias = todasCats.filter(c => c.oculta !== "SI");
-  const ocultasSet = new Set(todasCats.filter(c => c.oculta === "SI").map(c => c.categoria.toLowerCase()));
-
-  const productos = leerFilasObjetos(prodSheet)
-    .map((p, idx) => ({
-      id: String(p.id || "").trim(),
-      categoria: String(p.categoria || "Reloj").trim(),
-      marca: String(p.marca || "").trim(),
-      nombre: String(p.nombre || "").trim(),
-      colores: String(p.colores || "").trim(),
-      detalle_variante: String(p.detalle_variante || "").trim(),
-      precio_usd: Number(p.precio_usd) || 0,
-      stock: Number(p.stock) || 0,
-      control_cantidad: String(p.control_cantidad || "SI").trim().toUpperCase(),
-      imagen_url: String(p.imagen_url || "").trim(),
-      descripcion: String(p.descripcion || "").trim(),
-      activo: String(p.activo || "SI").trim().toUpperCase(),
-      orden: Number(p.orden) || (idx + 1)
-    }))
-    .filter(p => p.id && p.nombre && p.activo === "SI" && !ocultasSet.has(p.categoria.toLowerCase()))
-    .sort((a, b) => a.orden - b.orden);
-
-  return { config, categorias, productos };
-}
-
-function construirDatosAdmin() {
-  const { cfgSheet, catSheet, prodSheet, pedSheet, movSheet } = asegurarEstructuraBase();
-  const config = leerMapaConfig(cfgSheet);
-  const categorias = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const productos = leerFilasObjetos(prodSheet)
-    .map((p, idx) => ({
-      id: String(p.id || "").trim(),
-      categoria: String(p.categoria || "Reloj").trim(),
-      marca: String(p.marca || "").trim(),
-      nombre: String(p.nombre || "").trim(),
-      colores: String(p.colores || "").trim(),
-      detalle_variante: String(p.detalle_variante || "").trim(),
-      precio_usd: Number(p.precio_usd) || 0,
-      stock: Number(p.stock) || 0,
-      control_cantidad: String(p.control_cantidad || "SI").trim().toUpperCase(),
-      imagen_url: String(p.imagen_url || "").trim(),
-      descripcion: String(p.descripcion || "").trim(),
-      activo: String(p.activo || "SI").trim().toUpperCase(),
-      orden: Number(p.orden) || (idx + 1)
-    }))
-    .filter(p => p.id || p.nombre)
-    .sort((a, b) => a.orden - b.orden);
-
-  return {
-    config,
-    categorias,
-    productos,
-    pedidos: leerFilasObjetos(pedSheet).reverse(),
-    movimientos: leerFilasObjetos(movSheet).reverse()
-  };
-}
-
-function subirArchivoDrive(body) {
-  const base64 = String(body.base64 || "").trim();
-  if (!base64) {
-    return { ok: false, error: "No se recibió contenido base64." };
-  }
-  const mimeType = String(body.mimeType || "image/jpeg").trim();
-  const fileName = String(body.fileName || ("img_" + Date.now() + ".jpg")).trim();
-
-  const folders = DriveApp.getFoldersByName(DRIVE_FOLDER_NAME);
-  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(DRIVE_FOLDER_NAME);
-
-  const bytes = Utilities.base64Decode(base64);
-  const blob = Utilities.newBlob(bytes, mimeType, fileName);
-  const file = folder.createFile(blob);
-
-  try {
-    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  } catch (_) {}
-
-  const id = file.getId();
-  const url = "https://lh3.googleusercontent.com/d/" + id;
-  return { ok: true, id: id, url: url, imagen_url: url };
-}
-
-function actualizarConfig(patch) {
-  const { cfgSheet } = asegurarEstructuraBase();
-  const lastRow = cfgSheet.getLastRow();
-  const filaPorClave = {};
-  if (lastRow >= 2) {
-    cfgSheet.getRange(2, 1, lastRow - 1, 2).getValues().forEach((r, idx) => {
-      const k = String(r[0] || "").trim();
-      if (k) filaPorClave[k] = idx + 2;
-    });
-  }
-  const nuevas = [];
-  Object.keys(patch || {}).forEach(k => {
-    const clave = String(k || "").trim();
-    if (!clave) return;
-    const valor = patch[k] !== undefined && patch[k] !== null ? String(patch[k]) : "";
-    if (filaPorClave[clave]) cfgSheet.getRange(filaPorClave[clave], 2).setValue(valor);
-    else nuevas.push([clave, valor]);
-  });
-  if (nuevas.length > 0) {
-    cfgSheet.getRange(cfgSheet.getLastRow() + 1, 1, nuevas.length, 2).setValues(nuevas);
-  }
-  return { ok: true };
-}
-
-function escribirListaCategorias(catSheet, lista) {
-  const normalizadas = garantizarCategoriasPrincipales(lista).map((c, idx) => ({ ...c, orden: idx + 1 }));
-  const lastRow = catSheet.getLastRow();
-  if (lastRow >= 2) catSheet.getRange(2, 1, lastRow - 1, 6).clearContent();
-  if (normalizadas.length > 0) {
-    catSheet.getRange(2, 1, normalizadas.length, 6).setValues(
-      normalizadas.map(c => [
-        c.categoria,
-        c.orden,
-        c.oculta || "NO",
-        c.prefijo_id || c.categoria.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase() || "CAT",
-        c.imagen_url || "",
-        c.control_cantidad || "SI"
-      ])
-    );
-  }
-  return normalizadas;
-}
-
-function agregarCategoria(nombreCategoria) {
-  const { catSheet } = asegurarEstructuraBase();
-  const limpio = String(nombreCategoria || "").trim();
-  if (!limpio) return { ok: false, error: "Nombre de categoría vacío." };
-  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const existe = lista.find(c => c.categoria.toLowerCase() === limpio.toLowerCase());
-  if (existe) {
-    existe.oculta = "NO";
-    escribirListaCategorias(catSheet, lista);
-    return { ok: true, categoria: existe.categoria };
-  }
-  lista.push({
-    categoria: limpio,
-    orden: lista.length + 1,
-    oculta: "NO",
-    prefijo_id: limpio.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase() || "CAT",
-    imagen_url: "",
-    control_cantidad: "SI"
-  });
-  escribirListaCategorias(catSheet, lista);
-  return { ok: true, categoria: limpio };
-}
-
-function renombrarCategoria(oldNombre, newNombre, imagenUrl) {
-  const { catSheet, prodSheet } = asegurarEstructuraBase();
-  const anterior = String(oldNombre || "").trim();
-  const nuevo = String(newNombre || "").trim();
-  if (!anterior || !nuevo) return { ok: false, error: "Nombre inválido." };
-  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const idx = lista.findIndex(c => c.categoria.toLowerCase() === anterior.toLowerCase());
-  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
-  lista[idx].categoria = nuevo;
-  if (imagenUrl !== undefined && imagenUrl !== null) lista[idx].imagen_url = String(imagenUrl).trim();
-  escribirListaCategorias(catSheet, lista);
-
-  if (prodSheet.getLastRow() >= 2) {
-    const headers = prodSheet.getRange(1, 1, 1, prodSheet.getLastColumn()).getValues()[0];
-    const colCat = headers.indexOf("categoria") + 1;
-    if (colCat > 0) {
-      const rng = prodSheet.getRange(2, colCat, prodSheet.getLastRow() - 1, 1);
-      rng.setValues(rng.getValues().map(r => [String(r[0] || "").trim().toLowerCase() === anterior.toLowerCase() ? nuevo : r[0]]));
+    function cargarEnFormulario(id) {
+      const p = (state.adminData?.productos || state.productos).find(x => String(x.id) === String(id));
+      if (!p) return;
+      $("prodId").value = p.id || "";
+      $("prodCategoria").value = p.categoria || "Reloj";
+      $("prodMarca").value = p.marca || "";
+      $("prodNombre").value = p.nombre || "";
+      $("prodColores").value = p.colores || "";
+      $("prodPrecioUsd").value = p.precio_usd || 0;
+      $("prodStock").value = p.stock || 1;
+      $("prodImagenUrl").value = p.imagen_url || "";
+      $("prodDescripcion").value = p.descripcion || "";
     }
-  }
-  return { ok: true, categoria: nuevo };
-}
 
-function actualizarImagenCategoria(categoria, url) {
-  const { catSheet } = asegurarEstructuraBase();
-  const target = String(categoria || "").trim();
-  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const idx = lista.findIndex(c => c.categoria.toLowerCase() === target.toLowerCase());
-  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
-  lista[idx].imagen_url = String(url || "").trim();
-  escribirListaCategorias(catSheet, lista);
-  return { ok: true, imagen_url: lista[idx].imagen_url };
-}
-
-function actualizarControlCantidadCategoria(categoria, controlCantidad, desactivarCantidad) {
-  const { catSheet } = asegurarEstructuraBase();
-  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const idx = lista.findIndex(c => c.categoria.toLowerCase() === String(categoria || "").trim().toLowerCase());
-  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
-  const sinControl = Boolean(desactivarCantidad) || String(controlCantidad || "").trim().toUpperCase() === "NO";
-  lista[idx].control_cantidad = sinControl ? "NO" : "SI";
-  escribirListaCategorias(catSheet, lista);
-  return { ok: true };
-}
-
-function actualizarOcultaCategoria(categoria, oculta) {
-  const { catSheet } = asegurarEstructuraBase();
-  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const idx = lista.findIndex(c => c.categoria.toLowerCase() === String(categoria || "").trim().toLowerCase());
-  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
-  lista[idx].oculta = String(oculta || "NO").trim().toUpperCase() === "SI" ? "SI" : "NO";
-  escribirListaCategorias(catSheet, lista);
-  return { ok: true };
-}
-
-function reordenarCategoria(categoria, direction) {
-  const { catSheet } = asegurarEstructuraBase();
-  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet));
-  const idx = lista.findIndex(c => c.categoria.toLowerCase() === String(categoria || "").trim().toLowerCase());
-  if (idx === -1) return { ok: false, error: "Categoría no encontrada." };
-  const swapIdx = direction === "up" ? idx - 1 : idx + 1;
-  if (swapIdx < 0 || swapIdx >= lista.length) return { ok: true, moved: false };
-  const tmp = lista[idx];
-  lista[idx] = lista[swapIdx];
-  lista[swapIdx] = tmp;
-  escribirListaCategorias(catSheet, lista);
-  return { ok: true, moved: true };
-}
-
-function eliminarCategoria(categoria) {
-  const { catSheet } = asegurarEstructuraBase();
-  const target = String(categoria || "").trim();
-  if (["reloj", "stock", "maquinaria"].includes(target.toLowerCase())) {
-    return { ok: false, error: "Reloj, Stock y Maquinaria son las categorías principales." };
-  }
-  const lista = garantizarCategoriasPrincipales(leerFilasObjetos(catSheet))
-    .filter(c => c.categoria.toLowerCase() !== target.toLowerCase());
-  escribirListaCategorias(catSheet, lista);
-  return { ok: true };
-}
-
-function guardarProducto(prod) {
-  const { prodSheet, movSheet } = asegurarEstructuraBase();
-  const categoria = String(prod.categoria || "Reloj").trim();
-  const marca = String(prod.marca || "").trim();
-  const nombre = String(prod.nombre || "").trim();
-  const colores = String(prod.colores || "").trim();
-  const detalle = String(prod.detalle_variante || "").trim();
-  const precioUsd = Number(prod.precio_usd) || 0;
-  const stockNuevo = Number(prod.stock) || 0;
-  const controlCantidad = String(prod.control_cantidad || "SI").trim().toUpperCase() === "NO" ? "NO" : "SI";
-  const imagenUrl = String(prod.imagen_url || "").trim();
-  const descripcion = String(prod.descripcion || "").trim();
-  const activo = String(prod.activo || "SI").trim().toUpperCase() === "NO" ? "NO" : "SI";
-
-  if (!nombre) return { ok: false, error: "El nombre/modelo es obligatorio." };
-  if (precioUsd <= 0) return { ok: false, error: "El precio en USD debe ser mayor a 0." };
-
-  const existentes = leerFilasObjetos(prodSheet);
-  let id = String(prod.id || "").trim();
-  let rowIndex = -1;
-  let stockAnterior = 0;
-
-  if (id) {
-    const found = existentes.find(p => String(p.id || "").trim().toLowerCase() === id.toLowerCase());
-    if (found) {
-      rowIndex = found._rowIndex;
-      stockAnterior = Number(found.stock) || 0;
-    }
-  } else {
-    const prefijo = categoria.toLowerCase() === "reloj" ? "REL" : (categoria.toLowerCase() === "stock" ? "STK" : "MAQ");
-    let maxNum = 0;
-    existentes.forEach(p => {
-      const m = String(p.id || "").match(new RegExp("^" + prefijo + "-(\\d+)$", "i"));
-      if (m) {
-        const n = parseInt(m[1], 10);
-        if (n > maxNum) maxNum = n;
+    async function guardarConfigAdmin() {
+      const patch = {
+        nombre_tienda: $("cfgNombreTienda").value.trim(),
+        subtitulo_tienda: $("cfgSubtituloTienda").value.trim(),
+        whatsapp: $("cfgWhatsapp").value.trim(),
+        instagram: $("cfgInstagram").value.trim()
+      };
+      $("brandTitle").textContent = patch.nombre_tienda || "Tienda del Reloj - JC";
+      $("brandSub").textContent = patch.subtitulo_tienda || "Relojes, correas y mecanismos seleccionados • EE. UU. (USD)";
+      try {
+        const data = await postApi({ action: "updateConfig", patch });
+        mostrarMsg($("msgAdminCfg"), data.ok ? "Ajustes guardados en Google Sheets." : (data.error || "Error"), Boolean(data.ok));
+      } catch (err) {
+        mostrarMsg($("msgAdminCfg"), `Aplicado en vista; error al guardar en Sheet: ${err.message}`, false);
       }
-    });
-    id = prefijo + "-" + (maxNum + 1);
-  }
-
-  const orden = rowIndex > 0 ? (Number(existentes.find(p => p._rowIndex === rowIndex)?.orden) || (rowIndex - 1)) : (existentes.length + 1);
-  const fila = [id, categoria, marca, nombre, colores, detalle, precioUsd, stockNuevo, controlCantidad, imagenUrl, descripcion, activo, orden];
-
-  if (rowIndex > 0) {
-    prodSheet.getRange(rowIndex, 1, 1, 13).setValues([fila]);
-    if (stockNuevo !== stockAnterior) {
-      registrarMovimiento(movSheet, "EDICION", id, stockNuevo > stockAnterior ? "DEBE" : "HABER", Math.abs(stockNuevo - stockAnterior), stockAnterior, stockNuevo, "Ajuste desde panel admin");
     }
-  } else {
-    prodSheet.getRange(prodSheet.getLastRow() + 1, 1, 1, 13).setValues([fila]);
-    registrarMovimiento(movSheet, "ALTA", id, "DEBE", stockNuevo, 0, stockNuevo, "Alta de artículo");
-  }
-  return { ok: true, id: id };
-}
 
-function actualizarControlCantidadProducto(id, controlCantidad, desactivarCantidad) {
-  const { prodSheet } = asegurarEstructuraBase();
-  const found = leerFilasObjetos(prodSheet).find(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
-  if (!found) return { ok: false, error: "Artículo no encontrado." };
-  const sinControl = Boolean(desactivarCantidad) || String(controlCantidad || "").trim().toUpperCase() === "NO";
-  prodSheet.getRange(found._rowIndex, 9).setValue(sinControl ? "NO" : "SI");
-  return { ok: true };
-}
+    async function subirFotoProducto(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64 = String(reader.result || "").split(",")[1] || "";
+        try {
+          const data = await postApi({
+            action: "uploadMedia",
+            fileName: file.name,
+            mimeType: file.type || "image/jpeg",
+            base64
+          });
+          if (data?.ok && data.url) {
+            $("prodImagenUrl").value = data.url;
+            mostrarMsg($("msgAdminProd"), "Foto subida a Google Drive.", true);
+          } else {
+            mostrarMsg($("msgAdminProd"), data?.error || "No se pudo subir a Drive", false);
+          }
+        } catch (err) {
+          mostrarMsg($("msgAdminProd"), `Error Drive: ${err.message}`, false);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
 
-function actualizarOcultaProducto(id, activo, oculta) {
-  const { prodSheet } = asegurarEstructuraBase();
-  const found = leerFilasObjetos(prodSheet).find(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
-  if (!found) return { ok: false, error: "Artículo no encontrado." };
-  const esActivo = activo !== undefined ? String(activo).trim().toUpperCase() === "SI" : String(oculta || "NO").trim().toUpperCase() !== "SI";
-  prodSheet.getRange(found._rowIndex, 12).setValue(esActivo ? "SI" : "NO");
-  return { ok: true };
-}
-
-function reordenarProducto(id, direction) {
-  const { prodSheet } = asegurarEstructuraBase();
-  const lista = leerFilasObjetos(prodSheet).map((p, idx) => ({ ...p, orden: Number(p.orden) || (idx + 1) })).sort((a, b) => a.orden - b.orden);
-  const idx = lista.findIndex(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
-  if (idx === -1) return { ok: false, error: "Artículo no encontrado." };
-  const swapIdx = direction === "up" ? idx - 1 : idx + 1;
-  if (swapIdx < 0 || swapIdx >= lista.length) return { ok: true, moved: false };
-  const tmp = lista[idx];
-  lista[idx] = lista[swapIdx];
-  lista[swapIdx] = tmp;
-  lista.forEach((item, i) => prodSheet.getRange(item._rowIndex, 13).setValue(i + 1));
-  return { ok: true, moved: true };
-}
-
-function eliminarProducto(id) {
-  const { prodSheet } = asegurarEstructuraBase();
-  const found = leerFilasObjetos(prodSheet).find(p => String(p.id || "").trim().toLowerCase() === String(id || "").trim().toLowerCase());
-  if (!found) return { ok: false, error: "Artículo no encontrado." };
-  prodSheet.deleteRow(found._rowIndex);
-  return { ok: true };
-}
-
-function crearPedido(body) {
-  const { prodSheet, pedSheet, movSheet } = asegurarEstructuraBase();
-  const cliente = String(body.cliente || "").trim();
-  const telefono = String(body.telefono || "").trim();
-  const modalidadEntrega = String(body.modalidad_entrega || "").trim();
-  const metodoPago = String(body.metodo_pago || "Zelle").trim();
-  const totalUsd = Number(body.total_usd) || 0;
-  const items = Array.isArray(body.items) ? body.items : [];
-
-  if (!cliente || !telefono || items.length === 0) return { ok: false, error: "Datos incompletos." };
-
-  const prodPorId = new Map();
-  leerFilasObjetos(prodSheet).forEach(p => prodPorId.set(String(p.id || "").trim().toLowerCase(), p));
-
-  const tz = Session.getScriptTimeZone() || "America/Bogota";
-  const pedidoId = "ORD-" + Utilities.formatDate(new Date(), tz, "yyyyMMdd-HHmmss") + "-" + Math.floor(10 + Math.random() * 89);
-  const fechaStr = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd HH:mm");
-  const resumen = [];
-
-  items.forEach(it => {
-    const idStr = String(it.id || "").trim();
-    const cant = Math.max(1, parseInt(it.cantidad, 10) || 1);
-    const precio = Number(it.precio_usd) || 0;
-    const nomTxt = String(it.nombre || idStr).trim();
-    resumen.push(`${cant}x ${nomTxt} ($${precio.toFixed(2)})`);
-
-    const prodRow = prodPorId.get(idStr.toLowerCase());
-    if (prodRow && !it.sin_control_cantidad && String(prodRow.control_cantidad || "SI").trim().toUpperCase() !== "NO") {
-      const ant = Number(prodRow.stock) || 0;
-      const nue = Math.max(0, ant - cant);
-      prodSheet.getRange(prodRow._rowIndex, 8).setValue(nue);
-      if (String(prodRow.categoria || "").trim().toLowerCase() === "reloj" && nue <= 0) {
-        prodSheet.getRange(prodRow._rowIndex, 12).setValue("NO");
+    async function guardarProductoAdmin() {
+      const prod = {
+        id: $("prodId").value.trim(),
+        categoria: $("prodCategoria").value,
+        marca: $("prodMarca").value.trim(),
+        nombre: $("prodNombre").value.trim(),
+        colores: $("prodColores").value.trim(),
+        precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
+        stock: parseInt($("prodStock").value, 10) || 0,
+        imagen_url: $("prodImagenUrl").value.trim(),
+        descripcion: $("prodDescripcion").value.trim(),
+        activo: "SI"
+      };
+      try {
+        const data = await postApi({ action: "saveProduct", product: prod });
+        if (!data.ok) return mostrarMsg($("msgAdminProd"), data.error || "Error al guardar", false);
+        mostrarMsg($("msgAdminProd"), `Artículo ${data.id} guardado.`, true);
+        await window.refrescarAdminData();
+      } catch (err) {
+        mostrarMsg($("msgAdminProd"), `Error al guardar en Sheet: ${err.message}`, false);
       }
-      registrarMovimiento(movSheet, pedidoId, idStr, "HABER", cant, ant, nue, "Reserva pedido " + pedidoId);
     }
-  });
 
-  pedSheet.getRange(pedSheet.getLastRow() + 1, 1, 1, 9).setValues([[
-    pedidoId, fechaStr, cliente, telefono, modalidadEntrega, metodoPago, totalUsd, resumen.join(" | "), "EN_PROCESO"
-  ]]);
-  return { ok: true, pedido_id: pedidoId };
-}
-
-function actualizarEstadoPedido(pedidoId, estado) {
-  const { pedSheet } = asegurarEstructuraBase();
-  const found = leerFilasObjetos(pedSheet).find(p => String(p.pedido_id || "").trim() === String(pedidoId || "").trim());
-  if (!found) return { ok: false, error: "Pedido no encontrado." };
-  pedSheet.getRange(found._rowIndex, 9).setValue(String(estado || "EN_PROCESO").trim());
-  return { ok: true };
-}
-
-function registrarMovimiento(movSheet, referencia, productoId, tipo, cantidad, stockAnterior, stockNuevo, motivo) {
-  const fechaStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || "America/Bogota", "yyyy-MM-dd HH:mm");
-  movSheet.getRange(movSheet.getLastRow() + 1, 1, 1, 8).setValues([[
-    fechaStr, referencia, productoId, tipo, cantidad, stockAnterior, stockNuevo, motivo
-  ]]);
-}
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCatalogo();
+      actualizarBadgeCarrito();
+      renderAdminTablas();
+      cargarCatalogo();
+    });
+  </script>
+</body>
+</html>
