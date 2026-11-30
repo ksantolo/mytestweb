@@ -246,21 +246,6 @@
       padding: 8px;
     }
 
-    .card-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--oscuro);
-      color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      z-index: 2;
-    }
-
     .card-body {
       padding: 12px 14px 8px;
       cursor: pointer;
@@ -1850,7 +1835,6 @@
       return `
         <article class="card">
           <div class="card-img" ${clickAttr}>
-            <span class="card-badge">${escHtml(catLabel)}</span>
             ${visualMedia}
           </div>
           <div class="card-body" ${clickAttr}>
