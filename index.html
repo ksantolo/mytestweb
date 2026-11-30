@@ -11,886 +11,153 @@
   <script>
     window.abrirAccesoAdminDirecto = function () {
       const modal = document.getElementById("modalAdmin");
-      if (modal) {
-        modal.classList.add("open");
-      }
-      if (typeof window.refrescarAdminData === "function") {
-        window.refrescarAdminData();
-      }
+      if (modal) modal.classList.add("open");
+      if (typeof window.refrescarAdminData === "function") window.refrescarAdminData();
     };
   </script>
   <style>
     :root {
-      --fondo: #eef0f3;
-      --blanco: #ffffff;
-      --texto: #16181d;
-      --texto-suave: #5d6470;
-      --borde: #d8dde4;
-      --oscuro: #23262b;
-      --acento-rojo: #9e2222;
-      --whatsapp: #25d366;
-      --whatsapp-oscuro: #1da851;
-      --pill-beige: #ece6de;
-      --pill-beige-borde: #dfd6cb;
-      --peligro: #a62626;
-      --exito: #1e6b3b;
+      --fondo: #eef0f3; --blanco: #ffffff; --texto: #16181d; --texto-suave: #5d6470;
+      --borde: #d8dde4; --oscuro: #23262b; --acento-rojo: #9e2222; --whatsapp: #25d366;
+      --whatsapp-oscuro: #1da851; --pill-beige: #ece6de; --pill-beige-borde: #dfd6cb;
+      --peligro: #a62626; --exito: #1e6b3b;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13px;
-      background: var(--fondo);
-      color: var(--texto);
-      min-height: 100vh;
-      padding-bottom: 128px;
-    }
-
-    .hermes-wing-icon {
-      display: inline-block;
-      width: 17px;
-      height: 17px;
-      vertical-align: -3px;
-      flex-shrink: 0;
-    }
-
-    .shipping-badge-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .topbar {
-      background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%);
-      color: #ffffff;
-      padding: 18px 20px;
-      border-bottom: 1px solid #3f4651;
-    }
-
-    .topbar-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      position: relative;
-      z-index: 5;
-      pointer-events: auto;
-      display: inline-block;
-      font-size: 25px;
-      font-weight: 700;
-      color: #ffffff;
-      cursor: pointer;
-    }
-
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 128px; }
+    .hermes-wing-icon { display: inline-block; width: 17px; height: 17px; vertical-align: -3px; flex-shrink: 0; }
+    .shipping-badge-inline { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .topbar { background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%); color: #ffffff; padding: 18px 20px; border-bottom: 1px solid #3f4651; }
+    .topbar-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-title { position: relative; z-index: 5; pointer-events: auto; display: inline-block; font-size: 25px; font-weight: 700; color: #ffffff; cursor: pointer; }
     .brand-title:hover { text-decoration: underline; }
-
-    .brand-sub {
-      font-size: 12.5px;
-      color: #d6dbe2;
-      margin-top: 3px;
-    }
-
-    .brand-delivery {
-      font-size: 11.5px;
-      color: #b4bcc8;
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-
-    .wa-capsule {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: var(--whatsapp);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .wa-capsule:hover {
-      background: var(--whatsapp-oscuro);
-      transform: translateY(-1px);
-    }
-
-    .wa-capsule svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      fill: currentColor;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 18px auto 0;
-      padding: 0 18px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      background: var(--blanco);
-      font-size: 13.5px;
-      color: var(--texto);
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: #9aa4b0;
-    }
-
-    .cat-showcase,
-    .card {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-    }
-
-    .cat-showcase {
-      padding: 16px 18px;
-      margin: 16px 0 18px;
-    }
-
-    .cat-showcase-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .cat-showcase-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--texto);
-    }
-
-    .cats-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cat-chip {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: #f5f7f9;
-      color: var(--texto);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cat-chip.active {
-      background: var(--oscuro);
-      color: #ffffff;
-      border-color: var(--oscuro);
-    }
-
-    .grid-productos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-img {
-      position: relative;
-      height: 185px;
-      background: #f7f8fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      cursor: pointer;
-    }
-
-    .card-img img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .no-photo-box {
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      background: #eef1f5;
-      color: var(--texto-suave);
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-    }
-
-    .card-body {
-      padding: 12px 14px 8px;
-      cursor: pointer;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--texto);
-    }
-
-    .card-sub {
-      font-size: 12px;
-      color: var(--texto-suave);
-      margin-top: 3px;
-    }
-
-    .price-main {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--texto);
-      margin-top: 8px;
-    }
-
-    .stock-label {
-      font-size: 11.5px;
-      color: var(--texto-suave);
-      margin-top: 6px;
-    }
-
+    .brand-sub { font-size: 12.5px; color: #d6dbe2; margin-top: 3px; }
+    .brand-delivery { font-size: 11.5px; color: #b4bcc8; margin-top: 4px; line-height: 1.4; }
+    .wa-capsule { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border-radius: 999px; background: var(--whatsapp); color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28); transition: background 0.15s ease, transform 0.15s ease; }
+    .wa-capsule:hover { background: var(--whatsapp-oscuro); transform: translateY(-1px); }
+    .wa-capsule svg { width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+    .container { max-width: 1220px; margin: 18px auto 0; padding: 0 18px; }
+    .search-input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--borde); background: var(--blanco); font-size: 13.5px; color: var(--texto); }
+    .search-input:focus { outline: none; border-color: #9aa4b0; }
+    .cat-showcase, .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; }
+    .cat-showcase { padding: 16px 18px; margin: 16px 0 18px; }
+    .cat-showcase-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cat-showcase-title { font-size: 18px; font-weight: 700; color: var(--texto); }
+    .cats-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-chip { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--borde); background: #f5f7f9; color: var(--texto); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .cat-chip.active { background: var(--oscuro); color: #ffffff; border-color: var(--oscuro); }
+    .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
+    .card { overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-img { position: relative; height: 185px; background: #f7f8fa; display: flex; align-items: center; justify-content: center; padding: 12px; cursor: pointer; }
+    .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .no-photo-box { width: 100%; height: 100%; border-radius: 8px; background: #eef1f5; color: var(--texto-suave); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+    .card-body { padding: 12px 14px 8px; cursor: pointer; }
+    .card-title { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--texto); }
+    .card-sub { font-size: 12px; color: var(--texto-suave); margin-top: 3px; }
+    .price-main { font-size: 15px; font-weight: 700; color: var(--texto); margin-top: 8px; }
+    .stock-label { font-size: 11.5px; color: var(--texto-suave); margin-top: 6px; }
     .card-footer { padding: 8px 14px 14px; }
-
-    .btn-add-dark {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: none;
-      background: var(--oscuro);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .btn-add-dark { width: 100%; padding: 9px 12px; border-radius: 8px; border: none; background: var(--oscuro); color: #ffffff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .btn-add-dark:hover:not(:disabled) { background: #17191d; }
     .btn-add-dark:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .btn-outline-action,
-    .btn-buy-now {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-outline-action {
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: var(--texto);
-    }
-
+    .btn-outline-action, .btn-buy-now { width: 100%; padding: 11px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .btn-outline-action { border: 1px solid var(--borde); background: #ffffff; color: var(--texto); }
     .btn-outline-action:hover:not(:disabled) { background: #f5f7f9; }
-
-    .btn-buy-now {
-      border: none;
-      background: var(--acento-rojo);
-      color: #ffffff;
-      margin-top: 8px;
-    }
-
+    .btn-buy-now { border: none; background: var(--acento-rojo); color: #ffffff; margin-top: 8px; }
     .btn-buy-now:hover:not(:disabled) { background: #841b1b; }
-
-    .fab-wa-circle {
-      position: fixed;
-      right: 22px;
-      bottom: 68px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--whatsapp);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      z-index: 50;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .fab-wa-circle:hover {
-      background: var(--whatsapp-oscuro);
-      transform: scale(1.05);
-    }
-
-    .fab-wa-circle svg {
-      width: 26px;
-      height: 26px;
-      fill: currentColor;
-    }
-
-    .fab-cart {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--oscuro);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      z-index: 50;
-    }
-
-    .btn,
-    .btn-wa-client {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn {
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-size: 13px;
-    }
+    .fab-wa-circle { position: fixed; right: 22px; bottom: 68px; width: 50px; height: 50px; border-radius: 50%; background: var(--whatsapp); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); z-index: 50; transition: background 0.15s ease, transform 0.15s ease; }
+    .fab-wa-circle:hover { background: var(--whatsapp-oscuro); transform: scale(1.05); }
+    .fab-wa-circle svg { width: 26px; height: 26px; fill: currentColor; }
+    .fab-cart { position: fixed; right: 18px; bottom: 18px; background: var(--oscuro); color: #ffffff; border: none; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); z-index: 50; }
+    .btn, .btn-wa-client { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-weight: 600; cursor: pointer; }
+    .btn { gap: 6px; padding: 8px 13px; border-radius: 8px; border: 1px solid transparent; font-size: 13px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
     .btn-primary { background: var(--oscuro); color: #ffffff; }
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
-
-    .btn-wa-client {
-      margin-top: 6px;
-      padding: 6px 12px;
-      border-radius: 7px;
-      background: #22c55e;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.25;
-      border: none;
-    }
+    .btn-wa-client { margin-top: 6px; padding: 6px 12px; border-radius: 7px; background: #22c55e; color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 700; line-height: 1.25; border: none; }
     .btn-wa-client:hover { background: #16a34a; }
-
-    .status-select-cell {
-      padding: 5px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--texto);
-      cursor: pointer;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 18, 22, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
+    .status-select-cell { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--borde); background: #ffffff; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 18, 22, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
-    }
+    .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24); }
     .modal-box.wide { max-width: 1120px; }
     .modal-box.detail-modal { max-width: 620px; }
-
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--borde);
-    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); }
     .modal-head h3 { font-size: 19px; font-weight: 700; }
-
-    .detail-subtitle {
-      font-size: 12.5px;
-      color: var(--texto-suave);
-      margin-top: 3px;
-    }
-
-    .detail-stage {
-      position: relative;
-      background: #ffffff;
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      height: 290px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 46px;
-    }
-
-    .detail-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .detail-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: var(--texto);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
+    .detail-subtitle { font-size: 12.5px; color: var(--texto-suave); margin-top: 3px; }
+    .detail-stage { position: relative; background: #ffffff; border: 1px solid var(--borde); border-radius: 12px; height: 290px; display: flex; align-items: center; justify-content: center; padding: 16px 46px; }
+    .detail-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .detail-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--borde); background: #ffffff; color: var(--texto); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
     .detail-nav-btn.prev { left: 10px; }
     .detail-nav-btn.next { right: 10px; }
-
-    .detail-thumbs {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .detail-thumb-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      border: 2px solid var(--borde);
-      background: #f9fafb;
-      padding: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .detail-thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .detail-thumb-btn { width: 68px; height: 68px; border-radius: 10px; border: 2px solid var(--borde); background: #f9fafb; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .detail-thumb-btn.active { border-color: var(--acento-rojo); }
-
-    .detail-thumb-btn img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .detail-info-card {
-      margin-top: 14px;
-      background: #f6f4f0;
-      border: 1px solid #e6e1d8;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .detail-info-card p {
-      margin-top: 6px;
-      color: var(--texto-suave);
-    }
-
-    .buyer-color-box,
-    .color-picker-panel {
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      background: #f9fafb;
-    }
-
-    .buyer-color-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-    }
-
-    .buyer-color-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--texto);
-    }
-
-    .buyer-color-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .buyer-color-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .buyer-color-check input {
-      width: auto;
-      margin: 0;
-    }
-
-    .detail-purchase-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--borde);
-    }
-
-    .detail-qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .detail-qty-btn {
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: #ffffff;
-      color: var(--texto);
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .detail-qty-val {
-      min-width: 34px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-
+    .detail-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+    .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
+    .buyer-color-box, .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f9fafb; }
+    .buyer-color-box { margin-top: 12px; padding: 12px 14px; }
+    .buyer-color-title { font-size: 12.5px; font-weight: 700; margin-bottom: 8px; color: var(--texto); }
+    .buyer-color-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .buyer-color-check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--borde); background: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .buyer-color-check input { width: auto; margin: 0; }
+    .detail-purchase-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--borde); }
+    .detail-qty-box { display: inline-flex; align-items: center; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; background: #ffffff; }
+    .detail-qty-btn { width: 36px; height: 36px; border: none; background: #ffffff; color: var(--texto); font-size: 16px; font-weight: 700; cursor: pointer; }
+    .detail-qty-val { min-width: 34px; text-align: center; font-weight: 700; font-size: 13.5px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      font-size: 13px;
-      color: var(--texto);
-      background: var(--blanco);
-    }
-
-    .phone-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .phone-code-select {
-      width: 126px !important;
-      flex-shrink: 0;
-    }
-
-    .field-note {
-      font-size: 11.5px;
-      color: var(--texto-suave);
-      margin-top: 5px;
-      line-height: 1.4;
-    }
-
+    .field input, .field select, .field textarea { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--borde); font-size: 13px; color: var(--texto); background: var(--blanco); }
+    .phone-row { display: flex; gap: 8px; align-items: center; }
+    .phone-code-select { width: 126px !important; flex-shrink: 0; }
+    .field-note { font-size: 11.5px; color: var(--texto-suave); margin-top: 5px; line-height: 1.4; }
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-
-    .always-stock-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--texto);
-      cursor: pointer;
-    }
-
-    .always-stock-row input {
-      width: auto;
-      margin: 0;
-    }
-
-    .upload-single-box {
-      background: #f8f9fb;
-      border: 1px dashed #b9c2cf;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .upload-preview-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .upload-thumb-item {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .upload-thumb-item img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .upload-thumb-del {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
-      background: var(--peligro);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .lobby-preview-box {
-      background: #f4f6f9;
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .lobby-preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--texto);
-    }
-
+    .always-stock-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
+    .always-stock-row input { width: auto; margin: 0; }
+    .upload-single-box { background: #f8f9fb; border: 1px dashed #b9c2cf; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .upload-preview-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .upload-thumb-item { position: relative; width: 74px; height: 74px; border-radius: 8px; border: 1px solid var(--borde); background: #ffffff; padding: 4px; display: flex; align-items: center; justify-content: center; }
+    .upload-thumb-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .upload-thumb-del { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; border: none; background: var(--peligro); color: #ffffff; font-size: 11px; font-weight: 700; cursor: pointer; line-height: 1; }
+    .lobby-preview-box { background: #f4f6f9; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .lobby-preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--texto); }
     .lobby-preview-card-wrap { max-width: 280px; }
-
-    .color-picker-panel {
-      background: #f8f9fb;
-      padding: 10px 12px;
-      margin-top: 6px;
-    }
-
-    .color-search-wrap {
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .color-search-icon {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 13px;
-      pointer-events: none;
-    }
-
-    .color-search-input {
-      width: 100%;
-      padding: 7px 10px 7px 30px !important;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      font-size: 12.5px;
-      background: #ffffff;
-    }
-
-    .color-suggestions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      max-height: 110px;
-      overflow-y: auto;
-    }
-
-    .color-choice-btn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: #ffffff;
-      color: var(--texto);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .color-choice-btn.selected {
-      background: var(--oscuro);
-      color: #ffffff;
-      border-color: var(--oscuro);
-    }
-
-    .action-cell-group {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
+    .color-picker-panel { background: #f8f9fb; padding: 10px 12px; margin-top: 6px; }
+    .color-search-wrap { position: relative; margin-bottom: 8px; }
+    .color-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; pointer-events: none; }
+    .color-search-input { width: 100%; padding: 7px 10px 7px 30px !important; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
+    .color-suggestions { display: flex; flex-wrap: wrap; gap: 6px; max-height: 110px; overflow-y: auto; }
+    .color-choice-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--borde); background: #ffffff; color: var(--texto); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .color-choice-btn.selected { background: var(--oscuro); color: #ffffff; border-color: var(--oscuro); }
+    .action-cell-group { display: flex; gap: 4px; flex-wrap: wrap; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
     th { background: #f3f5f8; font-weight: 700; }
-
     .status-msg { margin-top: 10px; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; display: none; }
     .status-msg.ok { display: block; background: #e6f3eb; color: var(--exito); border: 1px solid #b4dbc3; }
     .status-msg.err { display: block; background: #f9e6e6; color: var(--peligro); border: 1px solid #e5bdbd; }
-
-    .address-cell-box {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      max-width: 210px;
-    }
-
-    .edit-order-card {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--borde);
-      background: #f8f9fb;
-    }
-
+    .address-cell-box { display: flex; flex-direction: column; gap: 5px; max-width: 210px; }
+    .edit-order-card { margin-top: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--borde); background: #f8f9fb; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #f4f6f8; font-weight: 700; cursor: pointer; }
-
     .pills-section { margin-bottom: 18px; }
     .pills-section-title { font-size: 13px; font-weight: 700; color: #3a3d42; margin-bottom: 8px; }
     .pills-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .soft-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--pill-beige);
-      border: 1px solid var(--pill-beige-borde);
-      color: #1f2328;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .pill-icon-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-size: 12px;
-      line-height: 1;
-      padding: 1px 2px;
-      color: #4b5563;
-    }
+    .soft-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; background: var(--pill-beige); border: 1px solid var(--pill-beige-borde); color: #1f2328; font-size: 12.5px; font-weight: 600; }
+    .pill-icon-btn { background: transparent; border: none; cursor: pointer; font-size: 12px; line-height: 1; padding: 1px 2px; color: #4b5563; }
     .pill-icon-btn.del { color: #c62828; font-weight: 700; }
-    .add-pill-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .add-pill-row input {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--borde);
-      font-size: 13px;
-    }
-    .express-notice-box {
-      background: #fffbeb;
-      border: 1px solid #f3d08a;
-      color: #78350f;
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      margin-top: 8px;
-    }
-    .terms-check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #1f2328;
-      cursor: pointer;
-    }
-    .terms-check-row input {
-      width: auto;
-      margin-top: 2px;
-    }
+    .add-pill-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .add-pill-row input { flex: 1; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--borde); font-size: 13px; }
+    .express-notice-box { background: #fffbeb; border: 1px solid #f3d08a; color: #78350f; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; margin-top: 8px; }
+    .terms-check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 600; color: #1f2328; cursor: pointer; }
+    .terms-check-row input { width: auto; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -1124,15 +391,15 @@
           </div>
           <div class="field">
             <label>Brand</label>
-            <input type="text" id="prodMarca" value="Rolex" oninput="actualizarVistaPreviaLobby()" />
+            <input type="text" id="prodMarca" value="" oninput="actualizarVistaPreviaLobby()" />
           </div>
           <div class="field">
             <label>Name / Model</label>
-            <input type="text" id="prodNombre" value="Daytona Oystersteel Chronograph" oninput="actualizarVistaPreviaLobby()" />
+            <input type="text" id="prodNombre" value="" oninput="actualizarVistaPreviaLobby()" />
           </div>
           <div class="field">
             <label>Price (USD)</label>
-            <input type="number" step="0.01" id="prodPrecioUsd" value="147.00" oninput="actualizarVistaPreviaLobby()" />
+            <input type="number" step="0.01" id="prodPrecioUsd" value="0.00" oninput="actualizarVistaPreviaLobby()" />
           </div>
           <div class="field">
             <label>Stock (units)</label>
@@ -1179,7 +446,7 @@
 
         <div class="field">
           <label>Description</label>
-          <textarea id="prodDescripcion" rows="2">Selected timepiece in great condition.</textarea>
+          <textarea id="prodDescripcion" rows="2"></textarea>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnGuardarProducto" type="button" onclick="guardarProductoAdmin()">Save item</button>
@@ -1264,11 +531,6 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxoV3JdejPkeMPfdGXjVvhjLQoZCk9He3EdFNt9O9gUVlZoWdU-gExlF-_BjA2wQt1a/exec";
     const ADMIN_PIN = "JC.2027";
-    const STORAGE_KEY_PAYMENTS = "tdr_jc_payment_methods_v1";
-    const STORAGE_KEY_PRODUCTS = "tdr_jc_products_cache_v1";
-    const STORAGE_KEY_DELETED = "tdr_jc_deleted_ids_v1";
-    const STORAGE_KEY_ORDERS = "tdr_jc_orders_cache_v1";
-    const STORAGE_KEY_DELETED_ORDERS = "tdr_jc_deleted_orders_v1";
     const MAX_FOTOS_PRODUCTO = 3;
     const STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
@@ -1280,51 +542,6 @@
       "green", "navy blue", "cognac", "matte black", "brushed steel", "brown",
       "grey", "beige", "burgundy", "orange", "yellow", "purple", "emerald",
       "olive", "bronze", "champagne", "turquoise", "ivory", "charcoal", "cobalt"
-    ];
-
-    const DATOS_INICIALES = [
-      {
-        id: "WTC-1",
-        categoria: "Watch",
-        marca: "Rolex",
-        nombre: "Daytona Oystersteel Chronograph",
-        colores: "",
-        detalle_variante: "Unique piece",
-        precio_usd: 147.00,
-        stock: 1,
-        imagen_url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "",
-        imagen_url_3: "",
-        descripcion: "Unique piece with tachymeter bezel and stainless steel case."
-      },
-      {
-        id: "STK-1",
-        categoria: "Stock",
-        marca: "Band & Clasp",
-        nombre: "Leather Strap with Clasp",
-        colores: "cognac, matte black, navy blue",
-        detalle_variante: "Colors in stock",
-        precio_usd: 66.00,
-        stock: 8,
-        imagen_url: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "",
-        imagen_url_3: "",
-        descripcion: "Exact colors available in stock with quick-release hardware."
-      },
-      {
-        id: "MOV-1",
-        categoria: "Movement",
-        marca: "Swiss Caliber",
-        nombre: "Automatic Skeleton Movement 2824",
-        colores: "brushed steel, rose gold",
-        detalle_variante: "Spare parts",
-        precio_usd: 75.00,
-        stock: 1,
-        imagen_url: "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=700&q=80",
-        imagen_url_2: "",
-        imagen_url_3: "",
-        descripcion: "Calibrated automatic movement inspected and ready for assembly."
-      }
     ];
 
     const $ = (id) => document.getElementById(id);
@@ -1347,59 +564,6 @@
       });
     }
 
-    function readStorageJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed !== null && parsed !== undefined) return parsed;
-        }
-      } catch (_) {}
-      return fallback;
-    }
-
-    function writeStorageJson(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (_) {}
-    }
-
-    function leerMetodosGuardadosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_PAYMENTS, null);
-      return Array.isArray(parsed) && parsed.length ? parsed : ["Zelle"];
-    }
-
-    function guardarMetodosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_PAYMENTS, arr);
-    }
-
-    function leerEliminadosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_DELETED, []);
-      return Array.isArray(parsed) ? parsed.map(x => String(x).toUpperCase()) : [];
-    }
-
-    function guardarEliminadosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_DELETED, arr);
-    }
-
-    function leerProductosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_PRODUCTS, null);
-      return Array.isArray(parsed) && parsed.length ? parsed : DATOS_INICIALES.slice();
-    }
-
-    function guardarProductosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_PRODUCTS, arr);
-    }
-
-    function leerPedidosEliminadosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_DELETED_ORDERS, []);
-      return Array.isArray(parsed) ? parsed.map(x => String(x).toUpperCase()) : [];
-    }
-
-    function guardarPedidosEliminadosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_DELETED_ORDERS, arr);
-    }
-
     function normalizarEstadoOrden(estadoRaw) {
       const low = String(estadoRaw || "").trim().toLowerCase();
       if (!low || low === "pending" || low === "recibida") return "Recibida";
@@ -1410,95 +574,14 @@
       return String(estadoRaw || "Recibida").trim();
     }
 
-    function leerPedidosLocal() {
-      const parsed = readStorageJson(STORAGE_KEY_ORDERS, []);
-      return Array.isArray(parsed)
-        ? parsed.map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }))
-        : [];
-    }
-
-    function guardarPedidosLocal(arr) {
-      writeStorageJson(STORAGE_KEY_ORDERS, arr);
-    }
-
-    function mezclarPedidosBackendYLocal(backendList) {
-      const deletedSet = new Set(leerPedidosEliminadosLocal());
-      const localList = leerPedidosLocal().filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()));
-      const remoteList = Array.isArray(backendList)
-        ? backendList
-            .filter(o => !deletedSet.has(String(o.pedido_id || "").toUpperCase()))
-            .map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }))
-        : [];
-
-      const merged = remoteList.slice();
-      const mapIdx = new Map();
-      merged.forEach((o, idx) => mapIdx.set(String(o.pedido_id || "").toLowerCase(), idx));
-
-      localList.forEach(lo => {
-        const key = String(lo.pedido_id || "").toLowerCase();
-        if (mapIdx.has(key)) {
-          const idx = mapIdx.get(key);
-          const ro = merged[idx];
-          merged[idx] = {
-            ...ro,
-            ...lo,
-            direccion: lo.direccion || ro.direccion || "",
-            estado: normalizarEstadoOrden(lo.estado || ro.estado)
-          };
-        } else {
-          merged.unshift({ ...lo, estado: normalizarEstadoOrden(lo.estado) });
-        }
-      });
-
-      return merged;
-    }
-
-    function mezclarProductosBackendYLocal(backendList) {
-      const deletedSet = new Set(leerEliminadosLocal());
-      const storedRaw = readStorageJson(STORAGE_KEY_PRODUCTS, null);
-      const localList = Array.isArray(storedRaw)
-        ? storedRaw.filter(p => !deletedSet.has(String(p.id || "").toUpperCase()))
-        : DATOS_INICIALES.filter(p => !deletedSet.has(String(p.id || "").toUpperCase()));
-      const remoteList = Array.isArray(backendList)
-        ? backendList.filter(p => p && p.id && !deletedSet.has(String(p.id || "").toUpperCase()))
-        : [];
-
-      if (!remoteList.length) {
-        return localList.length ? localList : DATOS_INICIALES.slice();
-      }
-
-      const merged = remoteList.slice();
-      const mapIdx = new Map();
-      merged.forEach((p, idx) => mapIdx.set(String(p.id || "").toLowerCase(), idx));
-
-      localList.forEach(lp => {
-        const key = String(lp.id || "").toLowerCase();
-        if (mapIdx.has(key)) {
-          const idx = mapIdx.get(key);
-          const rp = merged[idx];
-          merged[idx] = {
-            ...rp,
-            ...lp,
-            imagen_url: lp.imagen_url || rp.imagen_url,
-            imagen_url_2: lp.imagen_url_2 || rp.imagen_url_2,
-            imagen_url_3: lp.imagen_url_3 || rp.imagen_url_3
-          };
-        } else {
-          merged.push(lp);
-        }
-      });
-
-      return merged;
-    }
-
     const state = {
       categoriaActiva: "ALL",
-      productos: leerProductosLocal(),
-      metodosPago: leerMetodosGuardadosLocal(),
+      productos: [],
+      metodosPago: ["Zelle"],
       carrito: [],
       adminData: {
-        productos: leerProductosLocal(),
-        pedidos: leerPedidosLocal()
+        productos: [],
+        pedidos: []
       },
       editandoId: "",
       fotosTemporalesDataUrl: {},
@@ -1517,7 +600,6 @@
 
     function setProductsList(nuevaLista) {
       state.productos = nuevaLista;
-      guardarProductosLocal(nuevaLista);
       if (state.adminData) {
         state.adminData.productos = nuevaLista;
       }
@@ -1535,7 +617,6 @@
       } else {
         state.adminData.pedidos = nuevaLista;
       }
-      guardarPedidosLocal(nuevaLista);
       renderAdminTablas();
     }
 
@@ -1863,7 +944,7 @@
 
       const grid = $("gridProductos");
       if (!lista.length) {
-        grid.innerHTML = `<p style="color:var(--texto-suave);">No matching items found in this category.</p>`;
+        grid.innerHTML = `<p style="color:var(--texto-suave);">No items in the catalog yet.</p>`;
         return;
       }
 
@@ -1903,7 +984,6 @@
         .map(x => x.trim())
         .filter(Boolean);
       state.metodosPago = arr.length ? arr : ["Zelle"];
-      guardarMetodosLocal(state.metodosPago);
       renderMetodosPagoAdmin();
       renderSelectorMetodosPagoCheckout();
     }
@@ -1932,7 +1012,6 @@
 
     async function aplicarCambioMetodosPago(mutatorFn, mensajeExito) {
       mutatorFn(state.metodosPago);
-      guardarMetodosLocal(state.metodosPago);
       renderMetodosPagoAdmin();
       renderSelectorMetodosPagoCheckout();
       await guardarMetodosPagoEnSheet(true, mensajeExito);
@@ -1971,17 +1050,17 @@
     }
 
     async function guardarMetodosPagoEnSheet(silencioso, customMsg) {
-      guardarMetodosLocal(state.metodosPago);
       const unidos = state.metodosPago.join("|");
       const texto = customMsg || (silencioso ? "Payment methods updated." : "Payment methods saved.");
       try {
-        await postApi({
+        const res = await postApi({
           action: "updateConfig",
           patch: { metodos_pago: unidos }
         });
+        if (res && res.ok === false) throw new Error(res.error || "Could not save payment methods.");
         mostrarMsg($("msgAdminPagos"), texto, true);
-      } catch (_) {
-        mostrarMsg($("msgAdminPagos"), "Payment methods saved.", true);
+      } catch (err) {
+        mostrarMsg($("msgAdminPagos"), err.message || "Error saving payment methods.", false);
       }
     }
 
@@ -2069,28 +1148,18 @@
 
     async function postApi(payload) {
       const bodyStr = JSON.stringify({ pin: ADMIN_PIN, ...payload });
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        redirect: "follow",
+        body: bodyStr
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const txt = await res.text();
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          redirect: "follow",
-          body: bodyStr
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const txt = await res.text();
-        try {
-          return JSON.parse(txt);
-        } catch (_) {
-          return { ok: true, raw: txt };
-        }
+        return JSON.parse(txt);
       } catch (_) {
-        await fetch(API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: bodyStr
-        });
-        return { ok: true, fallbackNoCors: true };
+        return { ok: true, raw: txt };
       }
     }
 
@@ -2139,10 +1208,6 @@
         }
 
         const idFinal = data?.pedido_id || orderRef;
-        const delOrderSet = new Set(leerPedidosEliminadosLocal());
-        delOrderSet.delete(String(idFinal).toUpperCase());
-        guardarPedidosEliminadosLocal(Array.from(delOrderSet));
-
         const nuevaOrden = {
           pedido_id: idFinal,
           fecha: data?.fecha || new Date().toLocaleDateString("en-US"),
@@ -2405,8 +1470,8 @@
         const data = await res.json();
         if (data?.ok) {
           if (Array.isArray(data.productos)) {
-            state.productos = mezclarProductosBackendYLocal(data.productos);
-            guardarProductosLocal(state.productos);
+            state.productos = data.productos.filter(p => p && p.id);
+            if (state.adminData) state.adminData.productos = state.productos.slice();
             state.productos.forEach(p => {
               const firstImg = obtenerImagenesProducto(p)[0];
               if (firstImg) precargarImagen(firstImg, 3500);
@@ -2423,9 +1488,7 @@
             sincronizarMetodosPago(data.config.metodos_pago);
           }
         }
-      } catch (_) {
-        state.productos = mezclarProductosBackendYLocal([]);
-      }
+      } catch (_) {}
       renderCatalogo();
       renderAdminTablas();
     }
@@ -2440,17 +1503,15 @@
         const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
         const data = await res.json();
         if (data?.ok) {
-          const mergedProds = Array.isArray(data.productos)
-            ? mezclarProductosBackendYLocal(data.productos)
-            : state.productos;
-          const mergedOrders = mezclarPedidosBackendYLocal(data.pedidos);
-          state.productos = mergedProds;
-          guardarProductosLocal(mergedProds);
-          guardarPedidosLocal(mergedOrders);
+          const prodsSheet = Array.isArray(data.productos) ? data.productos.filter(p => p && p.id) : state.productos;
+          const pedsSheet = Array.isArray(data.pedidos)
+            ? data.pedidos.map(o => ({ ...o, estado: normalizarEstadoOrden(o.estado) }))
+            : getOrdersList();
+          state.productos = prodsSheet;
           state.adminData = {
             ...data,
-            productos: mergedProds,
-            pedidos: mergedOrders
+            productos: prodsSheet,
+            pedidos: pedsSheet
           };
           if (data.config?.metodos_pago) sincronizarMetodosPago(data.config.metodos_pago);
           renderCatalogo();
@@ -2466,17 +1527,18 @@
       const idx = peds.findIndex(x => String(x.pedido_id) === refStr);
       if (idx === -1) return;
 
-      peds[idx] = { ...peds[idx], estado: estadoNormalizado };
-      setOrdersList(peds);
-
       try {
-        await postApi({
+        const res = await postApi({
           action: "updateOrder",
           order: { pedido_id: refStr, estado: estadoNormalizado }
         });
-      } catch (_) {}
-
-      mostrarMsg($("msgAdminPedidos"), `Order ${refStr} updated to "${estadoNormalizado}".`, true);
+        if (res && res.ok === false) throw new Error(res.error || "Could not update order.");
+        peds[idx] = { ...peds[idx], estado: estadoNormalizado };
+        setOrdersList(peds);
+        mostrarMsg($("msgAdminPedidos"), `Order ${refStr} updated to "${estadoNormalizado}".`, true);
+      } catch (err) {
+        mostrarMsg($("msgAdminPedidos"), err.message || "Error updating order.", false);
+      }
     }
 
     function abrirEditorOrden(orderId) {
@@ -2513,42 +1575,40 @@
         estado: normalizarEstadoOrden($("editOrderEstado")?.value)
       };
 
-      const peds = getOrdersList().slice();
-      const idx = peds.findIndex(x => String(x.pedido_id) === orderId);
-      if (idx >= 0) {
-        peds[idx] = { ...peds[idx], ...updatedOrder };
-        setOrdersList(peds);
-      }
-
       try {
-        await postApi({ action: "updateOrder", order: updatedOrder });
-      } catch (_) {}
-
-      cerrarEditorOrden();
-      mostrarMsg($("msgAdminPedidos"), `Order ${orderId} updated.`, true);
+        const res = await postApi({ action: "updateOrder", order: updatedOrder });
+        if (res && res.ok === false) throw new Error(res.error || "Could not update order.");
+        const peds = getOrdersList().slice();
+        const idx = peds.findIndex(x => String(x.pedido_id) === orderId);
+        if (idx >= 0) {
+          peds[idx] = { ...peds[idx], ...updatedOrder };
+          setOrdersList(peds);
+        }
+        cerrarEditorOrden();
+        mostrarMsg($("msgAdminPedidos"), `Order ${orderId} updated.`, true);
+      } catch (err) {
+        mostrarMsg($("msgAdminPedidos"), err.message || "Error updating order.", false);
+      }
     }
 
     async function eliminarOrdenAdmin(orderId) {
       const refStr = String(orderId || "").trim();
       if (!refStr) return;
 
-      const delSet = new Set(leerPedidosEliminadosLocal());
-      delSet.add(refStr.toUpperCase());
-      guardarPedidosEliminadosLocal(Array.from(delSet));
-
-      const peds = getOrdersList().filter(x => String(x.pedido_id) !== refStr);
-      setOrdersList(peds);
-
       try {
-        await postApi({ action: "deleteOrder", pedido_id: refStr });
-      } catch (_) {}
-
-      mostrarMsg($("msgAdminPedidos"), `Order ${refStr} deleted.`, true);
+        const res = await postApi({ action: "deleteOrder", pedido_id: refStr });
+        if (res && res.ok === false) throw new Error(res.error || "Could not delete order.");
+        const peds = getOrdersList().filter(x => String(x.pedido_id) !== refStr);
+        setOrdersList(peds);
+        mostrarMsg($("msgAdminPedidos"), `Order ${refStr} deleted.`, true);
+      } catch (err) {
+        mostrarMsg($("msgAdminPedidos"), err.message || "Error deleting order.", false);
+      }
     }
 
     function renderAdminTablas() {
       const prods = getProductsList();
-      $("adminProdBody").innerHTML = prods.map((p, idx) => `
+      $("adminProdBody").innerHTML = prods.length ? prods.map((p, idx) => `
         <tr>
           <td><b>${escHtml(p.id)}</b></td>
           <td>${escHtml(normalizarCategoriaIngles(p.categoria))}</td>
@@ -2564,7 +1624,7 @@
             </div>
           </td>
         </tr>
-      `).join("");
+      `).join("") : `<tr><td colspan="6">No items in catalog yet.</td></tr>`;
 
       const peds = getOrdersList();
       $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => {
@@ -2627,10 +1687,6 @@
         if (res && res.ok === false) {
           throw new Error(res.error || "Could not delete item in backend.");
         }
-        const delSet = new Set(leerEliminadosLocal());
-        delSet.add(String(id || "").toUpperCase());
-        guardarEliminadosLocal(Array.from(delSet));
-
         const lista = getProductsList().filter(x => String(x.id) !== String(id));
         setProductsList(lista);
         if (String(state.editandoId) === String(id)) {
@@ -2743,10 +1799,6 @@
       };
 
       try {
-        const delSet = new Set(leerEliminadosLocal());
-        delSet.delete(String(prod.id || "").toUpperCase());
-        guardarEliminadosLocal(Array.from(delSet));
-
         const data = await postApi({ action: "saveProduct", product: prod });
         if (data && data.ok === false) {
           throw new Error(data.error || data.message || "Backend rejected product save.");
