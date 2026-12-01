@@ -598,14 +598,13 @@
     }
 
     function limpiarTextoDetalle(texto) {
-      const limpio = String(texto || "")
+      return String(texto || "")
         .split(/[\n\r]+/)
         .map(linea => linea.trim())
         .filter(linea => linea && !esRutaOUrl(linea))
         .map(linea => linea.replace(/(https?:\/\/\S+|www\.\S+|data:image\/[^\s]+)/gi, "").trim())
         .filter(Boolean)
         .join(" • ");
-      return limpio;
     }
 
     function obtenerNombreProductoLimpio(p) {
@@ -1484,25 +1483,26 @@
     }
 
     function obtenerUrlsAdmin() {
-      const partes = String($("prodImagenesUrls")?.value || "").split(/[,|\n]/).map(u => u.trim()).filter(Boolean);
+      const partes = String($("prodImagenesUrls")?.value || "")
+        .split(/[,|\n]/)
+        .map(u => u.trim())
+        .filter(Boolean);
       const unicas = [];
       partes.forEach(u => {
-        const resuelta = state.fotosTemporalesDataUrl[u] || normalizarUrlImagen(u);
-        if (!unicas.includes(resuelta) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(resuelta);
+        const resuelta = normalizarUrlImagen(state.fotosTemporalesDataUrl[u] || u);
+        if (resuelta && !unicas.includes(resuelta) && unicas.length < MAX_FOTOS_PRODUCTO) {
+          unicas.push(resuelta);
+        }
       });
       return unicas;
     }
 
     function setUrlsAdmin(arr) {
-      const mostrables = arr.slice(0, MAX_FOTOS_PRODUCTO).map(u => {
-        if (String(u).startsWith("data:")) {
-          const clave = `local-photo-${Object.keys(state.fotosTemporalesDataUrl).length + 1}`;
-          state.fotosTemporalesDataUrl[clave] = u;
-          return clave;
-        }
-        return u;
-      });
-      $("prodImagenesUrls").value = mostrables.join(", ");
+      const limpias = (Array.isArray(arr) ? arr : [])
+        .map(u => normalizarUrlImagen(state.fotosTemporalesDataUrl[u] || u))
+        .filter(Boolean)
+        .slice(0, MAX_FOTOS_PRODUCTO);
+      $("prodImagenesUrls").value = limpias.join(", ");
       renderPreviaFotosAdmin();
       actualizarVistaPreviaLobby();
     }
@@ -1674,8 +1674,7 @@
             state.productos = data.productos.filter(p => p && p.id);
             if (state.adminData) state.adminData.productos = state.productos.slice();
             state.productos.forEach(p => {
-              const firstImg = obtenerImagenesProducto(p)[0];
-              if (firstImg) precargarImagen(firstImg, 3500);
+              obtenerImagenesProducto(p).forEach(u => precargarImagen(u, 3500));
             });
           }
           if (data.config?.nombre_tienda && !esNombreAnteriorOGenerico(data.config.nombre_tienda)) {
@@ -2020,6 +2019,9 @@
         const productoGuardado = {
           ...prod,
           ...(data?.product && typeof data.product === "object" ? data.product : {}),
+          imagen_url: data?.product?.imagen_url || prod.imagen_url,
+          imagen_url_2: data?.product?.imagen_url_2 || prod.imagen_url_2,
+          imagen_url_3: data?.product?.imagen_url_3 || prod.imagen_url_3,
           id: data?.id || data?.product?.id || prod.id
         };
 
@@ -2031,6 +2033,7 @@
         else lista.push(productoGuardado);
 
         state.editandoId = productoGuardado.id;
+        setUrlsAdmin(obtenerImagenesProducto(productoGuardado));
         setProductsList(lista);
         actualizarProgresoFotos(100, "Saved! (100%)", true);
         mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved.`, true);
