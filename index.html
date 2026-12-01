@@ -570,7 +570,7 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyFmDOClCHEGB_ZJ7dZ5XWTxkfJIjFdnrjbV3E6NgiIY2UmKwrgky3qn6yZk_39F8VL/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwQdpry5_aweTDt2PtrO7lMnBugU3xYP-eakd0dJ3HecUDLXhvCYmKvQlfh407W55mT/exec";
     const ADMIN_PIN = "JC.2027";
     const BRAND_DEFAULT = "Jotace_Watch";
     const MAX_FOTOS_PRODUCTO = 3;
@@ -2014,7 +2014,7 @@
           throw new Error(data.error || data.message || "Backend rejected product save.");
         }
 
-        actualizarProgresoFotos(75, "Verifying images & catalog (75%)...", true);
+        actualizarProgresoFotos(75, "Syncing with Google Sheet (75%)...", true);
 
         const productoGuardado = {
           ...prod,
@@ -2035,8 +2035,9 @@
         state.editandoId = productoGuardado.id;
         setUrlsAdmin(obtenerImagenesProducto(productoGuardado));
         setProductsList(lista);
+        await cargarCatalogo();
         actualizarProgresoFotos(100, "Saved! (100%)", true);
-        mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved.`, true);
+        mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved (${obtenerImagenesProducto(productoGuardado).length} photo(s)).`, true);
         setTimeout(() => actualizarProgresoFotos(0, "", false), 1800);
       } catch (err) {
         actualizarProgresoFotos(0, "", false);
