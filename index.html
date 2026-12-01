@@ -1596,7 +1596,7 @@
       const archivos = Array.from(input.files || []);
       if (!archivos.length) return;
 
-      const actuales = obtenerUrlsAdmin();
+      const actuales = obtenerUrlsAdmin().slice();
       const cupoDisponible = MAX_FOTOS_PRODUCTO - actuales.length;
 
       if (cupoDisponible <= 0) {
@@ -1621,7 +1621,7 @@
         for (let i = 0; i < total; i++) {
           const file = lote[i];
           const basePct = (i / total) * 100;
-          actualizarProgresoFotos(basePct + 12, `Compressing photo ${i + 1}/${total}...`, true);
+          actualizarProgresoFotos(basePct + 15, `Compressing photo ${i + 1}/${total}...`, true);
 
           const item = await prepararImagenParaSubida(file);
           actualizarProgresoFotos(basePct + 55, `Uploading photo ${i + 1}/${total} to Drive...`, true);
@@ -1640,7 +1640,7 @@
           const urlFinal = normalizarUrlImagen(String(data.url).trim());
           await precargarImagen(urlFinal, 3000);
 
-          if (!actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
+          if (urlFinal && !actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
             actuales.push(urlFinal);
           }
 
@@ -1650,7 +1650,7 @@
 
         setUrlsAdmin(actuales);
         input.value = "";
-        mostrarMsg($("msgAdminProd"), `Photos uploaded to Drive (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Now click "Save item".`, true);
+        mostrarMsg($("msgAdminProd"), `Photos ready (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Now click "Save item".`, true);
         setTimeout(() => actualizarProgresoFotos(0, "", false), 2000);
       } catch (err) {
         input.value = "";
