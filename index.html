@@ -102,12 +102,126 @@
     .detail-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
     .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
-    .buyer-color-box, .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f9fafb; }
-    .buyer-color-box { margin-top: 12px; padding: 12px 14px; }
-    .buyer-color-title { font-size: 12.5px; font-weight: 700; margin-bottom: 8px; color: var(--texto); }
-    .buyer-color-checks { display: flex; flex-wrap: wrap; gap: 8px; }
-    .buyer-color-check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--borde); background: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .buyer-color-check input { width: auto; margin: 0; }
+
+    /* Selector desplegable estilo eBay con mini fotos */
+    .ebay-variant-box { margin-top: 14px; position: relative; }
+    .ebay-variant-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #2b2f36;
+      background: #ffffff;
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13.5px;
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ebay-variant-trigger:hover { border-color: #000000; background: #fafbfc; }
+    .ebay-variant-trigger.needs-selection { border-color: var(--acento-rojo); box-shadow: 0 0 0 3px rgba(158, 34, 34, 0.14); }
+    .ebay-variant-warn { font-size: 11.5px; font-weight: 600; color: var(--acento-rojo); margin-top: 5px; display: none; }
+    .ebay-variant-warn.show { display: block; }
+    .ebay-variant-trigger-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ebay-variant-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--borde);
+      background: #f5f6f8;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .ebay-variant-thumb-placeholder {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px dashed #c4cbd4;
+      background: #f5f6f8;
+      color: #8c95a2;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ebay-variant-menu {
+      position: relative;
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 18, 22, 0.16);
+      max-height: 250px;
+      overflow-y: auto;
+      display: none;
+      z-index: 20;
+    }
+    .ebay-variant-menu.open { display: block; }
+    .ebay-variant-option {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 1px solid #f0f2f5;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--texto);
+      transition: background 0.12s ease;
+    }
+    .ebay-variant-option:last-child { border-bottom: none; }
+    .ebay-variant-option:hover { background: #f3f5f8; }
+    .ebay-variant-option.selected { background: #f7f2f2; font-weight: 700; }
+    .ebay-variant-option-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ebay-variant-option-title { font-weight: 600; color: var(--texto); }
+    .ebay-variant-option-tag { font-size: 11px; font-weight: 700; color: var(--acento-rojo); }
+
+    /* Constructor de lista de colores con mini foto en Admin */
+    .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f8f9fb; padding: 11px 12px; margin-top: 6px; }
+    .variant-builder-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .variant-builder-row input[type="text"] { flex: 1; min-width: 180px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
+    .variant-list-admin { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .variant-item-admin {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--borde);
+      background: #ffffff;
+      flex-wrap: wrap;
+    }
+    .variant-item-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; }
+    .variant-item-name-input { padding: 5px 8px !important; font-size: 12.5px !important; font-weight: 600; max-width: 220px; }
+    .variant-item-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .file-mini-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--borde);
+      background: #f2f4f7;
+      color: var(--texto);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .file-mini-label:hover { background: #e6eaf0; }
+    .file-mini-label input[type="file"] { display: none; }
+
     .detail-purchase-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--borde); }
     .detail-qty-box { display: inline-flex; align-items: center; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; background: #ffffff; }
     .detail-qty-btn { width: 36px; height: 36px; border: none; background: #ffffff; color: var(--texto); font-size: 16px; font-weight: 700; cursor: pointer; }
@@ -143,7 +257,6 @@
     .lobby-preview-box { background: #f4f6f9; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .lobby-preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--texto); }
     .lobby-preview-card-wrap { max-width: 280px; }
-    .color-picker-panel { background: #f8f9fb; padding: 10px 12px; margin-top: 6px; }
     .color-search-wrap { position: relative; margin-bottom: 8px; }
     .color-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; pointer-events: none; }
     .color-search-input { width: 100%; padding: 7px 10px 7px 30px !important; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
@@ -249,9 +362,16 @@
 
       <div class="detail-info-card" id="detFicha"></div>
 
-      <div class="buyer-color-box" id="detSelectorColoresBox" style="display:none;">
-        <div class="buyer-color-title">Select color:</div>
-        <div class="buyer-color-checks" id="detListaColoresCheck"></div>
+      <!-- Selector desplegable estilo eBay con mini foto de cada color/modelo -->
+      <div class="ebay-variant-box" id="detSelectorColoresBox" style="display:none;">
+        <button type="button" class="ebay-variant-trigger" id="detVariantTrigger" onclick="toggleDropdownVariantesComprador(event)" aria-expanded="false">
+          <span class="ebay-variant-trigger-left" id="detVariantTriggerContent">
+            <span><strong>Colors / Model Ref:</strong> Select</span>
+          </span>
+          <span style="font-size:15px; font-weight:700; color:var(--texto-suave);">⌄</span>
+        </button>
+        <div class="ebay-variant-warn" id="detVariantWarn">Please select a color / model reference before adding to cart.</div>
+        <div class="ebay-variant-menu" id="detListaColoresMenu" role="listbox"></div>
       </div>
 
       <div class="detail-purchase-bar">
@@ -447,13 +567,21 @@
               <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
             </div>
 
+            <!-- Lista de colores con mini fotos para aclarar al cliente -->
             <div class="field" id="bloqueColoresStock">
-              <label>Colores disponibles (separados por coma, ej. red, blue, pink)</label>
-              <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa(); actualizarVistaPreviaLobby();" />
+              <label>Lista de colores / variantes con mini foto (ej. Navy Blue / Wa1210, Black / Wa1211)</label>
+              <input type="hidden" id="prodColores" />
               <div class="color-picker-panel">
-                <div class="color-search-wrap">
+                <div class="variant-builder-row">
+                  <input type="text" id="nuevoColorNombreInput" placeholder="Ej. Navy Blue / Wa1210" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarVarianteColorAdmin();}" />
+                  <button type="button" class="btn btn-primary btn-sm" onclick="agregarVarianteColorAdmin()">+ Añadir a la lista</button>
+                </div>
+
+                <div class="variant-list-admin" id="listaVariantesAdmin"></div>
+
+                <div class="color-search-wrap" style="margin-top:8px;">
                   <span class="color-search-icon">🔍</span>
-                  <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Buscar colores para agregar o quitar..." oninput="renderOpcionesColorLupa()" />
+                  <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Buscar colores rápidos para añadir..." oninput="renderOpcionesColorLupa()" />
                 </div>
                 <div class="color-suggestions" id="listaColoresLupa"></div>
               </div>
@@ -461,7 +589,7 @@
 
             <div class="upload-single-box">
               <div class="field" style="margin-bottom:8px;">
-                <label>Fotos (0 obligatorias, máximo 3 — sube archivos o pega enlaces separados por comas)</label>
+                <label>Fotos principales del artículo (0 obligatorias, máximo 3 — sube archivos o pega enlaces)</label>
                 <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
               </div>
               <input type="text" id="prodImagenesUrls" placeholder="Opcional: https://foto1.jpg, https://foto2.jpg, https://foto3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
@@ -587,10 +715,10 @@
     const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
 
     const CATALOGO_COLORES = [
-      "red", "blue", "pink", "black", "white", "silver", "gold", "rose gold",
-      "green", "navy blue", "cognac", "matte black", "brushed steel", "brown",
-      "grey", "beige", "burgundy", "orange", "yellow", "purple", "emerald",
-      "olive", "bronze", "champagne", "turquoise", "ivory", "charcoal", "cobalt"
+      "Navy Blue", "Black", "Green", "Orange", "Red", "Blue", "Pink", "White",
+      "Silver", "Gold", "Rose Gold", "Cognac", "Matte Black", "Brushed Steel",
+      "Brown", "Grey", "Beige", "Burgundy", "Yellow", "Purple", "Emerald",
+      "Olive", "Bronze", "Champagne", "Turquoise", "Ivory", "Charcoal", "Cobalt"
     ];
 
     const $ = (id) => document.getElementById(id);
@@ -636,6 +764,41 @@
       return u;
     }
 
+    function parsearVariantesColor(raw) {
+      const str = String(raw || "").trim();
+      if (!str) return [];
+      const separador = str.includes("|") ? "|" : ",";
+      return str
+        .split(separador)
+        .map(item => item.trim())
+        .filter(Boolean)
+        .map(item => {
+          const idx = item.indexOf("::");
+          if (idx >= 0) {
+            const nombre = item.slice(0, idx).trim();
+            const thumb = normalizarUrlImagen(item.slice(idx + 2).trim());
+            return { nombre, thumb };
+          }
+          return { nombre: item, thumb: "" };
+        })
+        .filter(v => v.nombre);
+    }
+
+    function serializarVariantesColor(lista) {
+      return (Array.isArray(lista) ? lista : [])
+        .filter(v => v && String(v.nombre || "").trim())
+        .map(v => {
+          const nom = String(v.nombre).trim().replace(/[|]/g, "-");
+          const img = normalizarUrlImagen(v.thumb || "");
+          return img ? `${nom}::${img}` : nom;
+        })
+        .join(" | ");
+    }
+
+    function formatearNombresColoresResumen(raw) {
+      return parsearVariantesColor(raw).map(v => v.nombre).join(", ");
+    }
+
     function renderWhatsAppIcon() {
       return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.54-8.4zm-8.46 18.34h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>`;
     }
@@ -676,13 +839,16 @@
         pedidos: []
       },
       editandoId: "",
+      variantesColorAdmin: [],
       fotosTemporalesDataUrl: {},
       adminPreviewFotoIdx: 0,
       detalle: {
         productoId: null,
+        imagenesBase: [],
         imagenes: [],
         indiceFoto: 0,
         cantidad: 1,
+        variantes: [],
         colorSeleccionado: ""
       }
     };
@@ -863,7 +1029,14 @@
       });
     }
 
-    function abrirDetalleProducto(id) {
+    function productoRequiereSeleccionVariante(p) {
+      if (!p) return false;
+      const catLabel = normalizarCategoriaIngles(p.categoria);
+      if (catLabel === "Watch") return false;
+      return parsearVariantesColor(p.colores).length > 0;
+    }
+
+    function abrirDetalleProducto(id, abrirSelectorDesplegado = false) {
       const p = state.productos.find(x => String(x.id) === String(id));
       if (!p) return;
 
@@ -873,17 +1046,20 @@
       const stock = Number(p.stock || 0);
       const infinito = esStockInfinito(stock);
       const esWatch = catLabel === "Watch";
-      const coloresDisponibles = esWatch ? [] : parsearListaColores(p.colores);
+      const variantesDisponibles = esWatch ? [] : parsearVariantesColor(p.colores);
+      const nombresColores = variantesDisponibles.map(v => v.nombre);
       const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
       const descLimpia = limpiarTextoDetalle(p.descripcion);
 
       state.detalle.productoId = p.id;
-      state.detalle.imagenes = imgs;
+      state.detalle.imagenesBase = imgs.slice();
+      state.detalle.imagenes = imgs.slice();
       state.detalle.indiceFoto = 0;
       state.detalle.cantidad = (infinito || stock > 0) ? 1 : 0;
-      state.detalle.colorSeleccionado = coloresDisponibles[0] || "";
+      state.detalle.variantes = variantesDisponibles;
+      state.detalle.colorSeleccionado = "";
 
       $("detNombre").textContent = nombreProducto;
       $("detSubtitulo").textContent = [catLabel, esWatch ? nombreProducto : varianteLimpia, marcaLimpia].filter(Boolean).join(" • ");
@@ -894,24 +1070,33 @@
       const lineasFicha = [
         marcaLimpia ? `<div><strong>Brand:</strong> ${escHtml(marcaLimpia)}</div>` : "",
         `<div><strong>Product:</strong> ${escHtml(nombreProducto)}</div>`,
-        (!esWatch && coloresDisponibles.length) ? `<div><strong>Colors:</strong> ${escHtml(coloresDisponibles.join(", "))}</div>` : "",
+        (!esWatch && nombresColores.length) ? `<div><strong>Colors:</strong> ${escHtml(nombresColores.join(", "))}</div>` : "",
         (!esWatch && varianteLimpia) ? `<div><strong>Specifications:</strong> ${escHtml(varianteLimpia)}</div>` : "",
         descLimpia ? `<p>${escHtml(descLimpia)}</p>` : ""
       ].filter(Boolean);
       $("detFicha").innerHTML = lineasFicha.join("");
 
       const boxColores = $("detSelectorColoresBox");
-      if (coloresDisponibles.length > 0) {
+      const menuColores = $("detListaColoresMenu");
+      const trig = $("detVariantTrigger");
+      const warn = $("detVariantWarn");
+      if (trig) trig.classList.remove("needs-selection");
+      if (warn) warn.classList.remove("show");
+
+      if (variantesDisponibles.length > 0) {
         boxColores.style.display = "block";
-        $("detListaColoresCheck").innerHTML = coloresDisponibles.map((col, idx) => `
-          <label class="buyer-color-check">
-            <input type="checkbox" name="detColorCheck" ${idx === 0 ? "checked" : ""} onchange="seleccionarColorComprador(this, '${escHtml(col)}')" />
-            <span>${escHtml(col)}</span>
-          </label>
-        `).join("");
+        renderDropdownVariantesComprador();
+        if (abrirSelectorDesplegado) {
+          menuColores.classList.add("open");
+          trig?.setAttribute("aria-expanded", "true");
+        } else {
+          menuColores.classList.remove("open");
+          trig?.setAttribute("aria-expanded", "false");
+        }
       } else {
         boxColores.style.display = "none";
-        $("detListaColoresCheck").innerHTML = "";
+        menuColores.classList.remove("open");
+        menuColores.innerHTML = "";
       }
 
       renderGaleriaDetalle();
@@ -920,14 +1105,28 @@
       $("detBtnAdd").disabled = sinStock;
       $("detBtnBuyNow").disabled = sinStock;
 
+      const validarYConfirmarVariante = () => {
+        if (state.detalle.variantes.length > 0 && !state.detalle.colorSeleccionado) {
+          trig?.classList.add("needs-selection");
+          warn?.classList.add("show");
+          menuColores?.classList.add("open");
+          trig?.setAttribute("aria-expanded", "true");
+          trig?.focus();
+          return false;
+        }
+        return true;
+      };
+
       $("detBtnAdd").onclick = () => {
         if (sinStock) return;
+        if (!validarYConfirmarVariante()) return;
         agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado);
         cerrarModal("modalProductoDetalle");
       };
 
       $("detBtnBuyNow").onclick = () => {
         if (sinStock) return;
+        if (!validarYConfirmarVariante()) return;
         agregarAlCarrito(p.id, state.detalle.cantidad, state.detalle.colorSeleccionado);
         cerrarModal("modalProductoDetalle");
         abrirCarrito();
@@ -936,19 +1135,71 @@
       $("modalProductoDetalle").classList.add("open");
     }
 
-    function seleccionarColorComprador(checkboxEl, color) {
-      const checks = Array.from(document.querySelectorAll('input[name="detColorCheck"]'));
-      if (checkboxEl.checked) {
-        checks.forEach(ch => {
-          if (ch !== checkboxEl) ch.checked = false;
-        });
-        state.detalle.colorSeleccionado = color;
+    function toggleDropdownVariantesComprador(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = $("detListaColoresMenu");
+      const trig = $("detVariantTrigger");
+      if (!menu || !trig) return;
+      const abierto = menu.classList.toggle("open");
+      trig.setAttribute("aria-expanded", abierto ? "true" : "false");
+    }
+
+    function renderDropdownVariantesComprador() {
+      const variantes = state.detalle.variantes || [];
+      const seleccionado = variantes.find(v => v.nombre === state.detalle.colorSeleccionado) || null;
+      const triggerContent = $("detVariantTriggerContent");
+      const menu = $("detListaColoresMenu");
+      if (!triggerContent || !menu || !variantes.length) return;
+
+      if (seleccionado) {
+        const thumbTrigger = seleccionado.thumb
+          ? `<img class="ebay-variant-thumb" src="${escHtml(seleccionado.thumb)}" alt="${escHtml(seleccionado.nombre)}" />`
+          : `<span class="ebay-variant-thumb-placeholder">IMG</span>`;
+
+        triggerContent.innerHTML = `
+          ${thumbTrigger}
+          <span><strong>Colors / Model Ref:</strong> ${escHtml(seleccionado.nombre)}</span>
+        `;
       } else {
-        const algunoMarcado = checks.find(ch => ch.checked);
-        if (!algunoMarcado) {
-          checkboxEl.checked = true;
-          state.detalle.colorSeleccionado = color;
-        }
+        triggerContent.innerHTML = `
+          <span><strong>Colors / Model Ref:</strong> Select</span>
+        `;
+      }
+
+      menu.innerHTML = variantes.map((v, idx) => {
+        const isSel = seleccionado && v.nombre === seleccionado.nombre;
+        const thumbHtml = v.thumb
+          ? `<img class="ebay-variant-thumb" src="${escHtml(v.thumb)}" alt="${escHtml(v.nombre)}" />`
+          : `<span class="ebay-variant-thumb-placeholder">IMG</span>`;
+        return `
+          <button type="button" class="ebay-variant-option ${isSel ? "selected" : ""}" role="option" aria-selected="${isSel ? "true" : "false"}" onclick="seleccionarVarianteComprador(${idx})">
+            ${thumbHtml}
+            <span class="ebay-variant-option-text">
+              <span class="ebay-variant-option-title">${escHtml(v.nombre)}</span>
+              ${idx === 0 ? `<span class="ebay-variant-option-tag">Available option</span>` : ""}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function seleccionarVarianteComprador(idx) {
+      const variantes = state.detalle.variantes || [];
+      const elegida = variantes[idx];
+      if (!elegida) return;
+
+      state.detalle.colorSeleccionado = elegida.nombre;
+      $("detVariantTrigger")?.classList.remove("needs-selection");
+      $("detVariantWarn")?.classList.remove("show");
+      $("detListaColoresMenu")?.classList.remove("open");
+      $("detVariantTrigger")?.setAttribute("aria-expanded", "false");
+      renderDropdownVariantesComprador();
+
+      if (elegida.thumb) {
+        const combinadas = [elegida.thumb, ...state.detalle.imagenesBase.filter(u => u !== elegida.thumb)];
+        state.detalle.imagenes = combinadas;
+        state.detalle.indiceFoto = 0;
+        renderGaleriaDetalle();
       }
     }
 
@@ -1020,6 +1271,16 @@
       }
     }
 
+    function manejarAccionTarjetaPrincipal(id) {
+      const p = state.productos.find(x => String(x.id) === String(id));
+      if (!p) return;
+      if (productoRequiereSeleccionVariante(p)) {
+        abrirDetalleProducto(p.id, true);
+        return;
+      }
+      agregarAlCarrito(p.id, 1, "");
+    }
+
     function construirHtmlTarjetaLobby(p, esPreview) {
       const catLabel = normalizarCategoriaIngles(p.categoria);
       const esWatch = catLabel === "Watch";
@@ -1027,12 +1288,13 @@
       const stock = Number(p.stock || 0);
       const infinito = esStockInfinito(stock);
       const sinStock = !infinito && stock <= 0;
+      const requiereOpcion = productoRequiereSeleccionVariante(p);
       const fotos = obtenerImagenesProducto(p);
       const mainImg = fotos[0] || "";
       const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
-      const coloresLimpios = limpiarTextoDetalle(p.colores);
+      const coloresLimpios = formatearNombresColoresResumen(p.colores);
       const subInfo = [
         marcaLimpia,
         esWatch ? nombreProducto : (coloresLimpios || varianteLimpia)
@@ -1045,7 +1307,8 @@
       const clickAttr = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
       const clickBtn = esPreview
         ? `type="button" disabled`
-        : `type="button" ${sinStock ? "disabled" : ""} onclick="agregarAlCarrito('${escHtml(p.id)}', 1, '')"`;
+        : `type="button" ${sinStock ? "disabled" : ""} onclick="manejarAccionTarjetaPrincipal('${escHtml(p.id)}')"`;
+      const textoBoton = sinStock ? "Out of stock" : (requiereOpcion ? "Select option" : "Add to cart");
 
       return `
         <article class="card">
@@ -1060,7 +1323,7 @@
           </div>
           <div class="card-footer">
             <button class="btn-add-dark" ${clickBtn}>
-              ${sinStock ? "Out of stock" : "Add to cart"}
+              ${textoBoton}
             </button>
           </div>
         </article>
@@ -1072,7 +1335,7 @@
       const lista = state.productos.filter(p => {
         const catItem = normalizarCategoriaIngles(p.categoria);
         const matchCat = state.categoriaActiva === "ALL" || catItem.toLowerCase() === state.categoriaActiva.toLowerCase();
-        const texto = `${catItem} ${p.marca} ${p.nombre} ${p.colores} ${p.detalle_variante} ${limpiarTextoDetalle(p.descripcion)}`.toLowerCase();
+        const texto = `${catItem} ${p.marca} ${p.nombre} ${formatearNombresColoresResumen(p.colores)} ${p.detalle_variante} ${limpiarTextoDetalle(p.descripcion)}`.toLowerCase();
         return matchCat && (!q || texto.includes(q));
       });
 
@@ -1154,7 +1417,7 @@
         categoria,
         marca: ($("prodMarca")?.value || "").trim(),
         nombre: nombreInput,
-        colores: esWatch ? "" : ($("prodColores")?.value || "").trim(),
+        colores: esWatch ? "" : serializarVariantesColor(state.variantesColorAdmin),
         detalle_variante: esWatch ? nombreInput : ($("prodDetalle")?.value || "").trim(),
         precio_usd: parseFloat($("prodPrecioUsd")?.value) || 0,
         stock: stockFinal,
@@ -1268,8 +1531,8 @@
       const esWatch = normalizarCategoriaIngles(prod.categoria) === "Watch";
       const maxStock = esWatch ? 1 : (infinito ? 99 : stock);
       const addCant = Math.max(1, Math.min(maxStock, parseInt(cantSolicitada, 10) || 1));
-      const coloresLista = esWatch ? [] : parsearListaColores(prod.colores);
-      const colorFinal = colorElegido || coloresLista[0] || "";
+      const variantesLista = esWatch ? [] : parsearVariantesColor(prod.colores);
+      const colorFinal = colorElegido || variantesLista[0]?.nombre || "";
       const etiquetaColor = colorFinal ? ` (${colorFinal})` : "";
       const cartItemId = `${prod.id}__${colorFinal.toLowerCase()}`;
 
@@ -1461,6 +1724,118 @@
       }
     }
 
+    function sincronizarCampoColoresOculto() {
+      if ($("prodColores")) {
+        $("prodColores").value = serializarVariantesColor(state.variantesColorAdmin);
+      }
+    }
+
+    function agregarVarianteColorAdmin(nombreDirecto) {
+      const input = $("nuevoColorNombreInput");
+      const nombre = String(nombreDirecto !== undefined ? nombreDirecto : (input?.value || "")).trim();
+      if (!nombre) return;
+
+      const existe = state.variantesColorAdmin.some(v => v.nombre.toLowerCase() === nombre.toLowerCase());
+      if (!existe) {
+        state.variantesColorAdmin.push({ nombre, thumb: "" });
+      }
+      if (nombreDirecto === undefined && input) input.value = "";
+      sincronizarCampoColoresOculto();
+      renderVariantesColorAdmin();
+      renderOpcionesColorLupa();
+      actualizarVistaPreviaLobby();
+    }
+
+    function actualizarNombreVarianteColorAdmin(idx, nuevoNombre) {
+      if (!state.variantesColorAdmin[idx]) return;
+      state.variantesColorAdmin[idx].nombre = String(nuevoNombre || "").trim();
+      sincronizarCampoColoresOculto();
+      renderOpcionesColorLupa();
+      actualizarVistaPreviaLobby();
+    }
+
+    function quitarVarianteColorAdmin(idx) {
+      state.variantesColorAdmin.splice(idx, 1);
+      sincronizarCampoColoresOculto();
+      renderVariantesColorAdmin();
+      renderOpcionesColorLupa();
+      actualizarVistaPreviaLobby();
+    }
+
+    function editarEnlaceMiniFotoVariante(idx) {
+      const item = state.variantesColorAdmin[idx];
+      if (!item) return;
+      const urlIngresada = prompt(`Pega el enlace (URL) de la mini foto para "${item.nombre}":`, item.thumb || "");
+      if (urlIngresada === null) return;
+      item.thumb = normalizarUrlImagen(urlIngresada.trim());
+      sincronizarCampoColoresOculto();
+      renderVariantesColorAdmin();
+      actualizarVistaPreviaLobby();
+    }
+
+    async function subirMiniFotoVarianteAdmin(idx, inputEl) {
+      const file = inputEl?.files?.[0];
+      const item = state.variantesColorAdmin[idx];
+      if (!file || !item) return;
+
+      mostrarMsg($("msgAdminProd"), `Subiendo mini foto para "${item.nombre}"...`, true);
+      try {
+        const comprimida = await prepararImagenParaSubida(file, 360, 0.72);
+        const data = await postApi({
+          action: "uploadMedia",
+          fileName: comprimida.fileName,
+          mimeType: comprimida.mimeType,
+          base64: comprimida.base64
+        });
+        if (!data?.ok || !data.url) {
+          throw new Error(data?.error || "No se pudo subir la mini foto.");
+        }
+        const urlFinal = normalizarUrlImagen(String(data.url).trim());
+        await precargarImagen(urlFinal, 3000);
+        item.thumb = urlFinal;
+        sincronizarCampoColoresOculto();
+        renderVariantesColorAdmin();
+        actualizarVistaPreviaLobby();
+        mostrarMsg($("msgAdminProd"), `Mini foto asignada a "${item.nombre}".`, true);
+      } catch (err) {
+        mostrarMsg($("msgAdminProd"), err.message || "Error al subir mini foto.", false);
+      } finally {
+        if (inputEl) inputEl.value = "";
+      }
+    }
+
+    function renderVariantesColorAdmin() {
+      const box = $("listaVariantesAdmin");
+      if (!box) return;
+      if (!state.variantesColorAdmin.length) {
+        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No hay colores añadidos aún. Escribe un color/referencia arriba o elige uno de la lista rápida.</span>`;
+        return;
+      }
+
+      box.innerHTML = state.variantesColorAdmin.map((v, idx) => {
+        const preview = v.thumb
+          ? `<img class="ebay-variant-thumb" src="${escHtml(v.thumb)}" alt="${escHtml(v.nombre)}" />`
+          : `<span class="ebay-variant-thumb-placeholder">Sin foto</span>`;
+
+        return `
+          <div class="variant-item-admin">
+            <div class="variant-item-left">
+              ${preview}
+              <input type="text" class="variant-item-name-input" value="${escHtml(v.nombre)}" onchange="actualizarNombreVarianteColorAdmin(${idx}, this.value)" />
+            </div>
+            <div class="variant-item-actions">
+              <label class="file-mini-label" title="Subir mini foto desde tu equipo">
+                📷 Subir mini foto
+                <input type="file" accept="image/*" onchange="subirMiniFotoVarianteAdmin(${idx}, this)" />
+              </label>
+              <button type="button" class="btn btn-silver btn-sm" title="Pegar enlace URL de imagen" onclick="editarEnlaceMiniFotoVariante(${idx})">🔗 URL</button>
+              <button type="button" class="btn btn-danger btn-sm" title="Quitar de la lista" onclick="quitarVarianteColorAdmin(${idx})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function aplicarReglasCategoriaAdmin() {
       const cat = $("prodCategoria")?.value || "Watch";
       const esWatch = cat === "Watch";
@@ -1469,29 +1844,27 @@
       $("bloqueDetalleVariante").style.display = esWatch ? "none" : "block";
       if (esWatch) {
         $("prodDetalle").value = nombreActual;
+        state.variantesColorAdmin = [];
         $("prodColores").value = "";
       } else {
         if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece" || $("prodDetalle").value === nombreActual) {
           $("prodDetalle").value = cat === "Stock" ? "Colors in stock" : "Spare parts";
         }
+        renderVariantesColorAdmin();
         renderOpcionesColorLupa();
       }
       actualizarVistaPreviaLobby();
     }
 
-    function parsearListaColores(raw) {
-      return String(raw || "")
-        .split(",")
-        .map(c => c.trim())
-        .filter(Boolean);
-    }
-
     function alternarColorEnCadena(color) {
-      const actuales = parsearListaColores($("prodColores").value);
-      const idx = actuales.findIndex(c => c.toLowerCase() === color.toLowerCase());
-      if (idx >= 0) actuales.splice(idx, 1);
-      else actuales.push(color);
-      $("prodColores").value = actuales.join(", ");
+      const idx = state.variantesColorAdmin.findIndex(v => v.nombre.toLowerCase() === color.toLowerCase());
+      if (idx >= 0) {
+        state.variantesColorAdmin.splice(idx, 1);
+      } else {
+        state.variantesColorAdmin.push({ nombre: color, thumb: "" });
+      }
+      sincronizarCampoColoresOculto();
+      renderVariantesColorAdmin();
       renderOpcionesColorLupa();
       actualizarVistaPreviaLobby();
     }
@@ -1500,12 +1873,12 @@
       const box = $("listaColoresLupa");
       if (!box) return;
       const filtro = ($("buscarColorLupa")?.value || "").trim().toLowerCase();
-      const seleccionados = parsearListaColores($("prodColores").value).map(c => c.toLowerCase());
+      const seleccionados = state.variantesColorAdmin.map(v => v.nombre.toLowerCase());
 
       box.innerHTML = CATALOGO_COLORES
         .filter(c => !filtro || c.toLowerCase().includes(filtro))
         .map(c => {
-          const activa = seleccionados.includes(c.toLowerCase());
+          const activa = seleccionados.some(sel => sel === c.toLowerCase() || sel.startsWith(c.toLowerCase() + " "));
           return `<button type="button" class="color-choice-btn ${activa ? "selected" : ""}" onclick="alternarColorEnCadena('${escHtml(c)}')">${escHtml(c)}</button>`;
         })
         .join("");
@@ -1938,6 +2311,7 @@
     function limpiarFormularioProducto() {
       state.editandoId = "";
       state.adminPreviewFotoIdx = 0;
+      state.variantesColorAdmin = [];
       $("prodCategoria").value = "Watch";
       $("prodMarca").value = "";
       $("prodNombre").value = "";
@@ -1947,6 +2321,7 @@
       $("prodStock").value = "1";
       $("prodDetalle").value = "";
       $("prodColores").value = "";
+      if ($("nuevoColorNombreInput")) $("nuevoColorNombreInput").value = "";
       setUrlsAdmin([]);
       $("prodDescripcion").value = "";
       aplicarReglasCategoriaAdmin();
@@ -1962,6 +2337,7 @@
 
       state.editandoId = p.id;
       state.adminPreviewFotoIdx = 0;
+      state.variantesColorAdmin = cat === "Watch" ? [] : parsearVariantesColor(p.colores);
       $("prodCategoria").value = cat;
       $("prodMarca").value = p.marca || "";
       $("prodNombre").value = nombreProd;
@@ -1970,7 +2346,7 @@
       $("prodStock").disabled = infinito;
       $("prodStock").value = infinito ? String(STOCK_INFINITO_VALOR) : String(stockVal);
       $("prodDetalle").value = cat === "Watch" ? nombreProd : (p.detalle_variante || "");
-      $("prodColores").value = cat === "Watch" ? "" : (p.colores || "");
+      $("prodColores").value = cat === "Watch" ? "" : serializarVariantesColor(state.variantesColorAdmin);
       setUrlsAdmin(obtenerImagenesProducto(p));
       $("prodDescripcion").value = limpiarTextoDetalle(p.descripcion || "");
       aplicarReglasCategoriaAdmin();
@@ -2024,13 +2400,14 @@
         ? STOCK_INFINITO_VALOR
         : (parseInt($("prodStock").value, 10) || 0);
       const nombreLimpio = $("prodNombre").value.trim() || "Untitled Item";
+      const coloresSerializados = esWatch ? "" : serializarVariantesColor(state.variantesColorAdmin);
 
       const prod = {
         id: idFinal,
         categoria,
         marca: $("prodMarca").value.trim(),
         nombre: nombreLimpio,
-        colores: esWatch ? "" : $("prodColores").value.trim(),
+        colores: coloresSerializados,
         detalle_variante: esWatch ? nombreLimpio : $("prodDetalle").value.trim(),
         precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
         stock: stockFinal,
@@ -2054,6 +2431,7 @@
         const productoGuardado = {
           ...prod,
           ...(data?.product && typeof data.product === "object" ? data.product : {}),
+          colores: data?.product?.colores || prod.colores,
           imagen_url: data?.product?.imagen_url || prod.imagen_url,
           imagen_url_2: data?.product?.imagen_url_2 || prod.imagen_url_2,
           imagen_url_3: data?.product?.imagen_url_3 || prod.imagen_url_3,
@@ -2081,6 +2459,14 @@
         if (btn) btn.disabled = false;
       }
     }
+
+    document.addEventListener("click", (ev) => {
+      const box = $("detSelectorColoresBox");
+      if (box && !box.contains(ev.target)) {
+        $("detListaColoresMenu")?.classList.remove("open");
+        $("detVariantTrigger")?.setAttribute("aria-expanded", "false");
+      }
+    });
 
     document.addEventListener("DOMContentLoaded", () => {
       hidratarIconosEstaticos();
