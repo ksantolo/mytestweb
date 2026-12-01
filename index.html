@@ -180,7 +180,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Open Admin Menu" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
+        <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
         <div class="brand-author" id="brandAuthor">By Jeyson Colmenares</div>
         <div class="brand-sub" id="brandSub">Exclusive catalog of watches, straps &amp; movements • USA (USD)</div>
         <div class="brand-delivery">
@@ -336,25 +336,25 @@
   <div class="modal-backdrop" id="modalAdmin" onclick="if(event.target===this)cerrarModal('modalAdmin')">
     <div class="modal-box wide">
       <div class="modal-head">
-        <h3>Admin Menu — Jotace_Watch</h3>
-        <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Close</button>
+        <h3>Menú Administrador — Jotace_Watch</h3>
+        <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
       </div>
 
       <div class="admin-tabs">
-        <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Settings</button>
-        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPagosEnvios', this)">Payments &amp; Shipping</button>
-        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Watch / Stock / Movement</button>
-        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Orders</button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Ajustes</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPagosEnvios', this)">Pagos y Envíos</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Relojes / Stock / Maquinaria</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
       </div>
 
       <div class="admin-panel active" id="tabAjustes">
         <div class="admin-grid-2">
           <div class="field">
-            <label>Store name</label>
+            <label>Nombre de la tienda</label>
             <input type="text" id="cfgNombreTienda" value="Jotace_Watch" />
           </div>
           <div class="field">
-            <label>Subtitle</label>
+            <label>Subtítulo</label>
             <input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, straps & movements • USA (USD)" />
           </div>
           <div class="field">
@@ -366,13 +366,13 @@
             <input type="text" id="cfgInstagram" value="@jotace_watch" />
           </div>
         </div>
-        <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Save settings</button>
+        <button class="btn btn-primary" type="button" onclick="guardarConfigAdmin()">Guardar ajustes</button>
         <div class="status-msg" id="msgAdminCfg"></div>
       </div>
 
       <div class="admin-panel" id="tabPagosEnvios">
         <div class="pills-section">
-          <div class="pills-section-title">Shipping Options (Fixed)</div>
+          <div class="pills-section-title">Opciones de Envío (Fijas)</div>
           <div class="pills-wrap">
             <span class="soft-pill">📅 Standard Shipping</span>
             <span class="soft-pill">
@@ -384,22 +384,22 @@
         </div>
 
         <div class="pills-section">
-          <div class="pills-section-title">Payment Methods (Add, Edit or Remove)</div>
+          <div class="pills-section-title">Métodos de Pago (Agregar, Editar o Eliminar)</div>
           <div class="add-pill-row">
-            <input type="text" id="nuevoMetodoPagoInput" placeholder="E.g. PayPal, Cash App, Venmo, Wire Transfer..." onkeydown="if(event.key==='Enter'){event.preventDefault();agregarMetodoPago();}" />
-            <button type="button" class="btn btn-silver" onclick="agregarMetodoPago()">+ Add method</button>
+            <input type="text" id="nuevoMetodoPagoInput" placeholder="Ej. PayPal, Cash App, Venmo, Transferencia..." onkeydown="if(event.key==='Enter'){event.preventDefault();agregarMetodoPago();}" />
+            <button type="button" class="btn btn-silver" onclick="agregarMetodoPago()">+ Agregar método</button>
           </div>
           <div class="pills-wrap" id="adminMetodosPagoPills"></div>
         </div>
 
-        <button class="btn btn-primary" type="button" onclick="guardarMetodosPagoEnSheet()">Save payment methods</button>
+        <button class="btn btn-primary" type="button" onclick="guardarMetodosPagoEnSheet()">Guardar métodos de pago</button>
         <div class="status-msg" id="msgAdminPagos"></div>
       </div>
 
       <div class="admin-panel" id="tabArticulos">
         <div class="admin-top-actions">
-          <button class="btn btn-primary" id="btnGuardarProducto" type="button" onclick="guardarProductoAdmin()">Save item</button>
-          <button class="btn btn-silver" type="button" onclick="limpiarFormularioProducto()">New item</button>
+          <button class="btn btn-primary" id="btnGuardarProducto" type="button" onclick="guardarProductoAdmin()">Guardar artículo</button>
+          <button class="btn btn-silver" type="button" onclick="limpiarFormularioProducto()">Nuevo artículo</button>
         </div>
         <div class="status-msg" id="msgAdminProd" style="margin-top:0; margin-bottom:12px;"></div>
 
@@ -407,47 +407,47 @@
           <div class="admin-left-col">
             <div class="admin-grid-2">
               <div class="field">
-                <label>Category</label>
+                <label>Categoría</label>
                 <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin(); actualizarVistaPreviaLobby();">
-                  <option value="Watch">Watch</option>
-                  <option value="Stock">Stock</option>
-                  <option value="Movement">Movement</option>
+                  <option value="Watch">Relojes (Watch)</option>
+                  <option value="Stock">Stock / Correas (Stock)</option>
+                  <option value="Movement">Maquinaria (Movement)</option>
                 </select>
               </div>
               <div class="field">
-                <label>Brand</label>
+                <label>Marca</label>
                 <input type="text" id="prodMarca" value="" oninput="actualizarVistaPreviaLobby()" />
               </div>
               <div class="field">
-                <label>Name / Model</label>
+                <label>Nombre / Modelo</label>
                 <input type="text" id="prodNombre" value="" oninput="actualizarVistaPreviaLobby()" />
               </div>
               <div class="field">
-                <label>Price (USD)</label>
+                <label>Precio (USD)</label>
                 <input type="number" step="0.01" id="prodPrecioUsd" value="0.00" oninput="actualizarVistaPreviaLobby()" />
               </div>
               <div class="field">
-                <label>Stock (units)</label>
+                <label>Inventario (unidades)</label>
                 <input type="number" step="1" id="prodStock" value="1" oninput="actualizarVistaPreviaLobby()" />
                 <label class="always-stock-row">
                   <input type="checkbox" id="chkStockInfinito" onchange="alternarStockInfinito(); actualizarVistaPreviaLobby();" />
-                  <span>Always in stock (unlimited store accessory)</span>
+                  <span>Siempre disponible (inventario ilimitado)</span>
                 </label>
               </div>
             </div>
 
             <div class="field" id="bloqueDetalleVariante">
-              <label>Variant / specs note</label>
+              <label>Nota de variante / especificaciones</label>
               <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
             </div>
 
             <div class="field" id="bloqueColoresStock">
-              <label>Colors string (comma-separated, e.g. red, blue, pink)</label>
+              <label>Colores disponibles (separados por coma, ej. red, blue, pink)</label>
               <input type="text" id="prodColores" placeholder="red, blue, pink" oninput="renderOpcionesColorLupa(); actualizarVistaPreviaLobby();" />
               <div class="color-picker-panel">
                 <div class="color-search-wrap">
                   <span class="color-search-icon">🔍</span>
-                  <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Search colors to add/remove..." oninput="renderOpcionesColorLupa()" />
+                  <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Buscar colores para agregar o quitar..." oninput="renderOpcionesColorLupa()" />
                 </div>
                 <div class="color-suggestions" id="listaColoresLupa"></div>
               </div>
@@ -455,10 +455,10 @@
 
             <div class="upload-single-box">
               <div class="field" style="margin-bottom:8px;">
-                <label>Photos (0 required, up to 3 max — upload files or paste URLs separated by commas)</label>
+                <label>Fotos (0 obligatorias, máximo 3 — sube archivos o pega enlaces separados por comas)</label>
                 <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
               </div>
-              <input type="text" id="prodImagenesUrls" placeholder="Optional: https://photo1.jpg, https://photo2.jpg, https://photo3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
+              <input type="text" id="prodImagenesUrls" placeholder="Opcional: https://foto1.jpg, https://foto2.jpg, https://foto3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
               <div class="upload-preview-row" id="adminFotosPreview"></div>
               <div class="progress-wrap" id="fotoProgressWrap">
                 <div class="progress-bar-fill" id="fotoProgressBar"></div>
@@ -467,20 +467,20 @@
             </div>
 
             <div class="field">
-              <label>Product details (specs, dial, bezel, bracelet, movement, condition)</label>
-              <textarea id="prodDescripcion" rows="2" placeholder="E.g. 36mm case, fluted bezel, green dial, jubilee bracelet, automatic movement"></textarea>
+              <label>Detalles del producto (especificaciones, esfera, bisel, pulso, movimiento, estado)</label>
+              <textarea id="prodDescripcion" rows="2" placeholder="Ej. Caja 36mm, bisel estriado, esfera verde, pulso jubilee, movimiento automático"></textarea>
             </div>
           </div>
 
           <div class="admin-right-col">
             <div class="lobby-preview-box">
               <div class="lobby-preview-header">
-                <span>Product Photos Preview (How it will look in detail)</span>
+                <span>Vista previa de fotos (Así se verá en el detalle)</span>
               </div>
               <div class="detail-stage compact" id="adminDetStage">
-                <button type="button" class="detail-nav-btn prev" id="adminDetBtnPrev" onclick="navegarFotoPreviewAdmin(-1)" aria-label="Previous preview photo">‹</button>
+                <button type="button" class="detail-nav-btn prev" id="adminDetBtnPrev" onclick="navegarFotoPreviewAdmin(-1)" aria-label="Foto anterior">‹</button>
                 <img id="adminDetImagenPrincipal" src="" alt="" />
-                <button type="button" class="detail-nav-btn next" id="adminDetBtnNext" onclick="navegarFotoPreviewAdmin(1)" aria-label="Next preview photo">›</button>
+                <button type="button" class="detail-nav-btn next" id="adminDetBtnNext" onclick="navegarFotoPreviewAdmin(1)" aria-label="Foto siguiente">›</button>
               </div>
               <div class="detail-counter" id="adminDetContador"></div>
               <div class="detail-thumbs" id="adminDetMiniaturas"></div>
@@ -488,7 +488,7 @@
 
             <div class="lobby-preview-box">
               <div class="lobby-preview-header">
-                <span>Lobby Preview (How it will look in the catalog)</span>
+                <span>Vista previa en catálogo (Así se verá en la tienda)</span>
               </div>
               <div class="lobby-preview-card-wrap" id="lobbyCardPreview"></div>
             </div>
@@ -498,7 +498,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>ID</th><th>Category</th><th>Brand / Model</th><th>USD</th><th>Stock</th><th>Action</th></tr>
+              <tr><th>ID</th><th>Categoría</th><th>Marca / Modelo</th><th>USD</th><th>Stock</th><th>Acciones</th></tr>
             </thead>
             <tbody id="adminProdBody"></tbody>
           </table>
@@ -509,21 +509,21 @@
         <div class="status-msg" id="msgAdminPedidos"></div>
         <div id="panelEditarOrden" class="edit-order-card" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong id="tituloEditarOrden">Modify Order</strong>
-            <button type="button" class="btn btn-silver btn-sm" onclick="cerrarEditorOrden()">Cancel</button>
+            <strong id="tituloEditarOrden">Modificar Pedido</strong>
+            <button type="button" class="btn btn-silver btn-sm" onclick="cerrarEditorOrden()">Cancelar</button>
           </div>
           <input type="hidden" id="editOrderId" />
           <div class="admin-grid-2">
             <div class="field">
-              <label>Customer</label>
+              <label>Cliente</label>
               <input type="text" id="editOrderCliente" />
             </div>
             <div class="field">
-              <label>Phone / WhatsApp</label>
+              <label>Teléfono / WhatsApp</label>
               <input type="text" id="editOrderTelefono" />
             </div>
             <div class="field">
-              <label>Address</label>
+              <label>Dirección</label>
               <input type="text" id="editOrderDireccion" />
             </div>
             <div class="field">
@@ -531,11 +531,11 @@
               <input type="number" step="0.01" id="editOrderTotal" />
             </div>
             <div class="field">
-              <label>Product / Details</label>
+              <label>Producto / Detalles</label>
               <input type="text" id="editOrderDetalle" />
             </div>
             <div class="field">
-              <label>Status</label>
+              <label>Estado</label>
               <select id="editOrderEstado">
                 <option value="Recibida">Recibida</option>
                 <option value="Confirmada">Confirmada</option>
@@ -545,21 +545,21 @@
               </select>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="guardarEdicionOrden()">Save order changes</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="guardarEdicionOrden()">Guardar cambios del pedido</button>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Order</th>
-                <th>Date</th>
-                <th>Address</th>
-                <th>Customer / WhatsApp</th>
+                <th>Pedido</th>
+                <th>Fecha</th>
+                <th>Dirección</th>
+                <th>Cliente / WhatsApp</th>
                 <th>Total USD</th>
-                <th>Details</th>
-                <th>Status</th>
-                <th>Actions</th>
+                <th>Detalles</th>
+                <th>Estado</th>
+                <th>Acciones</th>
               </tr>
             </thead>
             <tbody id="adminPedidosBody"></tbody>
@@ -774,7 +774,7 @@
           document.body.removeChild(ta);
         }
         if ($("msgAdminPedidos")) {
-          mostrarMsg($("msgAdminPedidos"), mensajeExito || `Copied: ${limpio}`, true);
+          mostrarMsg($("msgAdminPedidos"), mensajeExito || `Copiado: ${limpio}`, true);
         }
       } catch (_) {}
     }
@@ -787,6 +787,10 @@
       return esStockInfinito(stock) ? "Always in stock" : `${Number(stock || 0)} units`;
     }
 
+    function formatearStockAdminEs(stock) {
+      return esStockInfinito(stock) ? "Siempre disponible" : `${Number(stock || 0)} uds.`;
+    }
+
     function normalizarCategoriaIngles(cat) {
       const low = String(cat || "ALL").trim().toLowerCase();
       if (low === "all" || low === "todas" || low === "total" || low === "todo") return "ALL";
@@ -794,6 +798,14 @@
       if (low === "stock" || low === "existencias") return "Stock";
       if (low === "movement" || low === "maquinaria" || low === "movimiento") return "Movement";
       return cat;
+    }
+
+    function formatearCategoriaAdminEs(cat) {
+      const norm = normalizarCategoriaIngles(cat);
+      if (norm === "Watch") return "Relojes";
+      if (norm === "Stock") return "Stock / Correas";
+      if (norm === "Movement") return "Maquinaria";
+      return norm;
     }
 
     function seleccionarCategoria(cat) {
@@ -1070,8 +1082,8 @@
         imgEl.style.display = "none";
         btnPrev.style.display = "none";
         btnNext.style.display = "none";
-        contadorEl.textContent = "No photos selected yet (up to 3 photos).";
-        thumbsEl.innerHTML = `<div class="no-photo-box" style="height:56px;">No photos</div>`;
+        contadorEl.textContent = "Aún no hay fotos seleccionadas (máximo 3 fotos).";
+        thumbsEl.innerHTML = `<div class="no-photo-box" style="height:56px;">Sin fotos</div>`;
         return;
       }
 
@@ -1085,12 +1097,12 @@
       btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
 
       contadorEl.textContent = mostrarFlechas
-        ? `Photo ${idxSeguro + 1} of ${urls.length} (click › or thumbnail to preview)`
-        : `Photo 1 of 1`;
+        ? `Foto ${idxSeguro + 1} de ${urls.length} (pulsa › o la miniatura para previsualizar)`
+        : `Foto 1 de 1`;
 
       thumbsEl.innerHTML = urls.map((u, idx) => `
-        <button type="button" class="detail-thumb-btn compact ${idx === idxSeguro ? "active" : ""}" onclick="seleccionarFotoPreviewAdmin(${idx})" aria-label="Preview photo ${idx + 1}">
-          <img src="${escHtml(u)}" alt="Photo ${idx + 1}" />
+        <button type="button" class="detail-thumb-btn compact ${idx === idxSeguro ? "active" : ""}" onclick="seleccionarFotoPreviewAdmin(${idx})" aria-label="Vista previa foto ${idx + 1}">
+          <img src="${escHtml(u)}" alt="Foto ${idx + 1}" />
         </button>
       `).join("");
     }
@@ -1153,8 +1165,8 @@
       box.innerHTML = state.metodosPago.map((m, idx) => `
         <span class="soft-pill">
           <span>${escHtml(m)}</span>
-          <button type="button" class="pill-icon-btn" title="Edit method" onclick="editarMetodoPago(${idx})">✎</button>
-          <button type="button" class="pill-icon-btn del" title="Remove method" onclick="eliminarMetodoPago(${idx})">✕</button>
+          <button type="button" class="pill-icon-btn" title="Editar método" onclick="editarMetodoPago(${idx})">✎</button>
+          <button type="button" class="pill-icon-btn del" title="Eliminar método" onclick="eliminarMetodoPago(${idx})">✕</button>
         </span>
       `).join("");
     }
@@ -1183,43 +1195,43 @@
       input.value = "";
       await aplicarCambioMetodosPago((arr) => {
         if (!arr.some(m => m.toLowerCase() === val.toLowerCase())) arr.push(val);
-      }, "Payment methods updated.");
+      }, "Métodos de pago actualizados.");
     }
 
     async function editarMetodoPago(idx) {
       const actual = state.metodosPago[idx];
       if (actual === undefined) return;
-      const nuevo = prompt("Edit payment method:", actual);
+      const nuevo = prompt("Editar método de pago:", actual);
       if (nuevo === null) return;
       const limpio = nuevo.trim();
       if (!limpio) return;
       await aplicarCambioMetodosPago((arr) => {
         arr[idx] = limpio;
-      }, "Payment methods updated.");
+      }, "Métodos de pago actualizados.");
     }
 
     async function eliminarMetodoPago(idx) {
       if (state.metodosPago.length <= 1) {
-        mostrarMsg($("msgAdminPagos"), "At least one payment method must remain active (e.g. Zelle).", false);
+        mostrarMsg($("msgAdminPagos"), "Debe quedar al menos un método de pago activo (ej. Zelle).", false);
         return;
       }
       await aplicarCambioMetodosPago((arr) => {
         arr.splice(idx, 1);
-      }, "Payment methods updated.");
+      }, "Métodos de pago actualizados.");
     }
 
     async function guardarMetodosPagoEnSheet(silencioso, customMsg) {
       const unidos = state.metodosPago.join("|");
-      const texto = customMsg || (silencioso ? "Payment methods updated." : "Payment methods saved.");
+      const texto = customMsg || (silencioso ? "Métodos de pago actualizados." : "Métodos de pago guardados.");
       try {
         const res = await postApi({
           action: "updateConfig",
           patch: { metodos_pago: unidos }
         });
-        if (res && res.ok === false) throw new Error(res.error || "Could not save payment methods.");
+        if (res && res.ok === false) throw new Error(res.error || "No se pudieron guardar los métodos de pago.");
         mostrarMsg($("msgAdminPagos"), texto, true);
       } catch (err) {
-        mostrarMsg($("msgAdminPagos"), err.message || "Error saving payment methods.", false);
+        mostrarMsg($("msgAdminPagos"), err.message || "Error al guardar los métodos de pago.", false);
       }
     }
 
@@ -1318,7 +1330,7 @@
       try {
         return JSON.parse(txt);
       } catch (_) {
-        throw new Error("Invalid server response from Google Apps Script.");
+        throw new Error("Respuesta inválida desde Google Apps Script.");
       }
     }
 
@@ -1512,13 +1524,13 @@
       if (!box) return;
       const urls = obtenerUrlsAdmin();
       if (!urls.length) {
-        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No photos selected (0 photos is valid).</span>`;
+        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">Sin fotos seleccionadas (0 fotos es válido).</span>`;
         return;
       }
       box.innerHTML = urls.map((u, idx) => `
-        <div class="upload-thumb-item" title="Photo ${idx + 1}">
-          <button type="button" class="upload-thumb-del" title="Remove photo" onclick="quitarFotoAdmin(${idx})">✕</button>
-          <img src="${escHtml(u)}" alt="Photo ${idx + 1}" />
+        <div class="upload-thumb-item" title="Foto ${idx + 1}">
+          <button type="button" class="upload-thumb-del" title="Quitar foto" onclick="quitarFotoAdmin(${idx})">✕</button>
+          <img src="${escHtml(u)}" alt="Foto ${idx + 1}" />
         </div>
       `).join("");
     }
@@ -1601,12 +1613,12 @@
 
       if (cupoDisponible <= 0) {
         input.value = "";
-        mostrarMsg($("msgAdminProd"), `Maximum of ${MAX_FOTOS_PRODUCTO} images allowed per item.`, false);
+        mostrarMsg($("msgAdminProd"), `Máximo ${MAX_FOTOS_PRODUCTO} imágenes permitidas por artículo.`, false);
         return;
       }
 
       if (archivos.length > cupoDisponible) {
-        mostrarMsg($("msgAdminProd"), `Only ${cupoDisponible} more photo(s) allowed (max ${MAX_FOTOS_PRODUCTO}).`, false);
+        mostrarMsg($("msgAdminProd"), `Solo puedes agregar ${cupoDisponible} foto(s) más (máximo ${MAX_FOTOS_PRODUCTO}).`, false);
       }
 
       const lote = archivos.slice(0, cupoDisponible);
@@ -1614,17 +1626,17 @@
       const btnGuardar = $("btnGuardarProducto");
       if (btnGuardar) btnGuardar.disabled = true;
 
-      actualizarProgresoFotos(5, `Preparing 0/${total} photo(s) (5%)...`, true);
-      mostrarMsg($("msgAdminProd"), `Uploading ${total} photo(s) to Google Drive...`, true);
+      actualizarProgresoFotos(5, `Preparando 0/${total} foto(s) (5%)...`, true);
+      mostrarMsg($("msgAdminProd"), `Subiendo ${total} foto(s) a Google Drive...`, true);
 
       try {
         for (let i = 0; i < total; i++) {
           const file = lote[i];
           const basePct = (i / total) * 100;
-          actualizarProgresoFotos(basePct + 15, `Compressing photo ${i + 1}/${total}...`, true);
+          actualizarProgresoFotos(basePct + 15, `Comprimiendo foto ${i + 1}/${total}...`, true);
 
           const item = await prepararImagenParaSubida(file);
-          actualizarProgresoFotos(basePct + 55, `Uploading photo ${i + 1}/${total} to Drive...`, true);
+          actualizarProgresoFotos(basePct + 55, `Subiendo foto ${i + 1}/${total} a Drive...`, true);
 
           const data = await postApi({
             action: "uploadMedia",
@@ -1634,7 +1646,7 @@
           });
 
           if (!data?.ok || !data.url) {
-            throw new Error(data?.error || `Failed to upload photo ${i + 1}.`);
+            throw new Error(data?.error || `No se pudo subir la foto ${i + 1}.`);
           }
 
           const urlFinal = normalizarUrlImagen(String(data.url).trim());
@@ -1645,17 +1657,17 @@
           }
 
           const finPct = ((i + 1) / total) * 100;
-          actualizarProgresoFotos(finPct, `Uploaded ${i + 1}/${total} photo(s) (${Math.round(finPct)}%)`, true);
+          actualizarProgresoFotos(finPct, `Subida ${i + 1}/${total} foto(s) (${Math.round(finPct)}%)`, true);
         }
 
         setUrlsAdmin(actuales);
         input.value = "";
-        mostrarMsg($("msgAdminProd"), `Photos ready (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Now click "Save item".`, true);
+        mostrarMsg($("msgAdminProd"), `Fotos listas (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Ahora pulsa "Guardar artículo".`, true);
         setTimeout(() => actualizarProgresoFotos(0, "", false), 2000);
       } catch (err) {
         input.value = "";
         actualizarProgresoFotos(0, "", false);
-        mostrarMsg($("msgAdminProd"), err.message || "Error uploading photo.", false);
+        mostrarMsg($("msgAdminProd"), err.message || "Error al subir la foto.", false);
       } finally {
         if (btnGuardar) btnGuardar.disabled = false;
       }
@@ -1736,12 +1748,12 @@
           action: "updateOrder",
           order: { pedido_id: refStr, estado: estadoNormalizado }
         });
-        if (res && res.ok === false) throw new Error(res.error || "Could not update order.");
+        if (res && res.ok === false) throw new Error(res.error || "No se pudo actualizar el pedido.");
         peds[idx] = { ...peds[idx], estado: estadoNormalizado };
         setOrdersList(peds);
-        mostrarMsg($("msgAdminPedidos"), `Order ${refStr} updated to "${estadoNormalizado}".`, true);
+        mostrarMsg($("msgAdminPedidos"), `Pedido ${refStr} actualizado a "${estadoNormalizado}".`, true);
       } catch (err) {
-        mostrarMsg($("msgAdminPedidos"), err.message || "Error updating order.", false);
+        mostrarMsg($("msgAdminPedidos"), err.message || "Error al actualizar el pedido.", false);
       }
     }
 
@@ -1750,7 +1762,7 @@
       if (!ped) return;
 
       $("editOrderId").value = ped.pedido_id;
-      $("tituloEditarOrden").textContent = `Modify Order — ${ped.pedido_id}`;
+      $("tituloEditarOrden").textContent = `Modificar Pedido — ${ped.pedido_id}`;
       $("editOrderCliente").value = ped.cliente || "";
       $("editOrderTelefono").value = ped.telefono || "";
       $("editOrderDireccion").value = ped.direccion || "";
@@ -1781,7 +1793,7 @@
 
       try {
         const res = await postApi({ action: "updateOrder", order: updatedOrder });
-        if (res && res.ok === false) throw new Error(res.error || "Could not update order.");
+        if (res && res.ok === false) throw new Error(res.error || "No se pudo actualizar el pedido.");
         const peds = getOrdersList().slice();
         const idx = peds.findIndex(x => String(x.pedido_id) === orderId);
         if (idx >= 0) {
@@ -1789,9 +1801,9 @@
           setOrdersList(peds);
         }
         cerrarEditorOrden();
-        mostrarMsg($("msgAdminPedidos"), `Order ${orderId} updated.`, true);
+        mostrarMsg($("msgAdminPedidos"), `Pedido ${orderId} actualizado.`, true);
       } catch (err) {
-        mostrarMsg($("msgAdminPedidos"), err.message || "Error updating order.", false);
+        mostrarMsg($("msgAdminPedidos"), err.message || "Error al actualizar el pedido.", false);
       }
     }
 
@@ -1801,12 +1813,12 @@
 
       try {
         const res = await postApi({ action: "deleteOrder", pedido_id: refStr });
-        if (res && res.ok === false) throw new Error(res.error || "Could not delete order.");
+        if (res && res.ok === false) throw new Error(res.error || "No se pudo eliminar el pedido.");
         const peds = getOrdersList().filter(x => String(x.pedido_id) !== refStr);
         setOrdersList(peds);
-        mostrarMsg($("msgAdminPedidos"), `Order ${refStr} deleted.`, true);
+        mostrarMsg($("msgAdminPedidos"), `Pedido ${refStr} eliminado.`, true);
       } catch (err) {
-        mostrarMsg($("msgAdminPedidos"), err.message || "Error deleting order.", false);
+        mostrarMsg($("msgAdminPedidos"), err.message || "Error al eliminar el pedido.", false);
       }
     }
 
@@ -1815,20 +1827,20 @@
       $("adminProdBody").innerHTML = prods.length ? prods.map((p, idx) => `
         <tr>
           <td><b>${escHtml(p.id)}</b></td>
-          <td>${escHtml(normalizarCategoriaIngles(p.categoria))}</td>
+          <td>${escHtml(formatearCategoriaAdminEs(p.categoria))}</td>
           <td>${escHtml([p.marca, obtenerNombreProductoLimpio(p)].filter(Boolean).join(" — "))}</td>
           <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
-          <td>${escHtml(formatearStockTexto(p.stock))}</td>
+          <td>${escHtml(formatearStockAdminEs(p.stock))}</td>
           <td>
             <div class="action-cell-group">
-              <button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Edit</button>
-              <button type="button" class="btn btn-silver btn-sm" title="Move up" ${idx === 0 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', -1)">↑</button>
-              <button type="button" class="btn btn-silver btn-sm" title="Move down" ${idx === prods.length - 1 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', 1)">↓</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProductoAdmin('${escHtml(p.id)}')">Delete</button>
+              <button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Editar</button>
+              <button type="button" class="btn btn-silver btn-sm" title="Subir posición" ${idx === 0 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', -1)">↑</button>
+              <button type="button" class="btn btn-silver btn-sm" title="Bajar posición" ${idx === prods.length - 1 ? "disabled" : ""} onclick="moverProductoAdmin('${escHtml(p.id)}', 1)">↓</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProductoAdmin('${escHtml(p.id)}')">Eliminar</button>
             </div>
           </td>
         </tr>
-      `).join("") : `<tr><td colspan="6">No items in catalog yet.</td></tr>`;
+      `).join("") : `<tr><td colspan="6">Aún no hay artículos en el catálogo.</td></tr>`;
 
       const peds = getOrdersList();
       $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => {
@@ -1849,7 +1861,7 @@
             <td>
               <div class="address-cell-box">
                 <span>${escHtml(dirTexto)}</span>
-                <button type="button" class="btn btn-silver btn-sm" onclick="copiarTextoPortapapeles(decodeURIComponent('${encodedDir}'), 'Address copied to clipboard.')">📋 Copy address</button>
+                <button type="button" class="btn btn-silver btn-sm" onclick="copiarTextoPortapapeles(decodeURIComponent('${encodedDir}'), 'Dirección copiada al portapapeles.')">📋 Copiar dirección</button>
               </div>
             </td>
             <td>
@@ -1859,19 +1871,19 @@
             <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
             <td><small>${escHtml(ped.detalle_items)}</small></td>
             <td>
-              <select class="status-select-cell" aria-label="Order status" onchange="cambiarEstadoOrdenRapido('${escHtml(ped.pedido_id)}', this.value)">
+              <select class="status-select-cell" aria-label="Estado del pedido" onchange="cambiarEstadoOrdenRapido('${escHtml(ped.pedido_id)}', this.value)">
                 ${opcionesEstado}
               </select>
             </td>
             <td>
               <div class="action-cell-group">
-                <button type="button" class="btn btn-silver btn-sm" onclick="abrirEditorOrden('${escHtml(ped.pedido_id)}')">Modify</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="eliminarOrdenAdmin('${escHtml(ped.pedido_id)}')">Delete</button>
+                <button type="button" class="btn btn-silver btn-sm" onclick="abrirEditorOrden('${escHtml(ped.pedido_id)}')">Modificar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="eliminarOrdenAdmin('${escHtml(ped.pedido_id)}')">Eliminar</button>
               </div>
             </td>
           </tr>
         `;
-      }).join("") : `<tr><td colspan="8">No orders recorded yet.</td></tr>`;
+      }).join("") : `<tr><td colspan="8">Aún no hay pedidos registrados.</td></tr>`;
     }
 
     function moverProductoAdmin(id, delta) {
@@ -1882,23 +1894,23 @@
       const [item] = lista.splice(idx, 1);
       lista.splice(target, 0, item);
       setProductsList(lista);
-      mostrarMsg($("msgAdminProd"), `Catalog order updated for ${id}.`, true);
+      mostrarMsg($("msgAdminProd"), `Orden del catálogo actualizado para ${id}.`, true);
     }
 
     async function eliminarProductoAdmin(id) {
       try {
         const res = await postApi({ action: "deleteProduct", id });
         if (res && res.ok === false) {
-          throw new Error(res.error || "Could not delete item in backend.");
+          throw new Error(res.error || "No se pudo eliminar el artículo en el servidor.");
         }
         const lista = getProductsList().filter(x => String(x.id) !== String(id));
         setProductsList(lista);
         if (String(state.editandoId) === String(id)) {
           limpiarFormularioProducto();
         }
-        mostrarMsg($("msgAdminProd"), `Item ${id} deleted.`, true);
+        mostrarMsg($("msgAdminProd"), `Artículo ${id} eliminado.`, true);
       } catch (err) {
-        mostrarMsg($("msgAdminProd"), err.message || "Error deleting item.", false);
+        mostrarMsg($("msgAdminProd"), err.message || "Error al eliminar el artículo.", false);
       }
     }
 
@@ -1960,10 +1972,10 @@
       actualizarEnlacesWhatsApp(waInput);
       try {
         const res = await postApi({ action: "updateConfig", patch });
-        if (res && res.ok === false) throw new Error(res.error || "Could not save settings.");
-        mostrarMsg($("msgAdminCfg"), "Settings saved.", true);
+        if (res && res.ok === false) throw new Error(res.error || "No se pudieron guardar los ajustes.");
+        mostrarMsg($("msgAdminCfg"), "Ajustes guardados.", true);
       } catch (err) {
-        mostrarMsg($("msgAdminCfg"), err.message || "Error saving settings.", false);
+        mostrarMsg($("msgAdminCfg"), err.message || "Error al guardar los ajustes.", false);
       }
     }
 
@@ -2006,15 +2018,15 @@
         activo: "SI"
       };
 
-      actualizarProgresoFotos(35, "Saving item to Google Sheet (35%)...", true);
+      actualizarProgresoFotos(35, "Guardando artículo en Google Sheet (35%)...", true);
 
       try {
         const data = await postApi({ action: "saveProduct", product: prod });
         if (data && data.ok === false) {
-          throw new Error(data.error || data.message || "Backend rejected product save.");
+          throw new Error(data.error || data.message || "El servidor rechazó el guardado.");
         }
 
-        actualizarProgresoFotos(75, "Syncing with Google Sheet (75%)...", true);
+        actualizarProgresoFotos(75, "Sincronizando con Google Sheet (75%)...", true);
 
         const productoGuardado = {
           ...prod,
@@ -2036,12 +2048,12 @@
         setUrlsAdmin(obtenerImagenesProducto(productoGuardado));
         setProductsList(lista);
         await cargarCatalogo();
-        actualizarProgresoFotos(100, "Saved! (100%)", true);
-        mostrarMsg($("msgAdminProd"), `Item ${productoGuardado.id} saved (${obtenerImagenesProducto(productoGuardado).length} photo(s)).`, true);
+        actualizarProgresoFotos(100, "¡Guardado! (100%)", true);
+        mostrarMsg($("msgAdminProd"), `Artículo ${productoGuardado.id} guardado (${obtenerImagenesProducto(productoGuardado).length} foto(s)).`, true);
         setTimeout(() => actualizarProgresoFotos(0, "", false), 1800);
       } catch (err) {
         actualizarProgresoFotos(0, "", false);
-        mostrarMsg($("msgAdminProd"), err.message || "Error saving item.", false);
+        mostrarMsg($("msgAdminProd"), err.message || "Error al guardar el artículo.", false);
       } finally {
         if (btn) btn.disabled = false;
       }
