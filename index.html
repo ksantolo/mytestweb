@@ -233,103 +233,6 @@
     .lb-thumb-btn.active { border-color: #ff5252; transform: scale(1.06); }
     .lb-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    /* Modal de Recorte de Imagen en Admin */
-    .cropper-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 18, 22, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 280;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .cropper-backdrop.open { display: flex; }
-    .cropper-modal-box {
-      width: 100%;
-      max-width: 500px;
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
-    }
-    .cropper-stage-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .cropper-stage {
-      position: relative;
-      width: 300px;
-      height: 300px;
-      max-width: 100%;
-      background: #f5f7fa;
-      border: 2px dashed var(--acento-rojo);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: grab;
-      touch-action: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cropper-stage.ratio-4-3 {
-      width: 340px;
-      height: 255px;
-    }
-    .cropper-stage.is-dragging { cursor: grabbing; }
-    .cropper-stage img {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      max-width: none;
-      max-height: none;
-      transform-origin: center center;
-      pointer-events: none;
-    }
-    .cropper-grid-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      box-shadow: inset 0 0 0 1px rgba(158, 34, 34, 0.35);
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.35) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.35) 1px, transparent 1px);
-      background-size: 33.33% 33.33%;
-    }
-    .cropper-controls-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-    .cropper-zoom-slider {
-      flex: 1;
-      min-width: 140px;
-      accent-color: var(--acento-rojo);
-      cursor: pointer;
-    }
-    .cropper-ratio-group {
-      display: flex;
-      gap: 6px;
-    }
-    .cropper-actions-bar {
-      width: 100%;
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-      padding-top: 12px;
-      border-top: 1px solid var(--borde);
-      flex-wrap: wrap;
-    }
-
     /* Selector desplegable estilo eBay con mini fotos */
     .ebay-variant-box { margin-top: 14px; position: relative; }
     .ebay-variant-trigger {
@@ -479,11 +382,9 @@
     .always-stock-row input { width: auto; margin: 0; }
     .upload-single-box { background: #f8f9fb; border: 1px dashed #b9c2cf; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
     .upload-preview-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .upload-thumb-item { position: relative; width: 78px; height: 78px; border-radius: 8px; border: 1px solid var(--borde); background: #ffffff; padding: 4px; display: flex; align-items: center; justify-content: center; }
+    .upload-thumb-item { position: relative; width: 74px; height: 74px; border-radius: 8px; border: 1px solid var(--borde); background: #ffffff; padding: 4px; display: flex; align-items: center; justify-content: center; }
     .upload-thumb-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .upload-thumb-del { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; border: none; background: var(--peligro); color: #ffffff; font-size: 11px; font-weight: 700; cursor: pointer; line-height: 1; }
-    .upload-thumb-crop { position: absolute; bottom: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: none; background: var(--oscuro); color: #ffffff; font-size: 10.5px; font-weight: 700; cursor: pointer; line-height: 1; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-    .upload-thumb-crop:hover { background: var(--acento-rojo); }
     .progress-wrap { margin-top: 10px; background: #e5e9f0; border-radius: 999px; height: 10px; overflow: hidden; display: none; }
     .progress-wrap.active { display: block; }
     .progress-bar-fill { height: 100%; width: 0%; background: var(--oscuro); transition: width 0.2s ease; border-radius: 999px; }
@@ -525,7 +426,7 @@
       <div>
         <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
         <div class="brand-author" id="brandAuthor">By Jeyson Colmenares</div>
-        <div class="brand-sub" id="brandSub">Exclusive catalog of watches, straps &amp; movements • USA (USD)</div>
+        <div class="brand-sub" id="brandSub">Exclusive catalog of watches, movements &amp; spare parts • USA (USD)</div>
         <div class="brand-delivery">
           <div>Standard &amp; Express shipping across the USA • 24/7 Support</div>
           <div>Product model • Colors in stock • Spare parts</div>
@@ -548,7 +449,7 @@
 
   <main class="container">
     <div class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, straps, movements, brands, models..." oninput="filtrarCatalogoConDebounce()" />
+      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, movements, spare parts, brands, models..." oninput="filtrarCatalogoConDebounce()" />
     </div>
 
     <section class="cat-showcase" id="catShowcase" aria-label="Categories">
@@ -558,8 +459,8 @@
       <div class="cats-row" id="catsRow">
         <button type="button" class="cat-chip active" data-cat="ALL" onclick="seleccionarCategoria('ALL')">All</button>
         <button type="button" class="cat-chip" data-cat="Watch" onclick="seleccionarCategoria('Watch')">Watch</button>
-        <button type="button" class="cat-chip" data-cat="Stock" onclick="seleccionarCategoria('Stock')">Stock</button>
         <button type="button" class="cat-chip" data-cat="Movement" onclick="seleccionarCategoria('Movement')">Movement</button>
+        <button type="button" class="cat-chip" data-cat="Stock" onclick="seleccionarCategoria('Stock')">Spare Parts</button>
       </div>
     </section>
 
@@ -647,40 +548,6 @@
     <div class="lightbox-thumbs" id="lbMiniaturas"></div>
   </div>
 
-  <!-- Modal Recortador Visual de Imagen (Admin) -->
-  <div class="cropper-backdrop" id="modalRecortadorAdmin" onclick="if(event.target===this)cerrarRecortadorAdmin()">
-    <div class="cropper-modal-box">
-      <div class="modal-head" style="margin-bottom:10px; padding-bottom:8px;">
-        <div>
-          <h3 id="cropperTitulo" style="font-size:16px;">✂️ Recortar foto del artículo</h3>
-          <div class="detail-subtitle" id="cropperSubtitulo">Arrastra la imagen y ajusta el zoom para encuadrar la portada</div>
-        </div>
-        <button type="button" class="btn btn-silver btn-sm" onclick="cerrarRecortadorAdmin()">✕</button>
-      </div>
-
-      <div class="cropper-stage-wrap">
-        <div class="cropper-stage" id="cropperStage">
-          <img id="cropperImg" src="" alt="Vista previa de recorte" crossorigin="anonymous" />
-          <div class="cropper-grid-overlay"></div>
-        </div>
-
-        <div class="cropper-controls-row">
-          <span style="font-size:12px; font-weight:600; color:var(--texto-suave);">Zoom:</span>
-          <input type="range" id="cropperZoomRange" class="cropper-zoom-slider" min="0.5" max="3.5" step="0.02" value="1" oninput="actualizarZoomRecortador(this.value)" />
-          <div class="cropper-ratio-group">
-            <button type="button" class="btn btn-primary btn-sm" id="btnRatio11" onclick="cambiarProporcionRecortador('1:1')">1:1</button>
-            <button type="button" class="btn btn-silver btn-sm" id="btnRatio43" onclick="cambiarProporcionRecortador('4:3')">4:3</button>
-          </div>
-        </div>
-
-        <div class="cropper-actions-bar">
-          <button type="button" class="btn btn-silver btn-sm" onclick="omitirRecorteActualAdmin()">Subir sin recortar</button>
-          <button type="button" class="btn btn-primary" id="btnConfirmarRecorte" onclick="confirmarRecorteAdmin()">✂️ Recortar y subir</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
     <div class="modal-box">
       <div class="modal-head">
@@ -757,7 +624,7 @@
       <div class="admin-tabs">
         <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Ajustes</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPagosEnvios', this)">Pagos y Envíos</button>
-        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Relojes / Stock / Maquinaria</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Relojes / Maquinaria / Repuestos</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
       </div>
 
@@ -769,7 +636,7 @@
           </div>
           <div class="field">
             <label>Subtítulo</label>
-            <input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, straps & movements • USA (USD)" />
+            <input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, movements & spare parts • USA (USD)" />
           </div>
           <div class="field">
             <label>WhatsApp</label>
@@ -824,8 +691,8 @@
                 <label>Categoría</label>
                 <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin(); actualizarVistaPreviaLobby();">
                   <option value="Watch">Relojes (Watch)</option>
-                  <option value="Stock">Stock / Correas (Stock)</option>
                   <option value="Movement">Maquinaria (Movement)</option>
+                  <option value="Stock">Repuestos (Spare Parts)</option>
                 </select>
               </div>
               <div class="field">
@@ -879,8 +746,8 @@
 
             <div class="upload-single-box">
               <div class="field" style="margin-bottom:8px;">
-                <label>Fotos principales del artículo (0 obligatorias, máximo 3 — sube y recorta o pega enlaces)</label>
-                <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="iniciarColaRecorteFotosAdmin(this)" />
+                <label>Fotos principales del artículo (0 obligatorias, máximo 3 — sube archivos o pega enlaces)</label>
+                <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
               </div>
               <input type="text" id="prodImagenesUrls" placeholder="Opcional: https://foto1.jpg, https://foto2.jpg, https://foto3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
               <div class="upload-preview-row" id="adminFotosPreview"></div>
@@ -1310,22 +1177,6 @@
         startY: 0,
         pinchDist: 0,
         pinchScale: 1
-      },
-      cropper: {
-        cola: [],
-        indiceActual: 0,
-        editandoIndiceExistente: -1,
-        fileName: "image.jpg",
-        mimeType: "image/jpeg",
-        ratio: "1:1",
-        zoom: 1,
-        baseScale: 1,
-        x: 0,
-        y: 0,
-        dragging: false,
-        startX: 0,
-        startY: 0,
-        urlsAcumuladas: []
       }
     };
 
@@ -1461,16 +1312,22 @@
       const low = String(cat || "ALL").trim().toLowerCase();
       if (low === "all" || low === "todas" || low === "total" || low === "todo") return "ALL";
       if (low === "watch" || low === "reloj" || low === "relojes") return "Watch";
-      if (low === "stock" || low === "existencias" || low === "correas" || low === "stock / correas") return "Stock";
       if (low === "movement" || low === "maquinaria" || low === "movimiento" || low === "movements") return "Movement";
+      if (low === "stock" || low === "spare parts" || low === "repuestos" || low === "existencias" || low === "correas" || low === "stock / correas") return "Stock";
       return String(cat || "").trim();
+    }
+
+    function obtenerEtiquetaCategoriaPublica(cat) {
+      const norm = normalizarCategoriaIngles(cat);
+      if (norm === "Stock") return "Spare Parts";
+      return norm;
     }
 
     function formatearCategoriaAdminEs(cat) {
       const norm = normalizarCategoriaIngles(cat);
       if (norm === "Watch") return "Relojes";
-      if (norm === "Stock") return "Stock / Correas";
       if (norm === "Movement") return "Maquinaria";
+      if (norm === "Stock") return "Repuestos (Spare Parts)";
       return norm;
     }
 
@@ -1482,6 +1339,11 @@
       renderCatalogo();
     }
 
+    function obtenerPortadaProducto(p) {
+      const primera = normalizarUrlImagen(p?.imagen_url);
+      return primera ? [primera] : [];
+    }
+
     function obtenerImagenesProducto(p) {
       const unicas = [];
       [p.imagen_url, p.imagen_url_2, p.imagen_url_3]
@@ -1491,6 +1353,13 @@
           if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
         });
       return unicas;
+    }
+
+    function precargarImagenSuave(url) {
+      if (!url || String(url).startsWith("data:")) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
     }
 
     function productoRequiereSeleccionVariante(p) {
@@ -1505,6 +1374,7 @@
       if (!p) return;
 
       const catLabel = normalizarCategoriaIngles(p.categoria);
+      const catPublica = obtenerEtiquetaCategoriaPublica(catLabel);
       const imgs = obtenerImagenesProducto(p);
       const precio = Number(p.precio_usd || 0).toFixed(2);
       const stock = Number(p.stock || 0);
@@ -1526,7 +1396,7 @@
       state.detalle.colorSeleccionado = "";
 
       $("detNombre").textContent = nombreProducto;
-      $("detSubtitulo").textContent = [catLabel, esWatch ? nombreProducto : varianteLimpia, marcaLimpia].filter(Boolean).join(" • ");
+      $("detSubtitulo").textContent = [catPublica, esWatch ? nombreProducto : varianteLimpia, marcaLimpia].filter(Boolean).join(" • ");
       $("detPrecio").textContent = `$${precio}`;
       $("detStock").textContent = `Available inventory: ${formatearStockTexto(stock)}`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
@@ -1563,6 +1433,10 @@
       }
 
       renderGaleriaDetalle();
+
+      if (imgs.length > 1) {
+        precargarImagenSuave(imgs[1]);
+      }
 
       const sinStock = !infinito && stock <= 0;
       $("detBtnAdd").disabled = sinStock;
@@ -1696,6 +1570,10 @@
       btnPrev.style.display = mostrarFlechas ? "inline-flex" : "none";
       btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
       if (btnZoom) btnZoom.style.display = "inline-flex";
+
+      if (mostrarFlechas) {
+        precargarImagenSuave(imagenes[(idxSeguro + 1) % imagenes.length]);
+      }
 
       if (contadorEl) {
         contadorEl.textContent = mostrarFlechas
@@ -1905,308 +1783,6 @@
       });
     }
 
-    /* ==================== RECORTADOR VISUAL DE IMÁGENES EN ADMIN ==================== */
-
-    function iniciarColaRecorteFotosAdmin(input) {
-      const archivos = Array.from(input?.files || []);
-      if (!archivos.length) return;
-
-      const actuales = obtenerUrlsAdmin().slice();
-      const cupoDisponible = MAX_FOTOS_PRODUCTO - actuales.length;
-
-      if (cupoDisponible <= 0) {
-        input.value = "";
-        mostrarMsg($("msgAdminProd"), `Máximo ${MAX_FOTOS_PRODUCTO} imágenes permitidas por artículo.`, false);
-        return;
-      }
-
-      if (archivos.length > cupoDisponible) {
-        mostrarMsg($("msgAdminProd"), `Solo puedes agregar ${cupoDisponible} foto(s) más (máximo ${MAX_FOTOS_PRODUCTO}).`, false);
-      }
-
-      const lote = archivos.slice(0, cupoDisponible);
-      input.value = "";
-
-      state.cropper.cola = lote;
-      state.cropper.indiceActual = 0;
-      state.cropper.editandoIndiceExistente = -1;
-      state.cropper.urlsAcumuladas = actuales;
-      abrirSiguienteEnColaRecorte();
-    }
-
-    function abrirRecortadorFotoExistente(idx) {
-      const urls = obtenerUrlsAdmin();
-      const urlObjetivo = urls[idx];
-      if (!urlObjetivo) return;
-
-      state.cropper.cola = [];
-      state.cropper.indiceActual = 0;
-      state.cropper.editandoIndiceExistente = idx;
-      state.cropper.urlsAcumuladas = urls.slice();
-      cargarFuenteEnRecortador(urlObjetivo, `recorte-foto-${idx + 1}.jpg`, "image/jpeg", `Re-encuadrar foto #${idx + 1}`);
-    }
-
-    function abrirSiguienteEnColaRecorte() {
-      const { cola, indiceActual } = state.cropper;
-      if (indiceActual >= cola.length) {
-        cerrarRecortadorAdmin();
-        return;
-      }
-
-      const file = cola[indiceActual];
-      const reader = new FileReader();
-      reader.onload = () => {
-        const mimeOut = file.type === "image/png" ? "image/png" : "image/jpeg";
-        const cleanName = file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg");
-        const titulo = cola.length > 1
-          ? `✂️ Recortar foto (${indiceActual + 1} de ${cola.length})`
-          : `✂️ Recortar foto del artículo`;
-        cargarFuenteEnRecortador(String(reader.result || ""), cleanName, mimeOut, titulo);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function cargarFuenteEnRecortador(src, fileName, mimeType, tituloTexto) {
-      const imgEl = $("cropperImg");
-      const stage = $("cropperStage");
-      if (!imgEl || !stage) return;
-
-      state.cropper.fileName = fileName;
-      state.cropper.mimeType = mimeType;
-      state.cropper.x = 0;
-      state.cropper.y = 0;
-      state.cropper.zoom = 1;
-      $("cropperTitulo").textContent = tituloTexto;
-      $("cropperZoomRange").value = "1";
-
-      imgEl.onload = () => {
-        const sw = stage.clientWidth || 300;
-        const sh = stage.clientHeight || 300;
-        const nw = imgEl.naturalWidth || 1;
-        const nh = imgEl.naturalHeight || 1;
-        state.cropper.baseScale = Math.min(sw / nw, sh / nh);
-        aplicarTransformRecortador();
-      };
-
-      imgEl.src = src;
-      $("modalRecortadorAdmin").classList.add("open");
-    }
-
-    function cambiarProporcionRecortador(ratio) {
-      state.cropper.ratio = ratio;
-      const stage = $("cropperStage");
-      const imgEl = $("cropperImg");
-      if (!stage || !imgEl) return;
-
-      stage.classList.toggle("ratio-4-3", ratio === "4:3");
-      $("btnRatio11").className = `btn btn-sm ${ratio === "1:1" ? "btn-primary" : "btn-silver"}`;
-      $("btnRatio43").className = `btn btn-sm ${ratio === "4:3" ? "btn-primary" : "btn-silver"}`;
-
-      const sw = stage.clientWidth || 300;
-      const sh = stage.clientHeight || 300;
-      const nw = imgEl.naturalWidth || 1;
-      const nh = imgEl.naturalHeight || 1;
-      state.cropper.baseScale = Math.min(sw / nw, sh / nh);
-      state.cropper.x = 0;
-      state.cropper.y = 0;
-      aplicarTransformRecortador();
-    }
-
-    function actualizarZoomRecortador(val) {
-      state.cropper.zoom = Math.max(0.5, Math.min(3.5, parseFloat(val) || 1));
-      aplicarTransformRecortador();
-    }
-
-    function aplicarTransformRecortador() {
-      const imgEl = $("cropperImg");
-      if (!imgEl) return;
-      const scaleFinal = state.cropper.baseScale * state.cropper.zoom;
-      imgEl.style.transform = `translate(calc(-50% + ${state.cropper.x}px), calc(-50% + ${state.cropper.y}px)) scale(${scaleFinal})`;
-    }
-
-    function cerrarRecortadorAdmin() {
-      $("modalRecortadorAdmin")?.classList.remove("open");
-      state.cropper.cola = [];
-      state.cropper.indiceActual = 0;
-      state.cropper.editandoIndiceExistente = -1;
-      state.cropper.dragging = false;
-    }
-
-    async function omitirRecorteActualAdmin() {
-      const { cola, indiceActual, editandoIndiceExistente } = state.cropper;
-      if (editandoIndiceExistente >= 0) {
-        cerrarRecortadorAdmin();
-        return;
-      }
-
-      const file = cola[indiceActual];
-      if (!file) {
-        cerrarRecortadorAdmin();
-        return;
-      }
-
-      const btn = $("btnConfirmarRecorte");
-      if (btn) btn.disabled = true;
-
-      try {
-        const comprimida = await prepararImagenParaSubida(file);
-        await subirBlobRecortadoADrive(comprimida.base64, comprimida.mimeType, comprimida.fileName);
-        state.cropper.indiceActual += 1;
-        if (state.cropper.indiceActual < state.cropper.cola.length) {
-          abrirSiguienteEnColaRecorte();
-        } else {
-          cerrarRecortadorAdmin();
-        }
-      } catch (err) {
-        mostrarMsg($("msgAdminProd"), err.message || "Error al subir la foto.", false);
-        cerrarRecortadorAdmin();
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    async function confirmarRecorteAdmin() {
-      const stage = $("cropperStage");
-      const imgEl = $("cropperImg");
-      const btn = $("btnConfirmarRecorte");
-      if (!stage || !imgEl || !imgEl.naturalWidth) return;
-
-      if (btn) btn.disabled = true;
-
-      try {
-        const sw = stage.clientWidth || 300;
-        const sh = stage.clientHeight || 300;
-        const outW = state.cropper.ratio === "4:3" ? 800 : 720;
-        const outH = state.cropper.ratio === "4:3" ? 600 : 720;
-        const factorSalida = outW / sw;
-
-        const canvas = document.createElement("canvas");
-        canvas.width = outW;
-        canvas.height = outH;
-        const ctx = canvas.getContext("2d");
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, outW, outH);
-
-        const scaleFinal = state.cropper.baseScale * state.cropper.zoom * factorSalida;
-        const drawW = imgEl.naturalWidth * scaleFinal;
-        const drawH = imgEl.naturalHeight * scaleFinal;
-        const centerX = (outW / 2) + (state.cropper.x * factorSalida);
-        const centerY = (outH / 2) + (state.cropper.y * factorSalida);
-
-        ctx.drawImage(imgEl, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
-
-        const mimeOut = state.cropper.mimeType || "image/jpeg";
-        const dataUrl = canvas.toDataURL(mimeOut, 0.78);
-        const base64 = dataUrl.split(",")[1] || "";
-
-        await subirBlobRecortadoADrive(base64, mimeOut, state.cropper.fileName);
-
-        if (state.cropper.editandoIndiceExistente >= 0) {
-          cerrarRecortadorAdmin();
-        } else {
-          state.cropper.indiceActual += 1;
-          if (state.cropper.indiceActual < state.cropper.cola.length) {
-            abrirSiguienteEnColaRecorte();
-          } else {
-            cerrarRecortadorAdmin();
-          }
-        }
-      } catch (err) {
-        mostrarMsg($("msgAdminProd"), err.message || "No se pudo recortar/subir la foto (si es un enlace externo protegido, súbela desde tu equipo).", false);
-        cerrarRecortadorAdmin();
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    async function subirBlobRecortadoADrive(base64, mimeType, fileName) {
-      actualizarProgresoFotos(45, "Subiendo imagen recortada a Google Drive...", true);
-      mostrarMsg($("msgAdminProd"), "Subiendo foto recortada a Google Drive...", true);
-
-      const data = await postApi({
-        action: "uploadMedia",
-        fileName,
-        mimeType,
-        base64
-      });
-
-      if (!data?.ok || !data.url) {
-        actualizarProgresoFotos(0, "", false);
-        throw new Error(data?.error || "No se pudo subir la imagen recortada.");
-      }
-
-      const urlFinal = normalizarUrlImagen(String(data.url).trim());
-      const actuales = state.cropper.urlsAcumuladas.slice();
-
-      if (state.cropper.editandoIndiceExistente >= 0) {
-        actuales[state.cropper.editandoIndiceExistente] = urlFinal;
-      } else if (!actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
-        actuales.push(urlFinal);
-      }
-
-      state.cropper.urlsAcumuladas = actuales;
-      setUrlsAdmin(actuales);
-      actualizarProgresoFotos(100, "¡Foto recortada y subida! (100%)", true);
-      mostrarMsg($("msgAdminProd"), `Foto lista (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Pulsa "Guardar artículo" para confirmar.`, true);
-      setTimeout(() => actualizarProgresoFotos(0, "", false), 1600);
-    }
-
-    function inicializarEventosRecortadorAdmin() {
-      const stage = $("cropperStage");
-      if (!stage) return;
-
-      stage.addEventListener("mousedown", (e) => {
-        e.preventDefault();
-        state.cropper.dragging = true;
-        state.cropper.startX = e.clientX - state.cropper.x;
-        state.cropper.startY = e.clientY - state.cropper.y;
-        stage.classList.add("is-dragging");
-      });
-
-      window.addEventListener("mousemove", (e) => {
-        if (!state.cropper.dragging) return;
-        state.cropper.x = e.clientX - state.cropper.startX;
-        state.cropper.y = e.clientY - state.cropper.startY;
-        aplicarTransformRecortador();
-      });
-
-      window.addEventListener("mouseup", () => {
-        if (!state.cropper.dragging) return;
-        state.cropper.dragging = false;
-        stage.classList.remove("is-dragging");
-      });
-
-      stage.addEventListener("wheel", (e) => {
-        e.preventDefault();
-        const next = Math.max(0.5, Math.min(3.5, Number((state.cropper.zoom + (e.deltaY < 0 ? 0.12 : -0.12)).toFixed(2))));
-        state.cropper.zoom = next;
-        $("cropperZoomRange").value = String(next);
-        aplicarTransformRecortador();
-      }, { passive: false });
-
-      stage.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 1) {
-          state.cropper.dragging = true;
-          state.cropper.startX = e.touches[0].clientX - state.cropper.x;
-          state.cropper.startY = e.touches[0].clientY - state.cropper.y;
-        }
-      }, { passive: true });
-
-      stage.addEventListener("touchmove", (e) => {
-        if (e.touches.length === 1 && state.cropper.dragging) {
-          e.preventDefault();
-          state.cropper.x = e.touches[0].clientX - state.cropper.startX;
-          state.cropper.y = e.touches[0].clientY - state.cropper.startY;
-          aplicarTransformRecortador();
-        }
-      }, { passive: false });
-
-      stage.addEventListener("touchend", () => {
-        state.cropper.dragging = false;
-      });
-    }
-
     function ajustarCantidadDetalle(delta) {
       const p = state.productos.find(x => String(x.id) === String(state.detalle.productoId));
       const stock = Number(p?.stock || 0);
@@ -2238,8 +1814,8 @@
       const infinito = esStockInfinito(stock);
       const sinStock = !infinito && stock <= 0;
       const requiereOpcion = productoRequiereSeleccionVariante(p);
-      const fotos = obtenerImagenesProducto(p);
-      const mainImg = fotos[0] || "";
+      const portada = obtenerPortadaProducto(p);
+      const mainImg = portada[0] || "";
       const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
@@ -2289,7 +1865,7 @@
         const matchCat = catFiltro === "ALL" || catItem === catFiltro;
         if (!matchCat) return false;
         if (!q) return true;
-        const texto = `${catItem} ${p.marca} ${p.nombre} ${formatearNombresColoresResumen(p.colores)} ${p.detalle_variante} ${limpiarTextoDetalle(p.descripcion)}`.toLowerCase();
+        const texto = `${catItem} ${obtenerEtiquetaCategoriaPublica(catItem)} ${p.marca} ${p.nombre} ${formatearNombresColoresResumen(p.colores)} ${p.detalle_variante} ${limpiarTextoDetalle(p.descripcion)}`.toLowerCase();
         return texto.includes(q);
       });
 
@@ -2890,7 +2466,7 @@
         $("prodColores").value = "";
       } else {
         if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece" || $("prodDetalle").value === nombreActual) {
-          $("prodDetalle").value = cat === "Stock" ? "Colors in stock" : "Spare parts";
+          $("prodDetalle").value = cat === "Stock" ? "Spare parts in stock" : "Spare parts";
         }
         renderVariantesColorAdmin();
       }
@@ -2933,7 +2509,6 @@
       box.innerHTML = urls.map((u, idx) => `
         <div class="upload-thumb-item" title="Foto ${idx + 1}">
           <button type="button" class="upload-thumb-del" title="Quitar foto" onclick="quitarFotoAdmin(${idx})">✕</button>
-          <button type="button" class="upload-thumb-crop" title="Recortar / re-encuadrar esta foto" onclick="abrirRecortadorFotoExistente(${idx})">✂️</button>
           <img src="${escHtml(u)}" alt="Foto ${idx + 1}" />
         </div>
       `).join("");
@@ -3006,6 +2581,74 @@
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    async function subirFotosMultiplesAdmin(input) {
+      const archivos = Array.from(input.files || []);
+      if (!archivos.length) return;
+
+      const actuales = obtenerUrlsAdmin().slice();
+      const cupoDisponible = MAX_FOTOS_PRODUCTO - actuales.length;
+
+      if (cupoDisponible <= 0) {
+        input.value = "";
+        mostrarMsg($("msgAdminProd"), `Máximo ${MAX_FOTOS_PRODUCTO} imágenes permitidas por artículo.`, false);
+        return;
+      }
+
+      if (archivos.length > cupoDisponible) {
+        mostrarMsg($("msgAdminProd"), `Solo puedes agregar ${cupoDisponible} foto(s) más (máximo ${MAX_FOTOS_PRODUCTO}).`, false);
+      }
+
+      const lote = archivos.slice(0, cupoDisponible);
+      const total = lote.length;
+      const btnGuardar = $("btnGuardarProducto");
+      if (btnGuardar) btnGuardar.disabled = true;
+
+      actualizarProgresoFotos(5, `Preparando 0/${total} foto(s) (5%)...`, true);
+      mostrarMsg($("msgAdminProd"), `Subiendo ${total} foto(s) a Google Drive...`, true);
+
+      try {
+        for (let i = 0; i < total; i++) {
+          const file = lote[i];
+          const basePct = (i / total) * 100;
+          actualizarProgresoFotos(basePct + 15, `Comprimiendo foto ${i + 1}/${total}...`, true);
+
+          const item = await prepararImagenParaSubida(file);
+          actualizarProgresoFotos(basePct + 55, `Subiendo foto ${i + 1}/${total} a Drive...`, true);
+
+          const data = await postApi({
+            action: "uploadMedia",
+            fileName: item.fileName,
+            mimeType: item.mimeType,
+            base64: item.base64
+          });
+
+          if (!data?.ok || !data.url) {
+            throw new Error(data?.error || `No se pudo subir la foto ${i + 1}.`);
+          }
+
+          const urlFinal = normalizarUrlImagen(String(data.url).trim());
+
+          if (urlFinal && !actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
+            actuales.push(urlFinal);
+          }
+
+          const finPct = ((i + 1) / total) * 100;
+          actualizarProgresoFotos(finPct, `Subida ${i + 1}/${total} foto(s) (${Math.round(finPct)}%)`, true);
+        }
+
+        setUrlsAdmin(actuales);
+        input.value = "";
+        mostrarMsg($("msgAdminProd"), `Fotos listas (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Ahora pulsa "Guardar artículo".`, true);
+        setTimeout(() => actualizarProgresoFotos(0, "", false), 2000);
+      } catch (err) {
+        input.value = "";
+        actualizarProgresoFotos(0, "", false);
+        mostrarMsg($("msgAdminProd"), err.message || "Error al subir la foto.", false);
+      } finally {
+        if (btnGuardar) btnGuardar.disabled = false;
+      }
     }
 
     function esNombreAnteriorOGenerico(val) {
@@ -3339,7 +2982,7 @@
       $("cfgNombreTienda").value = nombreLimpio;
       $("brandTitle").textContent = nombreLimpio;
       document.title = nombreLimpio;
-      $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, straps & movements • USA (USD)";
+      $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, movements & spare parts • USA (USD)";
       actualizarEnlacesWhatsApp(waInput);
       actualizarEnlaceInstagram(igInput);
       guardarCatalogoEnCacheLocal({ config: { ...patch, metodos_pago: state.metodosPago.join("|") } });
@@ -3440,7 +3083,6 @@
     document.addEventListener("DOMContentLoaded", () => {
       hidratarIconosEstaticos();
       inicializarEventosLightbox();
-      inicializarEventosRecortadorAdmin();
       actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
       actualizarEnlaceInstagram("@jotace_Watch");
       restaurarCatalogoDesdeCacheLocal();
