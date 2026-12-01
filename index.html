@@ -126,7 +126,6 @@
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
     .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
 
-    /* Visor estilo eBay Lightbox con Zoom y Arrastre (Pan & Zoom) */
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
@@ -233,7 +232,6 @@
     .lb-thumb-btn.active { border-color: #ff5252; transform: scale(1.06); }
     .lb-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    /* Selector desplegable estilo eBay con mini fotos */
     .ebay-variant-box { margin-top: 14px; position: relative; }
     .ebay-variant-trigger {
       width: 100%;
@@ -316,7 +314,6 @@
     .ebay-variant-option-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .ebay-variant-option-title { font-weight: 600; color: var(--texto); }
 
-    /* Constructor de lista de colores con mini foto y botón ocultar en Admin */
     .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f8f9fb; padding: 11px 12px; margin-top: 6px; }
     .variant-builder-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
     .variant-builder-row input[type="text"] { flex: 1; min-width: 180px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
@@ -426,10 +423,10 @@
       <div>
         <div class="brand-title" id="brandTitle" role="button" tabindex="0" title="Abrir Menú Admin" onclick="abrirAccesoAdminDirecto()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAccesoAdminDirecto();}">Jotace_Watch</div>
         <div class="brand-author" id="brandAuthor">By Jeyson Colmenares</div>
-        <div class="brand-sub" id="brandSub">Exclusive catalog of watches, movements &amp; spare parts • USA (USD)</div>
+        <div class="brand-sub" id="brandSub">Exclusive catalog of watches, parts for watch &amp; movements • USA (USD)</div>
         <div class="brand-delivery">
           <div>Standard &amp; Express shipping across the USA • 24/7 Support</div>
-          <div>Product model • Colors in stock • Spare parts</div>
+          <div>Product model • Colors in stock • Parts for watch</div>
         </div>
       </div>
 
@@ -449,7 +446,7 @@
 
   <main class="container">
     <div class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, movements, spare parts, brands, models..." oninput="filtrarCatalogoConDebounce()" />
+      <input type="text" id="searchInput" class="search-input" placeholder="Search watches, parts for watch, movements, brands, models..." oninput="filtrarCatalogoConDebounce()" />
     </div>
 
     <section class="cat-showcase" id="catShowcase" aria-label="Categories">
@@ -459,8 +456,8 @@
       <div class="cats-row" id="catsRow">
         <button type="button" class="cat-chip active" data-cat="ALL" onclick="seleccionarCategoria('ALL')">All</button>
         <button type="button" class="cat-chip" data-cat="Watch" onclick="seleccionarCategoria('Watch')">Watch</button>
+        <button type="button" class="cat-chip" data-cat="Parts for watch" onclick="seleccionarCategoria('Parts for watch')">Parts for watch</button>
         <button type="button" class="cat-chip" data-cat="Movement" onclick="seleccionarCategoria('Movement')">Movement</button>
-        <button type="button" class="cat-chip" data-cat="Stock" onclick="seleccionarCategoria('Stock')">Spare Parts</button>
       </div>
     </section>
 
@@ -493,7 +490,6 @@
 
       <div class="detail-info-card" id="detFicha"></div>
 
-      <!-- Selector desplegable estilo eBay con mini foto de cada color/modelo -->
       <div class="ebay-variant-box" id="detSelectorColoresBox" style="display:none;">
         <button type="button" class="ebay-variant-trigger" id="detVariantTrigger" onclick="toggleDropdownVariantesComprador(event)" aria-expanded="false">
           <span class="ebay-variant-trigger-left" id="detVariantTriggerContent">
@@ -524,7 +520,6 @@
     </div>
   </div>
 
-  <!-- Visor ampliado estilo eBay con Zoom y Arrastre -->
   <div class="lightbox-backdrop" id="lightboxZoomModal" onclick="if(event.target===this)cerrarLightboxZoom()">
     <div class="lightbox-topbar">
       <div class="lightbox-title-group">
@@ -624,7 +619,7 @@
       <div class="admin-tabs">
         <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Ajustes</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPagosEnvios', this)">Pagos y Envíos</button>
-        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Relojes / Maquinaria / Repuestos</button>
+        <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabArticulos', this)">Watch / Parts for watch / Movement</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
       </div>
 
@@ -636,7 +631,7 @@
           </div>
           <div class="field">
             <label>Subtítulo</label>
-            <input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, movements & spare parts • USA (USD)" />
+            <input type="text" id="cfgSubtituloTienda" value="Exclusive catalog of watches, parts for watch & movements • USA (USD)" />
           </div>
           <div class="field">
             <label>WhatsApp</label>
@@ -690,9 +685,9 @@
               <div class="field">
                 <label>Categoría</label>
                 <select id="prodCategoria" onchange="aplicarReglasCategoriaAdmin(); actualizarVistaPreviaLobby();">
-                  <option value="Watch">Relojes (Watch)</option>
-                  <option value="Movement">Maquinaria (Movement)</option>
-                  <option value="Stock">Repuestos (Spare Parts)</option>
+                  <option value="Watch">Watch</option>
+                  <option value="Parts for watch">Parts for watch</option>
+                  <option value="Movement">Movement</option>
                 </select>
               </div>
               <div class="field">
@@ -722,7 +717,6 @@
               <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
             </div>
 
-            <!-- Lista de colores con mini fotos, traducción automática a inglés y subida masiva -->
             <div class="field" id="bloqueColoresStock">
               <label>Lista de colores / variantes (se traducen y guardan en inglés automáticamente)</label>
               <input type="hidden" id="prodColores" />
@@ -872,6 +866,45 @@
     const INSTAGRAM_URL = "https://www.instagram.com/jotace_watch?gwpx=ZmZ6NXBwZW11Y2Fv";
     const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
 
+    /* ==================== TELEMETRÍA CLIENTE (SUBE / JALA / TIEMPO) ==================== */
+    const TELEMETRIA_UMBRAL_LENTO_MS = 1500;
+    const stateTelemetria = { logs: [] };
+
+    function formatearKbNavegador(bytes) {
+      return `${(Number(bytes || 0) / 1024).toFixed(1)} KB`;
+    }
+
+    function registrarEventoRed(info) {
+      const duracionMs = Math.max(0, Math.round(info.duracionMs || 0));
+      const esLenta = duracionMs >= TELEMETRIA_UMBRAL_LENTO_MS;
+      const entrada = {
+        hora: new Date().toLocaleTimeString(),
+        direccion: info.direccion, // "SUBE (POST)" | "JALA (GET)"
+        accion: info.accion,
+        tamano: info.tamano || "—",
+        duracionMs,
+        segundos: `${(duracionMs / 1000).toFixed(2)}s`,
+        esLenta,
+        ok: info.ok !== false,
+        detalle: info.detalle || ""
+      };
+
+      stateTelemetria.logs.unshift(entrada);
+      if (stateTelemetria.logs.length > 50) stateTelemetria.logs.pop();
+
+      const etiqueta = esLenta ? `⚠️ LENTA [${entrada.segundos}]` : `⏱️ [${entrada.segundos}]`;
+      const logFn = entrada.ok ? "log" : "warn";
+      console[logFn](
+        `${etiqueta} ${entrada.direccion} → ${entrada.accion} (${entrada.tamano})`,
+        entrada.detalle ? `| ${entrada.detalle}` : ""
+      );
+    }
+
+    window.verTelemetriaRed = function () {
+      console.table(stateTelemetria.logs);
+      return stateTelemetria.logs;
+    };
+
     const $ = (id) => document.getElementById(id);
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const cerrarModal = (id) => $(id)?.classList.remove("open");
@@ -946,7 +979,6 @@
       return u;
     }
 
-    /* Traducción automática de colores de español a inglés (mantiene referencias como / Wa1210) */
     const COLOR_PHRASES_ES_EN = [
       ["azul marino", "Navy Blue"],
       ["azul oscuro", "Dark Blue"],
@@ -1312,22 +1344,28 @@
       const low = String(cat || "ALL").trim().toLowerCase();
       if (low === "all" || low === "todas" || low === "total" || low === "todo") return "ALL";
       if (low === "watch" || low === "reloj" || low === "relojes") return "Watch";
+      if (
+        low === "parts for watch" ||
+        low === "stock" ||
+        low === "spare parts" ||
+        low === "repuestos" ||
+        low === "existencias" ||
+        low === "correas" ||
+        low === "stock / correas"
+      ) return "Parts for watch";
       if (low === "movement" || low === "maquinaria" || low === "movimiento" || low === "movements") return "Movement";
-      if (low === "stock" || low === "spare parts" || low === "repuestos" || low === "existencias" || low === "correas" || low === "stock / correas") return "Stock";
       return String(cat || "").trim();
     }
 
     function obtenerEtiquetaCategoriaPublica(cat) {
-      const norm = normalizarCategoriaIngles(cat);
-      if (norm === "Stock") return "Spare Parts";
-      return norm;
+      return normalizarCategoriaIngles(cat);
     }
 
     function formatearCategoriaAdminEs(cat) {
       const norm = normalizarCategoriaIngles(cat);
-      if (norm === "Watch") return "Relojes";
-      if (norm === "Movement") return "Maquinaria";
-      if (norm === "Stock") return "Repuestos (Spare Parts)";
+      if (norm === "Watch") return "Watch";
+      if (norm === "Parts for watch") return "Parts for watch";
+      if (norm === "Movement") return "Movement";
       return norm;
     }
 
@@ -1600,8 +1638,6 @@
       if (total <= 1) return;
       seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
     }
-
-    /* ==================== LIGHTBOX ESTILO EBAY CON ZOOM Y ARRASTRE ==================== */
 
     function aplicarTransformLightbox() {
       const imgEl = $("lbImagen");
@@ -2128,19 +2164,52 @@
     }
 
     async function postApi(payload) {
+      const inicio = performance.now();
+      const accion = payload?.action || "post";
+      const detalleExtra = accion === "uploadMedia"
+        ? `${payload.fileName || "imagen"} (${payload.mimeType || ""})`
+        : (payload?.product?.id || payload?.pedido_id || payload?.id || "");
+
       const bodyStr = JSON.stringify({ pin: ADMIN_PIN, ...payload });
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        redirect: "follow",
-        body: bodyStr
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const txt = await res.text();
+      const tamano = formatearKbNavegador(new Blob([bodyStr]).size);
+
       try {
-        return JSON.parse(txt);
-      } catch (_) {
-        throw new Error("Respuesta inválida desde Google Apps Script.");
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          body: bodyStr
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const txt = await res.text();
+        let data;
+        try {
+          data = JSON.parse(txt);
+        } catch (_) {
+          throw new Error("Respuesta inválida desde Google Apps Script.");
+        }
+
+        const srvInfo = data?.meta?.durationSec ? ` | srv=${data.meta.durationSec}` : "";
+        registrarEventoRed({
+          direccion: "SUBE (POST)",
+          accion,
+          tamano,
+          duracionMs: performance.now() - inicio,
+          ok: data?.ok !== false,
+          detalle: `${detalleExtra}${srvInfo}`.trim()
+        });
+
+        return data;
+      } catch (err) {
+        registrarEventoRed({
+          direccion: "SUBE (POST)",
+          accion,
+          tamano,
+          duracionMs: performance.now() - inicio,
+          ok: false,
+          detalle: `${detalleExtra} — ${err.message}`
+        });
+        throw err;
       }
     }
 
@@ -2466,7 +2535,7 @@
         $("prodColores").value = "";
       } else {
         if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece" || $("prodDetalle").value === nombreActual) {
-          $("prodDetalle").value = cat === "Stock" ? "Spare parts in stock" : "Spare parts";
+          $("prodDetalle").value = cat === "Parts for watch" ? "Parts in stock" : "Movements in stock";
         }
         renderVariantesColorAdmin();
       }
@@ -2683,9 +2752,21 @@
     }
 
     async function cargarCatalogo() {
+      const inicio = performance.now();
       try {
         const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
-        const data = await res.json();
+        const txt = await res.text();
+        const data = JSON.parse(txt);
+        const srcTag = data?.cached ? "CACHE HIT" : "SHEET";
+        const srvTag = data?.meta?.durationSec ? ` | srv=${data.meta.durationSec}` : "";
+        registrarEventoRed({
+          direccion: "JALA (GET)",
+          accion: "catalog",
+          tamano: formatearKbNavegador(new Blob([txt]).size),
+          duracionMs: performance.now() - inicio,
+          ok: Boolean(data?.ok),
+          detalle: `${srcTag}, prods=${Array.isArray(data?.productos) ? data.productos.length : 0}${srvTag}`
+        });
         if (data?.ok) {
           if (Array.isArray(data.productos)) {
             state.productos = data.productos.filter(p => p && p.id);
@@ -2694,7 +2775,16 @@
           aplicarConfiguracionTienda(data.config);
           guardarCatalogoEnCacheLocal(data);
         }
-      } catch (_) {}
+      } catch (err) {
+        registrarEventoRed({
+          direccion: "JALA (GET)",
+          accion: "catalog",
+          tamano: "—",
+          duracionMs: performance.now() - inicio,
+          ok: false,
+          detalle: err.message
+        });
+      }
       renderCatalogo();
       renderAdminTablas();
     }
@@ -2705,9 +2795,20 @@
       aplicarReglasCategoriaAdmin();
       renderPreviaFotosAdmin();
       actualizarVistaPreviaLobby();
+      const inicio = performance.now();
       try {
         const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(ADMIN_PIN)}&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
-        const data = await res.json();
+        const txt = await res.text();
+        const data = JSON.parse(txt);
+        const srvTag = data?.meta?.durationSec ? ` | srv=${data.meta.durationSec}` : "";
+        registrarEventoRed({
+          direccion: "JALA (GET)",
+          accion: "adminData",
+          tamano: formatearKbNavegador(new Blob([txt]).size),
+          duracionMs: performance.now() - inicio,
+          ok: Boolean(data?.ok),
+          detalle: `prods=${Array.isArray(data?.productos) ? data.productos.length : 0}, peds=${Array.isArray(data?.pedidos) ? data.pedidos.length : 0}${srvTag}`
+        });
         if (data?.ok) {
           const prodsSheet = Array.isArray(data.productos) ? data.productos.filter(p => p && p.id) : state.productos;
           const pedsSheet = Array.isArray(data.pedidos)
@@ -2724,7 +2825,16 @@
           renderCatalogo();
           renderAdminTablas();
         }
-      } catch (_) {}
+      } catch (err) {
+        registrarEventoRed({
+          direccion: "JALA (GET)",
+          accion: "adminData",
+          tamano: "—",
+          duracionMs: performance.now() - inicio,
+          ok: false,
+          detalle: err.message
+        });
+      }
     };
 
     async function cambiarEstadoOrdenRapido(orderId, nuevoEstado) {
@@ -2982,7 +3092,7 @@
       $("cfgNombreTienda").value = nombreLimpio;
       $("brandTitle").textContent = nombreLimpio;
       document.title = nombreLimpio;
-      $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, movements & spare parts • USA (USD)";
+      $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, parts for watch & movements • USA (USD)";
       actualizarEnlacesWhatsApp(waInput);
       actualizarEnlaceInstagram(igInput);
       guardarCatalogoEnCacheLocal({ config: { ...patch, metodos_pago: state.metodosPago.join("|") } });
@@ -2996,7 +3106,7 @@
     }
 
     function generarIdAutomatico(categoria) {
-      const prefijo = categoria === "Stock" ? "STK" : (categoria === "Movement" ? "MOV" : "WTC");
+      const prefijo = categoria === "Parts for watch" ? "PRT" : (categoria === "Movement" ? "MOV" : "WTC");
       const existentes = new Set(getProductsList().map(x => String(x.id || "").toUpperCase()));
       let n = getProductsList().length + 1;
       while (existentes.has(`${prefijo}-${n}`)) {
