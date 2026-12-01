@@ -378,36 +378,6 @@
     .always-stock-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
     .always-stock-row input { width: auto; margin: 0; }
     .upload-single-box { background: #f8f9fb; border: 1px dashed #b9c2cf; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
-    .media-quality-selector-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid var(--borde);
-    }
-    .media-quality-selector-row label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--texto);
-      margin-bottom: 2px;
-    }
-    .media-quality-selector-row select {
-      padding: 6px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--borde);
-      font-size: 12px;
-      font-weight: 600;
-      background: #f9fafb;
-      color: var(--texto);
-    }
-    .media-quality-hint {
-      font-size: 11px;
-      color: var(--texto-suave);
-      line-height: 1.35;
-    }
     .upload-preview-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
     .upload-thumb-item { position: relative; width: 74px; height: 74px; border-radius: 8px; border: 1px solid var(--borde); background: #ffffff; padding: 4px; display: flex; align-items: center; justify-content: center; }
     .upload-thumb-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -769,17 +739,6 @@
             </div>
 
             <div class="upload-single-box">
-              <div class="media-quality-selector-row">
-                <label for="adminMediaQualitySelect">Calidad / Resolución al subir fotos</label>
-                <select id="adminMediaQualitySelect" onchange="setMediaQualityPreset(this.value)">
-                  <option value="low">Liviana — 720px (calidad 62%, rápida y ligera)</option>
-                  <option value="standard">Estándar — 1080px (calidad 78%, equilibrada)</option>
-                  <option value="hd" selected>HD Relojes — 1600px (calidad 85%, recomendada para detalles)</option>
-                  <option value="max">Alta / Máxima — 2048px (calidad 92%, máxima nitidez / más peso)</option>
-                </select>
-                <div class="media-quality-hint" id="adminMediaQualityHint"></div>
-              </div>
-
               <div class="field" style="margin-bottom:8px;">
                 <label>Fotos principales del artículo (0 obligatorias, máximo 3 — sube archivos o pega enlaces)</label>
                 <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
@@ -900,7 +859,6 @@
     const ADMIN_PIN = "JC.2027";
     const BRAND_DEFAULT = "Jotace_Watch";
     const CACHE_KEY_CATALOG = "jotace_watch_catalog_v1";
-    const MEDIA_QUALITY_STORAGE_KEY = "jotace_watch_media_quality_v1";
     const MAX_FOTOS_PRODUCTO = 3;
     const STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
@@ -908,68 +866,10 @@
     const INSTAGRAM_URL = "https://www.instagram.com/jotace_watch?gwpx=ZmZ6NXBwZW11Y2Fv";
     const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
 
-    /* ==================== PRESETS CALIDAD / RESOLUCIÓN FOTOS ==================== */
-    const MEDIA_QUALITY_PRESETS = {
-      low: {
-        key: "low",
-        label: "Liviana (720px • 0.62)",
-        maxDim: 720,
-        quality: 0.62,
-        lh3Size: "w800"
-      },
-      standard: {
-        key: "standard",
-        label: "Estándar (1080px • 0.78)",
-        maxDim: 1080,
-        quality: 0.78,
-        lh3Size: "w1200"
-      },
-      hd: {
-        key: "hd",
-        label: "HD Relojes (1600px • 0.85)",
-        maxDim: 1600,
-        quality: 0.85,
-        lh3Size: "w1600"
-      },
-      max: {
-        key: "max",
-        label: "Alta / Máxima (2048px • 0.92)",
-        maxDim: 2048,
-        quality: 0.92,
-        lh3Size: "s0"
-      }
-    };
-
-    function getMediaQualityPreset() {
-      try {
-        const saved = localStorage.getItem(MEDIA_QUALITY_STORAGE_KEY);
-        if (saved && MEDIA_QUALITY_PRESETS[saved]) {
-          return MEDIA_QUALITY_PRESETS[saved];
-        }
-      } catch (_) {}
-      return MEDIA_QUALITY_PRESETS.hd;
-    }
-
-    function setMediaQualityPreset(presetKey) {
-      const key = MEDIA_QUALITY_PRESETS[presetKey] ? presetKey : "hd";
-      try {
-        localStorage.setItem(MEDIA_QUALITY_STORAGE_KEY, key);
-      } catch (_) {}
-      actualizarHintCalidadMedia();
-      return MEDIA_QUALITY_PRESETS[key];
-    }
-
-    function actualizarHintCalidadMedia() {
-      const sel = document.getElementById("adminMediaQualitySelect");
-      const hint = document.getElementById("adminMediaQualityHint");
-      const preset = getMediaQualityPreset();
-      if (sel && sel.value !== preset.key) {
-        sel.value = preset.key;
-      }
-      if (hint) {
-        hint.textContent = `Aplica solo a fotos nuevas: máx. ${preset.maxDim}px, calidad ${Math.round(preset.quality * 100)}%, enlace Drive =${preset.lh3Size}. No modifica fotos ya subidas.`;
-      }
-    }
+    /* Perfil de buena calidad para relojes, esferas, biseles y calibres */
+    const DEFAULT_LH3_SIZE = "w1600";
+    const DEFAULT_MAX_DIM = 1600;
+    const DEFAULT_QUALITY = 0.85;
 
     /* ==================== TELEMETRÍA CLIENTE (SUBE / JALA / TIEMPO) ==================== */
     const TELEMETRIA_UMBRAL_LENTO_MS = 1500;
@@ -984,7 +884,7 @@
       const esLenta = duracionMs >= TELEMETRIA_UMBRAL_LENTO_MS;
       const entrada = {
         hora: new Date().toLocaleTimeString(),
-        direccion: info.direccion, // "SUBE (POST)" | "JALA (GET)"
+        direccion: info.direccion,
         accion: info.accion,
         tamano: info.tamano || "—",
         duracionMs,
@@ -1071,22 +971,20 @@
       if (!u) return "";
       if (u.startsWith("data:image/")) return u;
 
-      const defaultSize = getMediaQualityPreset().lh3Size || "w1600";
-
       const matchLh3 = u.match(/^https?:\/\/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)(?:=(s0|w\d{3,4}))?$/i);
       if (matchLh3 && matchLh3[1]) {
-        const suffix = matchLh3[2] || defaultSize;
+        const suffix = matchLh3[2] || DEFAULT_LH3_SIZE;
         return `https://lh3.googleusercontent.com/d/${matchLh3[1]}=${suffix}`;
       }
 
       const matchFile = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
       if (matchFile && matchFile[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchFile[1]}=${defaultSize}`;
+        return `https://lh3.googleusercontent.com/d/${matchFile[1]}=${DEFAULT_LH3_SIZE}`;
       }
 
       const matchThumb = u.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
       if (/drive\.google\.com\/thumbnail/i.test(u) && matchThumb && matchThumb[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchThumb[1]}=${defaultSize}`;
+        return `https://lh3.googleusercontent.com/d/${matchThumb[1]}=${DEFAULT_LH3_SIZE}`;
       }
 
       return u;
@@ -2280,7 +2178,7 @@
       const inicio = performance.now();
       const accion = payload?.action || "post";
       const detalleExtra = accion === "uploadMedia"
-        ? `${payload.fileName || "imagen"} (${payload.mimeType || ""}${payload.lh3Size ? ", " + payload.lh3Size : ""})`
+        ? `${payload.fileName || "imagen"} (${payload.mimeType || ""})`
         : (payload?.product?.id || payload?.pedido_id || payload?.id || "");
 
       const bodyStr = JSON.stringify({ pin: ADMIN_PIN, ...payload });
@@ -2413,7 +2311,6 @@
         btnEl.classList.add("btn-primary");
       }
       if (tabId === "tabArticulos") {
-        actualizarHintCalidadMedia();
         aplicarReglasCategoriaAdmin();
         renderPreviaFotosAdmin();
         actualizarVistaPreviaLobby();
@@ -2512,13 +2409,12 @@
 
       mostrarMsg($("msgAdminProd"), `Subiendo mini foto para "${item.nombre}"...`, true);
       try {
-        const comprimida = await prepararImagenParaSubida(file, 480, 0.78);
+        const comprimida = await prepararImagenParaSubida(file, 600, 0.82);
         const data = await postApi({
           action: "uploadMedia",
           fileName: comprimida.fileName,
           mimeType: comprimida.mimeType,
-          base64: comprimida.base64,
-          lh3Size: "w600"
+          base64: comprimida.base64
         });
         if (!data?.ok || !data.url) {
           throw new Error(data?.error || "No se pudo subir la mini foto.");
@@ -2553,13 +2449,12 @@
           const basePct = (i / total) * 100;
           actualizarProgresoFotos(basePct + 25, `Subiendo mini foto ${i + 1}/${total}...`, true);
 
-          const comprimida = await prepararImagenParaSubida(file, 480, 0.78);
+          const comprimida = await prepararImagenParaSubida(file, 600, 0.82);
           const data = await postApi({
             action: "uploadMedia",
             fileName: comprimida.fileName,
             mimeType: comprimida.mimeType,
-            base64: comprimida.base64,
-            lh3Size: "w600"
+            base64: comprimida.base64
           });
 
           if (!data?.ok || !data.url) {
@@ -2725,13 +2620,12 @@
     }
 
     function prepararImagenParaSubida(file, maxDimOverride = null, qualityOverride = null) {
-      const preset = getMediaQualityPreset();
       const maxDim = Number.isFinite(Number(maxDimOverride)) && Number(maxDimOverride) > 0
         ? Number(maxDimOverride)
-        : preset.maxDim;
+        : DEFAULT_MAX_DIM;
       const quality = Number.isFinite(Number(qualityOverride)) && Number(qualityOverride) > 0 && Number(qualityOverride) <= 1
         ? Number(qualityOverride)
-        : preset.quality;
+        : DEFAULT_QUALITY;
 
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -2759,8 +2653,7 @@
               dataUrl: outDataUrl,
               base64: outDataUrl.split(",")[1] || "",
               mimeType: mimeOut,
-              fileName: file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg"),
-              lh3Size: preset.lh3Size
+              fileName: file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg")
             });
           };
           img.onerror = () => {
@@ -2768,8 +2661,7 @@
               dataUrl: rawDataUrl,
               base64: rawDataUrl.split(",")[1] || "",
               mimeType: file.type || "image/jpeg",
-              fileName: file.name,
-              lh3Size: preset.lh3Size
+              fileName: file.name
             });
           };
           img.src = rawDataUrl;
@@ -2795,20 +2687,19 @@
         mostrarMsg($("msgAdminProd"), `Solo puedes agregar ${cupoDisponible} foto(s) más (máximo ${MAX_FOTOS_PRODUCTO}).`, false);
       }
 
-      const preset = getMediaQualityPreset();
       const lote = archivos.slice(0, cupoDisponible);
       const total = lote.length;
       const btnGuardar = $("btnGuardarProducto");
       if (btnGuardar) btnGuardar.disabled = true;
 
-      actualizarProgresoFotos(5, `Preparando 0/${total} foto(s) en ${preset.label} (5%)...`, true);
-      mostrarMsg($("msgAdminProd"), `Subiendo ${total} foto(s) en ${preset.label} a Google Drive...`, true);
+      actualizarProgresoFotos(5, `Subiendo 0/${total} foto(s) en buena calidad (5%)...`, true);
+      mostrarMsg($("msgAdminProd"), `Subiendo ${total} foto(s) (${DEFAULT_MAX_DIM}px • alta nitidez) a Google Drive...`, true);
 
       try {
         for (let i = 0; i < total; i++) {
           const file = lote[i];
           const basePct = (i / total) * 100;
-          actualizarProgresoFotos(basePct + 15, `Comprimiendo foto ${i + 1}/${total} (${preset.maxDim}px)...`, true);
+          actualizarProgresoFotos(basePct + 15, `Optimizando foto ${i + 1}/${total}...`, true);
 
           const item = await prepararImagenParaSubida(file);
           actualizarProgresoFotos(basePct + 55, `Subiendo foto ${i + 1}/${total} a Drive...`, true);
@@ -2817,8 +2708,7 @@
             action: "uploadMedia",
             fileName: item.fileName,
             mimeType: item.mimeType,
-            base64: item.base64,
-            lh3Size: item.lh3Size
+            base64: item.base64
           });
 
           if (!data?.ok || !data.url) {
@@ -2837,7 +2727,7 @@
 
         setUrlsAdmin(actuales);
         input.value = "";
-        mostrarMsg($("msgAdminProd"), `Fotos listas (${actuales.length}/${MAX_FOTOS_PRODUCTO} • ${preset.lh3Size}). Ahora pulsa "Guardar artículo".`, true);
+        mostrarMsg($("msgAdminProd"), `Fotos listas (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Ahora pulsa "Guardar artículo".`, true);
         setTimeout(() => actualizarProgresoFotos(0, "", false), 2000);
       } catch (err) {
         input.value = "";
@@ -2918,7 +2808,6 @@
     }
 
     window.refrescarAdminData = async function () {
-      actualizarHintCalidadMedia();
       renderMetodosPagoAdmin();
       renderAdminTablas();
       aplicarReglasCategoriaAdmin();
@@ -3322,7 +3211,6 @@
     document.addEventListener("DOMContentLoaded", () => {
       hidratarIconosEstaticos();
       inicializarEventosLightbox();
-      actualizarHintCalidadMedia();
       actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
       actualizarEnlaceInstagram("@jotace_Watch");
       restaurarCatalogoDesdeCacheLocal();
