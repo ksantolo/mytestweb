@@ -91,8 +91,27 @@
     .detail-subtitle { font-size: 12.5px; color: var(--texto-suave); margin-top: 3px; }
     .detail-stage { position: relative; background: #ffffff; border: 1px solid var(--borde); border-radius: 12px; height: 290px; display: flex; align-items: center; justify-content: center; padding: 16px 46px; }
     .detail-stage.compact { height: 215px; padding: 12px 40px; }
-    .detail-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .detail-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--borde); background: #ffffff; color: var(--texto); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+    .detail-stage img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; transition: transform 0.15s ease; }
+    .detail-stage img:hover { transform: scale(1.02); }
+    .detail-zoom-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--texto);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .detail-zoom-pill:hover { background: #f2f4f7; }
+    .detail-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--borde); background: #ffffff; color: var(--texto); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); z-index: 2; }
     .detail-nav-btn.prev { left: 10px; }
     .detail-nav-btn.next { right: 10px; }
     .detail-counter { font-size: 11.5px; font-weight: 600; color: var(--texto-suave); margin-top: 8px; }
@@ -103,6 +122,113 @@
     .detail-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
     .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
+
+    /* Visor estilo eBay Lightbox con Zoom y Arrastre (Pan & Zoom) */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.94);
+      display: none;
+      flex-direction: column;
+      z-index: 260;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(24, 27, 33, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      flex-wrap: wrap;
+    }
+    .lightbox-title-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .lightbox-title { font-size: 14px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lightbox-hint { font-size: 11.5px; color: #b6bec9; }
+    .lightbox-controls { display: flex; align-items: center; gap: 8px; }
+    .lb-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .lb-btn.close { background: var(--acento-rojo); border-color: var(--acento-rojo); }
+    .lb-btn.close:hover { background: var(--acento-rojo-hover); }
+    .lightbox-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: zoom-in;
+    }
+    .lightbox-viewport.is-zoomed { cursor: grab; }
+    .lightbox-viewport.is-dragging { cursor: grabbing; }
+    .lightbox-img {
+      max-width: 88vw;
+      max-height: 72vh;
+      object-fit: contain;
+      transform-origin: center center;
+      will-change: transform;
+      pointer-events: none;
+      border-radius: 6px;
+    }
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(24, 27, 33, 0.85);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .lb-nav-btn.prev { left: 16px; }
+    .lb-nav-btn.next { right: 16px; }
+    .lightbox-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(24, 27, 33, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      overflow-x: auto;
+    }
+    .lb-thumb-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: #ffffff;
+      padding: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-thumb-btn.active { border-color: #ff5252; transform: scale(1.06); }
+    .lb-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     /* Selector desplegable estilo eBay con mini fotos */
     .ebay-variant-box { margin-top: 14px; position: relative; }
@@ -189,8 +315,9 @@
 
     /* Constructor de lista de colores con mini foto y botón ocultar en Admin */
     .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f8f9fb; padding: 11px 12px; margin-top: 6px; }
-    .variant-builder-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .variant-builder-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
     .variant-builder-row input[type="text"] { flex: 1; min-width: 180px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
+    .variant-bulk-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--borde); }
     .variant-list-admin { display: flex; flex-direction: column; gap: 8px; }
     .variant-item-admin {
       display: flex;
@@ -211,7 +338,7 @@
     }
     .variant-item-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; }
     .variant-item-name-input { padding: 5px 8px !important; font-size: 12.5px !important; font-weight: 600; max-width: 200px; }
-    .variant-item-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .variant-item-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .file-mini-label {
       display: inline-flex;
       align-items: center;
@@ -353,8 +480,9 @@
 
       <div class="detail-stage" id="detStage">
         <button type="button" class="detail-nav-btn prev" id="detBtnPrev" onclick="navegarImagenDetalle(-1)" aria-label="Previous photo">‹</button>
-        <img id="detImagenPrincipal" src="" alt="" />
+        <img id="detImagenPrincipal" src="" alt="" onclick="abrirLightboxZoom()" title="Click to zoom & drag" />
         <button type="button" class="detail-nav-btn next" id="detBtnNext" onclick="navegarImagenDetalle(1)" aria-label="Next photo">›</button>
+        <button type="button" class="detail-zoom-pill" id="detBtnZoom" onclick="abrirLightboxZoom()">🔍 Zoom</button>
       </div>
 
       <div class="detail-counter" id="detContadorFotos"></div>
@@ -391,6 +519,30 @@
         <button type="button" class="btn-buy-now" id="detBtnBuyNow">Buy now</button>
       </div>
     </div>
+  </div>
+
+  <!-- Visor ampliado estilo eBay con Zoom y Arrastre -->
+  <div class="lightbox-backdrop" id="lightboxZoomModal" onclick="if(event.target===this)cerrarLightboxZoom()">
+    <div class="lightbox-topbar">
+      <div class="lightbox-title-group">
+        <div class="lightbox-title" id="lbTitulo">Item Gallery</div>
+        <div class="lightbox-hint" id="lbHint">Click or scroll to zoom • Drag image to inspect details</div>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" onclick="ajustarZoomLightbox(-0.5)">−</button>
+        <button type="button" class="lb-btn" id="lbZoomBadge" onclick="resetearZoomLightbox()">100%</button>
+        <button type="button" class="lb-btn" onclick="ajustarZoomLightbox(0.5)">+</button>
+        <button type="button" class="lb-btn close" onclick="cerrarLightboxZoom()">✕</button>
+      </div>
+    </div>
+
+    <div class="lightbox-viewport" id="lbViewport">
+      <button type="button" class="lb-nav-btn prev" id="lbBtnPrev" onclick="navegarLightbox(-1)" aria-label="Previous photo">‹</button>
+      <img class="lightbox-img" id="lbImagen" src="" alt="Zoomed product view" />
+      <button type="button" class="lb-nav-btn next" id="lbBtnNext" onclick="navegarLightbox(1)" aria-label="Next photo">›</button>
+    </div>
+
+    <div class="lightbox-thumbs" id="lbMiniaturas"></div>
   </div>
 
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target===this)cerrarModal('modalCarrito')">
@@ -567,14 +719,22 @@
               <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
             </div>
 
-            <!-- Lista de colores con mini fotos y opción de ocultar temporalmente -->
+            <!-- Lista de colores con mini fotos, traducción automática a inglés y subida masiva -->
             <div class="field" id="bloqueColoresStock">
-              <label>Lista de colores / variantes con mini foto (ej. Navy Blue / Wa1210, Black / Wa1211)</label>
+              <label>Lista de colores / variantes (se traducen y guardan en inglés automáticamente)</label>
               <input type="hidden" id="prodColores" />
               <div class="color-picker-panel">
                 <div class="variant-builder-row">
-                  <input type="text" id="nuevoColorNombreInput" placeholder="Ej. Navy Blue / Wa1210" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarVarianteColorAdmin();}" />
+                  <input type="text" id="nuevoColorNombreInput" placeholder="Ej. Azul marino / Wa1210 (se guarda como Navy Blue / Wa1210)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarVarianteColorAdmin();}" />
                   <button type="button" class="btn btn-primary btn-sm" onclick="agregarVarianteColorAdmin()">+ Añadir a la lista</button>
+                </div>
+
+                <div class="variant-bulk-row">
+                  <label class="file-mini-label" title="Selecciona varias mini fotos a la vez para crear cada variante con su foto">
+                    📤 Subir varias mini fotos a la vez
+                    <input type="file" id="bulkMiniFotosInput" accept="image/*" multiple onchange="subirMiniFotosMasivasAdmin(this)" />
+                  </label>
+                  <span style="font-size:11px; color:var(--texto-suave);">Cada archivo subido crea una fila con su mini foto lista para nombrar.</span>
                 </div>
 
                 <div class="variant-list-admin" id="listaVariantesAdmin"></div>
@@ -751,6 +911,138 @@
       return u;
     }
 
+    /* Traducción automática de colores de español a inglés (mantiene referencias como / Wa1210) */
+    const COLOR_PHRASES_ES_EN = [
+      ["azul marino", "Navy Blue"],
+      ["azul oscuro", "Dark Blue"],
+      ["azul claro", "Light Blue"],
+      ["azul cielo", "Sky Blue"],
+      ["azul bebe", "Baby Blue"],
+      ["azul bebé", "Baby Blue"],
+      ["azul rey", "Royal Blue"],
+      ["azul turquesa", "Turquoise Blue"],
+      ["azul verde", "Blue Green"],
+      ["verde oscuro", "Dark Green"],
+      ["verde claro", "Light Green"],
+      ["verde lima", "Lime Green"],
+      ["verde menta", "Mint Green"],
+      ["verde oliva", "Olive Green"],
+      ["verde militar", "Army Green"],
+      ["verde esmeralda", "Emerald Green"],
+      ["verde bosque", "Forest Green"],
+      ["verde blanco", "Green White"],
+      ["negro verde", "Black Green"],
+      ["negro rosa", "Black Pink"],
+      ["negro rosado", "Black Pink"],
+      ["negro rojo", "Black Red"],
+      ["negro azul", "Black Blue"],
+      ["negro dorado", "Black Gold"],
+      ["negro plateado", "Black Silver"],
+      ["negro blanco", "Black White"],
+      ["negro naranja", "Black Orange"],
+      ["rojo oscuro", "Dark Red"],
+      ["rojo vino", "Wine Red"],
+      ["oro rosa", "Rose Gold"],
+      ["dorado rosa", "Rose Gold"],
+      ["gris oscuro", "Dark Gray"],
+      ["gris claro", "Light Gray"],
+      ["marron oscuro", "Dark Brown"],
+      ["marrón oscuro", "Dark Brown"],
+      ["marron claro", "Light Brown"],
+      ["marrón claro", "Light Brown"],
+      ["blanco perla", "Pearl White"],
+      ["blanco hueso", "Off White"],
+      ["sin color", "No Color"],
+      ["multicolor", "Multicolor"],
+      ["transparente", "Transparent"]
+    ];
+
+    const COLOR_WORDS_ES_EN = {
+      "azul": "Blue",
+      "marino": "Navy",
+      "negro": "Black",
+      "negra": "Black",
+      "blanco": "White",
+      "blanca": "White",
+      "verde": "Green",
+      "rojo": "Red",
+      "roja": "Red",
+      "naranja": "Orange",
+      "anaranjado": "Orange",
+      "amarillo": "Yellow",
+      "amarilla": "Yellow",
+      "rosa": "Pink",
+      "rosado": "Pink",
+      "rosada": "Pink",
+      "morado": "Purple",
+      "morada": "Purple",
+      "violeta": "Violet",
+      "purpura": "Purple",
+      "púrpura": "Purple",
+      "gris": "Gray",
+      "plateado": "Silver",
+      "plateada": "Silver",
+      "plata": "Silver",
+      "dorado": "Gold",
+      "dorada": "Gold",
+      "oro": "Gold",
+      "marron": "Brown",
+      "marrón": "Brown",
+      "cafe": "Brown",
+      "café": "Brown",
+      "beige": "Beige",
+      "crema": "Cream",
+      "turquesa": "Turquoise",
+      "celeste": "Sky Blue",
+      "bebe": "Baby",
+      "bebé": "Baby",
+      "vinotinto": "Burgundy",
+      "burgundy": "Burgundy",
+      "champan": "Champagne",
+      "champán": "Champagne",
+      "cobre": "Copper",
+      "bronce": "Bronze",
+      "titanio": "Titanium",
+      "acero": "Steel",
+      "carbono": "Carbon",
+      "camuflaje": "Camo"
+    };
+
+    function traducirNombreColorAIngles(textoRaw) {
+      const original = String(textoRaw || "").trim();
+      if (!original) return "";
+
+      // Si tiene formato "Color / Ref" o "Color - Ref", traducimos principalmente la parte del color sin alterar códigos de modelo
+      const partesSlash = original.split("/");
+      const traducirSegmento = (seg) => {
+        let s = String(seg || "").trim();
+        if (!s) return "";
+
+        COLOR_PHRASES_ES_EN.forEach(([es, en]) => {
+          const rx = new RegExp(`\\b${es.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi");
+          s = s.replace(rx, en);
+        });
+
+        s = s.replace(/\b([a-záéíóúüñ]+)\b/gi, (match) => {
+          const key = match.toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(COLOR_WORDS_ES_EN, key)) {
+            return COLOR_WORDS_ES_EN[key];
+          }
+          return match;
+        });
+
+        return s.replace(/\s+/g, " ").trim();
+      };
+
+      if (partesSlash.length > 1) {
+        const primero = traducirSegmento(partesSlash[0]);
+        const resto = partesSlash.slice(1).map(p => p.trim()).join(" / ");
+        return resto ? `${primero} / ${resto}` : primero;
+      }
+
+      return traducirSegmento(original);
+    }
+
     /* Formato serializado: "Nombre::URL" o "Nombre::URL::HIDDEN" (si está oculto) */
     function parsearVariantesColor(raw, incluirOcultos = false) {
       const str = String(raw || "").trim();
@@ -762,7 +1054,7 @@
         .filter(Boolean)
         .map(item => {
           const partes = item.split("::");
-          const nombre = (partes[0] || "").trim();
+          const nombre = traducirNombreColorAIngles((partes[0] || "").trim());
           const thumb = normalizarUrlImagen((partes[1] || "").trim());
           const flag = (partes[2] || "").trim().toUpperCase();
           const hidden = flag === "HIDDEN" || flag === "OCULTO";
@@ -775,7 +1067,7 @@
       return (Array.isArray(lista) ? lista : [])
         .filter(v => v && String(v.nombre || "").trim())
         .map(v => {
-          const nom = String(v.nombre).trim().replace(/[|]/g, "-");
+          const nom = traducirNombreColorAIngles(String(v.nombre).trim().replace(/[|]/g, "-"));
           const img = normalizarUrlImagen(v.thumb || "");
           if (v.hidden) {
             return `${nom}::${img}::HIDDEN`;
@@ -834,12 +1126,24 @@
       adminPreviewFotoIdx: 0,
       detalle: {
         productoId: null,
+        nombreProducto: "",
         imagenesBase: [],
         imagenes: [],
         indiceFoto: 0,
         cantidad: 1,
         variantes: [],
         colorSeleccionado: ""
+      },
+      lightbox: {
+        scale: 1,
+        x: 0,
+        y: 0,
+        dragging: false,
+        moved: false,
+        startX: 0,
+        startY: 0,
+        pinchDist: 0,
+        pinchScale: 1
       }
     };
 
@@ -1043,6 +1347,7 @@
       const descLimpia = limpiarTextoDetalle(p.descripcion);
 
       state.detalle.productoId = p.id;
+      state.detalle.nombreProducto = nombreProducto;
       state.detalle.imagenesBase = imgs.slice();
       state.detalle.imagenes = imgs.slice();
       state.detalle.indiceFoto = 0;
@@ -1196,12 +1501,14 @@
       const imgEl = $("detImagenPrincipal");
       const btnPrev = $("detBtnPrev");
       const btnNext = $("detBtnNext");
+      const btnZoom = $("detBtnZoom");
       const contadorEl = $("detContadorFotos");
 
       if (!tieneFotos) {
         imgEl.style.display = "none";
         btnPrev.style.display = "none";
         btnNext.style.display = "none";
+        if (btnZoom) btnZoom.style.display = "none";
         if (contadorEl) contadorEl.textContent = "";
         $("detMiniaturas").innerHTML = `<div class="no-photo-box" style="height:68px;">No photo uploaded</div>`;
         return;
@@ -1218,11 +1525,12 @@
       const mostrarFlechas = imagenes.length > 1;
       btnPrev.style.display = mostrarFlechas ? "inline-flex" : "none";
       btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
+      if (btnZoom) btnZoom.style.display = "inline-flex";
 
       if (contadorEl) {
         contadorEl.textContent = mostrarFlechas
-          ? `Photo ${idxSeguro + 1} of ${imagenes.length} (click › or thumbnail to cycle)`
-          : `Photo 1 of 1`;
+          ? `Photo ${idxSeguro + 1} of ${imagenes.length} (click photo to zoom & drag)`
+          : `Photo 1 of 1 (click photo to zoom & drag)`;
       }
 
       $("detMiniaturas").innerHTML = imagenes.map((url, idx) => `
@@ -1243,6 +1551,193 @@
       const total = state.detalle.imagenes.length;
       if (total <= 1) return;
       seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
+    }
+
+    /* ==================== LIGHTBOX ESTILO EBAY CON ZOOM Y ARRASTRE ==================== */
+
+    function aplicarTransformLightbox() {
+      const imgEl = $("lbImagen");
+      const vp = $("lbViewport");
+      const badge = $("lbZoomBadge");
+      const { scale, x, y, dragging } = state.lightbox;
+      if (!imgEl || !vp) return;
+
+      imgEl.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      vp.classList.toggle("is-zoomed", scale > 1);
+      vp.classList.toggle("is-dragging", dragging);
+      if (badge) badge.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function resetearZoomLightbox() {
+      state.lightbox.scale = 1;
+      state.lightbox.x = 0;
+      state.lightbox.y = 0;
+      state.lightbox.dragging = false;
+      aplicarTransformLightbox();
+    }
+
+    function ajustarZoomLightbox(delta) {
+      const next = Math.max(1, Math.min(4, Number((state.lightbox.scale + delta).toFixed(2))));
+      state.lightbox.scale = next;
+      if (next === 1) {
+        state.lightbox.x = 0;
+        state.lightbox.y = 0;
+      }
+      aplicarTransformLightbox();
+    }
+
+    function abrirLightboxZoom(idxOpcional) {
+      const imgs = state.detalle.imagenes || [];
+      if (!imgs.length) return;
+      if (typeof idxOpcional === "number") {
+        state.detalle.indiceFoto = ((idxOpcional % imgs.length) + imgs.length) % imgs.length;
+        renderGaleriaDetalle();
+      }
+      resetearZoomLightbox();
+      renderLightboxZoom();
+      $("lightboxZoomModal").classList.add("open");
+    }
+
+    function cerrarLightboxZoom() {
+      $("lightboxZoomModal").classList.remove("open");
+      resetearZoomLightbox();
+    }
+
+    function navegarLightbox(delta) {
+      const total = state.detalle.imagenes.length;
+      if (total <= 1) return;
+      seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
+      resetearZoomLightbox();
+      renderLightboxZoom();
+    }
+
+    function renderLightboxZoom() {
+      const imgs = state.detalle.imagenes || [];
+      if (!imgs.length) return;
+      const idx = state.detalle.indiceFoto;
+      const imgEl = $("lbImagen");
+      const prevBtn = $("lbBtnPrev");
+      const nextBtn = $("lbBtnNext");
+      const thumbsEl = $("lbMiniaturas");
+
+      $("lbTitulo").textContent = `${state.detalle.nombreProducto || "Item"} (${idx + 1} / ${imgs.length})`;
+      imgEl.src = imgs[idx];
+
+      const multi = imgs.length > 1;
+      prevBtn.style.display = multi ? "inline-flex" : "none";
+      nextBtn.style.display = multi ? "inline-flex" : "none";
+
+      thumbsEl.innerHTML = imgs.map((u, i) => `
+        <button type="button" class="lb-thumb-btn ${i === idx ? "active" : ""}" onclick="abrirLightboxZoom(${i})" aria-label="Photo ${i + 1}">
+          <img src="${escHtml(u)}" alt="Photo ${i + 1}" />
+        </button>
+      `).join("");
+    }
+
+    function inicializarEventosLightbox() {
+      const vp = $("lbViewport");
+      if (!vp) return;
+
+      // Arrastre con ratón
+      vp.addEventListener("mousedown", (e) => {
+        if (e.target.closest(".lb-nav-btn")) return;
+        e.preventDefault();
+        state.lightbox.dragging = true;
+        state.lightbox.moved = false;
+        state.lightbox.startX = e.clientX - state.lightbox.x;
+        state.lightbox.startY = e.clientY - state.lightbox.y;
+        aplicarTransformLightbox();
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!state.lightbox.dragging) return;
+        const nx = e.clientX - state.lightbox.startX;
+        const ny = e.clientY - state.lightbox.startY;
+        if (Math.abs(nx - state.lightbox.x) > 3 || Math.abs(ny - state.lightbox.y) > 3) {
+          state.lightbox.moved = true;
+        }
+        if (state.lightbox.scale > 1) {
+          state.lightbox.x = nx;
+          state.lightbox.y = ny;
+          aplicarTransformLightbox();
+        }
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (!state.lightbox.dragging) return;
+        const wasMoved = state.lightbox.moved;
+        state.lightbox.dragging = false;
+        aplicarTransformLightbox();
+
+        // Clic limpio (sin arrastrar) alterna entre zoom 100% y 220% como en eBay
+        if (!wasMoved && !e.target.closest(".lb-nav-btn")) {
+          if (state.lightbox.scale > 1) {
+            resetearZoomLightbox();
+          } else {
+            state.lightbox.scale = 2.2;
+            aplicarTransformLightbox();
+          }
+        }
+      });
+
+      // Zoom con rueda del ratón
+      vp.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        ajustarZoomLightbox(e.deltaY < 0 ? 0.35 : -0.35);
+      }, { passive: false });
+
+      // Soporte táctil en móviles (arrastrar con 1 dedo y pellizcar con 2 dedos)
+      vp.addEventListener("touchstart", (e) => {
+        if (e.target.closest(".lb-nav-btn")) return;
+        if (e.touches.length === 1) {
+          state.lightbox.dragging = true;
+          state.lightbox.moved = false;
+          state.lightbox.startX = e.touches[0].clientX - state.lightbox.x;
+          state.lightbox.startY = e.touches[0].clientY - state.lightbox.y;
+        } else if (e.touches.length === 2) {
+          state.lightbox.dragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          state.lightbox.pinchDist = Math.hypot(dx, dy);
+          state.lightbox.pinchScale = state.lightbox.scale;
+        }
+      }, { passive: true });
+
+      vp.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 1 && state.lightbox.dragging && state.lightbox.scale > 1) {
+          e.preventDefault();
+          state.lightbox.moved = true;
+          state.lightbox.x = e.touches[0].clientX - state.lightbox.startX;
+          state.lightbox.y = e.touches[0].clientY - state.lightbox.startY;
+          aplicarTransformLightbox();
+        } else if (e.touches.length === 2 && state.lightbox.pinchDist > 0) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          const next = Math.max(1, Math.min(4, state.lightbox.pinchScale * (dist / state.lightbox.pinchDist)));
+          state.lightbox.scale = next;
+          if (next === 1) {
+            state.lightbox.x = 0;
+            state.lightbox.y = 0;
+          }
+          aplicarTransformLightbox();
+        }
+      }, { passive: false });
+
+      vp.addEventListener("touchend", () => {
+        state.lightbox.dragging = false;
+        state.lightbox.pinchDist = 0;
+        aplicarTransformLightbox();
+      });
+
+      // Teclado (Escape, flechas izquierda/derecha)
+      document.addEventListener("keydown", (e) => {
+        if (!$("lightboxZoomModal")?.classList.contains("open")) return;
+        if (e.key === "Escape") cerrarLightboxZoom();
+        else if (e.key === "ArrowLeft") navegarLightbox(-1);
+        else if (e.key === "ArrowRight") navegarLightbox(1);
+      });
     }
 
     function ajustarCantidadDetalle(delta) {
@@ -1282,8 +1777,6 @@
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
 
-      // En la tarjeta principal nunca se lista la cadena larga de colores;
-      // se muestra marca y/o nota corta (ej. "Colors in stock"), y los colores salen al entrar al artículo.
       const subInfo = [
         marcaLimpia,
         esWatch ? nombreProducto : varianteLimpia
@@ -1323,7 +1816,6 @@
       const q = ($("searchInput")?.value || "").trim().toLowerCase();
       const catFiltro = normalizarCategoriaIngles(state.categoriaActiva || "ALL");
 
-      // Mantiene exactamente el orden manual definido en la lista sin ordenar por ID
       const lista = state.productos.filter(p => {
         const catItem = normalizarCategoriaIngles(p.categoria);
         const matchCat = catFiltro === "ALL" || catItem === catFiltro;
@@ -1526,7 +2018,7 @@
       const maxStock = esWatch ? 1 : (infinito ? 99 : stock);
       const addCant = Math.max(1, Math.min(maxStock, parseInt(cantSolicitada, 10) || 1));
       const variantesLista = esWatch ? [] : parsearVariantesColor(prod.colores, false);
-      const colorFinal = colorElegido || variantesLista[0]?.nombre || "";
+      const colorFinal = traducirNombreColorAIngles(colorElegido || variantesLista[0]?.nombre || "");
       const etiquetaColor = colorFinal ? ` (${colorFinal})` : "";
       const cartItemId = `${prod.id}__${colorFinal.toLowerCase()}`;
 
@@ -1726,7 +2218,8 @@
 
     function agregarVarianteColorAdmin(nombreDirecto) {
       const input = $("nuevoColorNombreInput");
-      const nombre = String(nombreDirecto !== undefined ? nombreDirecto : (input?.value || "")).trim();
+      const rawNombre = String(nombreDirecto !== undefined ? nombreDirecto : (input?.value || "")).trim();
+      const nombre = traducirNombreColorAIngles(rawNombre);
       if (!nombre) return;
 
       const existe = state.variantesColorAdmin.some(v => v.nombre.toLowerCase() === nombre.toLowerCase());
@@ -1741,8 +2234,20 @@
 
     function actualizarNombreVarianteColorAdmin(idx, nuevoNombre) {
       if (!state.variantesColorAdmin[idx]) return;
-      state.variantesColorAdmin[idx].nombre = String(nuevoNombre || "").trim();
+      const traducido = traducirNombreColorAIngles(String(nuevoNombre || "").trim());
+      state.variantesColorAdmin[idx].nombre = traducido;
       sincronizarCampoColoresOculto();
+      renderVariantesColorAdmin();
+      actualizarVistaPreviaLobby();
+    }
+
+    function moverVarianteColorAdmin(idx, delta) {
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= state.variantesColorAdmin.length) return;
+      const [item] = state.variantesColorAdmin.splice(idx, 1);
+      state.variantesColorAdmin.splice(target, 0, item);
+      sincronizarCampoColoresOculto();
+      renderVariantesColorAdmin();
       actualizarVistaPreviaLobby();
     }
 
@@ -1804,11 +2309,75 @@
       }
     }
 
+    async function subirMiniFotosMasivasAdmin(inputEl) {
+      const archivos = Array.from(inputEl?.files || []);
+      if (!archivos.length) return;
+
+      const total = archivos.length;
+      const btnGuardar = $("btnGuardarProducto");
+      if (btnGuardar) btnGuardar.disabled = true;
+
+      actualizarProgresoFotos(5, `Subiendo 0/${total} mini foto(s) (5%)...`, true);
+      mostrarMsg($("msgAdminProd"), `Subiendo ${total} mini foto(s) para variantes...`, true);
+
+      try {
+        for (let i = 0; i < total; i++) {
+          const file = archivos[i];
+          const basePct = (i / total) * 100;
+          actualizarProgresoFotos(basePct + 25, `Subiendo mini foto ${i + 1}/${total}...`, true);
+
+          const comprimida = await prepararImagenParaSubida(file, 360, 0.72);
+          const data = await postApi({
+            action: "uploadMedia",
+            fileName: comprimida.fileName,
+            mimeType: comprimida.mimeType,
+            base64: comprimida.base64
+          });
+
+          if (!data?.ok || !data.url) {
+            throw new Error(data?.error || `No se pudo subir la mini foto ${i + 1}.`);
+          }
+
+          const urlFinal = normalizarUrlImagen(String(data.url).trim());
+          await precargarImagen(urlFinal, 3000);
+
+          const nombreBaseArchivo = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+          const nombreColor = traducirNombreColorAIngles(nombreBaseArchivo) || `Option ${state.variantesColorAdmin.length + 1}`;
+
+          const sinFotoIdx = state.variantesColorAdmin.findIndex(v => !v.thumb);
+          if (sinFotoIdx >= 0) {
+            state.variantesColorAdmin[sinFotoIdx].thumb = urlFinal;
+          } else {
+            state.variantesColorAdmin.push({
+              nombre: nombreColor,
+              thumb: urlFinal,
+              hidden: false
+            });
+          }
+
+          const finPct = ((i + 1) / total) * 100;
+          actualizarProgresoFotos(finPct, `Mini foto ${i + 1}/${total} lista (${Math.round(finPct)}%)`, true);
+        }
+
+        sincronizarCampoColoresOculto();
+        renderVariantesColorAdmin();
+        actualizarVistaPreviaLobby();
+        mostrarMsg($("msgAdminProd"), `${total} mini foto(s) cargadas. Edita los nombres si lo deseas y pulsa "Guardar artículo".`, true);
+        setTimeout(() => actualizarProgresoFotos(0, "", false), 2000);
+      } catch (err) {
+        actualizarProgresoFotos(0, "", false);
+        mostrarMsg($("msgAdminProd"), err.message || "Error al subir mini fotos.", false);
+      } finally {
+        if (inputEl) inputEl.value = "";
+        if (btnGuardar) btnGuardar.disabled = false;
+      }
+    }
+
     function renderVariantesColorAdmin() {
       const box = $("listaVariantesAdmin");
       if (!box) return;
       if (!state.variantesColorAdmin.length) {
-        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No hay colores añadidos aún. Escribe un color/referencia arriba y pulsa "+ Añadir a la lista".</span>`;
+        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No hay colores añadidos aún. Escribe un color/referencia arriba o sube mini fotos en lote.</span>`;
         return;
       }
 
@@ -1828,6 +2397,8 @@
               <input type="text" class="variant-item-name-input" value="${escHtml(v.nombre)}" onchange="actualizarNombreVarianteColorAdmin(${idx}, this.value)" />
             </div>
             <div class="variant-item-actions">
+              <button type="button" class="btn btn-silver btn-sm" title="Subir en la lista" ${idx === 0 ? "disabled" : ""} onclick="moverVarianteColorAdmin(${idx}, -1)">↑</button>
+              <button type="button" class="btn btn-silver btn-sm" title="Bajar en la lista" ${idx === state.variantesColorAdmin.length - 1 ? "disabled" : ""} onclick="moverVarianteColorAdmin(${idx}, 1)">↓</button>
               <label class="file-mini-label" title="Subir mini foto desde tu equipo">
                 📷 Mini foto
                 <input type="file" accept="image/*" onchange="subirMiniFotoVarianteAdmin(${idx}, this)" />
@@ -2049,7 +2620,6 @@
         const data = await res.json();
         if (data?.ok) {
           if (Array.isArray(data.productos)) {
-            // Respeta el orden exacto de filas de la hoja sin ordenar por ID
             state.productos = data.productos.filter(p => p && p.id);
             if (state.adminData) state.adminData.productos = state.productos.slice();
             state.productos.forEach(p => {
@@ -2460,6 +3030,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       hidratarIconosEstaticos();
+      inicializarEventosLightbox();
       actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
       actualizarEnlaceInstagram("@jotace_Watch");
       renderMetodosPagoAdmin();
