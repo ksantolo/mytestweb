@@ -626,7 +626,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>ID</th><th>Categoría</th><th>Marca / Modelo</th><th>USD</th><th>Stock</th><th>Acciones</th></tr>
+              <tr><th>Posición / ID</th><th>Categoría</th><th>Marca / Modelo</th><th>USD</th><th>Stock</th><th>Acciones</th></tr>
             </thead>
             <tbody id="adminProdBody"></tbody>
           </table>
@@ -698,7 +698,7 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxMQGt2lPNFOzxP3kdzlA2P6R5Zf2Zgnb3slEVqi0vGI2TSn6OCtUmKRbp66xzUzC-C/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxeZo8fU4rPM4ajb6-b2zH0xB6Z_wxP8J-qUfli9w296DgisHeHxjPsfT7kKtOzG_PO/exec";
     const ADMIN_PIN = "JC.2027";
     const BRAND_DEFAULT = "Jotace_Watch";
     const MAX_FOTOS_PRODUCTO = 3;
@@ -967,10 +967,10 @@
     function normalizarCategoriaIngles(cat) {
       const low = String(cat || "ALL").trim().toLowerCase();
       if (low === "all" || low === "todas" || low === "total" || low === "todo") return "ALL";
-      if (low === "watch" || low === "reloj") return "Watch";
-      if (low === "stock" || low === "existencias") return "Stock";
-      if (low === "movement" || low === "maquinaria" || low === "movimiento") return "Movement";
-      return cat;
+      if (low === "watch" || low === "reloj" || low === "relojes") return "Watch";
+      if (low === "stock" || low === "existencias" || low === "correas" || low === "stock / correas") return "Stock";
+      if (low === "movement" || low === "maquinaria" || low === "movimiento" || low === "movements") return "Movement";
+      return String(cat || "").trim();
     }
 
     function formatearCategoriaAdminEs(cat) {
@@ -1037,7 +1037,6 @@
       const infinito = esStockInfinito(stock);
       const esWatch = catLabel === "Watch";
       const variantesDisponibles = esWatch ? [] : parsearVariantesColor(p.colores, false);
-      const nombresColores = variantesDisponibles.map(v => v.nombre);
       const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
@@ -1060,7 +1059,6 @@
       const lineasFicha = [
         marcaLimpia ? `<div><strong>Brand:</strong> ${escHtml(marcaLimpia)}</div>` : "",
         `<div><strong>Product:</strong> ${escHtml(nombreProducto)}</div>`,
-        (!esWatch && nombresColores.length) ? `<div><strong>Colors:</strong> ${escHtml(nombresColores.join(", "))}</div>` : "",
         (!esWatch && varianteLimpia) ? `<div><strong>Specifications:</strong> ${escHtml(varianteLimpia)}</div>` : "",
         descLimpia ? `<p>${escHtml(descLimpia)}</p>` : ""
       ].filter(Boolean);
@@ -1283,10 +1281,12 @@
       const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
-      const coloresLimpios = formatearNombresColoresResumen(p.colores);
+
+      // En la tarjeta principal nunca se lista la cadena larga de colores;
+      // se muestra marca y/o nota corta (ej. "Colors in stock"), y los colores salen al entrar al artículo.
       const subInfo = [
         marcaLimpia,
-        esWatch ? nombreProducto : (coloresLimpios || varianteLimpia)
+        esWatch ? nombreProducto : varianteLimpia
       ].filter(Boolean).join(" • ");
 
       const visualMedia = mainImg
@@ -1321,16 +1321,21 @@
 
     function renderCatalogo() {
       const q = ($("searchInput")?.value || "").trim().toLowerCase();
+      const catFiltro = normalizarCategoriaIngles(state.categoriaActiva || "ALL");
+
+      // Mantiene exactamente el orden manual definido en la lista sin ordenar por ID
       const lista = state.productos.filter(p => {
         const catItem = normalizarCategoriaIngles(p.categoria);
-        const matchCat = state.categoriaActiva === "ALL" || catItem.toLowerCase() === state.categoriaActiva.toLowerCase();
+        const matchCat = catFiltro === "ALL" || catItem === catFiltro;
+        if (!matchCat) return false;
+        if (!q) return true;
         const texto = `${catItem} ${p.marca} ${p.nombre} ${formatearNombresColoresResumen(p.colores)} ${p.detalle_variante} ${limpiarTextoDetalle(p.descripcion)}`.toLowerCase();
-        return matchCat && (!q || texto.includes(q));
+        return texto.includes(q);
       });
 
       const grid = $("gridProductos");
       if (!lista.length) {
-        grid.innerHTML = `<p style="color:var(--texto-suave);">No items in the catalog yet.</p>`;
+        grid.innerHTML = `<p style="color:var(--texto-suave);">No items in this category yet.</p>`;
         return;
       }
 
@@ -2044,6 +2049,7 @@
         const data = await res.json();
         if (data?.ok) {
           if (Array.isArray(data.productos)) {
+            // Respeta el orden exacto de filas de la hoja sin ordenar por ID
             state.productos = data.productos.filter(p => p && p.id);
             if (state.adminData) state.adminData.productos = state.productos.slice();
             state.productos.forEach(p => {
@@ -2191,7 +2197,7 @@
       const prods = getProductsList();
       $("adminProdBody").innerHTML = prods.length ? prods.map((p, idx) => `
         <tr>
-          <td><b>${escHtml(p.id)}</b></td>
+          <td><b>#${idx + 1}</b> <small style="color:var(--texto-suave);">(${escHtml(p.id)})</small></td>
           <td>${escHtml(formatearCategoriaAdminEs(p.categoria))}</td>
           <td>${escHtml([p.marca, obtenerNombreProductoLimpio(p)].filter(Boolean).join(" — "))}</td>
           <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
@@ -2251,7 +2257,7 @@
       }).join("") : `<tr><td colspan="8">Aún no hay pedidos registrados.</td></tr>`;
     }
 
-    function moverProductoAdmin(id, delta) {
+    async function moverProductoAdmin(id, delta) {
       const lista = getProductsList().slice();
       const idx = lista.findIndex(x => String(x.id) === String(id));
       const target = idx + delta;
@@ -2259,7 +2265,20 @@
       const [item] = lista.splice(idx, 1);
       lista.splice(target, 0, item);
       setProductsList(lista);
-      mostrarMsg($("msgAdminProd"), `Orden del catálogo actualizado para ${id}.`, true);
+      mostrarMsg($("msgAdminProd"), `Guardando nueva posición (#${target + 1})...`, true);
+
+      try {
+        const res = await postApi({
+          action: "reorderProducts",
+          ids: lista.map(p => p.id)
+        });
+        if (res && res.ok === false) {
+          throw new Error(res.error || "No se pudo guardar el nuevo orden.");
+        }
+        mostrarMsg($("msgAdminProd"), `Posición #${target + 1} guardada en el catálogo.`, true);
+      } catch (err) {
+        mostrarMsg($("msgAdminProd"), err.message || "Error al guardar el orden.", false);
+      }
     }
 
     async function eliminarProductoAdmin(id) {
