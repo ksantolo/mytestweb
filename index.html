@@ -1,139 +1,432 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google" content="notranslate" />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+  <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <title>Jotace_Watch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    window.abrirAccesoAdminDirecto = function () {
-      const modal = document.getElementById("modalAdmin");
-      if (modal) modal.classList.add("open");
-      if (typeof window.refrescarAdminData === "function") window.refrescarAdminData();
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --fondo: #eef0f3; --blanco: #ffffff; --texto: #16181d; --texto-suave: #5d6470;
-      --borde: #d8dde4; --oscuro: #23262b; --acento-rojo: #9e2222; --acento-rojo-hover: #841b1b;
-      --whatsapp: #25d366; --whatsapp-oscuro: #1da851; --pill-beige: #ece6de;
-      --pill-beige-borde: #dfd6cb; --peligro: #a62626; --exito: #1e6b3b;
+      --bg: #f6f7f9;
+      --blanco: #ffffff;
+      --texto: #14171c;
+      --texto-suave: #5e6573;
+      --borde: #e2e6ed;
+      --oscuro: #111317;
+      --acento-suave: #eef1f5;
+      --exito: #1e7e48;
+      --peligro: #c62828;
+      --pill-beige: #f6f3ee;
+      --pill-beige-borde: #e5dfd5;
+      --sombra: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 92px; }
-    .hermes-wing-icon { display: inline-block; width: 17px; height: 17px; vertical-align: -3px; flex-shrink: 0; }
-    .shipping-badge-inline { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .topbar { background: linear-gradient(90deg, #1d2024 0%, #2c3138 55%, #3c424c 100%); color: #ffffff; padding: 18px 20px; border-bottom: 1px solid #3f4651; }
-    .topbar-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .brand-title { position: relative; z-index: 5; pointer-events: auto; display: inline-block; font-size: 25px; font-weight: 700; color: #ffffff; cursor: pointer; }
-    .brand-title:hover { text-decoration: underline; }
-    .brand-author { font-size: 12.5px; font-weight: 600; color: #e2e7ee; margin-top: 2px; }
-    .brand-sub { font-size: 12.5px; color: #d6dbe2; margin-top: 3px; }
-    .brand-delivery { font-size: 11.5px; color: #b4bcc8; margin-top: 4px; line-height: 1.4; }
-    .topbar-socials { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .wa-capsule, .ig-capsule { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border-radius: 999px; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; transition: filter 0.15s ease, transform 0.15s ease; }
-    .wa-capsule { background: var(--whatsapp); box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28); }
-    .wa-capsule:hover { background: var(--whatsapp-oscuro); transform: translateY(-1px); }
-    .ig-capsule { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); box-shadow: 0 4px 12px rgba(220, 39, 67, 0.28); }
-    .ig-capsule:hover { filter: brightness(1.07); transform: translateY(-1px); }
-    .wa-capsule svg, .ig-capsule svg { width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
-    .container { max-width: 1220px; margin: 18px auto 0; padding: 0 18px; }
-    .search-input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--borde); background: var(--blanco); font-size: 13.5px; color: var(--texto); }
-    .search-input:focus { outline: none; border-color: #9aa4b0; }
-    .cat-showcase, .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; }
-    .cat-showcase { padding: 16px 18px; margin: 16px 0 18px; }
-    .cat-showcase-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .cat-showcase-title { font-size: 18px; font-weight: 700; color: var(--texto); }
-    .cats-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cat-chip { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--borde); background: #f5f7f9; color: var(--texto); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--texto); line-height: 1.5; }
+
+    .topbar {
+      background: #0d0f13;
+      color: #ffffff;
+      padding: 20px 20px 18px;
+      border-bottom: 1px solid #22262e;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(27px, 4.4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.14);
+      line-height: 1.08;
+      cursor: pointer;
+      display: inline-block;
+      user-select: none;
+    }
+    .brand-title:hover { opacity: 0.92; }
+    .brand-author {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      color: #d4b982;
+      margin-top: 2px;
+    }
+    .brand-sub { font-size: 12.5px; color: #aeb6c4; margin-top: 5px; }
+    .brand-delivery { margin-top: 8px; font-size: 12px; color: #c7cedb; line-height: 1.45; }
+
+    .topbar-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .wa-capsule, .ig-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #171b22;
+      border: 1px solid #2c3340;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .wa-capsule:hover { background: #1e242e; border-color: #25d366; }
+    .wa-capsule svg { width: 17px; height: 17px; fill: #25d366; flex-shrink: 0; }
+    .ig-capsule:hover { background: #1e242e; border-color: #e1306c; }
+    .ig-capsule svg { width: 17px; height: 17px; fill: #e1306c; flex-shrink: 0; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      font-size: 14px;
+    }
+
+    .cat-showcase { margin-bottom: 16px; }
+    .cat-showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cat-showcase-title { font-size: 17px; font-weight: 700; color: var(--texto); }
+    .cats-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cat-chip {
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      color: var(--texto);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .cat-chip.active { background: var(--oscuro); color: #ffffff; border-color: var(--oscuro); }
-    .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
-    .card { overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-img { position: relative; height: 185px; background: #f7f8fa; display: flex; align-items: center; justify-content: center; padding: 12px; cursor: pointer; }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card-img {
+      height: 185px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: pointer;
+    }
     .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .no-photo-box { width: 100%; height: 100%; border-radius: 8px; background: #eef1f5; color: var(--texto-suave); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
-    .card-body { padding: 12px 14px 8px; cursor: pointer; }
-    .card-title { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--texto); }
+    .no-photo-box {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed #d0d6e0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8b93a2;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fafbfc;
+    }
+    .card-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; cursor: pointer; }
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--texto); }
     .card-sub { font-size: 12px; color: var(--texto-suave); margin-top: 3px; }
-    .price-main { font-size: 15px; font-weight: 700; color: var(--texto); margin-top: 8px; }
-    .stock-label { font-size: 11.5px; color: var(--texto-suave); margin-top: 6px; }
-    .card-footer { padding: 8px 14px 14px; }
-    .btn-add-dark { width: 100%; padding: 9px 12px; border-radius: 8px; border: none; background: var(--acento-rojo); color: #ffffff; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.15s ease; }
-    .btn-add-dark:hover:not(:disabled) { background: var(--acento-rojo-hover); }
-    .btn-add-dark:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-outline-action, .btn-buy-now { width: 100%; padding: 11px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-    .btn-outline-action { border: 1px solid var(--borde); background: #ffffff; color: var(--texto); }
-    .btn-outline-action:hover:not(:disabled) { background: #f5f7f9; }
-    .btn-buy-now { border: none; background: var(--acento-rojo); color: #ffffff; margin-top: 8px; }
-    .btn-buy-now:hover:not(:disabled) { background: var(--acento-rojo-hover); }
-    .fab-cart { position: fixed; right: 18px; bottom: 18px; background: var(--oscuro); color: #ffffff; border: none; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); z-index: 50; }
-    .btn, .btn-wa-client { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-weight: 600; cursor: pointer; }
-    .btn { gap: 6px; padding: 8px 13px; border-radius: 8px; border: 1px solid transparent; font-size: 13px; }
+    .price-main { font-size: 18px; font-weight: 700; margin-top: 8px; color: var(--texto); }
+    .stock-label { font-size: 11.5px; color: var(--texto-suave); margin-top: 4px; }
+    .card-footer { padding: 0 14px 14px; }
+
+    .btn-add-dark {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: none;
+      background: var(--oscuro);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-add-dark:disabled { background: #b5bcc7; cursor: not-allowed; }
+    .btn-outline-action {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--oscuro);
+      background: #ffffff;
+      color: var(--oscuro);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-outline-action:disabled { border-color: #b5bcc7; color: #b5bcc7; cursor: not-allowed; }
+    .btn-buy-now {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--oscuro);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .btn-buy-now:disabled { background: #b5bcc7; cursor: not-allowed; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
     .btn-primary { background: var(--oscuro); color: #ffffff; }
-    .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
-    .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
-    .btn-hidden-state { background: #fff4e5; color: #9a4d00; border-color: #f0c994; }
-    .wa-client-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .btn-wa-client { gap: 4px; padding: 5px 9px; border-radius: 7px; background: #22c55e; color: #ffffff; text-decoration: none; font-size: 11.5px; font-weight: 700; line-height: 1.25; border: none; transition: background 0.15s ease; }
-    .btn-wa-client:hover { background: #16a34a; }
-    .status-select-cell { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--borde); background: #ffffff; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 18, 22, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .btn-silver { background: var(--acento-suave); color: var(--texto); border: 1px solid var(--borde); }
+    .btn-danger { background: var(--peligro); color: #ffffff; }
+    .btn-hidden-state { background: #fff4e5; color: #9a5b13; border: 1px solid #f0cfa0; }
+    .btn-sm { padding: 5px 8px; font-size: 11.5px; }
+
+    .btn-wa-client {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: #e8f8ee;
+      color: #146c38;
+      border: 1px solid #b5e4c7;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+    .btn-wa-client:hover { background: #d6f3e1; }
+    .wa-client-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+
+    .status-select-cell {
+      padding: 5px 7px;
+      border-radius: 7px;
+      border: 1px solid var(--borde);
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--texto);
+      cursor: pointer;
+    }
+
+    .shipping-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hermes-wing-icon {
+      width: 17px;
+      height: 17px;
+      color: #78350f;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .fab-cart {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--oscuro);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      cursor: pointer;
+      z-index: 40;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24); }
+    .modal-box {
+      background: var(--blanco);
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .modal-box.detail-modal { max-width: 600px; }
     .modal-box.wide { max-width: 1120px; }
-    .modal-box.detail-modal { max-width: 620px; }
-    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); }
-    .modal-head h3 { font-size: 19px; font-weight: 700; }
-    .detail-subtitle { font-size: 12.5px; color: var(--texto-suave); margin-top: 3px; }
-    .detail-stage { position: relative; background: #ffffff; border: 1px solid var(--borde); border-radius: 12px; height: 290px; display: flex; align-items: center; justify-content: center; padding: 16px 46px; }
-    .detail-stage.compact { height: 215px; padding: 12px 40px; }
-    .detail-stage img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; transition: transform 0.15s ease; }
-    .detail-stage img:hover { transform: scale(1.02); }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .detail-subtitle { font-size: 12.5px; color: var(--texto-suave); margin-top: 2px; }
+    .detail-stage {
+      position: relative;
+      height: 290px;
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 46px;
+      overflow: hidden;
+    }
+    .detail-stage.compact {
+      height: 215px;
+      padding: 12px 42px;
+    }
+    .detail-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.18s ease;
+    }
+    .detail-stage img:hover { transform: scale(1.03); }
     .detail-zoom-pill {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      padding: 5px 10px;
+      background: rgba(17, 19, 23, 0.78);
+      color: #ffffff;
+      border: none;
       border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--texto);
-      font-size: 11.5px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      gap: 4px;
+      z-index: 3;
     }
-    .detail-zoom-pill:hover { background: #f2f4f7; }
-    .detail-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--borde); background: #ffffff; color: var(--texto); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); z-index: 2; }
+    .detail-zoom-pill:hover { background: #111317; }
+    .detail-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--texto);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+    }
+    .detail-nav-btn:hover { background: #ffffff; }
     .detail-nav-btn.prev { left: 10px; }
     .detail-nav-btn.next { right: 10px; }
-    .detail-counter { font-size: 11.5px; font-weight: 600; color: var(--texto-suave); margin-top: 8px; }
-    .detail-thumbs { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-    .detail-thumb-btn { width: 68px; height: 68px; border-radius: 10px; border: 2px solid var(--borde); background: #f9fafb; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .detail-counter {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--texto-suave);
+      margin-top: 6px;
+    }
+    .detail-thumbs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+    .detail-thumb-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 9px;
+      border: 2px solid var(--borde);
+      background: #ffffff;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .detail-thumb-btn.compact { width: 56px; height: 56px; }
-    .detail-thumb-btn.active { border-color: var(--acento-rojo); }
+    .detail-thumb-btn.active { border-color: var(--oscuro); }
     .detail-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+    .detail-info-card { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #f8f9fb; border: 1px solid var(--borde); font-size: 12.5px; }
     .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
 
-    /* Visor estilo eBay Lightbox con Zoom y Arrastre (Pan & Zoom) */
+    /* Visor estilo eBay con Zoom y Arrastre */
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 14, 18, 0.94);
+      background: rgba(10, 12, 16, 0.94);
       display: none;
       flex-direction: column;
-      z-index: 260;
-      user-select: none;
-      -webkit-user-select: none;
+      z-index: 120;
+      color: #ffffff;
     }
     .lightbox-backdrop.open { display: flex; }
     .lightbox-topbar {
@@ -142,28 +435,26 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 18px;
-      background: rgba(24, 27, 33, 0.92);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      background: rgba(17, 20, 26, 0.9);
+      border-bottom: 1px solid #262b35;
       flex-wrap: wrap;
     }
-    .lightbox-title-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .lightbox-title { font-size: 14px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lightbox-hint { font-size: 11.5px; color: #b6bec9; }
+    .lightbox-title-group { display: flex; flex-direction: column; gap: 2px; }
+    .lightbox-title { font-size: 14px; font-weight: 700; color: #ffffff; }
+    .lightbox-hint { font-size: 11.5px; color: #aab2c0; }
     .lightbox-controls { display: flex; align-items: center; gap: 8px; }
     .lb-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
+      background: #1f242e;
       color: #ffffff;
+      border: 1px solid #343b49;
+      border-radius: 8px;
+      padding: 6px 11px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .lb-btn:hover { background: rgba(255, 255, 255, 0.2); }
-    .lb-btn.close { background: var(--acento-rojo); border-color: var(--acento-rojo); }
-    .lb-btn.close:hover { background: var(--acento-rojo-hover); }
+    .lb-btn:hover { background: #2b3240; }
+    .lb-btn.close { background: #c62828; border-color: #c62828; }
     .lightbox-viewport {
       position: relative;
       flex: 1;
@@ -171,31 +462,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      user-select: none;
       touch-action: none;
       cursor: zoom-in;
     }
     .lightbox-viewport.is-zoomed { cursor: grab; }
     .lightbox-viewport.is-dragging { cursor: grabbing; }
     .lightbox-img {
-      max-width: 88vw;
-      max-height: 72vh;
+      max-width: 90vw;
+      max-height: 74vh;
       object-fit: contain;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px;
       transform-origin: center center;
       will-change: transform;
       pointer-events: none;
-      border-radius: 6px;
     }
     .lb-nav-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(24, 27, 33, 0.85);
+      border: 1px solid #3a4252;
+      background: rgba(20, 23, 29, 0.85);
       color: #ffffff;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -203,23 +497,24 @@
       justify-content: center;
       z-index: 5;
     }
-    .lb-nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .lb-nav-btn:hover { background: #111317; }
     .lb-nav-btn.prev { left: 16px; }
     .lb-nav-btn.next { right: 16px; }
     .lightbox-thumbs {
       display: flex;
+      gap: 8px;
       justify-content: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(24, 27, 33, 0.92);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      align-items: center;
+      padding: 10px 16px 14px;
+      background: rgba(17, 20, 26, 0.9);
+      border-top: 1px solid #262b35;
       overflow-x: auto;
     }
     .lb-thumb-btn {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 8px;
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      border: 2px solid #363d4b;
       background: #ffffff;
       padding: 3px;
       cursor: pointer;
@@ -228,50 +523,66 @@
       align-items: center;
       justify-content: center;
     }
-    .lb-thumb-btn.active { border-color: #ff5252; transform: scale(1.06); }
+    .lb-thumb-btn.active { border-color: #d4b982; transform: scale(1.06); }
     .lb-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    /* Selector desplegable estilo eBay con mini fotos */
-    .ebay-variant-box { margin-top: 14px; position: relative; }
+    /* Selector desplegable estilo eBay con mini foto de cada color/modelo */
+    .ebay-variant-box {
+      position: relative;
+      margin-top: 12px;
+    }
     .ebay-variant-trigger {
       width: 100%;
-      min-height: 48px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1.5px solid #2b2f36;
-      background: #ffffff;
-      color: var(--texto);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--borde);
+      background: #ffffff;
+      color: var(--texto);
+      font-size: 13px;
       cursor: pointer;
-      font-family: inherit;
-      font-size: 13.5px;
       text-align: left;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .ebay-variant-trigger:hover { border-color: #000000; background: #fafbfc; }
-    .ebay-variant-trigger.needs-selection { border-color: var(--acento-rojo); box-shadow: 0 0 0 3px rgba(158, 34, 34, 0.14); }
-    .ebay-variant-warn { font-size: 11.5px; font-weight: 600; color: var(--acento-rojo); margin-top: 5px; display: none; }
+    .ebay-variant-trigger:hover { border-color: #8a94a6; }
+    .ebay-variant-trigger.needs-selection {
+      border-color: var(--peligro);
+      box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.12);
+    }
+    .ebay-variant-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ebay-variant-warn {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--peligro);
+    }
     .ebay-variant-warn.show { display: block; }
-    .ebay-variant-trigger-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .ebay-variant-thumb {
       width: 34px;
       height: 34px;
       border-radius: 6px;
       border: 1px solid var(--borde);
-      background: #f5f6f8;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px;
       flex-shrink: 0;
     }
     .ebay-variant-thumb-placeholder {
       width: 34px;
       height: 34px;
       border-radius: 6px;
-      border: 1px dashed #c4cbd4;
-      background: #f5f6f8;
-      color: #8c95a2;
+      border: 1px dashed #c8d0dc;
+      background: #f6f8fa;
+      color: #8b93a2;
       font-size: 10px;
       font-weight: 700;
       display: inline-flex;
@@ -280,72 +591,116 @@
       flex-shrink: 0;
     }
     .ebay-variant-menu {
-      position: relative;
-      margin-top: 6px;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 5px);
       background: #ffffff;
-      border: 1px solid var(--borde);
+      border: 1px solid #cbd2df;
       border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(15, 18, 22, 0.16);
-      max-height: 250px;
+      box-shadow: 0 12px 28px rgba(16, 20, 28, 0.16);
+      max-height: 260px;
       overflow-y: auto;
+      z-index: 30;
       display: none;
-      z-index: 20;
+      padding: 5px;
     }
     .ebay-variant-menu.open { display: block; }
     .ebay-variant-option {
       width: 100%;
-      padding: 10px 14px;
-      border: none;
-      border-bottom: 1px solid #f0f2f5;
-      background: #ffffff;
       display: flex;
       align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      font-size: 13px;
+      gap: 10px;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
       color: var(--texto);
-      transition: background 0.12s ease;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
     }
-    .ebay-variant-option:last-child { border-bottom: none; }
-    .ebay-variant-option:hover { background: #f3f5f8; }
-    .ebay-variant-option.selected { background: #f7f2f2; font-weight: 700; }
-    .ebay-variant-option-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ebay-variant-option:hover { background: #f3f5f9; }
+    .ebay-variant-option.selected { background: #eef2f8; font-weight: 700; }
+    .ebay-variant-option-text { display: flex; flex-direction: column; min-width: 0; }
     .ebay-variant-option-title { font-weight: 600; color: var(--texto); }
 
-    /* Constructor de lista de colores con mini foto y botón ocultar en Admin */
-    .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f8f9fb; padding: 11px 12px; margin-top: 6px; }
-    .variant-builder-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
-    .variant-builder-row input[type="text"] { flex: 1; min-width: 180px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
-    .variant-bulk-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--borde); }
-    .variant-list-admin { display: flex; flex-direction: column; gap: 8px; }
+    /* Constructor de variantes de color con mini foto en Admin */
+    .color-picker-panel {
+      background: #f8f9fb;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 11px;
+    }
+    .variant-builder-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .variant-builder-row input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+    }
+    .variant-bulk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: #eef2f8;
+      border: 1px dashed #b9c5d8;
+    }
+    .variant-list-admin {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
     .variant-item-admin {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--borde);
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
       background: #ffffff;
+      border: 1px solid var(--borde);
       flex-wrap: wrap;
-      transition: opacity 0.15s ease, background 0.15s ease;
     }
     .variant-item-admin.is-hidden {
-      opacity: 0.62;
-      background: #f4f5f7;
+      background: #fafafa;
       border-style: dashed;
+      opacity: 0.72;
     }
-    .variant-item-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; }
-    .variant-item-name-input { padding: 5px 8px !important; font-size: 12.5px !important; font-weight: 600; max-width: 200px; }
-    .variant-item-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .variant-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 160px;
+    }
+    .variant-item-name-input {
+      padding: 5px 8px !important;
+      font-size: 12.5px !important;
+      font-weight: 600;
+      max-width: 210px;
+    }
+    .variant-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
     .file-mini-label {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border-radius: 6px;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 7px;
       border: 1px solid var(--borde);
       background: #f2f4f7;
       color: var(--texto);
@@ -463,6 +818,33 @@
     </section>
 
     <section class="grid-productos" id="gridProductos"></section>
+    <script>
+      try {
+        const _rawCache = localStorage.getItem("jotace_watch_catalog_v2");
+        if (_rawCache) {
+          const _parsed = JSON.parse(_rawCache);
+          if (Array.isArray(_parsed?.productos) && _parsed.productos.length) {
+            const _esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+            const _opt = (u) => {
+              const m = String(u || "").match(/(?:drive\.google\.com\/file\/d\/|lh3\.googleusercontent\.com\/d\/|[?&]id=)([a-zA-Z0-9_-]+)/i);
+              return m && m[1] ? `https://lh3.googleusercontent.com/d/${m[1]}=w400` : String(u || "");
+            };
+            document.getElementById("gridProductos").innerHTML = _parsed.productos.map((p, i) => {
+              const img = _opt(p.imagen_url);
+              const precio = Number(p.precio_usd || 0).toFixed(2);
+              return `<article class="card">
+                <div class="card-img">${img ? `<img src="${_esc(img)}" alt="${_esc(p.nombre)}" ${i < 6 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />` : '<div class="no-photo-box">No photo</div>'}</div>
+                <div class="card-body">
+                  <div class="card-title">${_esc(p.nombre)}</div>
+                  <div class="card-sub">${_esc(p.marca || "")}</div>
+                  <div class="price-main">USD ${precio}</div>
+                </div>
+              </article>`;
+            }).join("");
+          }
+        }
+      } catch (_) {}
+    </script>
   </main>
 
   <button class="fab-cart" type="button" onclick="abrirCarrito()">
@@ -491,7 +873,6 @@
 
       <div class="detail-info-card" id="detFicha"></div>
 
-      <!-- Selector desplegable estilo eBay con mini foto de cada color/modelo -->
       <div class="ebay-variant-box" id="detSelectorColoresBox" style="display:none;">
         <button type="button" class="ebay-variant-trigger" id="detVariantTrigger" onclick="toggleDropdownVariantesComprador(event)" aria-expanded="false">
           <span class="ebay-variant-trigger-left" id="detVariantTriggerContent">
@@ -522,7 +903,6 @@
     </div>
   </div>
 
-  <!-- Visor ampliado estilo eBay con Zoom y Arrastre -->
   <div class="lightbox-backdrop" id="lightboxZoomModal" onclick="if(event.target===this)cerrarLightboxZoom()">
     <div class="lightbox-topbar">
       <div class="lightbox-title-group">
@@ -720,7 +1100,6 @@
               <input type="text" id="prodDetalle" value="Colors in stock" oninput="actualizarVistaPreviaLobby()" />
             </div>
 
-            <!-- Lista de colores con mini fotos, traducción automática a inglés y subida masiva -->
             <div class="field" id="bloqueColoresStock">
               <label>Lista de colores / variantes (se traducen y guardan en inglés automáticamente)</label>
               <input type="hidden" id="prodColores" />
@@ -862,6 +1241,7 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxeZo8fU4rPM4ajb6-b2zH0xB6Z_wxP8J-qUfli9w296DgisHeHxjPsfT7kKtOzG_PO/exec";
     const ADMIN_PIN = "JC.2027";
     const BRAND_DEFAULT = "Jotace_Watch";
+    const CATALOG_CACHE_KEY = "jotace_watch_catalog_v2";
     const MAX_FOTOS_PRODUCTO = 3;
     const STOCK_INFINITO_VALOR = 999999;
     const WHATSAPP_NUMBER = "16159849636";
@@ -872,6 +1252,19 @@
     const $ = (id) => document.getElementById(id);
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const cerrarModal = (id) => $(id)?.classList.remove("open");
+
+    function abrirAccesoAdminDirecto() {
+      const pin = prompt("Ingresa la clave de administrador:");
+      if (pin === null) return;
+      if (String(pin).trim() !== ADMIN_PIN) {
+        alert("Clave incorrecta.");
+        return;
+      }
+      $("modalAdmin")?.classList.add("open");
+      if (typeof window.refrescarAdminData === "function") {
+        window.refrescarAdminData();
+      }
+    }
 
     function esRutaOUrl(texto) {
       const s = String(texto || "").trim();
@@ -894,25 +1287,34 @@
       return limpiarTextoDetalle(p?.nombre) || String(p?.nombre || "").trim() || "Untitled Item";
     }
 
-    function normalizarUrlImagen(rawUrl) {
+    function extraerIdGoogleDrive(u) {
+      const s = String(u || "").trim();
+      if (!s) return "";
+      const m1 = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (m1 && m1[1]) return m1[1];
+      const m2 = s.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+      if (m2 && m2[1]) return m2[1];
+      const m3 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+      if (/drive\.google\.com/i.test(s) && m3 && m3[1]) return m3[1];
+      return "";
+    }
+
+    function normalizarUrlImagen(rawUrl, ancho = 1000) {
       const u = String(rawUrl || "").trim();
       if (!u) return "";
       if (u.startsWith("data:image/")) return u;
 
-      const matchFile = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
-      if (matchFile && matchFile[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchFile[1]}=w1000`;
+      const driveId = extraerIdGoogleDrive(u);
+      if (driveId) {
+        return `https://lh3.googleusercontent.com/d/${driveId}=w${ancho}`;
       }
-
-      const matchThumb = u.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
-      if (/drive\.google\.com\/thumbnail/i.test(u) && matchThumb && matchThumb[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchThumb[1]}=w1000`;
-      }
-
       return u;
     }
 
-    /* Traducción automática de colores de español a inglés (mantiene referencias como / Wa1210) */
+    function obtenerUrlOptimizada(rawUrl, ancho = 400) {
+      return normalizarUrlImagen(rawUrl, ancho);
+    }
+
     const COLOR_PHRASES_ES_EN = [
       ["azul marino", "Navy Blue"],
       ["azul oscuro", "Dark Blue"],
@@ -1054,10 +1456,12 @@
         .map(item => {
           const partes = item.split("::");
           const nombre = traducirNombreColorAIngles((partes[0] || "").trim());
-          const thumb = normalizarUrlImagen((partes[1] || "").trim());
+          const rawImg = (partes[1] || "").trim();
+          const thumb = obtenerUrlOptimizada(rawImg, 120);
+          const fullImg = obtenerUrlOptimizada(rawImg, 1000);
           const flag = (partes[2] || "").trim().toUpperCase();
           const hidden = flag === "HIDDEN" || flag === "OCULTO";
-          return { nombre, thumb, hidden };
+          return { nombre, thumb, fullImg, hidden };
         })
         .filter(v => v.nombre && (incluirOcultos || !v.hidden));
     }
@@ -1067,7 +1471,7 @@
         .filter(v => v && String(v.nombre || "").trim())
         .map(v => {
           const nom = traducirNombreColorAIngles(String(v.nombre).trim().replace(/[|]/g, "-"));
-          const img = normalizarUrlImagen(v.thumb || "");
+          const img = normalizarUrlImagen(v.fullImg || v.thumb || "", 1000);
           if (v.hidden) {
             return `${nom}::${img}::HIDDEN`;
           }
@@ -1155,6 +1559,7 @@
       if (state.adminData) {
         state.adminData.productos = nuevaLista;
       }
+      guardarCatalogoEnCacheLocal();
       renderCatalogo();
       renderAdminTablas();
     }
@@ -1298,10 +1703,10 @@
       renderCatalogo();
     }
 
-    function obtenerImagenesProducto(p) {
+    function obtenerImagenesProducto(p, ancho = 1000) {
       const unicas = [];
       [p.imagen_url, p.imagen_url_2, p.imagen_url_3]
-        .map(u => normalizarUrlImagen(u))
+        .map(u => obtenerUrlOptimizada(u, ancho))
         .filter(Boolean)
         .forEach(url => {
           if (!unicas.includes(url) && unicas.length < MAX_FOTOS_PRODUCTO) unicas.push(url);
@@ -1309,7 +1714,7 @@
       return unicas;
     }
 
-    function precargarImagen(url, timeoutMs = 4000) {
+    function precargarImagen(url, timeoutMs = 3000) {
       return new Promise((resolve) => {
         if (!url) return resolve(false);
         if (String(url).startsWith("data:")) return resolve(true);
@@ -1340,7 +1745,7 @@
       if (!p) return;
 
       const catLabel = normalizarCategoriaIngles(p.categoria);
-      const imgs = obtenerImagenesProducto(p);
+      const imgs = obtenerImagenesProducto(p, 1000);
       const precio = Number(p.precio_usd || 0).toFixed(2);
       const stock = Number(p.stock || 0);
       const infinito = esStockInfinito(stock);
@@ -1451,7 +1856,7 @@
 
       if (seleccionado) {
         const thumbTrigger = seleccionado.thumb
-          ? `<img class="ebay-variant-thumb" src="${escHtml(seleccionado.thumb)}" alt="${escHtml(seleccionado.nombre)}" />`
+          ? `<img class="ebay-variant-thumb" src="${escHtml(seleccionado.thumb)}" alt="${escHtml(seleccionado.nombre)}" decoding="async" />`
           : `<span class="ebay-variant-thumb-placeholder">IMG</span>`;
 
         triggerContent.innerHTML = `
@@ -1467,7 +1872,7 @@
       menu.innerHTML = variantes.map((v, idx) => {
         const isSel = seleccionado && v.nombre === seleccionado.nombre;
         const thumbHtml = v.thumb
-          ? `<img class="ebay-variant-thumb" src="${escHtml(v.thumb)}" alt="${escHtml(v.nombre)}" />`
+          ? `<img class="ebay-variant-thumb" src="${escHtml(v.thumb)}" alt="${escHtml(v.nombre)}" loading="lazy" decoding="async" />`
           : `<span class="ebay-variant-thumb-placeholder">IMG</span>`;
         return `
           <button type="button" class="ebay-variant-option ${isSel ? "selected" : ""}" role="option" aria-selected="${isSel ? "true" : "false"}" onclick="seleccionarVarianteComprador(${idx})">
@@ -1492,8 +1897,9 @@
       $("detVariantTrigger")?.setAttribute("aria-expanded", "false");
       renderDropdownVariantesComprador();
 
-      if (elegida.thumb) {
-        const combinadas = [elegida.thumb, ...state.detalle.imagenesBase.filter(u => u !== elegida.thumb)];
+      const fotoGrandeVariante = elegida.fullImg || obtenerUrlOptimizada(elegida.thumb, 1000);
+      if (fotoGrandeVariante) {
+        const combinadas = [fotoGrandeVariante, ...state.detalle.imagenesBase.filter(u => u !== fotoGrandeVariante)];
         state.detalle.imagenes = combinadas;
         state.detalle.indiceFoto = 0;
         renderGaleriaDetalle();
@@ -1538,11 +1944,14 @@
           : `Photo 1 of 1 (click photo to zoom & drag)`;
       }
 
-      $("detMiniaturas").innerHTML = imagenes.map((url, idx) => `
-        <button type="button" class="detail-thumb-btn ${idx === idxSeguro ? "active" : ""}" onclick="seleccionarFotoDetalle(${idx})" aria-label="Photo ${idx + 1}">
-          <img src="${escHtml(url)}" alt="Photo ${idx + 1}" />
-        </button>
-      `).join("");
+      $("detMiniaturas").innerHTML = imagenes.map((url, idx) => {
+        const miniUrl = obtenerUrlOptimizada(url, 150);
+        return `
+          <button type="button" class="detail-thumb-btn ${idx === idxSeguro ? "active" : ""}" onclick="seleccionarFotoDetalle(${idx})" aria-label="Photo ${idx + 1}">
+            <img src="${escHtml(miniUrl)}" alt="Photo ${idx + 1}" decoding="async" />
+          </button>
+        `;
+      }).join("");
     }
 
     function seleccionarFotoDetalle(idx) {
@@ -1557,8 +1966,6 @@
       if (total <= 1) return;
       seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
     }
-
-    /* ==================== LIGHTBOX ESTILO EBAY CON ZOOM Y ARRASTRE ==================== */
 
     function aplicarTransformLightbox() {
       const imgEl = $("lbImagen");
@@ -1626,7 +2033,7 @@
       const thumbsEl = $("lbMiniaturas");
 
       $("lbTitulo").textContent = `${state.detalle.nombreProducto || "Item"} (${idx + 1} / ${imgs.length})`;
-      imgEl.src = imgs[idx];
+      imgEl.src = obtenerUrlOptimizada(imgs[idx], 1200);
 
       const multi = imgs.length > 1;
       prevBtn.style.display = multi ? "inline-flex" : "none";
@@ -1634,7 +2041,7 @@
 
       thumbsEl.innerHTML = imgs.map((u, i) => `
         <button type="button" class="lb-thumb-btn ${i === idx ? "active" : ""}" onclick="abrirLightboxZoom(${i})" aria-label="Photo ${i + 1}">
-          <img src="${escHtml(u)}" alt="Photo ${i + 1}" />
+          <img src="${escHtml(obtenerUrlOptimizada(u, 150))}" alt="Photo ${i + 1}" decoding="async" />
         </button>
       `).join("");
     }
@@ -1763,7 +2170,7 @@
       agregarAlCarrito(p.id, 1, "");
     }
 
-    function construirHtmlTarjetaLobby(p, esPreview) {
+    function construirHtmlTarjetaLobby(p, esPreview, cardIndex = 0) {
       const catLabel = normalizarCategoriaIngles(p.categoria);
       const esWatch = catLabel === "Watch";
       const precio = Number(p.precio_usd || 0).toFixed(2);
@@ -1771,7 +2178,7 @@
       const infinito = esStockInfinito(stock);
       const sinStock = !infinito && stock <= 0;
       const requiereOpcion = productoRequiereSeleccionVariante(p);
-      const fotos = obtenerImagenesProducto(p);
+      const fotos = obtenerImagenesProducto(p, 400);
       const mainImg = fotos[0] || "";
       const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
@@ -1782,8 +2189,12 @@
         esWatch ? nombreProducto : varianteLimpia
       ].filter(Boolean).join(" • ");
 
+      const imgLoadAttrs = (esPreview || cardIndex < 6)
+        ? `loading="eager" fetchpriority="high" decoding="async"`
+        : `loading="lazy" decoding="async"`;
+
       const visualMedia = mainImg
-        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(nombreProducto)}" loading="eager" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><div class="no-photo-box" style="display:none;">No photo</div>`
+        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(nombreProducto)}" ${imgLoadAttrs} onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><div class="no-photo-box" style="display:none;">No photo</div>`
         : `<div class="no-photo-box">No photo</div>`;
 
       const clickAttr = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
@@ -1831,7 +2242,7 @@
         return;
       }
 
-      grid.innerHTML = lista.map(p => construirHtmlTarjetaLobby(p, false)).join("");
+      grid.innerHTML = lista.map((p, idx) => construirHtmlTarjetaLobby(p, false, idx)).join("");
     }
 
     function renderPreviewFotosDerechaAdmin() {
@@ -1857,7 +2268,7 @@
       state.adminPreviewFotoIdx = idxSeguro;
 
       imgEl.style.display = "block";
-      imgEl.src = urls[idxSeguro] || urls[0];
+      imgEl.src = obtenerUrlOptimizada(urls[idxSeguro] || urls[0], 600);
       const mostrarFlechas = urls.length > 1;
       btnPrev.style.display = mostrarFlechas ? "inline-flex" : "none";
       btnNext.style.display = mostrarFlechas ? "inline-flex" : "none";
@@ -1868,7 +2279,7 @@
 
       thumbsEl.innerHTML = urls.map((u, idx) => `
         <button type="button" class="detail-thumb-btn compact ${idx === idxSeguro ? "active" : ""}" onclick="seleccionarFotoPreviewAdmin(${idx})" aria-label="Vista previa foto ${idx + 1}">
-          <img src="${escHtml(u)}" alt="Foto ${idx + 1}" />
+          <img src="${escHtml(obtenerUrlOptimizada(u, 150))}" alt="Foto ${idx + 1}" decoding="async" />
         </button>
       `).join("");
     }
@@ -1912,7 +2323,7 @@
         imagen_url_3: urls[2] || ""
       };
 
-      box.innerHTML = construirHtmlTarjetaLobby(borrador, true);
+      box.innerHTML = construirHtmlTarjetaLobby(borrador, true, 0);
     }
 
     function sincronizarMetodosPago(rawStr) {
@@ -2224,7 +2635,7 @@
 
       const existe = state.variantesColorAdmin.some(v => v.nombre.toLowerCase() === nombre.toLowerCase());
       if (!existe) {
-        state.variantesColorAdmin.push({ nombre, thumb: "", hidden: false });
+        state.variantesColorAdmin.push({ nombre, thumb: "", fullImg: "", hidden: false });
       }
       if (nombreDirecto === undefined && input) input.value = "";
       sincronizarCampoColoresOculto();
@@ -2270,9 +2681,11 @@
     function editarEnlaceMiniFotoVariante(idx) {
       const item = state.variantesColorAdmin[idx];
       if (!item) return;
-      const urlIngresada = prompt(`Pega el enlace (URL) de la mini foto para "${item.nombre}":`, item.thumb || "");
+      const urlIngresada = prompt(`Pega el enlace (URL) de la mini foto para "${item.nombre}":`, item.fullImg || item.thumb || "");
       if (urlIngresada === null) return;
-      item.thumb = normalizarUrlImagen(urlIngresada.trim());
+      const limpia = urlIngresada.trim();
+      item.thumb = obtenerUrlOptimizada(limpia, 120);
+      item.fullImg = obtenerUrlOptimizada(limpia, 1000);
       sincronizarCampoColoresOculto();
       renderVariantesColorAdmin();
       actualizarVistaPreviaLobby();
@@ -2285,7 +2698,7 @@
 
       mostrarMsg($("msgAdminProd"), `Subiendo mini foto para "${item.nombre}"...`, true);
       try {
-        const comprimida = await prepararImagenParaSubida(file, 360, 0.72);
+        const comprimida = await prepararImagenParaSubida(file, 480, 0.78);
         const data = await postApi({
           action: "uploadMedia",
           fileName: comprimida.fileName,
@@ -2295,9 +2708,10 @@
         if (!data?.ok || !data.url) {
           throw new Error(data?.error || "No se pudo subir la mini foto.");
         }
-        const urlFinal = normalizarUrlImagen(String(data.url).trim());
-        await precargarImagen(urlFinal, 3000);
-        item.thumb = urlFinal;
+        const rawUrl = String(data.url).trim();
+        item.thumb = obtenerUrlOptimizada(rawUrl, 120);
+        item.fullImg = obtenerUrlOptimizada(rawUrl, 1000);
+        await precargarImagen(item.thumb, 2500);
         sincronizarCampoColoresOculto();
         renderVariantesColorAdmin();
         actualizarVistaPreviaLobby();
@@ -2326,7 +2740,7 @@
           const basePct = (i / total) * 100;
           actualizarProgresoFotos(basePct + 25, `Subiendo mini foto ${i + 1}/${total}...`, true);
 
-          const comprimida = await prepararImagenParaSubida(file, 360, 0.72);
+          const comprimida = await prepararImagenParaSubida(file, 480, 0.78);
           const data = await postApi({
             action: "uploadMedia",
             fileName: comprimida.fileName,
@@ -2338,19 +2752,23 @@
             throw new Error(data?.error || `No se pudo subir la mini foto ${i + 1}.`);
           }
 
-          const urlFinal = normalizarUrlImagen(String(data.url).trim());
-          await precargarImagen(urlFinal, 3000);
+          const rawUrl = String(data.url).trim();
+          const thumbUrl = obtenerUrlOptimizada(rawUrl, 120);
+          const fullUrl = obtenerUrlOptimizada(rawUrl, 1000);
+          await precargarImagen(thumbUrl, 2500);
 
           const nombreBaseArchivo = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
           const nombreColor = traducirNombreColorAIngles(nombreBaseArchivo) || `Option ${state.variantesColorAdmin.length + 1}`;
 
           const sinFotoIdx = state.variantesColorAdmin.findIndex(v => !v.thumb);
           if (sinFotoIdx >= 0) {
-            state.variantesColorAdmin[sinFotoIdx].thumb = urlFinal;
+            state.variantesColorAdmin[sinFotoIdx].thumb = thumbUrl;
+            state.variantesColorAdmin[sinFotoIdx].fullImg = fullUrl;
           } else {
             state.variantesColorAdmin.push({
               nombre: nombreColor,
-              thumb: urlFinal,
+              thumb: thumbUrl,
+              fullImg: fullUrl,
               hidden: false
             });
           }
@@ -2383,7 +2801,7 @@
 
       box.innerHTML = state.variantesColorAdmin.map((v, idx) => {
         const preview = v.thumb
-          ? `<img class="ebay-variant-thumb" src="${escHtml(v.thumb)}" alt="${escHtml(v.nombre)}" />`
+          ? `<img class="ebay-variant-thumb" src="${escHtml(v.thumb)}" alt="${escHtml(v.nombre)}" decoding="async" />`
           : `<span class="ebay-variant-thumb-placeholder">Sin foto</span>`;
 
         const btnVisibilidad = v.hidden
@@ -2438,7 +2856,7 @@
         .filter(Boolean);
       const unicas = [];
       partes.forEach(u => {
-        const resuelta = normalizarUrlImagen(state.fotosTemporalesDataUrl[u] || u);
+        const resuelta = normalizarUrlImagen(state.fotosTemporalesDataUrl[u] || u, 1000);
         if (resuelta && !unicas.includes(resuelta) && unicas.length < MAX_FOTOS_PRODUCTO) {
           unicas.push(resuelta);
         }
@@ -2448,7 +2866,7 @@
 
     function setUrlsAdmin(arr) {
       const limpias = (Array.isArray(arr) ? arr : [])
-        .map(u => normalizarUrlImagen(state.fotosTemporalesDataUrl[u] || u))
+        .map(u => normalizarUrlImagen(state.fotosTemporalesDataUrl[u] || u, 1000))
         .filter(Boolean)
         .slice(0, MAX_FOTOS_PRODUCTO);
       $("prodImagenesUrls").value = limpias.join(", ");
@@ -2467,7 +2885,7 @@
       box.innerHTML = urls.map((u, idx) => `
         <div class="upload-thumb-item" title="Foto ${idx + 1}">
           <button type="button" class="upload-thumb-del" title="Quitar foto" onclick="quitarFotoAdmin(${idx})">✕</button>
-          <img src="${escHtml(u)}" alt="Foto ${idx + 1}" />
+          <img src="${escHtml(obtenerUrlOptimizada(u, 160))}" alt="Foto ${idx + 1}" decoding="async" />
         </div>
       `).join("");
     }
@@ -2497,7 +2915,7 @@
       lbl.textContent = texto || `${clamped}%`;
     }
 
-    function prepararImagenParaSubida(file, maxDim = 720, quality = 0.62) {
+    function prepararImagenParaSubida(file, maxDim = 900, quality = 0.78) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -2518,13 +2936,18 @@
             canvas.width = width;
             canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-            const mimeOut = file.type === "image/png" ? "image/png" : "image/jpeg";
-            const outDataUrl = canvas.toDataURL(mimeOut, quality);
+
+            const testWebp = canvas.toDataURL("image/webp", quality);
+            const soportaWebp = testWebp.startsWith("data:image/webp");
+            const mimeOut = soportaWebp ? "image/webp" : (file.type === "image/png" ? "image/png" : "image/jpeg");
+            const extOut = soportaWebp ? ".webp" : (mimeOut === "image/png" ? ".png" : ".jpg");
+            const outDataUrl = soportaWebp ? testWebp : canvas.toDataURL(mimeOut, quality);
+
             resolve({
               dataUrl: outDataUrl,
               base64: outDataUrl.split(",")[1] || "",
               mimeType: mimeOut,
-              fileName: file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg")
+              fileName: file.name.replace(/\.\w+$/, "") + extOut
             });
           };
           img.onerror = () => {
@@ -2570,9 +2993,9 @@
         for (let i = 0; i < total; i++) {
           const file = lote[i];
           const basePct = (i / total) * 100;
-          actualizarProgresoFotos(basePct + 15, `Comprimiendo foto ${i + 1}/${total}...`, true);
+          actualizarProgresoFotos(basePct + 15, `Optimizando foto ${i + 1}/${total}...`, true);
 
-          const item = await prepararImagenParaSubida(file);
+          const item = await prepararImagenParaSubida(file, 900, 0.78);
           actualizarProgresoFotos(basePct + 55, `Subiendo foto ${i + 1}/${total} a Drive...`, true);
 
           const data = await postApi({
@@ -2586,8 +3009,8 @@
             throw new Error(data?.error || `No se pudo subir la foto ${i + 1}.`);
           }
 
-          const urlFinal = normalizarUrlImagen(String(data.url).trim());
-          await precargarImagen(urlFinal, 3000);
+          const urlFinal = normalizarUrlImagen(String(data.url).trim(), 1000);
+          await precargarImagen(obtenerUrlOptimizada(urlFinal, 400), 2500);
 
           if (urlFinal && !actuales.includes(urlFinal) && actuales.length < MAX_FOTOS_PRODUCTO) {
             actuales.push(urlFinal);
@@ -2614,7 +3037,58 @@
       return /tienda\s+del\s+reloj|watch\s*store|jc\s*watches/i.test(String(val || "").trim());
     }
 
+    function aplicarConfiguracionCatalogo(config) {
+      if (!config) return;
+      if (config.nombre_tienda && !esNombreAnteriorOGenerico(config.nombre_tienda)) {
+        $("brandTitle").textContent = config.nombre_tienda;
+        document.title = config.nombre_tienda;
+        if ($("cfgNombreTienda")) $("cfgNombreTienda").value = config.nombre_tienda;
+      } else {
+        $("brandTitle").textContent = BRAND_DEFAULT;
+        document.title = BRAND_DEFAULT;
+      }
+      if (config.subtitulo_tienda && !/curated\s+watches/i.test(config.subtitulo_tienda)) {
+        $("brandSub").textContent = config.subtitulo_tienda;
+      }
+      if (config.instagram) {
+        actualizarEnlaceInstagram(config.instagram);
+        if ($("cfgInstagram")) $("cfgInstagram").value = config.instagram;
+      }
+      if (config.metodos_pago) {
+        sincronizarMetodosPago(config.metodos_pago);
+      }
+    }
+
+    function guardarCatalogoEnCacheLocal(configExtra) {
+      try {
+        const prev = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || "{}");
+        localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({
+          ts: Date.now(),
+          productos: state.productos,
+          config: configExtra || prev.config || null
+        }));
+      } catch (_) {}
+    }
+
+    function restaurarCatalogoDesdeCacheLocal() {
+      try {
+        const raw = localStorage.getItem(CATALOG_CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed?.productos) && parsed.productos.length > 0) {
+          state.productos = parsed.productos.filter(p => p && p.id);
+          if (state.adminData) state.adminData.productos = state.productos.slice();
+          if (parsed.config) aplicarConfiguracionCatalogo(parsed.config);
+          renderCatalogo();
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
     async function cargarCatalogo() {
+      restaurarCatalogoDesdeCacheLocal();
+
       try {
         const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
         const data = await res.json();
@@ -2622,30 +3096,14 @@
           if (Array.isArray(data.productos)) {
             state.productos = data.productos.filter(p => p && p.id);
             if (state.adminData) state.adminData.productos = state.productos.slice();
-            state.productos.forEach(p => {
-              obtenerImagenesProducto(p).forEach(u => precargarImagen(u, 3500));
-            });
           }
-          if (data.config?.nombre_tienda && !esNombreAnteriorOGenerico(data.config.nombre_tienda)) {
-            $("brandTitle").textContent = data.config.nombre_tienda;
-            document.title = data.config.nombre_tienda;
-            if ($("cfgNombreTienda")) $("cfgNombreTienda").value = data.config.nombre_tienda;
-          } else {
-            $("brandTitle").textContent = BRAND_DEFAULT;
-            document.title = BRAND_DEFAULT;
+          if (data.config) {
+            aplicarConfiguracionCatalogo(data.config);
           }
-          if (data.config?.subtitulo_tienda && !/curated\s+watches/i.test(data.config.subtitulo_tienda)) {
-            $("brandSub").textContent = data.config.subtitulo_tienda;
-          }
-          if (data.config?.instagram) {
-            actualizarEnlaceInstagram(data.config.instagram);
-            if ($("cfgInstagram")) $("cfgInstagram").value = data.config.instagram;
-          }
-          if (data.config?.metodos_pago) {
-            sincronizarMetodosPago(data.config.metodos_pago);
-          }
+          guardarCatalogoEnCacheLocal(data.config || null);
         }
       } catch (_) {}
+
       renderCatalogo();
       renderAdminTablas();
     }
@@ -2671,6 +3129,7 @@
             pedidos: pedsSheet
           };
           if (data.config?.metodos_pago) sincronizarMetodosPago(data.config.metodos_pago);
+          guardarCatalogoEnCacheLocal(data.config || null);
           renderCatalogo();
           renderAdminTablas();
         }
@@ -2913,7 +3372,7 @@
       $("prodStock").value = infinito ? String(STOCK_INFINITO_VALOR) : String(stockVal);
       $("prodDetalle").value = cat === "Watch" ? nombreProd : (p.detalle_variante || "");
       $("prodColores").value = cat === "Watch" ? "" : serializarVariantesColor(state.variantesColorAdmin);
-      setUrlsAdmin(obtenerImagenesProducto(p));
+      setUrlsAdmin(obtenerImagenesProducto(p, 1000));
       $("prodDescripcion").value = limpiarTextoDetalle(p.descripcion || "");
       aplicarReglasCategoriaAdmin();
     }
@@ -2935,6 +3394,7 @@
       $("brandSub").textContent = patch.subtitulo_tienda || "Exclusive catalog of watches, straps & movements • USA (USD)";
       actualizarEnlacesWhatsApp(waInput);
       actualizarEnlaceInstagram(igInput);
+      guardarCatalogoEnCacheLocal(patch);
       try {
         const res = await postApi({ action: "updateConfig", patch });
         if (res && res.ok === false) throw new Error(res.error || "No se pudieron guardar los ajustes.");
@@ -3004,19 +3464,17 @@
           id: data?.id || data?.product?.id || prod.id
         };
 
-        await Promise.all(obtenerImagenesProducto(productoGuardado).map(u => precargarImagen(u, 3000)));
-
         const lista = getProductsList().slice();
         const idx = lista.findIndex(x => String(x.id).toLowerCase() === String(productoGuardado.id).toLowerCase());
         if (idx >= 0) lista[idx] = { ...lista[idx], ...productoGuardado };
         else lista.push(productoGuardado);
 
         state.editandoId = productoGuardado.id;
-        setUrlsAdmin(obtenerImagenesProducto(productoGuardado));
+        setUrlsAdmin(obtenerImagenesProducto(productoGuardado, 1000));
         setProductsList(lista);
         await cargarCatalogo();
         actualizarProgresoFotos(100, "¡Guardado! (100%)", true);
-        mostrarMsg($("msgAdminProd"), `Artículo ${productoGuardado.id} guardado (${obtenerImagenesProducto(productoGuardado).length} foto(s)).`, true);
+        mostrarMsg($("msgAdminProd"), `Artículo ${productoGuardado.id} guardado (${obtenerImagenesProducto(productoGuardado, 1000).length} foto(s)).`, true);
         setTimeout(() => actualizarProgresoFotos(0, "", false), 1800);
       } catch (err) {
         actualizarProgresoFotos(0, "", false);
@@ -3044,9 +3502,7 @@
       aplicarReglasCategoriaAdmin();
       renderPreviaFotosAdmin();
       actualizarVistaPreviaLobby();
-      renderCatalogo();
       actualizarBadgeCarrito();
-      renderAdminTablas();
       cargarCatalogo();
     });
   </script>
