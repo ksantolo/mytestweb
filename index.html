@@ -78,7 +78,8 @@
     .btn-silver { background: #f2f4f7; color: var(--texto); border-color: var(--borde); }
     .btn-danger { background: #f9e6e6; color: var(--peligro); border-color: #e2b4b4; }
     .btn-hidden-state { background: #fff4e5; color: #9a4d00; border-color: #f0c994; }
-    .btn-wa-client { margin-top: 6px; padding: 6px 12px; border-radius: 7px; background: #22c55e; color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 700; line-height: 1.25; border: none; }
+    .wa-client-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .btn-wa-client { gap: 4px; padding: 5px 9px; border-radius: 7px; background: #22c55e; color: #ffffff; text-decoration: none; font-size: 11.5px; font-weight: 700; line-height: 1.25; border: none; transition: background 0.15s ease; }
     .btn-wa-client:hover { background: #16a34a; }
     .status-select-cell { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--borde); background: #ffffff; font-size: 12px; font-weight: 600; color: var(--texto); cursor: pointer; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 18, 22, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
@@ -1012,7 +1013,6 @@
       const original = String(textoRaw || "").trim();
       if (!original) return "";
 
-      // Si tiene formato "Color / Ref" o "Color - Ref", traducimos principalmente la parte del color sin alterar códigos de modelo
       const partesSlash = original.split("/");
       const traducirSegmento = (seg) => {
         let s = String(seg || "").trim();
@@ -1043,7 +1043,6 @@
       return traducirSegmento(original);
     }
 
-    /* Formato serializado: "Nombre::URL" o "Nombre::URL::HIDDEN" (si está oculto) */
     function parsearVariantesColor(raw, incluirOcultos = false) {
       const str = String(raw || "").trim();
       if (!str) return [];
@@ -1211,10 +1210,16 @@
       return digits ? `+${digits}` : `+${WHATSAPP_NUMBER}`;
     }
 
-    function construirMensajeAsesorCliente(orderId, totalUsd, detalleProductos) {
+    function construirMensajeAsesorClienteEs(orderId, totalUsd, detalleProductos) {
       const montoTexto = `$${Number(totalUsd || 0).toFixed(2)} USD`;
       const prodTexto = String(detalleProductos || "").trim() || "tu pedido";
-      return `hola , te escribo de JC relojes hemos recibido tu pedido, tu pedido el numero ${orderId} por el monto de ${montoTexto} refrente a ${prodTexto} ,`;
+      return `Hola, te escribo de Jotace_Watch. Hemos recibido tu pedido número ${orderId} por un monto de ${montoTexto}, referente a: ${prodTexto}. En breve coordinamos los detalles de entrega y pago.`;
+    }
+
+    function construirMensajeAsesorClienteEn(orderId, totalUsd, detalleProductos) {
+      const montoTexto = `$${Number(totalUsd || 0).toFixed(2)} USD`;
+      const prodTexto = String(detalleProductos || "").trim() || "your order";
+      return `Hello, I'm reaching out from Jotace_Watch. We have received your order #${orderId} for ${montoTexto} regarding: ${prodTexto}. We will coordinate payment and shipping details with you shortly.`;
     }
 
     function actualizarEnlacesWhatsApp(numeroRaw) {
@@ -1638,7 +1643,6 @@
       const vp = $("lbViewport");
       if (!vp) return;
 
-      // Arrastre con ratón
       vp.addEventListener("mousedown", (e) => {
         if (e.target.closest(".lb-nav-btn")) return;
         e.preventDefault();
@@ -1669,7 +1673,6 @@
         state.lightbox.dragging = false;
         aplicarTransformLightbox();
 
-        // Clic limpio (sin arrastrar) alterna entre zoom 100% y 220% como en eBay
         if (!wasMoved && !e.target.closest(".lb-nav-btn")) {
           if (state.lightbox.scale > 1) {
             resetearZoomLightbox();
@@ -1680,13 +1683,11 @@
         }
       });
 
-      // Zoom con rueda del ratón
       vp.addEventListener("wheel", (e) => {
         e.preventDefault();
         ajustarZoomLightbox(e.deltaY < 0 ? 0.35 : -0.35);
       }, { passive: false });
 
-      // Soporte táctil en móviles (arrastrar con 1 dedo y pellizcar con 2 dedos)
       vp.addEventListener("touchstart", (e) => {
         if (e.target.closest(".lb-nav-btn")) return;
         if (e.touches.length === 1) {
@@ -1731,7 +1732,6 @@
         aplicarTransformLightbox();
       });
 
-      // Teclado (Escape, flechas izquierda/derecha)
       document.addEventListener("keydown", (e) => {
         if (!$("lightboxZoomModal")?.classList.contains("open")) return;
         if (e.key === "Escape") cerrarLightboxZoom();
@@ -2786,8 +2786,10 @@
       const peds = getOrdersList();
       $("adminPedidosBody").innerHTML = peds.length ? peds.map(ped => {
         const dirTexto = String(ped.direccion || "").trim() || "—";
-        const msgCliente = construirMensajeAsesorCliente(ped.pedido_id, ped.total_usd, ped.detalle_items);
-        const waHref = construirUrlWhatsApp(ped.telefono, msgCliente);
+        const msgClienteEn = construirMensajeAsesorClienteEn(ped.pedido_id, ped.total_usd, ped.detalle_items);
+        const msgClienteEs = construirMensajeAsesorClienteEs(ped.pedido_id, ped.total_usd, ped.detalle_items);
+        const waHrefEn = construirUrlWhatsApp(ped.telefono, msgClienteEn);
+        const waHrefEs = construirUrlWhatsApp(ped.telefono, msgClienteEs);
         const telLabel = formatearTelefonoEtiquetaWa(ped.telefono);
         const encodedDir = encodeURIComponent(dirTexto);
         const estadoActual = normalizarEstadoOrden(ped.estado);
@@ -2807,7 +2809,11 @@
             </td>
             <td>
               <div><b>${escHtml(ped.cliente)}</b></div>
-              <a class="btn-wa-client" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp (${escHtml(telLabel)})</a>
+              <div style="font-size:11.5px; color:var(--texto-suave); margin-top:2px;">${escHtml(telLabel)}</div>
+              <div class="wa-client-actions">
+                <a class="btn-wa-client" href="${escHtml(waHrefEn)}" target="_blank" rel="noopener noreferrer" title="Contactar en Inglés">🇺🇸 WhatsApp EN</a>
+                <a class="btn-wa-client" href="${escHtml(waHrefEs)}" target="_blank" rel="noopener noreferrer" title="Contactar en Español">🇪🇸 WhatsApp ES</a>
+              </div>
             </td>
             <td>$${Number(ped.total_usd || 0).toFixed(2)}</td>
             <td><small>${escHtml(ped.detalle_items)}</small></td>
