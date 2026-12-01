@@ -191,7 +191,7 @@
     .color-picker-panel { border-radius: 10px; border: 1px solid var(--borde); background: #f8f9fb; padding: 11px 12px; margin-top: 6px; }
     .variant-builder-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
     .variant-builder-row input[type="text"] { flex: 1; min-width: 180px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
-    .variant-list-admin { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .variant-list-admin { display: flex; flex-direction: column; gap: 8px; }
     .variant-item-admin {
       display: flex;
       align-items: center;
@@ -257,12 +257,6 @@
     .lobby-preview-box { background: #f4f6f9; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .lobby-preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--texto); }
     .lobby-preview-card-wrap { max-width: 280px; }
-    .color-search-wrap { position: relative; margin-bottom: 8px; }
-    .color-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; pointer-events: none; }
-    .color-search-input { width: 100%; padding: 7px 10px 7px 30px !important; border-radius: 8px; border: 1px solid var(--borde); font-size: 12.5px; background: #ffffff; }
-    .color-suggestions { display: flex; flex-wrap: wrap; gap: 6px; max-height: 110px; overflow-y: auto; }
-    .color-choice-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--borde); background: #ffffff; color: var(--texto); font-size: 11.5px; font-weight: 600; cursor: pointer; }
-    .color-choice-btn.selected { background: var(--oscuro); color: #ffffff; border-color: var(--oscuro); }
     .action-cell-group { display: flex; gap: 4px; flex-wrap: wrap; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -578,12 +572,6 @@
                 </div>
 
                 <div class="variant-list-admin" id="listaVariantesAdmin"></div>
-
-                <div class="color-search-wrap" style="margin-top:8px;">
-                  <span class="color-search-icon">🔍</span>
-                  <input type="text" id="buscarColorLupa" class="color-search-input" placeholder="Buscar colores rápidos para añadir..." oninput="renderOpcionesColorLupa()" />
-                </div>
-                <div class="color-suggestions" id="listaColoresLupa"></div>
               </div>
             </div>
 
@@ -713,13 +701,6 @@
     const WHATSAPP_MESSAGE = "hola, vengo del portal web quisiera tu ayuda en un caso";
     const INSTAGRAM_URL = "https://www.instagram.com/jotace_watch?gwpx=ZmZ6NXBwZW11Y2Fv";
     const ESTADOS_ORDEN = ["Recibida", "Confirmada", "En envío", "Completada", "Cancelada"];
-
-    const CATALOGO_COLORES = [
-      "Navy Blue", "Black", "Green", "Orange", "Red", "Blue", "Pink", "White",
-      "Silver", "Gold", "Rose Gold", "Cognac", "Matte Black", "Brushed Steel",
-      "Brown", "Grey", "Beige", "Burgundy", "Yellow", "Purple", "Emerald",
-      "Olive", "Bronze", "Champagne", "Turquoise", "Ivory", "Charcoal", "Cobalt"
-    ];
 
     const $ = (id) => document.getElementById(id);
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1742,7 +1723,6 @@
       if (nombreDirecto === undefined && input) input.value = "";
       sincronizarCampoColoresOculto();
       renderVariantesColorAdmin();
-      renderOpcionesColorLupa();
       actualizarVistaPreviaLobby();
     }
 
@@ -1750,7 +1730,6 @@
       if (!state.variantesColorAdmin[idx]) return;
       state.variantesColorAdmin[idx].nombre = String(nuevoNombre || "").trim();
       sincronizarCampoColoresOculto();
-      renderOpcionesColorLupa();
       actualizarVistaPreviaLobby();
     }
 
@@ -1758,7 +1737,6 @@
       state.variantesColorAdmin.splice(idx, 1);
       sincronizarCampoColoresOculto();
       renderVariantesColorAdmin();
-      renderOpcionesColorLupa();
       actualizarVistaPreviaLobby();
     }
 
@@ -1808,7 +1786,7 @@
       const box = $("listaVariantesAdmin");
       if (!box) return;
       if (!state.variantesColorAdmin.length) {
-        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No hay colores añadidos aún. Escribe un color/referencia arriba o elige uno de la lista rápida.</span>`;
+        box.innerHTML = `<span style="font-size:12px; color:var(--texto-suave);">No hay colores añadidos aún. Escribe un color/referencia arriba y pulsa "+ Añadir a la lista".</span>`;
         return;
       }
 
@@ -1851,37 +1829,8 @@
           $("prodDetalle").value = cat === "Stock" ? "Colors in stock" : "Spare parts";
         }
         renderVariantesColorAdmin();
-        renderOpcionesColorLupa();
       }
       actualizarVistaPreviaLobby();
-    }
-
-    function alternarColorEnCadena(color) {
-      const idx = state.variantesColorAdmin.findIndex(v => v.nombre.toLowerCase() === color.toLowerCase());
-      if (idx >= 0) {
-        state.variantesColorAdmin.splice(idx, 1);
-      } else {
-        state.variantesColorAdmin.push({ nombre: color, thumb: "" });
-      }
-      sincronizarCampoColoresOculto();
-      renderVariantesColorAdmin();
-      renderOpcionesColorLupa();
-      actualizarVistaPreviaLobby();
-    }
-
-    function renderOpcionesColorLupa() {
-      const box = $("listaColoresLupa");
-      if (!box) return;
-      const filtro = ($("buscarColorLupa")?.value || "").trim().toLowerCase();
-      const seleccionados = state.variantesColorAdmin.map(v => v.nombre.toLowerCase());
-
-      box.innerHTML = CATALOGO_COLORES
-        .filter(c => !filtro || c.toLowerCase().includes(filtro))
-        .map(c => {
-          const activa = seleccionados.some(sel => sel === c.toLowerCase() || sel.startsWith(c.toLowerCase() + " "));
-          return `<button type="button" class="color-choice-btn ${activa ? "selected" : ""}" onclick="alternarColorEnCadena('${escHtml(c)}')">${escHtml(c)}</button>`;
-        })
-        .join("");
     }
 
     function obtenerUrlsAdmin() {
