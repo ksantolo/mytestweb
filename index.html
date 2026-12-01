@@ -183,7 +183,7 @@
         <div class="brand-sub" id="brandSub">Exclusive catalog of watches, straps &amp; movements • USA (USD)</div>
         <div class="brand-delivery">
           <div>Standard &amp; Express shipping across the USA • 24/7 Support</div>
-          <div>Unique piece • Colors in stock • Spare parts</div>
+          <div>Product model • Colors in stock • Spare parts</div>
         </div>
       </div>
 
@@ -606,6 +606,10 @@
       return limpio;
     }
 
+    function obtenerNombreProductoLimpio(p) {
+      return limpiarTextoDetalle(p?.nombre) || String(p?.nombre || "").trim() || "Untitled Item";
+    }
+
     function normalizarUrlImagen(rawUrl) {
       const u = String(rawUrl || "").trim();
       if (!u) return "";
@@ -840,6 +844,7 @@
       const infinito = esStockInfinito(stock);
       const esWatch = catLabel === "Watch";
       const coloresDisponibles = esWatch ? [] : parsearListaColores(p.colores);
+      const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
       const descLimpia = limpiarTextoDetalle(p.descripcion);
@@ -850,17 +855,16 @@
       state.detalle.cantidad = (infinito || stock > 0) ? 1 : 0;
       state.detalle.colorSeleccionado = coloresDisponibles[0] || "";
 
-      $("detNombre").textContent = limpiarTextoDetalle(p.nombre) || p.nombre;
-      $("detSubtitulo").textContent = [catLabel, esWatch ? "Unique piece" : varianteLimpia, marcaLimpia].filter(Boolean).join(" • ");
+      $("detNombre").textContent = nombreProducto;
+      $("detSubtitulo").textContent = [catLabel, esWatch ? nombreProducto : varianteLimpia, marcaLimpia].filter(Boolean).join(" • ");
       $("detPrecio").textContent = `$${precio}`;
       $("detStock").textContent = `Available inventory: ${formatearStockTexto(stock)}`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
 
       const lineasFicha = [
         marcaLimpia ? `<div><strong>Brand:</strong> ${escHtml(marcaLimpia)}</div>` : "",
-        esWatch
-          ? `<div><strong>Edition:</strong> Unique piece</div>`
-          : (coloresDisponibles.length ? `<div><strong>Colors:</strong> ${escHtml(coloresDisponibles.join(", "))}</div>` : ""),
+        `<div><strong>Product:</strong> ${escHtml(nombreProducto)}</div>`,
+        (!esWatch && coloresDisponibles.length) ? `<div><strong>Colors:</strong> ${escHtml(coloresDisponibles.join(", "))}</div>` : "",
         (!esWatch && varianteLimpia) ? `<div><strong>Specifications:</strong> ${escHtml(varianteLimpia)}</div>` : "",
         descLimpia ? `<p>${escHtml(descLimpia)}</p>` : ""
       ].filter(Boolean);
@@ -995,16 +999,17 @@
       const sinStock = !infinito && stock <= 0;
       const fotos = obtenerImagenesProducto(p);
       const mainImg = fotos[0] || "";
+      const nombreProducto = obtenerNombreProductoLimpio(p);
       const marcaLimpia = limpiarTextoDetalle(p.marca);
       const varianteLimpia = limpiarTextoDetalle(p.detalle_variante);
       const coloresLimpios = limpiarTextoDetalle(p.colores);
       const subInfo = [
         marcaLimpia,
-        esWatch ? "Unique piece" : (coloresLimpios || varianteLimpia)
+        esWatch ? nombreProducto : (coloresLimpios || varianteLimpia)
       ].filter(Boolean).join(" • ");
 
       const visualMedia = mainImg
-        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(p.nombre)}" loading="eager" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><div class="no-photo-box" style="display:none;">No photo</div>`
+        ? `<img src="${escHtml(mainImg)}" alt="${escHtml(nombreProducto)}" loading="eager" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><div class="no-photo-box" style="display:none;">No photo</div>`
         : `<div class="no-photo-box">No photo</div>`;
 
       const clickAttr = esPreview ? "" : `onclick="abrirDetalleProducto('${escHtml(p.id)}')"`;
@@ -1018,7 +1023,7 @@
             ${visualMedia}
           </div>
           <div class="card-body" ${clickAttr}>
-            <div class="card-title">${escHtml(p.nombre || "Untitled Item")}</div>
+            <div class="card-title">${escHtml(nombreProducto)}</div>
             <div class="card-sub">${escHtml(subInfo)}</div>
             <div class="price-main">USD ${precio}</div>
             <div class="stock-label">Available: ${escHtml(formatearStockTexto(stock))}</div>
@@ -1112,14 +1117,15 @@
       const stockFinal = $("chkStockInfinito")?.checked
         ? STOCK_INFINITO_VALOR
         : (parseInt($("prodStock")?.value, 10) || 0);
+      const nombreInput = ($("prodNombre")?.value || "").trim() || "Untitled Item";
 
       const borrador = {
         id: state.editandoId || "PREVIEW",
         categoria,
         marca: ($("prodMarca")?.value || "").trim(),
-        nombre: ($("prodNombre")?.value || "").trim() || "Untitled Item",
+        nombre: nombreInput,
         colores: esWatch ? "" : ($("prodColores")?.value || "").trim(),
-        detalle_variante: esWatch ? "Unique piece" : ($("prodDetalle")?.value || "").trim(),
+        detalle_variante: esWatch ? nombreInput : ($("prodDetalle")?.value || "").trim(),
         precio_usd: parseFloat($("prodPrecioUsd")?.value) || 0,
         stock: stockFinal,
         imagen_url: urls[0] || "",
@@ -1428,13 +1434,14 @@
     function aplicarReglasCategoriaAdmin() {
       const cat = $("prodCategoria")?.value || "Watch";
       const esWatch = cat === "Watch";
+      const nombreActual = ($("prodNombre")?.value || "").trim() || "Untitled Item";
       $("bloqueColoresStock").style.display = esWatch ? "none" : "block";
       $("bloqueDetalleVariante").style.display = esWatch ? "none" : "block";
       if (esWatch) {
-        $("prodDetalle").value = "Unique piece";
+        $("prodDetalle").value = nombreActual;
         $("prodColores").value = "";
       } else {
-        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece") {
+        if (!$("prodDetalle").value || $("prodDetalle").value === "Unique piece" || $("prodDetalle").value === nombreActual) {
           $("prodDetalle").value = cat === "Stock" ? "Colors in stock" : "Spare parts";
         }
         renderOpcionesColorLupa();
@@ -1808,7 +1815,7 @@
         <tr>
           <td><b>${escHtml(p.id)}</b></td>
           <td>${escHtml(normalizarCategoriaIngles(p.categoria))}</td>
-          <td>${escHtml([p.marca, p.nombre].filter(Boolean).join(" — "))}</td>
+          <td>${escHtml([p.marca, obtenerNombreProductoLimpio(p)].filter(Boolean).join(" — "))}</td>
           <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
           <td>${escHtml(formatearStockTexto(p.stock))}</td>
           <td>
@@ -1904,7 +1911,7 @@
       $("chkStockInfinito").checked = false;
       $("prodStock").disabled = false;
       $("prodStock").value = "1";
-      $("prodDetalle").value = "Unique piece";
+      $("prodDetalle").value = "";
       $("prodColores").value = "";
       setUrlsAdmin([]);
       $("prodDescripcion").value = "";
@@ -1917,17 +1924,18 @@
       const cat = normalizarCategoriaIngles(p.categoria) || "Watch";
       const stockVal = Number(p.stock || 0);
       const infinito = esStockInfinito(stockVal);
+      const nombreProd = obtenerNombreProductoLimpio(p);
 
       state.editandoId = p.id;
       state.adminPreviewFotoIdx = 0;
       $("prodCategoria").value = cat;
       $("prodMarca").value = p.marca || "";
-      $("prodNombre").value = p.nombre || "";
+      $("prodNombre").value = nombreProd;
       $("prodPrecioUsd").value = p.precio_usd || 0;
       $("chkStockInfinito").checked = infinito;
       $("prodStock").disabled = infinito;
       $("prodStock").value = infinito ? String(STOCK_INFINITO_VALOR) : String(stockVal);
-      $("prodDetalle").value = cat === "Watch" ? "Unique piece" : (p.detalle_variante || "");
+      $("prodDetalle").value = cat === "Watch" ? nombreProd : (p.detalle_variante || "");
       $("prodColores").value = cat === "Watch" ? "" : (p.colores || "");
       setUrlsAdmin(obtenerImagenesProducto(p));
       $("prodDescripcion").value = limpiarTextoDetalle(p.descripcion || "");
@@ -1979,14 +1987,15 @@
       const stockFinal = $("chkStockInfinito").checked
         ? STOCK_INFINITO_VALOR
         : (parseInt($("prodStock").value, 10) || 0);
+      const nombreLimpio = $("prodNombre").value.trim() || "Untitled Item";
 
       const prod = {
         id: idFinal,
         categoria,
         marca: $("prodMarca").value.trim(),
-        nombre: $("prodNombre").value.trim() || "Untitled Item",
+        nombre: nombreLimpio,
         colores: esWatch ? "" : $("prodColores").value.trim(),
-        detalle_variante: esWatch ? "Unique piece" : $("prodDetalle").value.trim(),
+        detalle_variante: esWatch ? nombreLimpio : $("prodDetalle").value.trim(),
         precio_usd: parseFloat($("prodPrecioUsd").value) || 0,
         stock: stockFinal,
         imagen_url: urls[0] || "",
