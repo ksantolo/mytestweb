@@ -126,6 +126,92 @@
     .detail-info-card { margin-top: 14px; background: #f6f4f0; border: 1px solid #e6e1d8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
     .detail-info-card p { margin-top: 6px; color: var(--texto-suave); }
 
+    /* Modal de Recorte estilo Foto de Perfil de Facebook */
+    .cropper-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 320;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cropper-backdrop.open { display: flex; }
+    .cropper-box {
+      width: 100%;
+      max-width: 460px;
+      background: #1c1f24;
+      color: #ffffff;
+      border: 1px solid #343a44;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .cropper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cropper-head h4 { font-size: 16px; font-weight: 700; }
+    .cropper-sub { font-size: 12px; color: #b8c0cc; margin-bottom: 12px; }
+    .cropper-stage {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #101216;
+      border: 1px solid #3b424d;
+      touch-action: none;
+      cursor: grab;
+    }
+    .cropper-stage.dragging { cursor: grabbing; }
+    .cropper-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .cropper-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+    }
+    .cropper-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .cropper-controls input[type="range"] {
+      flex: 1;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+    .cropper-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
@@ -520,6 +606,37 @@
     </div>
   </div>
 
+  <!-- Modal de Recorte estilo Foto de Perfil de Facebook -->
+  <div class="cropper-backdrop" id="modalRecorteFoto">
+    <div class="cropper-box" onclick="event.stopPropagation()">
+      <div class="cropper-head">
+        <div>
+          <h4 id="cropperTitulo">Ajustar y recortar foto</h4>
+          <div class="cropper-sub" id="cropperSubtitulo">Arrastra la imagen para encuadrar y usa el zoom</div>
+        </div>
+        <button type="button" class="btn btn-silver btn-sm" onclick="cancelarSesionRecorte()">✕</button>
+      </div>
+
+      <div class="cropper-stage" id="cropperStage">
+        <img id="cropperImg" class="cropper-img" src="" alt="Recortar foto" draggable="false" />
+        <div class="cropper-mask"></div>
+      </div>
+
+      <div class="cropper-controls">
+        <button type="button" class="lb-btn" onclick="ajustarZoomRecorte(-0.2)" title="Alejar">−</button>
+        <input type="range" id="cropperZoomRange" min="1" max="3" step="0.02" value="1" oninput="establecerZoomRecorte(this.value)" aria-label="Zoom de recorte" />
+        <button type="button" class="lb-btn" onclick="ajustarZoomRecorte(0.2)" title="Acercar">+</button>
+        <button type="button" class="lb-btn" onclick="resetearEncuadreRecorte()" title="Centrar y ajustar">Ajustar</button>
+      </div>
+
+      <div class="cropper-footer">
+        <button type="button" class="btn btn-silver btn-sm" id="btnSaltarRecorte" onclick="saltarFotoRecorteActual()">Saltar foto</button>
+        <button type="button" class="btn btn-silver btn-sm" onclick="cancelarSesionRecorte()">Cancelar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnConfirmarRecorte" onclick="confirmarRecorteActual()">Recortar y usar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="lightbox-backdrop" id="lightboxZoomModal" onclick="if(event.target===this)cerrarLightboxZoom()">
     <div class="lightbox-topbar">
       <div class="lightbox-title-group">
@@ -740,7 +857,7 @@
 
             <div class="upload-single-box">
               <div class="field" style="margin-bottom:8px;">
-                <label>Fotos principales del artículo (0 obligatorias, máximo 3 — sube archivos o pega enlaces)</label>
+                <label>Fotos principales del artículo (0 obligatorias, máximo 3 — recorta y ajusta antes de subir)</label>
                 <input type="file" id="prodFotosInput" accept="image/*" multiple onchange="subirFotosMultiplesAdmin(this)" />
               </div>
               <input type="text" id="prodImagenesUrls" placeholder="Opcional: https://foto1.jpg, https://foto2.jpg, https://foto3.jpg" oninput="renderPreviaFotosAdmin(); actualizarVistaPreviaLobby();" style="width:100%; padding:8px 11px; border-radius:8px; border:1px solid var(--borde); font-size:12.5px;" />
@@ -1210,6 +1327,25 @@
         variantes: [],
         colorSeleccionado: ""
       },
+      cropper: {
+        queue: [],
+        results: [],
+        resolver: null,
+        maxDim: DEFAULT_MAX_DIM,
+        quality: DEFAULT_QUALITY,
+        labelPrefix: "Foto",
+        imgWidth: 0,
+        imgHeight: 0,
+        baseScale: 1,
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        dragging: false,
+        startX: 0,
+        startY: 0,
+        pinchDist: 0,
+        pinchZoom: 1
+      },
       lightbox: {
         scale: 1,
         x: 0,
@@ -1650,6 +1786,289 @@
       seleccionarFotoDetalle(state.detalle.indiceFoto + delta);
     }
 
+    /* ==================== RECORTE ESTILO FOTO DE PERFIL DE FACEBOOK ==================== */
+    function leerArchivoComoDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo de imagen."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clampPanRecorte() {
+      const stage = $("cropperStage");
+      const c = state.cropper;
+      if (!stage || !c.imgWidth || !c.imgHeight) return;
+      const stageSize = stage.clientWidth || 300;
+      const escalaTotal = c.baseScale * c.zoom;
+      const dispW = c.imgWidth * escalaTotal;
+      const dispH = c.imgHeight * escalaTotal;
+      const maxPanX = Math.max(0, (dispW - stageSize) / 2);
+      const maxPanY = Math.max(0, (dispH - stageSize) / 2);
+      c.panX = Math.max(-maxPanX, Math.min(maxPanX, c.panX));
+      c.panY = Math.max(-maxPanY, Math.min(maxPanY, c.panY));
+    }
+
+    function aplicarTransformRecorte() {
+      const imgEl = $("cropperImg");
+      const stage = $("cropperStage");
+      const slider = $("cropperZoomRange");
+      const c = state.cropper;
+      if (!imgEl || !stage) return;
+
+      clampPanRecorte();
+      const escalaTotal = c.baseScale * c.zoom;
+      imgEl.style.width = `${c.imgWidth}px`;
+      imgEl.style.height = `${c.imgHeight}px`;
+      imgEl.style.transform = `translate(-50%, -50%) translate3d(${c.panX}px, ${c.panY}px, 0) scale(${escalaTotal})`;
+      stage.classList.toggle("dragging", Boolean(c.dragging));
+      if (slider) slider.value = String(c.zoom);
+    }
+
+    function resetearEncuadreRecorte() {
+      const stage = $("cropperStage");
+      const c = state.cropper;
+      const stageSize = stage?.clientWidth || 300;
+      if (!c.imgWidth || !c.imgHeight) return;
+      /* Cubre todo el marco (estilo foto de perfil de Facebook), con margen para arrastrar */
+      c.baseScale = Math.max(stageSize / c.imgWidth, stageSize / c.imgHeight);
+      c.zoom = 1;
+      c.panX = 0;
+      c.panY = 0;
+      aplicarTransformRecorte();
+    }
+
+    function establecerZoomRecorte(val) {
+      const num = Math.max(1, Math.min(3, Number(val) || 1));
+      state.cropper.zoom = Number(num.toFixed(2));
+      aplicarTransformRecorte();
+    }
+
+    function ajustarZoomRecorte(delta) {
+      establecerZoomRecorte(state.cropper.zoom + delta);
+    }
+
+    function cargarFotoActualEnRecortador() {
+      const c = state.cropper;
+      const actual = c.queue[0];
+      if (!actual) {
+        const resList = c.results.slice();
+        const done = c.resolver;
+        c.resolver = null;
+        c.results = [];
+        $("modalRecorteFoto")?.classList.remove("open");
+        if (done) done(resList);
+        return;
+      }
+
+      const total = c.results.length + c.queue.length;
+      const numActual = c.results.length + 1;
+      if ($("cropperTitulo")) {
+        $("cropperTitulo").textContent = `${c.labelPrefix} (${numActual} de ${total})`;
+      }
+      if ($("cropperSubtitulo")) {
+        $("cropperSubtitulo").textContent = "Arrastra la imagen para encuadrar y usa el zoom";
+      }
+
+      const imgEl = $("cropperImg");
+      const loader = new Image();
+      loader.onload = () => {
+        c.imgWidth = loader.naturalWidth || loader.width || 600;
+        c.imgHeight = loader.naturalHeight || loader.height || 600;
+        if (imgEl) imgEl.src = actual.dataUrl;
+        $("modalRecorteFoto")?.classList.add("open");
+        requestAnimationFrame(() => resetearEncuadreRecorte());
+      };
+      loader.src = actual.dataUrl;
+    }
+
+    function abrirRecortadorArchivos(archivos, opciones = {}) {
+      const lista = Array.from(archivos || []).filter(f => f && /^image\//i.test(f.type || ""));
+      if (!lista.length) return Promise.resolve([]);
+
+      return new Promise(async (resolve) => {
+        const items = [];
+        for (const file of lista) {
+          try {
+            const dataUrl = await leerArchivoComoDataUrl(file);
+            items.push({ file, dataUrl });
+          } catch (_) {}
+        }
+        if (!items.length) {
+          resolve([]);
+          return;
+        }
+
+        state.cropper = {
+          queue: items,
+          results: [],
+          resolver: resolve,
+          maxDim: opciones.maxDim || DEFAULT_MAX_DIM,
+          quality: opciones.quality || DEFAULT_QUALITY,
+          labelPrefix: opciones.labelPrefix || "Ajustar y recortar foto",
+          imgWidth: 0,
+          imgHeight: 0,
+          baseScale: 1,
+          zoom: 1,
+          panX: 0,
+          panY: 0,
+          dragging: false,
+          startX: 0,
+          startY: 0,
+          pinchDist: 0,
+          pinchZoom: 1
+        };
+
+        cargarFotoActualEnRecortador();
+      });
+    }
+
+    function confirmarRecorteActual() {
+      const c = state.cropper;
+      const actual = c.queue.shift();
+      const stage = $("cropperStage");
+      const imgEl = $("cropperImg");
+      if (!actual || !stage || !imgEl) {
+        cargarFotoActualEnRecortador();
+        return;
+      }
+
+      const stageSize = stage.clientWidth || 300;
+      const escalaTotal = c.baseScale * c.zoom;
+      const dispW = c.imgWidth * escalaTotal;
+      const dispH = c.imgHeight * escalaTotal;
+
+      /* Coordenadas de la esquina superior izquierda de la imagen dentro del marco cuadrado */
+      const imgLeft = (stageSize - dispW) / 2 + c.panX;
+      const imgTop = (stageSize - dispH) / 2 + c.panY;
+
+      const srcX = Math.max(0, (0 - imgLeft) / escalaTotal);
+      const srcY = Math.max(0, (0 - imgTop) / escalaTotal);
+      const srcW = Math.min(c.imgWidth - srcX, stageSize / escalaTotal);
+      const srcH = Math.min(c.imgHeight - srcY, stageSize / escalaTotal);
+
+      const outSize = Math.min(c.maxDim, Math.max(256, Math.round(Math.max(srcW, srcH))));
+      const canvas = document.createElement("canvas");
+      canvas.width = outSize;
+      canvas.height = outSize;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, outSize, outSize);
+      ctx.drawImage(
+        imgEl,
+        srcX,
+        srcY,
+        Math.max(1, srcW),
+        Math.max(1, srcH),
+        0,
+        0,
+        outSize,
+        outSize
+      );
+
+      const mimeOut = actual.file?.type === "image/png" ? "image/png" : "image/jpeg";
+      const outDataUrl = canvas.toDataURL(mimeOut, c.quality);
+      const baseName = (actual.file?.name || "foto").replace(/\.\w+$/, "");
+
+      c.results.push({
+        dataUrl: outDataUrl,
+        base64: outDataUrl.split(",")[1] || "",
+        mimeType: mimeOut,
+        fileName: `${baseName}.${mimeOut === "image/png" ? "png" : "jpg"}`
+      });
+
+      cargarFotoActualEnRecortador();
+    }
+
+    function saltarFotoRecorteActual() {
+      const c = state.cropper;
+      c.queue.shift();
+      cargarFotoActualEnRecortador();
+    }
+
+    function cancelarSesionRecorte() {
+      const c = state.cropper;
+      const done = c.resolver;
+      c.queue = [];
+      c.results = [];
+      c.resolver = null;
+      $("modalRecorteFoto")?.classList.remove("open");
+      if (done) done([]);
+    }
+
+    function inicializarEventosRecortador() {
+      const stage = $("cropperStage");
+      if (!stage) return;
+
+      stage.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        const c = state.cropper;
+        c.dragging = true;
+        c.startX = e.clientX - c.panX;
+        c.startY = e.clientY - c.panY;
+        aplicarTransformRecorte();
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        const c = state.cropper;
+        if (!c.dragging) return;
+        c.panX = e.clientX - c.startX;
+        c.panY = e.clientY - c.startY;
+        aplicarTransformRecorte();
+      });
+
+      window.addEventListener("mouseup", () => {
+        const c = state.cropper;
+        if (!c.dragging) return;
+        c.dragging = false;
+        aplicarTransformRecorte();
+      });
+
+      stage.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        ajustarZoomRecorte(e.deltaY < 0 ? 0.15 : -0.15);
+      }, { passive: false });
+
+      stage.addEventListener("touchstart", (e) => {
+        const c = state.cropper;
+        if (e.touches.length === 1) {
+          c.dragging = true;
+          c.startX = e.touches[0].clientX - c.panX;
+          c.startY = e.touches[0].clientY - c.panY;
+        } else if (e.touches.length === 2) {
+          c.dragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          c.pinchDist = Math.hypot(dx, dy);
+          c.pinchZoom = c.zoom;
+        }
+      }, { passive: true });
+
+      stage.addEventListener("touchmove", (e) => {
+        const c = state.cropper;
+        if (e.touches.length === 1 && c.dragging) {
+          e.preventDefault();
+          c.panX = e.touches[0].clientX - c.startX;
+          c.panY = e.touches[0].clientY - c.startY;
+          aplicarTransformRecorte();
+        } else if (e.touches.length === 2 && c.pinchDist > 0) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          establecerZoomRecorte(c.pinchZoom * (dist / c.pinchDist));
+        }
+      }, { passive: false });
+
+      stage.addEventListener("touchend", () => {
+        const c = state.cropper;
+        c.dragging = false;
+        c.pinchDist = 0;
+        aplicarTransformRecorte();
+      });
+    }
+
     function aplicarTransformLightbox() {
       const imgEl = $("lbImagen");
       const vp = $("lbViewport");
@@ -1823,6 +2242,10 @@
       });
 
       document.addEventListener("keydown", (e) => {
+        if ($("modalRecorteFoto")?.classList.contains("open")) {
+          if (e.key === "Escape") cancelarSesionRecorte();
+          return;
+        }
         if (!$("lightboxZoomModal")?.classList.contains("open")) return;
         if (e.key === "Escape") cerrarLightboxZoom();
         else if (e.key === "ArrowLeft") navegarLightbox(-1);
@@ -2407,9 +2830,17 @@
       const item = state.variantesColorAdmin[idx];
       if (!file || !item) return;
 
+      const recortadas = await abrirRecortadorArchivos([file], {
+        maxDim: 600,
+        quality: 0.82,
+        labelPrefix: `Mini foto: ${item.nombre}`
+      });
+      if (inputEl) inputEl.value = "";
+      if (!recortadas.length) return;
+
       mostrarMsg($("msgAdminProd"), `Subiendo mini foto para "${item.nombre}"...`, true);
       try {
-        const comprimida = await prepararImagenParaSubida(file, 600, 0.82);
+        const comprimida = recortadas[0];
         const data = await postApi({
           action: "uploadMedia",
           fileName: comprimida.fileName,
@@ -2427,8 +2858,6 @@
         mostrarMsg($("msgAdminProd"), `Mini foto asignada a "${item.nombre}".`, true);
       } catch (err) {
         mostrarMsg($("msgAdminProd"), err.message || "Error al subir mini foto.", false);
-      } finally {
-        if (inputEl) inputEl.value = "";
       }
     }
 
@@ -2436,7 +2865,15 @@
       const archivos = Array.from(inputEl?.files || []);
       if (!archivos.length) return;
 
-      const total = archivos.length;
+      const recortadas = await abrirRecortadorArchivos(archivos, {
+        maxDim: 600,
+        quality: 0.82,
+        labelPrefix: "Recortar mini foto"
+      });
+      if (inputEl) inputEl.value = "";
+      if (!recortadas.length) return;
+
+      const total = recortadas.length;
       const btnGuardar = $("btnGuardarProducto");
       if (btnGuardar) btnGuardar.disabled = true;
 
@@ -2445,11 +2882,10 @@
 
       try {
         for (let i = 0; i < total; i++) {
-          const file = archivos[i];
+          const comprimida = recortadas[i];
           const basePct = (i / total) * 100;
           actualizarProgresoFotos(basePct + 25, `Subiendo mini foto ${i + 1}/${total}...`, true);
 
-          const comprimida = await prepararImagenParaSubida(file, 600, 0.82);
           const data = await postApi({
             action: "uploadMedia",
             fileName: comprimida.fileName,
@@ -2463,7 +2899,7 @@
 
           const urlFinal = normalizarUrlImagen(String(data.url).trim());
 
-          const nombreBaseArchivo = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+          const nombreBaseArchivo = comprimida.fileName.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
           const nombreColor = traducirNombreColorAIngles(nombreBaseArchivo) || `Option ${state.variantesColorAdmin.length + 1}`;
 
           const sinFotoIdx = state.variantesColorAdmin.findIndex(v => !v.thumb);
@@ -2490,7 +2926,6 @@
         actualizarProgresoFotos(0, "", false);
         mostrarMsg($("msgAdminProd"), err.message || "Error al subir mini fotos.", false);
       } finally {
-        if (inputEl) inputEl.value = "";
         if (btnGuardar) btnGuardar.disabled = false;
       }
     }
@@ -2619,57 +3054,6 @@
       lbl.textContent = texto || `${clamped}%`;
     }
 
-    function prepararImagenParaSubida(file, maxDimOverride = null, qualityOverride = null) {
-      const maxDim = Number.isFinite(Number(maxDimOverride)) && Number(maxDimOverride) > 0
-        ? Number(maxDimOverride)
-        : DEFAULT_MAX_DIM;
-      const quality = Number.isFinite(Number(qualityOverride)) && Number(qualityOverride) > 0 && Number(qualityOverride) <= 1
-        ? Number(qualityOverride)
-        : DEFAULT_QUALITY;
-
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const rawDataUrl = String(reader.result || "");
-          const img = new Image();
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width >= height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, width);
-            canvas.height = Math.max(1, height);
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            const mimeOut = file.type === "image/png" ? "image/png" : "image/jpeg";
-            const outDataUrl = canvas.toDataURL(mimeOut, quality);
-            resolve({
-              dataUrl: outDataUrl,
-              base64: outDataUrl.split(",")[1] || "",
-              mimeType: mimeOut,
-              fileName: file.name.replace(/\.\w+$/, "") + (mimeOut === "image/png" ? ".png" : ".jpg")
-            });
-          };
-          img.onerror = () => {
-            resolve({
-              dataUrl: rawDataUrl,
-              base64: rawDataUrl.split(",")[1] || "",
-              mimeType: file.type || "image/jpeg",
-              fileName: file.name
-            });
-          };
-          img.src = rawDataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
     async function subirFotosMultiplesAdmin(input) {
       const archivos = Array.from(input.files || []);
       if (!archivos.length) return;
@@ -2687,22 +3071,29 @@
         mostrarMsg($("msgAdminProd"), `Solo puedes agregar ${cupoDisponible} foto(s) más (máximo ${MAX_FOTOS_PRODUCTO}).`, false);
       }
 
-      const lote = archivos.slice(0, cupoDisponible);
-      const total = lote.length;
+      const loteArchivos = archivos.slice(0, cupoDisponible);
+      const catActual = $("prodCategoria")?.value || "Watch";
+      const recortadas = await abrirRecortadorArchivos(loteArchivos, {
+        maxDim: DEFAULT_MAX_DIM,
+        quality: DEFAULT_QUALITY,
+        labelPrefix: `Recortar foto (${catActual})`
+      });
+
+      input.value = "";
+      if (!recortadas.length) return;
+
+      const total = recortadas.length;
       const btnGuardar = $("btnGuardarProducto");
       if (btnGuardar) btnGuardar.disabled = true;
 
-      actualizarProgresoFotos(5, `Subiendo 0/${total} foto(s) en buena calidad (5%)...`, true);
-      mostrarMsg($("msgAdminProd"), `Subiendo ${total} foto(s) (${DEFAULT_MAX_DIM}px • alta nitidez) a Google Drive...`, true);
+      actualizarProgresoFotos(5, `Subiendo 0/${total} foto(s) recortada(s) (5%)...`, true);
+      mostrarMsg($("msgAdminProd"), `Subiendo ${total} foto(s) recortada(s) (${DEFAULT_MAX_DIM}px • alta nitidez) a Google Drive...`, true);
 
       try {
         for (let i = 0; i < total; i++) {
-          const file = lote[i];
+          const item = recortadas[i];
           const basePct = (i / total) * 100;
-          actualizarProgresoFotos(basePct + 15, `Optimizando foto ${i + 1}/${total}...`, true);
-
-          const item = await prepararImagenParaSubida(file);
-          actualizarProgresoFotos(basePct + 55, `Subiendo foto ${i + 1}/${total} a Drive...`, true);
+          actualizarProgresoFotos(basePct + 45, `Subiendo foto ${i + 1}/${total} a Drive...`, true);
 
           const data = await postApi({
             action: "uploadMedia",
@@ -2726,11 +3117,9 @@
         }
 
         setUrlsAdmin(actuales);
-        input.value = "";
         mostrarMsg($("msgAdminProd"), `Fotos listas (${actuales.length}/${MAX_FOTOS_PRODUCTO}). Ahora pulsa "Guardar artículo".`, true);
         setTimeout(() => actualizarProgresoFotos(0, "", false), 2000);
       } catch (err) {
-        input.value = "";
         actualizarProgresoFotos(0, "", false);
         mostrarMsg($("msgAdminProd"), err.message || "Error al subir la foto.", false);
       } finally {
@@ -3210,6 +3599,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       hidratarIconosEstaticos();
+      inicializarEventosRecortador();
       inicializarEventosLightbox();
       actualizarEnlacesWhatsApp(WHATSAPP_NUMBER);
       actualizarEnlaceInstagram("@jotace_Watch");
