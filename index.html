@@ -1396,21 +1396,28 @@
       return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function obtenerSufijoEnvio_() {
+      const tipoEnvio = String($("cliEntrega")?.value || "").toLowerCase();
+      return tipoEnvio.includes("express") ? "E" : "S";
+    }
+
     function generarReferenciaOrdenHoy() {
       const prefijo = `ORD-${obtenerFechaCompactaHoy()}-`;
+      const sufijo = obtenerSufijoEnvio_();
       let maxCorrelativo = 0;
 
       getOrdersList().forEach((ped) => {
         const ref = String(ped?.pedido_id || "").trim().toUpperCase();
         if (ref.startsWith(prefijo)) {
-          const parteNum = parseInt(ref.slice(prefijo.length), 10);
+          const cuerpo = ref.slice(prefijo.length).replace(/[ES]$/i, "");
+          const parteNum = parseInt(cuerpo, 10);
           if (!Number.isNaN(parteNum) && parteNum > maxCorrelativo) {
             maxCorrelativo = parteNum;
           }
         }
       });
 
-      return `${prefijo}${String(maxCorrelativo + 1).padStart(3, "0")}`;
+      return `${prefijo}${String(maxCorrelativo + 1).padStart(3, "0")}${sufijo}`;
     }
 
     function construirUrlWhatsApp(numeroRaw, textoMensaje) {
@@ -1831,7 +1838,6 @@
       const c = state.cropper;
       const stageSize = stage?.clientWidth || 300;
       if (!c.imgWidth || !c.imgHeight) return;
-      /* Cubre todo el marco (estilo foto de perfil de Facebook), con margen para arrastrar */
       c.baseScale = Math.max(stageSize / c.imgWidth, stageSize / c.imgHeight);
       c.zoom = 1;
       c.panX = 0;
@@ -1939,7 +1945,6 @@
       const dispW = c.imgWidth * escalaTotal;
       const dispH = c.imgHeight * escalaTotal;
 
-      /* Coordenadas de la esquina superior izquierda de la imagen dentro del marco cuadrado */
       const imgLeft = (stageSize - dispW) / 2 + c.panX;
       const imgTop = (stageSize - dispH) / 2 + c.panY;
 
@@ -2898,7 +2903,6 @@
           }
 
           const urlFinal = normalizarUrlImagen(String(data.url).trim());
-
           const nombreBaseArchivo = comprimida.fileName.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
           const nombreColor = traducirNombreColorAIngles(nombreBaseArchivo) || `Option ${state.variantesColorAdmin.length + 1}`;
 
