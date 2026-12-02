@@ -710,12 +710,15 @@
           <div class="shipping-badge-inline">
             <span>⏱️</span>
             <span class="hermes-slot"></span>
-            <strong>Express Shipping Note:</strong>
-            <span>Express Shipping carries an additional cost that the seller must assume according to the accepted terms and conditions.</span>
+            <strong>Express Shipping Breakdown:</strong>
+            <span id="expressBreakdownAmount">$0.00 USD + variable</span>
+          </div>
+          <div style="margin-top:6px;">
+            <strong>Terms &amp; Conditions:</strong> Selecting Express Shipping entails a price variation on the order/product amount, so the final total will be the USD value <strong>+ variable</strong>.
           </div>
           <label class="terms-check-row">
             <input type="checkbox" id="chkExpressTerms" />
-            <span>I accept the terms and conditions regarding the additional Express Shipping cost.</span>
+            <span id="expressTermsSummaryText">I accept the terms and conditions that the Express Shipping amount will be the USD value + variable.</span>
           </label>
         </div>
 
@@ -2537,11 +2540,31 @@
       }
     }
 
+    function obtenerMontoBaseCarritoUsd_() {
+      return Number(
+        state.carrito
+          .reduce((s, x) => s + Number(x.cantidad || 0) * Number(x.precio_usd || 0), 0)
+          .toFixed(2)
+      );
+    }
+
     function actualizarAvisoEnvioCheckout() {
       const esExpress = String($("cliEntrega")?.value || "").includes("Express");
       const box = $("expressShippingNotice");
       if (box) box.style.display = esExpress ? "block" : "none";
       if (!esExpress && $("chkExpressTerms")) $("chkExpressTerms").checked = false;
+
+      const totalBase = obtenerMontoBaseCarritoUsd_();
+      const desgloseTexto = `$${totalBase.toFixed(2)} USD + variable`;
+
+      if ($("expressBreakdownAmount")) {
+        $("expressBreakdownAmount").textContent = desgloseTexto;
+      }
+      if ($("expressTermsSummaryText")) {
+        $("expressTermsSummaryText").textContent =
+          `I accept the terms and conditions: Express Shipping applies a price variation over the base USD amount (${desgloseTexto}).`;
+      }
+      renderModalCarrito();
     }
 
     function agregarAlCarrito(id, cantSolicitada, colorElegido) {
@@ -2589,7 +2612,7 @@
       }
       if ($("msgCarrito")) $("msgCarrito").style.display = "none";
       actualizarBadgeCarrito();
-      renderModalCarrito();
+      actualizarAvisoEnvioCheckout();
     }
 
     function actualizarBadgeCarrito() {
@@ -2624,6 +2647,12 @@
         box.innerHTML = `<p style="color:var(--texto-suave);">Your cart is empty.</p>`;
         return;
       }
+      const totalBase = obtenerMontoBaseCarritoUsd_();
+      const esExpress = String($("cliEntrega")?.value || "").includes("Express");
+      const textoTotal = esExpress
+        ? `$${totalBase.toFixed(2)} USD + variable`
+        : `$${totalBase.toFixed(2)} USD`;
+
       box.innerHTML = state.carrito.map(it => `
         <div class="cart-item">
           <div>
@@ -2636,7 +2665,12 @@
             <button type="button" class="qty-btn" onclick="cambiarCantidadCarrito('${escHtml(it.cartItemId)}', 1)">+</button>
           </div>
         </div>
-      `).join("");
+      `).join("") + `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; font-weight:700;">
+          <span>Order total:</span>
+          <span>${escHtml(textoTotal)}</span>
+        </div>
+      `;
     }
 
     async function postApi(payload) {
@@ -2720,8 +2754,8 @@
       }
 
       const direccionCliente = String($("cliDireccion").value || "").trim();
-      const notaExpress = esExpress ? " [Express Terms Accepted]" : "";
-      const totalUsd = Number(state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0).toFixed(2));
+      const notaExpress = esExpress ? " [Express Terms Accepted: USD + variable]" : "";
+      const totalUsd = obtenerMontoBaseCarritoUsd_();
       const orderRef = generarReferenciaOrdenHoy();
       const clienteNombre = $("cliNombre").value.trim();
       const itemsSnapshot = state.carrito.slice();
