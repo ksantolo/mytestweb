@@ -89,6 +89,9 @@
     .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24); }
     .modal-box.wide { max-width: 1120px; }
     .modal-box.detail-modal { max-width: 620px; }
+    .modal-box.order-success-compact { max-width: 440px; padding: 18px 20px; }
+    .modal-box.order-success-compact .modal-head { margin-bottom: 10px; padding-bottom: 10px; }
+    .modal-box.order-success-compact #msgPedido { margin-top: 0; }
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); }
     .modal-head h3 { font-size: 19px; font-weight: 700; }
     .detail-subtitle { font-size: 12.5px; color: var(--texto-suave); margin-top: 3px; }
@@ -973,7 +976,7 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwPB542tqdz_0S33EKShmxglCcu7PtdoKDZjUjxMQrWEeEkjmPGcqAzwpG2FmsplTc/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbx9q7HS8682t-RR2kta-E7-SP1_TEujurMUoPdplPPQq_eEdkyAOs-csY-BXNT1bss/exec";
     const ADMIN_PIN = "JC.2027";
     const BRAND_DEFAULT = "Jotace_Watch";
     const CACHE_KEY_CATALOG = "jotace_watch_catalog_v1";
@@ -2596,8 +2599,19 @@
       $("cartTotalUsdBadge").textContent = `$${totalUsd.toFixed(2)}`;
     }
 
-    function abrirCarrito() {
+    function restaurarVistaFormularioCarrito() {
+      const cartBox = $("modalCarrito")?.querySelector(".modal-box");
+      if (cartBox) cartBox.classList.remove("order-success-compact");
+      if ($("cartItemsList")) $("cartItemsList").style.display = "";
+      Array.from($("formPedido")?.children || []).forEach((el) => {
+        el.style.display = "";
+      });
       if ($("msgCarrito")) $("msgCarrito").style.display = "none";
+      if ($("msgPedido")) $("msgPedido").style.display = "none";
+    }
+
+    function abrirCarrito() {
+      restaurarVistaFormularioCarrito();
       renderSelectorMetodosPagoCheckout();
       actualizarAvisoEnvioCheckout();
       renderModalCarrito();
@@ -2764,6 +2778,14 @@
         state.carrito = [];
         actualizarBadgeCarrito();
         renderModalCarrito();
+
+        if ($("cartItemsList")) $("cartItemsList").style.display = "none";
+        Array.from($("formPedido")?.children || []).forEach((el) => {
+          if (el.id !== "msgPedido") el.style.display = "none";
+        });
+        const cartBox = $("modalCarrito")?.querySelector(".modal-box");
+        if (cartBox) cartBox.classList.add("order-success-compact");
+
         mostrarMsg(
           $("msgPedido"),
           `Tu orden número ${idFinal} fue creada exitosamente. En breve te responderá uno de nuestros asesores de venta, para confirmar tu pedido y el monto exacto.`,
