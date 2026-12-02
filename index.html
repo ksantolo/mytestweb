@@ -14,7 +14,11 @@
     window.abrirAccesoAdminDirecto = function () {
       const modal = document.getElementById("modalAdmin");
       if (modal) modal.classList.add("open");
-      if (typeof window.refrescarAdminData === "function") window.refrescarAdminData();
+      if (typeof window.prepararPasoClaveAdmin === "function") {
+        window.prepararPasoClaveAdmin();
+      } else if (typeof window.refrescarAdminData === "function") {
+        window.refrescarAdminData();
+      }
     };
   </script>
   <style>
@@ -88,6 +92,8 @@
     .modal-backdrop.open { display: flex; }
     .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 20px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24); }
     .modal-box.wide { max-width: 1120px; }
+    .modal-box.auth-compact { max-width: 410px; }
+    .admin-auth-gate { max-width: 380px; margin: 18px auto 10px; padding: 18px; border: 1px solid var(--borde); border-radius: 12px; background: #f8f9fb; }
     .modal-box.detail-modal { max-width: 620px; }
     .modal-box.order-success-compact { max-width: 440px; padding: 18px 20px; }
     .modal-box.order-success-compact .modal-head { margin-bottom: 10px; padding-bottom: 10px; }
@@ -733,13 +739,24 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="modalAdmin" onclick="if(event.target===this)cerrarModal('modalAdmin')">
-    <div class="modal-box wide">
+  <div class="modal-backdrop" id="modalAdmin" onclick="if(event.target===this){cerrarModal('modalAdmin'); bloquearAccesoAdmin();}">
+    <div class="modal-box auth-compact" id="adminModalBox">
       <div class="modal-head">
-        <h3>Menú Administrador — Jotace_Watch</h3>
-        <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
+        <h3 id="adminModalTitulo">Acceso Administrador — Jotace_Watch</h3>
+        <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin'); bloquearAccesoAdmin();">Cerrar</button>
       </div>
 
+      <div id="adminAuthGate" class="admin-auth-gate">
+        <div class="field">
+          <label for="adminClaveInput">Clave de acceso</label>
+          <input type="password" id="adminClaveInput" placeholder="Ingresa la clave" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();verificarClaveAdmin();}" />
+          <div class="field-note">Ingresa la clave configurada en el Sheet para continuar al modo admin.</div>
+        </div>
+        <button class="btn btn-primary" id="btnEntrarAdmin" style="width:100%;" type="button" onclick="verificarClaveAdmin()">Entrar al modo admin</button>
+        <div class="status-msg" id="msgAdminClave"></div>
+      </div>
+
+      <div id="adminContenidoProtegido" style="display:none;">
       <div class="admin-tabs">
         <button class="btn btn-primary btn-sm" type="button" onclick="cambiarTabAdmin('tabAjustes', this)">Ajustes</button>
         <button class="btn btn-silver btn-sm" type="button" onclick="cambiarTabAdmin('tabPagosEnvios', this)">Pagos y Envíos</button>
@@ -975,12 +992,14 @@
           </table>
         </div>
       </div>
+      </div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbz0w55tCTA4gF4858v8jGagJljdvUO9ml4APqAY_OGQsE2QDfqUt-W-0yVEnnUgZP0C/exec";
-    const ADMIN_PIN = "JC.2027";
+    let ADMIN_PIN = "JC.2027";
+    let adminAutorizadoSesion = false;
     const BRAND_DEFAULT = "Jotace_Watch";
     const CACHE_KEY_CATALOG = "jotace_watch_catalog_v1";
     const MAX_FOTOS_PRODUCTO = 3;
@@ -994,6 +1013,76 @@
     const DEFAULT_LH3_SIZE = "w1600";
     const DEFAULT_MAX_DIM = 1600;
     const DEFAULT_QUALITY = 0.85;
+
+    function bloquearAccesoAdmin() {
+      adminAutorizadoSesion = false;
+      const box = $("adminModalBox");
+      const gate = $("adminAuthGate");
+      const content = $("adminContenidoProtegido");
+      const titulo = $("adminModalTitulo");
+      const input = $("adminClaveInput");
+      const msg = $("msgAdminClave");
+      if (box) {
+        box.classList.remove("wide");
+        box.classList.add("auth-compact");
+      }
+      if (titulo) titulo.textContent = "Acceso Administrador — Jotace_Watch";
+      if (gate) gate.style.display = "";
+      if (content) content.style.display = "none";
+      if (input) input.value = "";
+      if (msg) {
+        msg.style.display = "none";
+        msg.textContent = "";
+      }
+    }
+
+    function desbloquearModoAdminUI() {
+      adminAutorizadoSesion = true;
+      const box = $("adminModalBox");
+      const gate = $("adminAuthGate");
+      const content = $("adminContenidoProtegido");
+      const titulo = $("adminModalTitulo");
+      if (box) {
+        box.classList.remove("auth-compact");
+        box.classList.add("wide");
+      }
+      if (titulo) titulo.textContent = "Menú Administrador — Jotace_Watch";
+      if (gate) gate.style.display = "none";
+      if (content) content.style.display = "";
+    }
+
+    window.prepararPasoClaveAdmin = function () {
+      bloquearAccesoAdmin();
+      setTimeout(() => $("adminClaveInput")?.focus(), 40);
+    };
+
+    window.verificarClaveAdmin = function () {
+      const input = $("adminClaveInput");
+      const msg = $("msgAdminClave");
+      const ingresada = String(input?.value || "").trim();
+      const claveEsperada = String(ADMIN_PIN || "JC.2027").trim();
+
+      if (!ingresada) {
+        mostrarMsg(msg, "Por favor ingresa la clave de administrador.", false);
+        input?.focus();
+        return;
+      }
+
+      if (ingresada !== claveEsperada) {
+        mostrarMsg(msg, "Clave incorrecta. Intenta de nuevo.", false);
+        input?.select();
+        return;
+      }
+
+      if (msg) {
+        msg.style.display = "none";
+        msg.textContent = "";
+      }
+      desbloquearModoAdminUI();
+      if (typeof window.refrescarAdminData === "function") {
+        window.refrescarAdminData();
+      }
+    };
 
     /* ==================== TELEMETRÍA CLIENTE (SUBE / JALA / TIEMPO) ==================== */
     const TELEMETRIA_UMBRAL_LENTO_MS = 1500;
@@ -3306,6 +3395,9 @@
 
     function aplicarConfiguracionTienda(cfg) {
       if (!cfg) return;
+      if (cfg.admin_pin && String(cfg.admin_pin).trim()) {
+        ADMIN_PIN = String(cfg.admin_pin).trim();
+      }
       if (cfg.nombre_tienda && !esNombreAnteriorOGenerico(cfg.nombre_tienda)) {
         $("brandTitle").textContent = cfg.nombre_tienda;
         document.title = cfg.nombre_tienda;
@@ -3370,6 +3462,7 @@
     }
 
     window.refrescarAdminData = async function () {
+      if (!adminAutorizadoSesion) return;
       renderMetodosPagoAdmin();
       renderAdminTablas();
       aplicarReglasCategoriaAdmin();
