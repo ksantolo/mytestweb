@@ -667,6 +667,7 @@
         <button class="btn btn-silver btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
       </div>
       <div id="cartItemsList"></div>
+      <div class="status-msg" id="msgCarrito" style="margin-bottom:10px;"></div>
       <form id="formPedido" style="margin-top:12px;" onsubmit="enviarPedido(event)">
         <div class="field">
           <label>Full name *</label>
@@ -1486,14 +1487,6 @@
       return Number(stock || 0) >= STOCK_INFINITO_VALOR;
     }
 
-    function formatearStockTexto(stock) {
-      return esStockInfinito(stock) ? "Always in stock" : `${Number(stock || 0)} units`;
-    }
-
-    function formatearStockAdminEs(stock) {
-      return esStockInfinito(stock) ? "Siempre disponible" : `${Number(stock || 0)} uds.`;
-    }
-
     function normalizarCategoriaIngles(cat) {
       const low = String(cat || "ALL").trim().toLowerCase();
       if (low === "all" || low === "todas" || low === "total" || low === "todo") return "ALL";
@@ -1509,6 +1502,31 @@
       ) return "Parts for watch";
       if (low === "movement" || low === "maquinaria" || low === "movimiento" || low === "movements") return "Movement";
       return String(cat || "").trim();
+    }
+
+    function esInventarioInfinitoItem_(prod) {
+      if (!prod) return false;
+      if (normalizarCategoriaIngles(prod.categoria) === "Parts for watch") return true;
+      return esStockInfinito(prod.stock);
+    }
+
+    function obtenerStockMaximoProducto_(prod) {
+      if (!prod) return 0;
+      if (esInventarioInfinitoItem_(prod)) return 99;
+      return Math.max(0, Math.floor(Number(prod.stock || 0)));
+    }
+
+    function formatearStockTexto(prod) {
+      if (!prod) return "0 units";
+      if (esInventarioInfinitoItem_(prod)) return "Always in stock";
+      const units = Math.max(0, Math.floor(Number(prod.stock || 0)));
+      return `${units} ${units === 1 ? "unit" : "units"}`;
+    }
+
+    function formatearStockAdminEs(prod) {
+      if (!prod) return "0 uds.";
+      if (esInventarioInfinitoItem_(prod)) return "Siempre disponible";
+      return `${Math.max(0, Math.floor(Number(prod.stock || 0)))} uds.`;
     }
 
     function obtenerEtiquetaCategoriaPublica(cat) {
@@ -1569,8 +1587,8 @@
       const catPublica = obtenerEtiquetaCategoriaPublica(catLabel);
       const imgs = obtenerImagenesProducto(p);
       const precio = Number(p.precio_usd || 0).toFixed(2);
-      const stock = Number(p.stock || 0);
-      const infinito = esStockInfinito(stock);
+      const maxPermitido = obtenerStockMaximoProducto_(p);
+      const sinStock = maxPermitido <= 0;
       const esWatch = catLabel === "Watch";
       const variantesDisponibles = esWatch ? [] : parsearVariantesColor(p.colores, false);
       const nombreProducto = obtenerNombreProductoLimpio(p);
@@ -1583,14 +1601,14 @@
       state.detalle.imagenesBase = imgs.slice();
       state.detalle.imagenes = imgs.slice();
       state.detalle.indiceFoto = 0;
-      state.detalle.cantidad = (infinito || stock > 0) ? 1 : 0;
+      state.detalle.cantidad = sinStock ? 0 : 1;
       state.detalle.variantes = variantesDisponibles;
       state.detalle.colorSeleccionado = "";
 
       $("detNombre").textContent = nombreProducto;
       $("detSubtitulo").textContent = [catPublica, esWatch ? nombreProducto : varianteLimpia, marcaLimpia].filter(Boolean).join(" • ");
       $("detPrecio").textContent = `$${precio}`;
-      $("detStock").textContent = `Available inventory: ${formatearStockTexto(stock)}`;
+      $("detStock").textContent = `Available inventory: ${formatearStockTexto(p)}`;
       $("detCantidad").textContent = String(state.detalle.cantidad);
 
       const lineasFicha = [
@@ -1630,7 +1648,6 @@
         precargarImagenSuave(imgs[1]);
       }
 
-      const sinStock = !infinito && stock <= 0;
       $("detBtnAdd").disabled = sinStock;
       $("detBtnBuyNow").disabled = sinStock;
 
@@ -2260,10 +2277,8 @@
 
     function ajustarCantidadDetalle(delta) {
       const p = state.productos.find(x => String(x.id) === String(state.detalle.productoId));
-      const stock = Number(p?.stock || 0);
-      const infinito = esStockInfinito(stock);
-      if (!infinito && stock <= 0) return;
-      const maxPermitido = normalizarCategoriaIngles(p.categoria) === "Watch" ? 1 : (infinito ? 99 : stock);
+      const maxPermitido = obtenerStockMaximoProducto_(p);
+      if (maxPermitido <= 0) return;
       const siguiente = state.detalle.cantidad + delta;
       if (siguiente >= 1 && siguiente <= maxPermitido) {
         state.detalle.cantidad = siguiente;
@@ -2285,9 +2300,8 @@
       const catLabel = normalizarCategoriaIngles(p.categoria);
       const esWatch = catLabel === "Watch";
       const precio = Number(p.precio_usd || 0).toFixed(2);
-      const stock = Number(p.stock || 0);
-      const infinito = esStockInfinito(stock);
-      const sinStock = !infinito && stock <= 0;
+      const maxPermitido = obtenerStockMaximoProducto_(p);
+      const sinStock = maxPermitido <= 0;
       const requiereOpcion = productoRequiereSeleccionVariante(p);
       const portada = obtenerPortadaProducto(p);
       const mainImg = portada[0] || "";
@@ -2320,7 +2334,7 @@
             <div class="card-title">${escHtml(nombreProducto)}</div>
             <div class="card-sub">${escHtml(subInfo)}</div>
             <div class="price-main">USD ${precio}</div>
-            <div class="stock-label">Available: ${escHtml(formatearStockTexto(stock))}</div>
+            <div class="stock-label">Available: ${escHtml(formatearStockTexto(p))}</div>
           </div>
           <div class="card-footer">
             <button class="btn-add-dark" ${clickBtn}>
@@ -2529,13 +2543,11 @@
 
     function agregarAlCarrito(id, cantSolicitada, colorElegido) {
       const prod = state.productos.find(x => String(x.id) === String(id));
-      const stock = Number(prod?.stock || 0);
-      const infinito = esStockInfinito(stock);
-      if (!prod || (!infinito && stock <= 0)) return;
+      const maxStock = obtenerStockMaximoProducto_(prod);
+      if (!prod || maxStock <= 0) return;
 
-      const esWatch = normalizarCategoriaIngles(prod.categoria) === "Watch";
-      const maxStock = esWatch ? 1 : (infinito ? 99 : stock);
       const addCant = Math.max(1, Math.min(maxStock, parseInt(cantSolicitada, 10) || 1));
+      const esWatch = normalizarCategoriaIngles(prod.categoria) === "Watch";
       const variantesLista = esWatch ? [] : parsearVariantesColor(prod.colores, false);
       const colorFinal = traducirNombreColorAIngles(colorElegido || variantesLista[0]?.nombre || "");
       const etiquetaColor = colorFinal ? ` (${colorFinal})` : "";
@@ -2560,9 +2572,19 @@
     function cambiarCantidadCarrito(cartItemId, delta) {
       const idx = state.carrito.findIndex(x => x.cartItemId === cartItemId);
       if (idx === -1) return;
-      const next = state.carrito[idx].cantidad + delta;
-      if (next <= 0) state.carrito.splice(idx, 1);
-      else state.carrito[idx].cantidad = next;
+      const item = state.carrito[idx];
+      const prod = getProductsList().find(x => String(x.id) === String(item.id));
+      const maxStock = prod ? obtenerStockMaximoProducto_(prod) : 99;
+      const next = item.cantidad + delta;
+      if (next <= 0) {
+        state.carrito.splice(idx, 1);
+      } else if (delta > 0 && next > maxStock) {
+        mostrarMsg($("msgCarrito"), `Only ${maxStock} ${maxStock === 1 ? "unit" : "units"} available in inventory for this item.`, false);
+        return;
+      } else {
+        item.cantidad = Math.min(maxStock, next);
+      }
+      if ($("msgCarrito")) $("msgCarrito").style.display = "none";
       actualizarBadgeCarrito();
       renderModalCarrito();
     }
@@ -2575,6 +2597,7 @@
     }
 
     function abrirCarrito() {
+      if ($("msgCarrito")) $("msgCarrito").style.display = "none";
       renderSelectorMetodosPagoCheckout();
       actualizarAvisoEnvioCheckout();
       renderModalCarrito();
@@ -2661,6 +2684,18 @@
         return mostrarMsg($("msgPedido"), "Please enter a valid phone number using digits only.", false);
       }
 
+      for (const it of state.carrito) {
+        const prodCheck = getProductsList().find(p => String(p.id) === String(it.id));
+        const maxDisp = prodCheck ? obtenerStockMaximoProducto_(prodCheck) : 99;
+        if (it.cantidad > maxDisp) {
+          return mostrarMsg(
+            $("msgPedido"),
+            `Insufficient inventory for ${it.nombre}. Available: ${maxDisp}.`,
+            false
+          );
+        }
+      }
+
       const codigoPais = $("cliCodigoPais").value || "+1";
       const telefonoCompleto = `${codigoPais}${digitosTel}`;
       const tipoEnvio = $("cliEntrega").value;
@@ -2675,7 +2710,8 @@
       const totalUsd = Number(state.carrito.reduce((s, x) => s + x.cantidad * x.precio_usd, 0).toFixed(2));
       const orderRef = generarReferenciaOrdenHoy();
       const clienteNombre = $("cliNombre").value.trim();
-      const detalleResumen = state.carrito.map(x => `${x.cantidad}x ${x.nombre}`).join(", ");
+      const itemsSnapshot = state.carrito.slice();
+      const detalleResumen = itemsSnapshot.map(x => `${x.cantidad}x ${x.nombre}`).join(", ");
       const btn = $("btnConfirmarPedido");
       if (btn) btn.disabled = true;
 
@@ -2689,7 +2725,7 @@
           modalidad_entrega: `${tipoEnvio}${notaExpress} • ${direccionCliente}`,
           metodo_pago: $("cliPago").value,
           total_usd: totalUsd,
-          items: state.carrito
+          items: itemsSnapshot
         });
 
         if (data && data.ok === false) {
@@ -2711,6 +2747,19 @@
         const actuales = getOrdersList().filter(o => String(o.pedido_id) !== String(idFinal));
         actuales.unshift(nuevaOrden);
         setOrdersList(actuales);
+
+        const listaProds = getProductsList().slice();
+        itemsSnapshot.forEach((it) => {
+          const idxP = listaProds.findIndex(p => String(p.id) === String(it.id));
+          if (idxP >= 0 && !esInventarioInfinitoItem_(listaProds[idxP])) {
+            const actual = Math.max(0, Math.floor(Number(listaProds[idxP].stock || 0)));
+            listaProds[idxP] = {
+              ...listaProds[idxP],
+              stock: Math.max(0, actual - (Number(it.cantidad) || 1))
+            };
+          }
+        });
+        setProductsList(listaProds);
 
         state.carrito = [];
         actualizarBadgeCarrito();
@@ -3342,7 +3391,7 @@
           <td>${escHtml(formatearCategoriaAdminEs(p.categoria))}</td>
           <td>${escHtml([p.marca, obtenerNombreProductoLimpio(p)].filter(Boolean).join(" — "))}</td>
           <td>$${Number(p.precio_usd || 0).toFixed(2)}</td>
-          <td>${escHtml(formatearStockAdminEs(p.stock))}</td>
+          <td>${escHtml(formatearStockAdminEs(p))}</td>
           <td>
             <div class="action-cell-group">
               <button type="button" class="btn btn-silver btn-sm" onclick="cargarEnFormulario('${escHtml(p.id)}')">Editar</button>
