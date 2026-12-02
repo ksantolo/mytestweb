@@ -979,7 +979,7 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbx9q7HS8682t-RR2kta-E7-SP1_TEujurMUoPdplPPQq_eEdkyAOs-csY-BXNT1bss/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbz0w55tCTA4gF4858v8jGagJljdvUO9ml4APqAY_OGQsE2QDfqUt-W-0yVEnnUgZP0C/exec";
     const ADMIN_PIN = "JC.2027";
     const BRAND_DEFAULT = "Jotace_Watch";
     const CACHE_KEY_CATALOG = "jotace_watch_catalog_v1";
@@ -1522,6 +1522,22 @@
       return Math.max(0, Math.floor(Number(prod.stock || 0)));
     }
 
+    function obtenerCantidadReservadaEnCarrito_(prodId, excluirCartItemId = "") {
+      return state.carrito.reduce((sum, item) => {
+        if (String(item.id) !== String(prodId)) return sum;
+        if (excluirCartItemId && item.cartItemId === excluirCartItemId) return sum;
+        return sum + Math.max(0, Math.floor(Number(item.cantidad || 0)));
+      }, 0);
+    }
+
+    function obtenerStockRestanteParaCarrito_(prod, excluirCartItemId = "") {
+      if (!prod) return 0;
+      if (esInventarioInfinitoItem_(prod)) return 99;
+      const maxTotal = obtenerStockMaximoProducto_(prod);
+      const yaEnCarrito = obtenerCantidadReservadaEnCarrito_(prod.id, excluirCartItemId);
+      return Math.max(0, maxTotal - yaEnCarrito);
+    }
+
     function formatearStockTexto(prod) {
       if (!prod) return "0 units";
       if (esInventarioInfinitoItem_(prod)) return "Always in stock";
@@ -1593,7 +1609,7 @@
       const catPublica = obtenerEtiquetaCategoriaPublica(catLabel);
       const imgs = obtenerImagenesProducto(p);
       const precio = Number(p.precio_usd || 0).toFixed(2);
-      const maxPermitido = obtenerStockMaximoProducto_(p);
+      const maxPermitido = obtenerStockRestanteParaCarrito_(p);
       const sinStock = maxPermitido <= 0;
       const esWatch = catLabel === "Watch";
       const variantesDisponibles = esWatch ? [] : parsearVariantesColor(p.colores, false);
@@ -2283,7 +2299,7 @@
 
     function ajustarCantidadDetalle(delta) {
       const p = state.productos.find(x => String(x.id) === String(state.detalle.productoId));
-      const maxPermitido = obtenerStockMaximoProducto_(p);
+      const maxPermitido = obtenerStockRestanteParaCarrito_(p);
       if (maxPermitido <= 0) return;
       const siguiente = state.detalle.cantidad + delta;
       if (siguiente >= 1 && siguiente <= maxPermitido) {
@@ -2569,10 +2585,10 @@
 
     function agregarAlCarrito(id, cantSolicitada, colorElegido) {
       const prod = state.productos.find(x => String(x.id) === String(id));
-      const maxStock = obtenerStockMaximoProducto_(prod);
-      if (!prod || maxStock <= 0) return;
+      const restanteDisponible = obtenerStockRestanteParaCarrito_(prod);
+      if (!prod || restanteDisponible <= 0) return;
 
-      const addCant = Math.max(1, Math.min(maxStock, parseInt(cantSolicitada, 10) || 1));
+      const addCant = Math.max(1, Math.min(restanteDisponible, parseInt(cantSolicitada, 10) || 1));
       const esWatch = normalizarCategoriaIngles(prod.categoria) === "Watch";
       const variantesLista = esWatch ? [] : parsearVariantesColor(prod.colores, false);
       const colorFinal = traducirNombreColorAIngles(colorElegido || variantesLista[0]?.nombre || "");
@@ -2581,7 +2597,7 @@
 
       const ex = state.carrito.find(x => x.cartItemId === cartItemId);
       if (ex) {
-        ex.cantidad = Math.min(maxStock, ex.cantidad + addCant);
+        ex.cantidad += addCant;
       } else {
         state.carrito.push({
           cartItemId,
@@ -2600,15 +2616,15 @@
       if (idx === -1) return;
       const item = state.carrito[idx];
       const prod = getProductsList().find(x => String(x.id) === String(item.id));
-      const maxStock = prod ? obtenerStockMaximoProducto_(prod) : 99;
+      const maxParaEstaLinea = prod ? obtenerStockRestanteParaCarrito_(prod, cartItemId) : 99;
       const next = item.cantidad + delta;
       if (next <= 0) {
         state.carrito.splice(idx, 1);
-      } else if (delta > 0 && next > maxStock) {
-        mostrarMsg($("msgCarrito"), `Only ${maxStock} ${maxStock === 1 ? "unit" : "units"} available in inventory for this item.`, false);
+      } else if (delta > 0 && next > maxParaEstaLinea) {
+        mostrarMsg($("msgCarrito"), `Only ${maxParaEstaLinea} ${maxParaEstaLinea === 1 ? "unit" : "units"} available in inventory for this item.`, false);
         return;
       } else {
-        item.cantidad = Math.min(maxStock, next);
+        item.cantidad = Math.min(maxParaEstaLinea, next);
       }
       if ($("msgCarrito")) $("msgCarrito").style.display = "none";
       actualizarBadgeCarrito();
@@ -2723,6 +2739,44 @@
       }
     }
 
+    async function verificarStockEnVivoAntesDeOrdenar_() {
+      try {
+        const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store", redirect: "follow" });
+        if (!res.ok) return;
+        const data = JSON.parse(await res.text());
+        if (!data?.ok || !Array.isArray(data.productos)) return;
+
+        const vivos = data.productos.filter(p => p && p.id);
+        setProductsList(vivos);
+
+        const solicitadosPorId = {};
+        state.carrito.forEach((it) => {
+          const k = String(it.id);
+          solicitadosPorId[k] = (solicitadosPorId[k] || 0) + Math.max(1, Math.floor(Number(it.cantidad) || 1));
+        });
+
+        for (const it of state.carrito) {
+          const prodLive = vivos.find(p => String(p.id) === String(it.id));
+          if (!prodLive) {
+            throw new Error(`Sorry, "${it.nombre}" is no longer available in the catalog.`);
+          }
+          if (esInventarioInfinitoItem_(prodLive)) continue;
+          const maxDisp = obtenerStockMaximoProducto_(prodLive);
+          const totalReq = solicitadosPorId[String(it.id)] || 1;
+          if (maxDisp <= 0) {
+            throw new Error(`Sorry, "${it.nombre}" just sold out (0 units available).`);
+          }
+          if (totalReq > maxDisp) {
+            throw new Error(`Insufficient inventory for "${it.nombre}". Only ${maxDisp} ${maxDisp === 1 ? "unit" : "units"} available.`);
+          }
+        }
+      } catch (err) {
+        if (err && /inventory|sold out|no longer available/i.test(err.message || "")) {
+          throw err;
+        }
+      }
+    }
+
     async function enviarPedido(ev) {
       ev.preventDefault();
       if (!state.carrito.length) return mostrarMsg($("msgPedido"), "Please add an item to your cart first.", false);
@@ -2732,10 +2786,17 @@
         return mostrarMsg($("msgPedido"), "Please enter a valid phone number using digits only.", false);
       }
 
+      const solicitadosLocal = {};
+      state.carrito.forEach((it) => {
+        const k = String(it.id);
+        solicitadosLocal[k] = (solicitadosLocal[k] || 0) + Math.max(1, Math.floor(Number(it.cantidad) || 1));
+      });
+
       for (const it of state.carrito) {
         const prodCheck = getProductsList().find(p => String(p.id) === String(it.id));
         const maxDisp = prodCheck ? obtenerStockMaximoProducto_(prodCheck) : 99;
-        if (it.cantidad > maxDisp) {
+        const reqTotal = solicitadosLocal[String(it.id)] || it.cantidad;
+        if (reqTotal > maxDisp) {
           return mostrarMsg(
             $("msgPedido"),
             `Insufficient inventory for ${it.nombre}. Available: ${maxDisp}.`,
@@ -2764,6 +2825,8 @@
       if (btn) btn.disabled = true;
 
       try {
+        await verificarStockEnVivoAntesDeOrdenar_();
+
         const data = await postApi({
           action: "createOrder",
           pedido_id: orderRef,
@@ -2826,6 +2889,7 @@
           true
         );
       } catch (err) {
+        cargarCatalogo();
         mostrarMsg($("msgPedido"), err.message || "Could not submit order to server.", false);
       } finally {
         if (btn) btn.disabled = false;
