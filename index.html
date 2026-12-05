@@ -20,7 +20,7 @@
   <script id="cat-seed" type="application/json">{"visualMenuSlots":[{"id":"slot-portada","title":"Página 1 · Portada del Menú","imageUrl":"","enabled":true},{"id":"slot-desayunos","title":"Página 2 · Desayunos que enamoran","imageUrl":"","enabled":true},{"id":"slot-favoritos","title":"Página 3 · Nuestros Favoritos","imageUrl":"","enabled":true},{"id":"slot-bowls","title":"Página 4 · Bowl Tradicional y Premium","imageUrl":"","enabled":true},{"id":"slot-extras","title":"Página 5 · Extras y Bebidas","imageUrl":"","enabled":true},{"id":"slot-cierre","title":"Página 6 · Cierre y Contacto","imageUrl":"","enabled":true}],"hideDefaultMenuCards":false}</script>
   <script>
     var CONFIG = {
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxl7TvQA29Wm8WGLHtaiKHKPVoCu6SFGOKRtY09BkYTPiNZ7LAq2zSFMlr-kVDvNIP8/exec",
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwCPZ_sdTkW6wQ5UWW5t7Wmpe8C7OVSlORzRdFE8rkbkrUF96182s9C3Eg_BgRIJcvY/exec",
       DEFAULT_PIN: "1990",
       WHATSAPP: "573147643790",
       ADDRESS: "Cra. 9a #61-27, Bogotá",
@@ -856,7 +856,7 @@
         seedEl.textContent = JSON.stringify({
           visualMenuSlots: state.visualMenuSlots,
           hideDefaultMenuCards: state.hideDefaultMenuCards
-        }).replace(/</g, '\u003c');
+        }).replace(/</g, '\\u003c');
       }
       var htmlOut = '<!doctype html>\n' + clone.outerHTML;
       var blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
