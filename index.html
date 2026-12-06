@@ -55,11 +55,7 @@
       const DEFAULT_APPS_SCRIPT_URL =
         'https://script.google.com/macros/s/AKfycbw9W4rB0z8yT4c2d1x9V7k3m6p8q2s5u8w1y4z7a0c3e6g9i2k5/exec';
       const DEFAULT_MENU_PDF_URL = './menu.pdf';
-
-      // =========================================================================
-      // IMAGEN DEL FLYER DEL PLAN (PEGAR AQUÍ TU URL O CADENA BASE64)
-      // =========================================================================
-      const PLAN_FLYER_DATA_URL = '/* === IMAGEN_AQUI: Pega aquí la URL o el data:image/jpeg;base64,... del flyer === */';
+      const DEFAULT_PLAN_FLYER_URL = './plan.jpeg';
 
       const CATATUMBO_INFO = {
         name: 'CATATUMBO',
@@ -802,7 +798,6 @@
         const schedule = getBogotaScheduleInfo();
         const dailyMenu = portalState.dailyMenu;
         const storeOpen = portalState.settings.storeOpen;
-        const hasValidFlyerImg = PLAN_FLYER_DATA_URL && !PLAN_FLYER_DATA_URL.includes('IMAGEN_AQUI');
 
         const sections = [
           { label: '🍚 Base (escoge 1)', items: dailyMenu.bases || [] },
@@ -823,15 +818,6 @@
           )
           .join('');
 
-        const flyerVisualHtml = hasValidFlyerImg
-          ? `<img src="${escapeAttr(PLAN_FLYER_DATA_URL)}" alt="Plan de 10 Almuerzos Catatumbo por $179.900 con domicilio gratis y 3 acompañamientos" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top" />`
-          : `<div class="w-full h-full min-h-[260px] bg-gradient-to-br from-[#F4EFE6] via-[#EADBC8] to-[#D9B99B] p-6 flex flex-col items-center justify-center text-center text-[#181513] space-y-3">
-              ${renderHeroEmblemSvg('w-44 h-auto text-[#181513]')}
-              <span class="px-3 py-1 rounded-full bg-[#64101B] text-white text-xs font-bold uppercase tracking-wider">Tiquetera Oficial</span>
-              <p class="font-display text-2xl font-bold leading-tight">10 Almuerzos + Domicilio Gratis</p>
-              <p class="text-xs text-[#5A4D44] max-w-xs">Incluye 3 acompañamientos en cada pedido y 1 proteína adicional sin costo.</p>
-            </div>`;
-
         return `
           <section class="bg-[#181513] text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
@@ -851,23 +837,13 @@
                 <span class="font-mono-tabular">Tel. ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
               </div>
 
-              <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+              <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 <div class="lg:col-span-7 flex flex-col justify-between gap-6">
                   <div class="space-y-4">
                     <div class="pt-1">${renderHeroEmblemSvg('w-60 sm:w-72 h-auto text-white')}</div>
                     <p class="text-stone-300 text-sm sm:text-base max-w-2xl leading-relaxed">
                       Arma tu <strong class="text-white">Bowl Tradicional por ${escapeHtml(formatCOP(CATATUMBO_INFO.bowlStandardPrice))}</strong> con las combinaciones frescas del día, o utiliza tu Plan de 10 Almuerzos con <strong class="text-white">3 acompañamientos y domicilio gratis</strong>.
                     </p>
-                    <div class="flex flex-wrap items-center gap-4 text-xs font-medium pt-1">
-                      <button type="button" data-action="navigate" data-section="menu" class="text-[#EB6B1D] hover:underline inline-flex items-center gap-1">
-                        <span>Ver carta completa en Menú</span>
-                        ${iconSvg('arrow-right', 'w-3.5 h-3.5')}
-                      </button>
-                      <span class="text-stone-500" aria-hidden="true">·</span>
-                      <button type="button" data-action="navigate" data-section="plan" class="text-stone-300 hover:text-white hover:underline">
-                        Consultar saldo de mi Plan
-                      </button>
-                    </div>
                   </div>
 
                   <div class="bg-[#231E1B] border border-white/10 rounded-xl p-5 sm:p-6 space-y-5">
@@ -901,8 +877,12 @@
                 </div>
 
                 <div class="lg:col-span-5 flex flex-col bg-[#231E1B] border border-white/10 rounded-xl overflow-hidden">
-                  <div class="relative flex-1 min-h-[260px] bg-[#F4EFE6]">
-                    ${flyerVisualHtml}
+                  <div class="w-full bg-[#F4EFE6]">
+                    <img
+                      src="${escapeAttr(DEFAULT_PLAN_FLYER_URL)}"
+                      alt="Plan de 10 Almuerzos Catatumbo por $179.900 con domicilio gratis y 3 acompañamientos"
+                      class="w-full h-auto block"
+                    />
                   </div>
                   <div class="p-5 bg-[#64101B] text-white space-y-3">
                     <div class="flex items-baseline justify-between gap-2">
