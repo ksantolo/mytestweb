@@ -393,6 +393,45 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
+      function readHighQualityMenuImage(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const rawDataUrl = String(reader.result || '');
+            const img = new Image();
+            img.onload = () => {
+              const natW = img.naturalWidth || img.width;
+              const natH = img.naturalHeight || img.height;
+              // Si es JPEG y pesa moderado o no supera 1800px de ancho, preserva el archivo original sin alterar píxeles
+              if (file.type === 'image/jpeg' && natW <= 1800) {
+                resolve(rawDataUrl);
+                return;
+              }
+              const maxWidth = 1800;
+              let targetW = natW;
+              let targetH = natH;
+              if (natW > maxWidth) {
+                targetW = maxWidth;
+                targetH = Math.round((natH * maxWidth) / natW);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext('2d');
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, targetW, targetH);
+              const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              resolve(outMime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.92));
+            };
+            img.onerror = reject;
+            img.src = rawDataUrl;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
       function loadLocalState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -403,6 +442,7 @@
               clients: parsed.clients || cloneData(INITIAL_CLIENTS),
               transactions: parsed.transactions || cloneData(INITIAL_TRANSACTIONS),
               dailyMenu: parsed.dailyMenu || cloneData(INITIAL_DAILY_MENU),
+              dailyMenuImage: parsed.dailyMenuImage || '',
               presets: parsed.presets || cloneData(DEFAULT_PRESETS),
               orders: parsed.orders || cloneData(INITIAL_ORDERS),
               expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
@@ -425,6 +465,7 @@
           clients: cloneData(INITIAL_CLIENTS),
           transactions: cloneData(INITIAL_TRANSACTIONS),
           dailyMenu: cloneData(INITIAL_DAILY_MENU),
+          dailyMenuImage: '',
           presets: cloneData(DEFAULT_PRESETS),
           orders: cloneData(INITIAL_ORDERS),
           expenses: [],
@@ -571,6 +612,7 @@
           clients: Array.isArray(remote.clients) ? remote.clients : current.clients,
           transactions: Array.isArray(remote.transactions) ? remote.transactions : current.transactions,
           dailyMenu: remote.dailyMenu?.bases ? remote.dailyMenu : current.dailyMenu,
+          dailyMenuImage: remote.dailyMenuImage || rs.dailyMenuImage || current.dailyMenuImage || '',
           presets: remote.presets?.proteins ? remote.presets : current.presets,
           orders: Array.isArray(remote.orders) ? remote.orders : current.orders,
           expenses: Array.isArray(remote.expenses) ? remote.expenses : current.expenses,
@@ -664,6 +706,7 @@
         pinError: '',
         activeTab: 'menu',
         draftMenu: cloneData(portalState.dailyMenu),
+        draftDailyMenuImage: portalState.dailyMenuImage || '',
         draftPresets: cloneData(portalState.presets),
         newInputs: {},
         newColors: {},
@@ -699,6 +742,7 @@
 
       function syncDraftsWithPortalState() {
         adminUi.draftMenu = cloneData(portalState.dailyMenu);
+        adminUi.draftDailyMenuImage = portalState.dailyMenuImage || '';
         adminUi.draftPresets = cloneData(portalState.presets);
         adminUi.draftBbvaKey = portalState.settings.bbvaKey;
         adminUi.draftNequiNumber = portalState.settings.nequiNumber;
@@ -818,6 +862,18 @@
           )
           .join('');
 
+        // Sitio específico en Pestaña 1 para la imagen adjunta desde el administrador (100% del ancho disponible y alta calidad)
+        const adminMenuImageHtml = portalState.dailyMenuImage
+          ? `
+            <div class="w-full overflow-hidden rounded-xl border border-white/10 bg-[#181513]">
+              <img
+                src="${escapeAttr(portalState.dailyMenuImage)}"
+                alt="Imagen del Menú del Día ${escapeAttr(dailyMenu.dateISO)}"
+                class="w-full h-auto block object-contain"
+              />
+            </div>`
+          : '';
+
         return `
           <section class="bg-[#181513] text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
@@ -856,6 +912,8 @@
                         ${escapeHtml(dailyMenu.publishedAt ? 'Publicado ' + dailyMenu.publishedAt : 'Menú del día')}
                       </span>
                     </div>
+
+                    ${adminMenuImageHtml}
 
                     <div class="grid sm:grid-cols-2 gap-x-6 gap-y-4">${sectionsHtml}</div>
                     ${dailyMenu.notes ? `<p class="pt-3 border-t border-white/10 text-xs text-stone-300">${escapeHtml(dailyMenu.notes)}</p>` : ''}
@@ -918,58 +976,65 @@
       // =========================================================================
 
       function renderPdfMenuTab() {
-        const pdfUrl = (portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL).trim();
-
         return `
-          <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#181513] text-white rounded-2xl p-5 sm:p-6">
-              <div>
-                <div class="text-xs font-semibold text-[#EB6B1D] uppercase tracking-wider">Carta Oficial · Desliza hacia abajo</div>
-                <h1 class="font-display text-2xl sm:text-3xl font-bold mt-0.5">Menú Completo Catatumbo</h1>
-                <p class="text-xs text-stone-300 mt-1">Desayunos, bowls tradicionales y premium, extras y bebidas.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                <a href="${escapeAttr(pdfUrl)}" download="Menu_Catatumbo.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">
-                  ${iconSvg('download', 'w-4 h-4')}
-                  <span>Descargar PDF</span>
-                </a>
-                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors">
-                  ${iconSvg('shopping-bag', 'w-4 h-4')}
-                  <span>Pedir</span>
-                </button>
-              </div>
-            </div>
-
-            <div id="pdf-pages-stack" class="space-y-4">
-              <div class="bg-white border border-[#E2D5C5] rounded-2xl p-12 text-center space-y-3">
-                <div class="w-8 h-8 border-4 border-[#EB6B1D] border-t-transparent rounded-full animate-spin mx-auto"></div>
-                <p class="text-sm font-medium text-[#5A4D44]">Cargando páginas del menú...</p>
-              </div>
-            </div>
-
-            <div class="text-center pt-2">
-              <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-sm font-semibold transition-colors shadow-sm">
+          <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
+            <div class="flex items-center justify-between gap-4 bg-[#181513] text-white rounded-2xl px-5 py-4">
+              <h1 class="font-display text-2xl sm:text-3xl font-bold">Menú Catatumbo</h1>
+              <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0">
                 ${iconSvg('shopping-bag', 'w-4 h-4')}
-                <span>Armar mi pedido a domicilio</span>
+                <span>Pedir Domicilio</span>
               </button>
             </div>
+
+            <div id="pdf-loading-status" class="bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
+              <div class="flex items-center justify-between text-xs font-medium text-[#5A4D44]">
+                <span id="pdf-loading-label">Cargando menú...</span>
+                <span id="pdf-loading-pct" class="font-mono-tabular font-bold text-[#64101B]">0%</span>
+              </div>
+              <div class="w-full h-2 bg-[#F2EAE0] rounded-full overflow-hidden">
+                <div id="pdf-loading-bar" class="h-full bg-[#EB6B1D] transition-all duration-150" style="width: 5%"></div>
+              </div>
+            </div>
+
+            <div id="pdf-pages-stack" class="space-y-4"></div>
           </section>
         `;
       }
 
       async function mountPdfPagesIntoStack() {
         const container = document.getElementById('pdf-pages-stack');
+        const statusBox = document.getElementById('pdf-loading-status');
+        const labelEl = document.getElementById('pdf-loading-label');
+        const pctEl = document.getElementById('pdf-loading-pct');
+        const barEl = document.getElementById('pdf-loading-bar');
         if (!container) return;
 
         const pdfUrl = (portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL).trim();
 
+        const updateProgress = (text, pct) => {
+          const val = Math.max(0, Math.min(100, Math.round(pct)));
+          if (labelEl) labelEl.textContent = text;
+          if (pctEl) pctEl.textContent = val + '%';
+          if (barEl) barEl.style.width = val + '%';
+        };
+
         if (!window.pdfjsLib) {
-          container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[82vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo PDF"></iframe>`;
+          if (statusBox) statusBox.classList.add('hidden');
+          container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
           return;
         }
 
         try {
-          const loadingTask = window.pdfjsLib.getDocument(pdfUrl);
+          updateProgress('Cargando menú...', 10);
+          const loadingTask = window.pdfjsLib.getDocument({
+            url: pdfUrl,
+            onProgress: function (prog) {
+              if (prog && prog.total > 0) {
+                updateProgress('Cargando menú...', 10 + (prog.loaded / prog.total) * 35);
+              }
+            },
+          });
+
           const pdf = await loadingTask.promise;
           container.innerHTML = '';
 
@@ -977,6 +1042,8 @@
           const targetCssWidth = Math.min(container.clientWidth || 840, 860);
 
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            updateProgress(`Cargando página ${pageNum} de ${pdf.numPages}...`, 45 + ((pageNum - 1) / pdf.numPages) * 55);
+
             const page = await pdf.getPage(pageNum);
             const unscaledViewport = page.getViewport({ scale: 1 });
             const scale = (targetCssWidth / unscaledViewport.width) * dpr;
@@ -991,7 +1058,7 @@
             canvas.style.width = '100%';
             canvas.style.height = 'auto';
             canvas.style.display = 'block';
-            canvas.setAttribute('aria-label', `Página ${pageNum} de ${pdf.numPages} del Menú Catatumbo`);
+            canvas.setAttribute('aria-label', `Página ${pageNum} de ${pdf.numPages}`);
 
             wrapper.appendChild(canvas);
             container.appendChild(wrapper);
@@ -999,15 +1066,14 @@
             const ctx = canvas.getContext('2d');
             await page.render({ canvasContext: ctx, viewport }).promise;
           }
+
+          updateProgress('Listo', 100);
+          if (statusBox) {
+            setTimeout(() => statusBox.classList.add('hidden'), 400);
+          }
         } catch (err) {
-          container.innerHTML = `
-            <div class="space-y-3">
-              <iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[82vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo PDF"></iframe>
-              <p class="text-xs text-center text-[#66584E]">
-                Asegúrate de subir <code class="font-mono-tabular font-semibold">menu.pdf</code> en la misma carpeta de <code class="font-mono-tabular font-semibold">index.html</code> o abrirlo con el botón <strong>Descargar PDF</strong>.
-              </p>
-            </div>
-          `;
+          if (statusBox) statusBox.classList.add('hidden');
+          container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
         }
       }
 
@@ -2051,6 +2117,37 @@
               </div>`;
           }).join('\n');
 
+          const menuImageUploaderHtml = `
+            <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-semibold text-sm text-[#1D1815]">Imagen en Alta Calidad para Pestaña 1 (Menú de Hoy)</h4>
+                  <p class="text-xs text-[#66584E]">Adjunta una imagen sin alterar para mostrarla en su espacio de la pestaña uno con su anchura y calidad.</p>
+                </div>
+                ${
+                  adminUi.draftDailyMenuImage
+                    ? `<button type="button" data-action="admin-clear-menu-image" class="px-3 py-1.5 rounded-lg border border-[#E6B8BE] bg-[#FCEEEF] text-[#64101B] text-xs font-semibold">Quitar imagen</button>`
+                    : ''
+                }
+              </div>
+              <input
+                type="file"
+                accept="image/*"
+                data-input="admin-daily-menu-image"
+                class="block w-full text-xs text-[#4B3F37] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#181513] file:text-white hover:file:bg-[#332E2A] cursor-pointer"
+              />
+              ${
+                adminUi.draftDailyMenuImage
+                  ? `<div class="pt-2 space-y-1.5">
+                      <div class="text-[11px] font-semibold text-[#5A2E1B]">Vista previa (se guarda al pulsar "Publicar Menú de Hoy"):</div>
+                      <div class="w-full rounded-xl overflow-hidden border border-[#E2D5C5] bg-[#181513]">
+                        <img src="${escapeAttr(adminUi.draftDailyMenuImage)}" alt="Vista previa Menú del Día" class="w-full h-auto block object-contain" />
+                      </div>
+                    </div>`
+                  : ''
+              }
+            </div>`;
+
           tabBodyHtml = `
             <div class="grid lg:grid-cols-12 gap-8 items-start">
               <div class="lg:col-span-8 space-y-6">
@@ -2066,6 +2163,7 @@
                   </div>
                 </div>
                 ${categoriesHtml}
+                ${menuImageUploaderHtml}
                 <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-2">
                   <label class="block text-xs font-semibold text-[#5A2E1B]">Nota del día para clientes</label>
                   <input type="text" data-input="admin-menu-notes" value="${escapeAttr(adminUi.draftMenu.notes || '')}" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" />
@@ -2926,13 +3024,21 @@
         adminUi.draftMenu = updated;
 
         setPortalState(
-          Object.assign({}, portalState, { dailyMenu: cloneData(updated), presets: cloneData(adminUi.draftPresets) }),
+          Object.assign({}, portalState, {
+            dailyMenu: cloneData(updated),
+            dailyMenuImage: adminUi.draftDailyMenuImage || '',
+            presets: cloneData(adminUi.draftPresets),
+          }),
           false
         );
 
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
-          const res = await callAppsScriptPost(url, 'saveDailyMenu', { dailyMenu: updated, presets: adminUi.draftPresets });
+          const res = await callAppsScriptPost(url, 'saveDailyMenu', {
+            dailyMenu: updated,
+            dailyMenuImage: adminUi.draftDailyMenuImage || '',
+            presets: adminUi.draftPresets,
+          });
           if (res.ok && res.data && typeof res.data === 'object') {
             setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
           }
@@ -3447,6 +3553,9 @@
           if (!sel.includes(text)) adminUi.draftMenu[mKey] = sel.concat([text]);
           adminUi.newInputs[pKey] = '';
           renderApp();
+        } else if (action === 'admin-clear-menu-image') {
+          adminUi.draftDailyMenuImage = '';
+          renderApp();
         } else if (action === 'admin-publish-menu') {
           handleAdminPublishMenu();
         } else if (action === 'admin-copy-whatsapp-menu') {
@@ -3601,6 +3710,18 @@
 
         if (key === 'drawer-delivery-time') {
           drawerUi.deliveryTime = el.value;
+        } else if (key === 'admin-daily-menu-image') {
+          const file = el.files && el.files[0];
+          if (file) {
+            readHighQualityMenuImage(file)
+              .then((dataUrl) => {
+                adminUi.draftDailyMenuImage = dataUrl;
+                renderApp();
+              })
+              .catch(() => {
+                showToast('No se pudo cargar la imagen.');
+              });
+          }
         } else if (key === 'admin-order-status') {
           handleAdminUpdateOrderStatus(el.dataset.orderId, el.value);
         } else if (key === 'admin-exp-status') {
