@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style id="catatumbo-styles">
       :root {
         --bg-cream: #FAF7F2;
@@ -35,22 +36,25 @@
     </style>
   </head>
   <body class="bg-[#FAF7F2] text-[#1D1815] antialiased selection:bg-[#EB6B1D] selection:text-white">
-    <script id="catatumbo-seed" type="application/json">{}</script>
     <div id="root"></div>
 
     <script>
     (function () {
       'use strict';
 
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
       // =========================================================================
-      // 1. CONSTANTES, CONFIGURACIÓN Y DATOS INICIALES
+      // 1. CONSTANTES, CONFIGURACIÓN Y ARCHIVOS EXTERNOS
       // =========================================================================
 
-      const STORAGE_KEY = 'catatumbo_portal_v2';
-      const PREVIOUS_UNUSED_APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycbz_CATATUMBO_PENDIENTE/exec';
+      const STORAGE_KEY = 'catatumbo_portal_v3';
       const DEFAULT_APPS_SCRIPT_URL =
         'https://script.google.com/macros/s/AKfycbw9W4rB0z8yT4c2d1x9V7k3m6p8q2s5u8w1y4z7a0c3e6g9i2k5/exec';
+      const DEFAULT_MENU_PDF_URL = './menu.pdf';
 
       // =========================================================================
       // IMAGEN DEL FLYER DEL PLAN (PEGAR AQUÍ TU URL O CADENA BASE64)
@@ -65,8 +69,8 @@
         mapsUrl: 'https://maps.google.com/?q=Calle+63+%239-42+Bogota',
         phoneDisplay: '314 764 3790',
         phoneRaw: '573147643790',
-        secondaryPhone: '310 482 9130',
-        instagram: 'catatumbo.co',
+        secondaryPhone: '302 849 9309',
+        instagram: 'catatumbo.col',
         openHourText: '8:00 a.m.',
         bbvaHandle: '@bbva3147643790',
         nequiNumber: '314 764 3790',
@@ -79,17 +83,8 @@
       };
 
       const DELIVERY_TIMES = [
-        '11:45 a.m.',
-        '12:00 m.',
-        '12:15 p.m.',
-        '12:30 p.m.',
-        '12:45 p.m.',
-        '1:00 p.m.',
-        '1:15 p.m.',
-        '1:30 p.m.',
-        '1:45 p.m.',
-        '2:00 p.m.',
-        '2:30 p.m.',
+        '11:45 a.m.', '12:00 m.', '12:15 p.m.', '12:30 p.m.', '12:45 p.m.',
+        '1:00 p.m.', '1:15 p.m.', '1:30 p.m.', '1:45 p.m.', '2:00 p.m.', '2:30 p.m.',
       ];
 
       const ORDER_STATUS_LABELS = {
@@ -116,102 +111,21 @@
       };
 
       const CAPSULE_COLORS = {
-        naranja: {
-          label: 'Naranja',
-          swatch: '#EB6B1D',
-          activeBg: 'bg-[#EB6B1D]',
-          activeText: 'text-white',
-          activeBorder: 'border-[#EB6B1D]',
-          idleBg: 'bg-[#FFF3EA]',
-          idleText: 'text-[#9A3E08]',
-          idleBorder: 'border-[#F3C8A8]',
-        },
-        vinotinto: {
-          label: 'Vinotinto',
-          swatch: '#64101B',
-          activeBg: 'bg-[#64101B]',
-          activeText: 'text-white',
-          activeBorder: 'border-[#64101B]',
-          idleBg: 'bg-[#FCEEEF]',
-          idleText: 'text-[#64101B]',
-          idleBorder: 'border-[#E6B8BE]',
-        },
-        negro: {
-          label: 'Carbón',
-          swatch: '#181513',
-          activeBg: 'bg-[#181513]',
-          activeText: 'text-white',
-          activeBorder: 'border-[#181513]',
-          idleBg: 'bg-[#EFECE8]',
-          idleText: 'text-[#181513]',
-          idleBorder: 'border-[#D5CEC6]',
-        },
-        verde: {
-          label: 'Verde',
-          swatch: '#2D6A4F',
-          activeBg: 'bg-[#2D6A4F]',
-          activeText: 'text-white',
-          activeBorder: 'border-[#2D6A4F]',
-          idleBg: 'bg-[#EEF6F0]',
-          idleText: 'text-[#2D6A4F]',
-          idleBorder: 'border-[#B7DBC2]',
-        },
+        naranja: { label: 'Naranja', swatch: '#EB6B1D', activeBg: 'bg-[#EB6B1D]', activeText: 'text-white', activeBorder: 'border-[#EB6B1D]', idleBg: 'bg-[#FFF3EA]', idleText: 'text-[#9A3E08]', idleBorder: 'border-[#F3C8A8]' },
+        vinotinto: { label: 'Vinotinto', swatch: '#64101B', activeBg: 'bg-[#64101B]', activeText: 'text-white', activeBorder: 'border-[#64101B]', idleBg: 'bg-[#FCEEEF]', idleText: 'text-[#64101B]', idleBorder: 'border-[#E6B8BE]' },
+        negro: { label: 'Carbón', swatch: '#181513', activeBg: 'bg-[#181513]', activeText: 'text-white', activeBorder: 'border-[#181513]', idleBg: 'bg-[#EFECE8]', idleText: 'text-[#181513]', idleBorder: 'border-[#D5CEC6]' },
+        verde: { label: 'Verde', swatch: '#2D6A4F', activeBg: 'bg-[#2D6A4F]', activeText: 'text-white', activeBorder: 'border-[#2D6A4F]', idleBg: 'bg-[#EEF6F0]', idleText: 'text-[#2D6A4F]', idleBorder: 'border-[#B7DBC2]' },
       };
 
       const COLOR_KEYS = ['naranja', 'vinotinto', 'negro', 'verde'];
 
       const MENU_CATEGORIES = [
-        {
-          menuKey: 'soupOrCream',
-          presetKey: 'soups',
-          title: 'Sopa o Crema del día',
-          placeholder: 'Agregar nueva sopa o crema...',
-          defaultColor: 'naranja',
-        },
-        {
-          menuKey: 'bases',
-          presetKey: 'bases',
-          title: 'Bases (escoge 1)',
-          placeholder: 'Agregar nueva base...',
-          defaultColor: 'negro',
-        },
-        {
-          menuKey: 'proteins',
-          presetKey: 'proteins',
-          title: 'Proteínas',
-          placeholder: 'Agregar nueva proteína...',
-          defaultColor: 'vinotinto',
-        },
-        {
-          menuKey: 'sides',
-          presetKey: 'sides',
-          title: 'Acompañamientos (2 tradicional / 3 con Plan)',
-          placeholder: 'Agregar acompañamiento...',
-          defaultColor: 'naranja',
-        },
-        {
-          menuKey: 'salads',
-          presetKey: 'salads',
-          title: 'Toppings para ensalada',
-          placeholder: 'Agregar topping de ensalada...',
-          defaultColor: 'verde',
-        },
-        {
-          menuKey: 'juices',
-          presetKey: 'juices',
-          title: 'Jugo del día',
-          placeholder: 'Agregar jugo...',
-          defaultColor: 'vinotinto',
-        },
-      ];
-
-      const DEFAULT_VISUAL_MENU_SLOTS = [
-        { id: 'slot-portada', title: 'Página 1 · Portada Oficial Catatumbo', imageUrl: '', enabled: true },
-        { id: 'slot-desayunos', title: 'Página 2A · Desayunos que enamoran', imageUrl: '', enabled: true },
-        { id: 'slot-favoritos', title: 'Página 2B · Nuestros Favoritos', imageUrl: '', enabled: true },
-        { id: 'slot-bowls', title: 'Página 3 · Bowl Tradicional y Premium', imageUrl: '', enabled: true },
-        { id: 'slot-extras', title: 'Página 4 · Extras y Bebidas', imageUrl: '', enabled: true },
-        { id: 'slot-cierre', title: 'Página 5 · Cierre y Contacto', imageUrl: '', enabled: true },
+        { menuKey: 'soupOrCream', presetKey: 'soups', title: 'Sopa o Crema del día', placeholder: 'Agregar nueva sopa o crema...', defaultColor: 'naranja' },
+        { menuKey: 'bases', presetKey: 'bases', title: 'Bases (escoge 1)', placeholder: 'Agregar nueva base...', defaultColor: 'negro' },
+        { menuKey: 'proteins', presetKey: 'proteins', title: 'Proteínas', placeholder: 'Agregar nueva proteína...', defaultColor: 'vinotinto' },
+        { menuKey: 'sides', presetKey: 'sides', title: 'Acompañamientos (2 tradicional / 3 con Plan)', placeholder: 'Agregar acompañamiento...', defaultColor: 'naranja' },
+        { menuKey: 'salads', presetKey: 'salads', title: 'Toppings para ensalada', placeholder: 'Agregar topping de ensalada...', defaultColor: 'verde' },
+        { menuKey: 'juices', presetKey: 'juices', title: 'Jugo del día', placeholder: 'Agregar jugo...', defaultColor: 'vinotinto' },
       ];
 
       function getBogotaDateISO() {
@@ -278,29 +192,11 @@
       const INITIAL_DAILY_MENU = {
         dateISO: getBogotaDateISO(),
         publishedAt: '10:00 a.m.',
-        preparedTime: '09:00',
         soupOrCream: ['Crema de espinaca'],
         bases: ['Arroz blanco 🍚', 'Arroz amarillo', 'Pasta en salsa bechamel'],
-        proteins: [
-          'Pollo desmechado',
-          'Lomo de cerdo en salsa rose con champiñones',
-          'Goulash de res',
-        ],
-        sides: [
-          'Lentejas',
-          'Arvejas',
-          'Madurito',
-          'Zuchini salteado',
-          'Puré a la napolitana',
-          'Habichuela salteada en salsa negra',
-          'Espinacas con huevo y papitas',
-        ],
-        salads: [
-          'Papas con mostaza y perejil',
-          'Lechuga con huevo',
-          'Pepino',
-          'Zanahoria rayada',
-        ],
+        proteins: ['Pollo desmechado', 'Lomo de cerdo en salsa rose con champiñones', 'Goulash de res'],
+        sides: ['Lentejas', 'Arvejas', 'Madurito', 'Zuchini salteado', 'Puré a la napolitana', 'Habichuela salteada en salsa negra', 'Espinacas con huevo y papitas'],
+        salads: ['Papas con mostaza y perejil', 'Lechuga con huevo', 'Pepino', 'Zanahoria rayada'],
         juices: ['Jugo de mora'],
         notes: 'Bowl tradicional: 2 acompañamientos · Con Plan de Almuerzos: 3 acompañamientos + domicilio gratis.',
       };
@@ -334,20 +230,6 @@
           address: 'Carrera 13 #60-28, Chapinero',
           notes: 'Entrega en portería Carrera 13',
         },
-        {
-          id: 'cli-3',
-          cardCode: 'CAT-5071-VBN',
-          name: 'Valentina Duque Herrera',
-          phone: '3006182944',
-          totalLunches: 10,
-          remainingLunches: 10,
-          bonusProteinAvailable: true,
-          status: 'activo',
-          createdAt: '2026-05-07T09:45:00-05:00',
-          updatedAt: '2026-05-07T09:45:00-05:00',
-          address: 'Calle 64 #8-19, Apto 501',
-          notes: 'Plan recién adquirido',
-        },
       ];
 
       const INITIAL_TRANSACTIONS = [
@@ -366,30 +248,10 @@
           cardCode: 'CAT-1235-TRE',
           clientName: 'Camila Andrea Restrepo',
           type: 'consumo',
-          delta: -1,
-          balanceAfter: 9,
-          note: 'Bowl tradicional (Pollo desmechado + 3 acomp.)',
-          timestamp: '2026-04-30T12:35:00-05:00',
-        },
-        {
-          id: 'tx-103',
-          cardCode: 'CAT-1235-TRE',
-          clientName: 'Camila Andrea Restrepo',
-          type: 'consumo',
-          delta: -2,
+          delta: -3,
           balanceAfter: 7,
-          note: '2 Bowls tradicionales domicilio',
+          note: 'Consumos iniciales tiquetera',
           timestamp: '2026-05-06T12:40:00-05:00',
-        },
-        {
-          id: 'tx-104',
-          cardCode: 'CAT-8492-MKL',
-          clientName: 'Santiago Morales Gómez',
-          type: 'proteina_extra',
-          delta: 0,
-          balanceAfter: 3,
-          note: 'Proteína adicional SIN costo redimida (Goulash de res)',
-          timestamp: '2026-05-05T13:05:00-05:00',
         },
       ];
 
@@ -433,10 +295,6 @@
         'phone': '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
         'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
         'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-        'flame': '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/>',
-        'salad': '<path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.51 2.51 0 0 1 .03 1.1"/><path d="m13 12 4-4"/><path d="M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2"/>',
-        'soup': '<path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/>',
-        'instagram': '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
         'search': '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
         'ticket': '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
         'check': '<path d="M20 6 9 17l-5-5"/>',
@@ -449,13 +307,12 @@
         'message-circle': '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
         'minus': '<path d="M5 12h14"/>',
         'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
-        'sparkles': '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
+        'sparkles': '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>',
         'trash-2': '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
         'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
         'send': '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
         'download': '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
-        'upload': '<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
-        'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+        'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
         'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
         'calendar-clock': '<path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/>',
         'user-plus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
@@ -536,35 +393,15 @@
         }).format(amount);
       }
 
-      function readEmbeddedSeed() {
-        try {
-          const el = document.getElementById('catatumbo-seed');
-          if (el && el.textContent && el.textContent.trim()) {
-            return JSON.parse(el.textContent);
-          }
-        } catch (err) {}
-        return {};
-      }
-
       function cloneData(obj) {
         return JSON.parse(JSON.stringify(obj));
       }
 
       function loadLocalState() {
-        const seed = readEmbeddedSeed();
-        const seedUrl = (seed.appsScriptUrl || '').trim() || DEFAULT_APPS_SCRIPT_URL;
-        const seedVisualSlots =
-          Array.isArray(seed.visualMenuSlots) && seed.visualMenuSlots.length > 0
-            ? seed.visualMenuSlots
-            : cloneData(DEFAULT_VISUAL_MENU_SLOTS);
-
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            const cachedUrl = parsed.settings?.appsScriptUrl?.trim() || '';
-            const resolvedUrl =
-              !cachedUrl || cachedUrl === PREVIOUS_UNUSED_APPS_SCRIPT_URL ? seedUrl : cachedUrl;
             const ps = parsed.settings || {};
             return {
               clients: parsed.clients || cloneData(INITIAL_CLIENTS),
@@ -574,15 +411,14 @@
               orders: parsed.orders || cloneData(INITIAL_ORDERS),
               expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
               settings: {
-                appsScriptUrl: resolvedUrl,
-                adminPin: ps.adminPin != null ? ps.adminPin : seed.adminPin || '1990',
+                appsScriptUrl: (ps.appsScriptUrl || '').trim() || DEFAULT_APPS_SCRIPT_URL,
+                menuPdfUrl: (ps.menuPdfUrl || '').trim() || DEFAULT_MENU_PDF_URL,
+                adminPin: ps.adminPin != null ? ps.adminPin : '1990',
                 storeOpen: ps.storeOpen !== undefined ? ps.storeOpen : true,
-                bbvaKey: ps.bbvaKey != null ? ps.bbvaKey : seed.bbvaKey || CATATUMBO_INFO.bbvaHandle,
-                nequiNumber: ps.nequiNumber != null ? ps.nequiNumber : seed.nequiNumber || CATATUMBO_INFO.nequiNumber,
-                showBbvaToClient: ps.showBbvaToClient ?? seed.showBbvaToClient ?? true,
-                showNequiToClient: ps.showNequiToClient ?? seed.showNequiToClient ?? true,
-                visualMenuSlots: Array.isArray(ps.visualMenuSlots) && ps.visualMenuSlots.length > 0 ? ps.visualMenuSlots : seedVisualSlots,
-                hideDefaultMenuCards: ps.hideDefaultMenuCards !== undefined ? ps.hideDefaultMenuCards : Boolean(seed.hideDefaultMenuCards),
+                bbvaKey: ps.bbvaKey != null ? ps.bbvaKey : CATATUMBO_INFO.bbvaHandle,
+                nequiNumber: ps.nequiNumber != null ? ps.nequiNumber : CATATUMBO_INFO.nequiNumber,
+                showBbvaToClient: ps.showBbvaToClient ?? true,
+                showNequiToClient: ps.showNequiToClient ?? true,
                 lastSyncAt: ps.lastSyncAt,
               },
             };
@@ -597,15 +433,14 @@
           orders: cloneData(INITIAL_ORDERS),
           expenses: [],
           settings: {
-            appsScriptUrl: seedUrl,
-            adminPin: seed.adminPin || '1990',
+            appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
+            menuPdfUrl: DEFAULT_MENU_PDF_URL,
+            adminPin: '1990',
             storeOpen: true,
-            bbvaKey: seed.bbvaKey || CATATUMBO_INFO.bbvaHandle,
-            nequiNumber: seed.nequiNumber || CATATUMBO_INFO.nequiNumber,
-            showBbvaToClient: seed.showBbvaToClient ?? true,
-            showNequiToClient: seed.showNequiToClient ?? true,
-            visualMenuSlots: seedVisualSlots,
-            hideDefaultMenuCards: Boolean(seed.hideDefaultMenuCards),
+            bbvaKey: CATATUMBO_INFO.bbvaHandle,
+            nequiNumber: CATATUMBO_INFO.nequiNumber,
+            showBbvaToClient: true,
+            showNequiToClient: true,
           },
         };
       }
@@ -632,7 +467,6 @@
         const q = normalizeQuery(rawQuery);
         const qDigits = normalizePhone(rawQuery);
         if (!q) return [];
-
         return clients.filter((client) => {
           const codeMatch = normalizeQuery(client.cardCode).includes(q);
           const nameMatch = normalizeQuery(client.name).includes(q);
@@ -678,19 +512,12 @@
       function getBogotaScheduleInfo() {
         const now = new Date();
         const dayName = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', weekday: 'long' }).format(now);
-        return {
-          dayLabel: dayName.charAt(0).toUpperCase() + dayName.slice(1) + ' · ' + getBogotaDateISO(),
-        };
+        return { dayLabel: dayName.charAt(0).toUpperCase() + dayName.slice(1) + ' · ' + getBogotaDateISO() };
       }
 
       function parseAppsScriptBody(rawText) {
         const trimmed = String(rawText || '').trim();
-        if (trimmed.startsWith('<')) {
-          return {
-            ok: false,
-            error: 'Apps Script pidió inicio de sesión en lugar de responder JSON. Verifica el acceso público.',
-          };
-        }
+        if (trimmed.startsWith('<')) return { ok: false, error: 'Apps Script pidió inicio de sesión.' };
         try {
           return { ok: true, data: JSON.parse(trimmed) };
         } catch (err) {
@@ -703,8 +530,7 @@
         if (!url) return { ok: false, error: 'No hay URL de Apps Script configurada.' };
         try {
           const query = new URLSearchParams(Object.assign({ action }, params || {}));
-          const separator = url.includes('?') ? '&' : '?';
-          const response = await fetch(url + separator + query.toString(), { method: 'GET', redirect: 'follow' });
+          const response = await fetch(url + (url.includes('?') ? '&' : '?') + query.toString(), { method: 'GET', redirect: 'follow' });
           if (!response.ok) return { ok: false, error: 'HTTP ' + response.status };
           return parseAppsScriptBody(await response.text());
         } catch (err) {
@@ -714,7 +540,7 @@
 
       async function callAppsScriptPost(appsScriptUrl, action, payload) {
         const url = String(appsScriptUrl || '').trim();
-        if (!url) return { ok: false, error: 'Modo local (sin URL de Google Apps Script)' };
+        if (!url) return { ok: false, error: 'Modo local' };
         try {
           const response = await fetch(url, {
             method: 'POST',
@@ -725,7 +551,7 @@
           if (!response.ok) return { ok: false, error: 'HTTP ' + response.status };
           return parseAppsScriptBody(await response.text());
         } catch (err) {
-          return { ok: false, error: err instanceof Error ? err.message : 'Error enviando datos a Apps Script' };
+          return { ok: false, error: err instanceof Error ? err.message : 'Error enviando datos' };
         }
       }
 
@@ -754,66 +580,16 @@
           expenses: Array.isArray(remote.expenses) ? remote.expenses : current.expenses,
           settings: {
             appsScriptUrl: current.settings.appsScriptUrl,
+            menuPdfUrl: typeof rs.menuPdfUrl === 'string' && rs.menuPdfUrl ? rs.menuPdfUrl : current.settings.menuPdfUrl,
             adminPin: typeof rs.adminPin === 'string' && rs.adminPin ? rs.adminPin : current.settings.adminPin,
-            storeOpen:
-              rs.storeOpen !== undefined
-                ? Boolean(rs.storeOpen)
-                : rs.localAbierto !== undefined
-                  ? String(rs.localAbierto).toLowerCase() !== 'false'
-                  : current.settings.storeOpen,
+            storeOpen: rs.storeOpen !== undefined ? Boolean(rs.storeOpen) : current.settings.storeOpen,
             bbvaKey: typeof rs.bbvaKey === 'string' && rs.bbvaKey ? rs.bbvaKey : current.settings.bbvaKey,
             nequiNumber: typeof rs.nequiNumber === 'string' && rs.nequiNumber ? rs.nequiNumber : current.settings.nequiNumber,
-            showBbvaToClient:
-              rs.showBbvaToClient !== undefined
-                ? String(rs.showBbvaToClient).toLowerCase() !== 'false'
-                : rs.mostrarBbva !== undefined
-                  ? String(rs.mostrarBbva).toLowerCase() !== 'false'
-                  : current.settings.showBbvaToClient,
-            showNequiToClient:
-              rs.showNequiToClient !== undefined
-                ? String(rs.showNequiToClient).toLowerCase() !== 'false'
-                : rs.mostrarNequi !== undefined
-                  ? String(rs.mostrarNequi).toLowerCase() !== 'false'
-                  : current.settings.showNequiToClient,
-            visualMenuSlots:
-              Array.isArray(rs.visualMenuSlots) && rs.visualMenuSlots.length > 0
-                ? rs.visualMenuSlots
-                : current.settings.visualMenuSlots,
-            hideDefaultMenuCards:
-              rs.hideDefaultMenuCards !== undefined
-                ? String(rs.hideDefaultMenuCards).toLowerCase() === 'true'
-                : current.settings.hideDefaultMenuCards,
+            showBbvaToClient: rs.showBbvaToClient !== undefined ? String(rs.showBbvaToClient).toLowerCase() !== 'false' : current.settings.showBbvaToClient,
+            showNequiToClient: rs.showNequiToClient !== undefined ? String(rs.showNequiToClient).toLowerCase() !== 'false' : current.settings.showNequiToClient,
             lastSyncAt: new Date().toISOString(),
           },
         };
-      }
-
-      function compressHdMenuImage(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
-          reader.onload = () => {
-            const dataUrl = String(reader.result || '');
-            const img = new Image();
-            img.onerror = () => resolve(dataUrl);
-            img.onload = () => {
-              const maxWidth = 1440;
-              const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-              const canvas = document.createElement('canvas');
-              canvas.width = Math.round(img.width * scale);
-              canvas.height = Math.round(img.height * scale);
-              const ctx = canvas.getContext('2d');
-              if (!ctx) return resolve(dataUrl);
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              const webp = canvas.toDataURL('image/webp', 0.88);
-              if (webp.startsWith('data:image/webp') && webp.length < dataUrl.length) return resolve(webp);
-              const jpeg = canvas.toDataURL('image/jpeg', 0.88);
-              resolve(jpeg.length < dataUrl.length ? jpeg : dataUrl);
-            };
-            img.src = dataUrl;
-          };
-          reader.readAsDataURL(file);
-        });
       }
 
       // =========================================================================
@@ -825,7 +601,7 @@
       let menuSavedTimer = null;
       let whatsappCopiedTimer = null;
       let paymentSavedTimer = null;
-      let visualSavedTimer = null;
+      let pdfSavedTimer = null;
       let copiedDrawerPayTimer = null;
 
       function createDefaultBowl(dailyMenu) {
@@ -920,30 +696,19 @@
         draftShowBbva: portalState.settings.showBbvaToClient,
         draftShowNequi: portalState.settings.showNequiToClient,
         paymentSavedMsg: '',
-        draftVisualSlots: portalState.settings.visualMenuSlots?.length
-          ? cloneData(portalState.settings.visualMenuSlots)
-          : cloneData(DEFAULT_VISUAL_MENU_SLOTS),
-        draftHideDefaults: Boolean(portalState.settings.hideDefaultMenuCards),
-        visualMenuSavedMsg: '',
-        uploadingSlotId: '',
-        urlInput: portalState.settings.appsScriptUrl,
-        pinConfigInput: portalState.settings.adminPin,
+        draftPdfUrl: portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL,
+        pdfSavedMsg: '',
         deliveryFees: {},
       };
 
       function syncDraftsWithPortalState() {
         adminUi.draftMenu = cloneData(portalState.dailyMenu);
         adminUi.draftPresets = cloneData(portalState.presets);
-        adminUi.urlInput = portalState.settings.appsScriptUrl;
-        adminUi.pinConfigInput = portalState.settings.adminPin;
         adminUi.draftBbvaKey = portalState.settings.bbvaKey;
         adminUi.draftNequiNumber = portalState.settings.nequiNumber;
         adminUi.draftShowBbva = portalState.settings.showBbvaToClient;
         adminUi.draftShowNequi = portalState.settings.showNequiToClient;
-        adminUi.draftVisualSlots = portalState.settings.visualMenuSlots?.length
-          ? cloneData(portalState.settings.visualMenuSlots)
-          : cloneData(DEFAULT_VISUAL_MENU_SLOTS);
-        adminUi.draftHideDefaults = Boolean(portalState.settings.hideDefaultMenuCards);
+        adminUi.draftPdfUrl = portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL;
       }
 
       function setPortalState(nextState, syncAdminDrafts) {
@@ -1168,207 +933,102 @@
         `;
       }
 
-      function renderPdfMenuRow({ name, price, description, darkText, accentPrice = '#64101B' }) {
-        return `
-          <div class="space-y-0.5">
-            <div class="flex items-baseline gap-2">
-              <span class="font-bold text-base sm:text-lg shrink-0 ${darkText ? 'text-[#231812]' : 'text-[#2B1B14]'}">${escapeHtml(name)}</span>
-              <span aria-hidden="true" class="flex-1 border-b-2 border-dotted border-current opacity-35 translate-y-[-3px]"></span>
-              <span style="color: ${escapeAttr(accentPrice)}" class="font-mono-tabular font-extrabold text-lg sm:text-xl shrink-0">${escapeHtml(price)}</span>
-            </div>
-            ${description ? `<p class="text-xs sm:text-sm leading-snug ${darkText ? 'text-[#2D180C]/90' : 'text-[#5A4D44]'}">${escapeHtml(description)}</p>` : ''}
-          </div>
-        `;
-      }
+      // =========================================================================
+      // PESTAÑA MENÚ: RENDERIZA TODAS LAS PÁGINAS DEL PDF EN CASCADA VERTICAL
+      // =========================================================================
 
-      function renderHdSlotImage(slot) {
-        return `<div class="rounded-2xl overflow-hidden border border-[#E2D5C5] bg-white"><img src="${escapeAttr(slot.imageUrl)}" alt="${escapeAttr(slot.title || 'Menú Catatumbo HD')}" class="w-full h-auto block object-contain" /></div>`;
-      }
-
-      function renderRegularMenuTab() {
-        const visualMenuSlots = portalState.settings.visualMenuSlots?.length
-          ? portalState.settings.visualMenuSlots
-          : DEFAULT_VISUAL_MENU_SLOTS;
-        const hideDefaultMenuCards = Boolean(portalState.settings.hideDefaultMenuCards);
-        const slotsMap = new Map(visualMenuSlots.map((s) => [s.id, s]));
-        const defaultIds = new Set(['slot-portada', 'slot-desayunos', 'slot-favoritos', 'slot-bowls', 'slot-extras', 'slot-cierre']);
-        const extraSlots = visualMenuSlots.filter((s) => !defaultIds.has(s.id) && s.enabled !== false && Boolean(String(s.imageUrl || '').trim()));
-
-        const getSlot = (id) => slotsMap.get(id);
-        const hasImg = (slot) => slot && slot.enabled !== false && Boolean(String(slot.imageUrl || '').trim());
-        const isDisabled = (slot) => slot && slot.enabled === false;
-
-        const renderSlotOrDefault = (id, defaultHtml) => {
-          const slot = getSlot(id);
-          if (isDisabled(slot)) return '';
-          if (hasImg(slot)) return renderHdSlotImage(slot);
-          return hideDefaultMenuCards ? '' : defaultHtml;
-        };
-
-        const portadaDefault = `
-          <div class="rounded-2xl overflow-hidden bg-[#181513] text-white border border-black/20">
-            <div class="px-6 sm:px-10 pt-10 pb-8 text-center space-y-4">
-              ${renderHeroEmblemSvg('w-48 sm:w-56 h-auto text-white mx-auto')}
-              <h1 class="font-sans text-5xl sm:text-6xl font-black tracking-tight text-[#EB6B1D] leading-none">MENÚ</h1>
-              <div class="inline-block bg-[#D4B093] text-[#181513] px-6 py-1.5 rounded-sm font-medium italic text-sm sm:text-base">${escapeHtml(CATATUMBO_INFO.tagline)}</div>
-              <p class="text-xs text-stone-300 max-w-md mx-auto pt-1">Carta visual oficial de Catatumbo · Abiertos desde las ${escapeHtml(CATATUMBO_INFO.openHourText)}</p>
-            </div>
-            <div class="bg-[#D4B093] text-[#181513] px-6 py-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold">
-              <span class="inline-flex items-center gap-1.5">${iconSvg('instagram', 'w-4 h-4 text-[#64101B]')}<span>${escapeHtml(CATATUMBO_INFO.instagram)}</span></span>
-              <span class="text-[#64101B]/40 hidden sm:inline">|</span>
-              <span class="inline-flex items-center gap-1.5 font-mono-tabular">${iconSvg('phone', 'w-4 h-4 text-[#64101B]')}<span>${escapeHtml(CATATUMBO_INFO.secondaryPhone)}</span></span>
-              <span class="text-[#64101B]/40 hidden sm:inline">|</span>
-              <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#64101B] underline underline-offset-2">
-                ${iconSvg('map-pin', 'w-4 h-4 text-[#64101B]')}
-                <span>${escapeHtml(CATATUMBO_INFO.address)}</span>
-              </a>
-            </div>
-          </div>`;
-
-        const desayunosCard = `
-          <article class="rounded-2xl bg-[#EB6B1D] p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div class="space-y-6">
-              <div class="text-center space-y-1">
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white italic leading-tight">Desayunos que enamoran</h2>
-                <p class="text-xs font-semibold text-[#3C1B09]">Preparados al momento · 8:00 a.m. – 11:00 a.m.</p>
-              </div>
-              <div class="space-y-4">
-                ${renderPdfMenuRow({ name: 'Arepa rellena (1 sabor)', price: '$ 9.900', description: 'Clásica, doradita y rellena con tu sabor favorito.', darkText: true, accentPrice: '#3D1908' })}
-                ${renderPdfMenuRow({ name: 'Arepa mixta (2 sabores)', price: '$ 14.900', description: 'Perfecta para los indecisos. ¡Dos sabores en una sola mordida!', darkText: true, accentPrice: '#3D1908' })}
-                ${renderPdfMenuRow({ name: 'Huevos al gusto con arepitas', price: '$ 10.900', description: 'Tradicional y fresco.', darkText: true, accentPrice: '#3D1908' })}
-                ${renderPdfMenuRow({ name: 'Arepa de choclo', price: '$ 9.900', description: 'Dorada, crujiente, con mucho queso derretido y suero costeño cremoso.', darkText: true, accentPrice: '#3D1908' })}
-              </div>
-            </div>
-            <div class="pt-3 border-t border-black/15 text-xs font-medium text-[#2D180C]">
-              Luego de las 11:00 a.m. no ofrecemos desayunos con huevos; las arepas de sabores quedan bajo aprobación.
-            </div>
-          </article>`;
-
-        const favoritosCard = `
-          <article class="rounded-2xl bg-white border border-[#E2D5C5] p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div class="space-y-6">
-              <div class="text-center space-y-1">
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#EB6B1D] italic leading-tight">Nuestros Favoritos</h2>
-                <p class="text-xs font-semibold text-[#64101B]">Desayunos especiales de la casa (8:00 a.m. – 11:00 a.m.)</p>
-              </div>
-              <div class="space-y-5">
-                ${renderPdfMenuRow({ name: 'Huevos napolitanos', price: '$ 12.900', description: 'Huevos suaves en salsa napolitana, con perejil fresco y un toque de oliva. Acompañados de pan crujiente.' })}
-                ${renderPdfMenuRow({ name: 'Huevos poché libaneses', price: '$ 14.900', description: 'Huevos poché sobre pan pita con especias, tocineta, pimentón y perejil fresco. Cubiertos con nuestra salsa cremosa especial… ¡una delicia única!' })}
-                ${renderPdfMenuRow({ name: 'Desayuno típico', price: '$ 16.900', description: 'Dos arepitas, huevo frito, fríjoles, queso rallado, aguacate y proteína a elección. ¡Un clásico para comenzar el día con energía!' })}
-              </div>
-            </div>
-            <div class="flex items-center gap-3 pt-3 border-t border-[#F2EAE0]">
-              <div class="w-12 h-12 rounded-xl bg-[#181513] text-[#EB6B1D] flex items-center justify-center shrink-0">${iconSvg('utensils', 'w-5 h-5')}</div>
-              <div class="text-xs text-[#5A4D44]">
-                <strong class="text-[#181513] block">${escapeHtml(CATATUMBO_INFO.subtagline)}</strong>
-                <span>Arepas, bowls y café recién hechos en ${escapeHtml(CATATUMBO_INFO.address)}.</span>
-              </div>
-            </div>
-          </article>`;
-
-        const dSlot = getSlot('slot-desayunos');
-        const fSlot = getSlot('slot-favoritos');
-        const showDesCard = !isDisabled(dSlot) && !hasImg(dSlot) && !hideDefaultMenuCards;
-        const showFavCard = !isDisabled(fSlot) && !hasImg(fSlot) && !hideDefaultMenuCards;
-
-        const desayunosYFavoritosHtml = showDesCard && showFavCard
-          ? `<div class="grid md:grid-cols-2 gap-6 items-stretch">${desayunosCard}${favoritosCard}</div>`
-          : `<div class="space-y-6">
-              ${hasImg(dSlot) ? renderHdSlotImage(dSlot) : ''}
-              ${showDesCard ? desayunosCard : ''}
-              ${hasImg(fSlot) ? renderHdSlotImage(fSlot) : ''}
-              ${showFavCard ? favoritosCard : ''}
-            </div>`;
-
-        const bowlsDefault = `
-          <article class="rounded-2xl overflow-hidden bg-gradient-to-b from-[#231B16] via-[#5F3418] to-[#C86419] text-white p-6 sm:p-10 space-y-8">
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-              <div class="text-center md:text-left space-y-3">
-                <div class="font-display text-3xl sm:text-4xl font-bold italic">Bowl Tradicional</div>
-                <div class="inline-block bg-[#EB6B1D] text-white font-mono-tabular font-extrabold text-2xl sm:text-3xl px-5 py-1.5 rounded-xl">$ 19.900</div>
-                <div class="text-sm text-stone-100 leading-relaxed pt-1">
-                  <strong class="block text-white">Arma tu bowl a tu gusto:</strong>
-                  elige 1 base, 1 proteína, 2 acompañamientos y ensalada. <em class="text-[#FAD4B8]">Incluye sopa o crema del día y jugo natural.</em>
-                </div>
-              </div>
-              <div class="bg-black/25 border border-white/15 rounded-2xl p-5 flex items-center justify-around gap-2 text-center">
-                <div class="space-y-1">${iconSvg('utensils', 'w-7 h-7 mx-auto text-[#EB6B1D]')}<div class="text-[11px] font-semibold">1 Base</div></div>
-                <span class="text-xl font-bold text-[#EB6B1D]">+</span>
-                <div class="space-y-1">${iconSvg('flame', 'w-7 h-7 mx-auto text-[#EB6B1D]')}<div class="text-[11px] font-semibold">1 Proteína</div></div>
-                <span class="text-xl font-bold text-[#EB6B1D]">+</span>
-                <div class="space-y-1">${iconSvg('salad', 'w-7 h-7 mx-auto text-[#EB6B1D]')}<div class="text-[11px] font-semibold">2 Acomp. + Ensalada</div></div>
-                <span class="text-xl font-bold text-[#EB6B1D]">=</span>
-                <div class="space-y-1">${iconSvg('soup', 'w-7 h-7 mx-auto text-white')}<div class="text-[11px] font-semibold">Bowl + Sopa + Jugo</div></div>
-              </div>
-            </div>
-            <div class="pt-6 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-1.5">
-                <div class="font-display text-3xl sm:text-4xl font-bold italic text-[#181513]">Bowl Premium</div>
-                <p class="text-sm sm:text-base text-white/95">La versión más completa, con <strong class="underline">dos proteínas</strong> en lugar de una.</p>
-              </div>
-              <div class="inline-block bg-[#64101B] text-white font-mono-tabular font-extrabold text-2xl sm:text-3xl px-6 py-2 rounded-xl w-fit shrink-0">$ 25.900</div>
-            </div>
-          </article>`;
-
-        const extrasDefault = `
-          <article class="rounded-2xl bg-gradient-to-br from-[#F5ECE2] to-[#DEC2A8] border border-[#DFC7B0] p-6 sm:p-10">
-            <div class="grid md:grid-cols-2 gap-10">
-              <div class="space-y-5">
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#EB6B1D]">Extras</h2>
-                <div class="space-y-3.5">
-                  ${renderPdfMenuRow({ name: 'Sopa o Crema', price: '$ 6.000' })}
-                  ${renderPdfMenuRow({ name: 'Ensalada al gusto', price: '$ 5.000' })}
-                  ${renderPdfMenuRow({ name: 'Acompañamientos', price: '$ 3.000' })}
-                </div>
-              </div>
-              <div class="space-y-5">
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#EB6B1D]">Bebidas</h2>
-                <div class="space-y-3">
-                  ${renderPdfMenuRow({ name: 'Batido natural', price: '$ 6.900' })}
-                  ${renderPdfMenuRow({ name: 'Milo caliente o frío', price: '$ 6.000' })}
-                  ${renderPdfMenuRow({ name: 'Capuccino o americano', price: '$ 5.000' })}
-                  ${renderPdfMenuRow({ name: 'Coca-Cola', price: '$ 3.000' })}
-                  ${renderPdfMenuRow({ name: 'Ginger', price: '$ 4.000' })}
-                  ${renderPdfMenuRow({ name: 'Agua (sin o con gas)', price: '$ 3.000' })}
-                  ${renderPdfMenuRow({ name: 'Agua saborizada', price: '$ 3.000' })}
-                  ${renderPdfMenuRow({ name: 'Jugo del día', price: '$ 3.000' })}
-                </div>
-              </div>
-            </div>
-          </article>`;
-
-        const cierreDefault = `
-          <div class="rounded-2xl bg-[#181513] text-white px-6 py-8 text-center space-y-3">
-            ${renderHeroEmblemSvg('w-40 h-auto text-white mx-auto')}
-            <p class="font-display text-lg sm:text-xl font-semibold text-white">El balance perfecto, en las combinaciones de sabores.</p>
-            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs text-stone-300 font-mono-tabular">
-              <span>@${escapeHtml(CATATUMBO_INFO.instagram)}</span>
-              <span>${escapeHtml(CATATUMBO_INFO.secondaryPhone)}</span>
-              <span>Domicilios: ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
-              <span>${escapeHtml(CATATUMBO_INFO.address)}</span>
-            </div>
-          </div>`;
-
-        const anyHdUploaded = visualMenuSlots.some(hasImg);
-        const emptyHdBanner =
-          hideDefaultMenuCards && !anyHdUploaded
-            ? `<div class="rounded-2xl border border-dashed border-[#D8C9B8] bg-white p-10 text-center space-y-2">
-                <h2 class="font-display text-2xl font-bold text-[#1D1815]">Espacios listos para tus imágenes HD</h2>
-                <p class="text-sm text-[#66584E]">Ingresa al panel Admin → Menú Visual (HD) para subir tus páginas del menú en alta calidad.</p>
-              </div>`
-            : '';
+      function renderPdfMenuTab() {
+        const pdfUrl = (portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL).trim();
 
         return `
-          <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
-            ${emptyHdBanner}
-            ${renderSlotOrDefault('slot-portada', portadaDefault)}
-            ${desayunosYFavoritosHtml}
-            ${renderSlotOrDefault('slot-bowls', bowlsDefault)}
-            ${renderSlotOrDefault('slot-extras', extrasDefault)}
-            ${renderSlotOrDefault('slot-cierre', cierreDefault)}
-            ${extraSlots.map(renderHdSlotImage).join('\n')}
+          <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#181513] text-white rounded-2xl p-5 sm:p-6">
+              <div>
+                <div class="text-xs font-semibold text-[#EB6B1D] uppercase tracking-wider">Carta Oficial · Desliza hacia abajo</div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold mt-0.5">Menú Completo Catatumbo</h1>
+                <p class="text-xs text-stone-300 mt-1">Desayunos, bowls tradicionales y premium, extras y bebidas.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="${escapeAttr(pdfUrl)}" download="Menu_Catatumbo.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">
+                  ${iconSvg('download', 'w-4 h-4')}
+                  <span>Descargar PDF</span>
+                </a>
+                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors">
+                  ${iconSvg('shopping-bag', 'w-4 h-4')}
+                  <span>Pedir</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="pdf-pages-stack" class="space-y-4">
+              <div class="bg-white border border-[#E2D5C5] rounded-2xl p-12 text-center space-y-3">
+                <div class="w-8 h-8 border-4 border-[#EB6B1D] border-t-transparent rounded-full animate-spin mx-auto"></div>
+                <p class="text-sm font-medium text-[#5A4D44]">Cargando páginas del menú...</p>
+              </div>
+            </div>
+
+            <div class="text-center pt-2">
+              <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-sm font-semibold transition-colors shadow-sm">
+                ${iconSvg('shopping-bag', 'w-4 h-4')}
+                <span>Armar mi pedido a domicilio</span>
+              </button>
+            </div>
           </section>
         `;
+      }
+
+      async function mountPdfPagesIntoStack() {
+        const container = document.getElementById('pdf-pages-stack');
+        if (!container) return;
+
+        const pdfUrl = (portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL).trim();
+
+        if (!window.pdfjsLib) {
+          container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[82vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo PDF"></iframe>`;
+          return;
+        }
+
+        try {
+          const loadingTask = window.pdfjsLib.getDocument(pdfUrl);
+          const pdf = await loadingTask.promise;
+          container.innerHTML = '';
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const targetCssWidth = Math.min(container.clientWidth || 840, 860);
+
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const unscaledViewport = page.getViewport({ scale: 1 });
+            const scale = (targetCssWidth / unscaledViewport.width) * dpr;
+            const viewport = page.getViewport({ scale });
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'rounded-2xl overflow-hidden border border-[#E2D5C5] bg-white shadow-sm';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+            canvas.style.display = 'block';
+            canvas.setAttribute('aria-label', `Página ${pageNum} de ${pdf.numPages} del Menú Catatumbo`);
+
+            wrapper.appendChild(canvas);
+            container.appendChild(wrapper);
+
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport }).promise;
+          }
+        } catch (err) {
+          container.innerHTML = `
+            <div class="space-y-3">
+              <iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[82vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo PDF"></iframe>
+              <p class="text-xs text-center text-[#66584E]">
+                Asegúrate de subir <code class="font-mono-tabular font-semibold">menu.pdf</code> en la misma carpeta de <code class="font-mono-tabular font-semibold">index.html</code> o abrirlo con el botón <strong>Descargar PDF</strong>.
+              </p>
+            </div>
+          `;
+        }
       }
 
       function renderPlanResultsHtml() {
@@ -1821,8 +1481,7 @@
           '',
           '*Detalle del pedido:*',
           ...order.items.map(
-            (i) =>
-              `- ${i.quantity}x ${i.name}${i.requiresApproval ? ' [REQUIERE APROBACIÓN]' : ''}${i.details ? ' (' + i.details + ')' : ''}`
+            (i) => `- ${i.quantity}x ${i.name}${i.details ? ' (' + i.details + ')' : ''}`
           ),
           '',
           order.paymentMethod === 'plan_tiquetera'
@@ -1954,11 +1613,6 @@
                       : formatCOP(ord.totalCOP) + ' + envío'
                   )}</span>
                 </div>
-                ${
-                  ord.paymentMethod !== 'plan_tiquetera'
-                    ? '<p class="text-[11px] text-[#64101B]">El administrador calculará el valor del domicilio y te responderá por WhatsApp con el monto total.</p>'
-                    : ''
-                }
               </div>
               ${ord.paymentMethod !== 'plan_tiquetera' ? renderDrawerPaymentChannelsHtml(false) : ''}
               <div class="space-y-2.5">
@@ -2098,31 +1752,6 @@
             })
             .join('');
 
-          const extraCartHtml =
-            appUi.cart.length > 0
-              ? `<div class="bg-white border border-[#E2D5C5] rounded-xl p-4 space-y-2.5">
-                  <div class="text-xs font-bold uppercase text-[#5A2E1B]">Adicionales en tu pedido</div>
-                  ${appUi.cart
-                    .map(
-                      (item) => `
-                      <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-[#F2EAE0] last:border-0">
-                        <div class="flex-1">
-                          <div class="font-semibold text-[#181513]">${escapeHtml(item.name)}</div>
-                          ${item.details ? `<div class="text-[#66584E]">${escapeHtml(item.details)}</div>` : ''}
-                        </div>
-                        <div class="inline-flex items-center border border-[#D8C9B8] rounded-md">
-                          <button type="button" data-action="cart-qty" data-id="${escapeAttr(item.id)}" data-delta="-1" class="p-1 hover:bg-[#F2EAE0]" aria-label="Restar">${iconSvg('minus', 'w-3 h-3')}</button>
-                          <span class="px-2 font-mono-tabular font-semibold">${item.quantity}</span>
-                          <button type="button" data-action="cart-qty" data-id="${escapeAttr(item.id)}" data-delta="1" class="p-1 hover:bg-[#F2EAE0]" aria-label="Sumar">${iconSvg('plus', 'w-3 h-3')}</button>
-                        </div>
-                        <span class="font-mono-tabular font-bold text-[#64101B]">${escapeHtml(formatCOP(item.unitPrice * item.quantity))}</span>
-                        <button type="button" data-action="cart-remove" data-id="${escapeAttr(item.id)}" class="p-1 text-[#8C7B6E] hover:text-[#64101B]" aria-label="Eliminar">${iconSvg('trash-2', 'w-3.5 h-3.5')}</button>
-                      </div>`
-                    )
-                    .join('')}
-                </div>`
-              : '';
-
           const drawerPayBoxHtml = drawerUi.usePlanMode
             ? '<div class="p-3 rounded-lg bg-[#FCEEEF] border border-[#E6B8BE] text-xs text-[#64101B]"><strong>Sin costo ni método de pago requerido:</strong> tu almuerzo y el domicilio quedan cubiertos con tu Plan Tiquetera.</div>'
             : `<div class="space-y-2.5">
@@ -2158,7 +1787,6 @@
                 </div>
                 <div class="space-y-4">${bowlsHtml}</div>
               </div>
-              ${extraCartHtml}
               <div class="bg-white border border-[#E2D5C5] rounded-xl p-4 space-y-3.5">
                 <h3 class="font-display text-lg font-bold text-[#181513]">Datos de entrega y pago</h3>
                 <div class="grid sm:grid-cols-2 gap-3">
@@ -2319,7 +1947,7 @@
                 <div class="w-11 h-11 rounded-xl bg-[#181513] text-white flex items-center justify-center">${iconSvg('lock', 'w-5 h-5')}</div>
                 <div class="space-y-1">
                   <h2 data-action="admin-autofill-pin" title="Clic para colocar PIN automáticamente" class="font-display text-2xl font-bold text-[#1D1815] cursor-pointer select-none">Panel Administrativo Catatumbo</h2>
-                  <p class="text-sm text-[#66584E]">Ingresa el PIN de administración para actualizar el menú diario a las 10:00 a.m., gestionar tiqueteras de clientes, pedidos de almuerzo y Google Sheets.</p>
+                  <p class="text-sm text-[#66584E]">Ingresa el PIN de administración para actualizar el menú diario, gestionar tiqueteras, pedidos y el enlace del PDF de la carta.</p>
                 </div>
                 <form data-form="admin-unlock" class="space-y-4">
                   <div>
@@ -2354,7 +1982,7 @@
 
         const adminTabs = [
           { id: 'menu', label: 'Menú Rápido (10 AM)' },
-          { id: 'carta', label: 'Menú Visual (HD)' },
+          { id: 'carta', label: 'Carta PDF' },
           { id: 'clientes', label: 'Clientes & Tiqueteras' },
           { id: 'pedidos', label: `Pedidos Domicilio (${portalState.orders.length})` },
           { id: 'gastos', label: 'Gastos y Facturas' },
@@ -2373,87 +2001,28 @@
         let tabBodyHtml = '';
 
         if (adminUi.activeTab === 'carta') {
-          const slotsHtml = adminUi.draftVisualSlots
-            .map((slot, index) => {
-              const isDefaultSlot = DEFAULT_VISUAL_MENU_SLOTS.some((d) => d.id === slot.id);
-              const previewBox = slot.imageUrl
-                ? `<div class="rounded-xl overflow-hidden border border-[#E2D5C5] bg-[#FAF7F2]"><img src="${escapeAttr(slot.imageUrl)}" alt="${escapeAttr(slot.title)}" class="w-full max-h-64 object-contain mx-auto block" /></div>`
-                : `<div class="rounded-xl border border-dashed border-[#D8C9B8] bg-[#FAF7F2] py-10 px-4 text-center space-y-1">
-                    ${iconSvg('image', 'w-7 h-7 mx-auto text-[#8C7B6E]')}
-                    <div class="text-xs font-semibold text-[#5A4D44]">Espacio #${index + 1} · ${isDefaultSlot ? 'Mostrando tarjeta visual base' : 'Sin imagen'}</div>
-                    <div class="text-[11px] text-[#8C7B6E]">Sube tu imagen en HD o pega un enlace para reemplazar este bloque.</div>
-                  </div>`;
-
-              return `
-                <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-4 flex flex-col justify-between">
-                  <div class="space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                      <input type="text" data-input="admin-slot-title" data-slot-id="${escapeAttr(slot.id)}" value="${escapeAttr(slot.title)}" class="flex-1 px-3 py-1.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm font-bold text-[#1D1815]" />
-                      <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A4D44] shrink-0">
-                        <input type="checkbox" data-input="admin-slot-enabled" data-slot-id="${escapeAttr(slot.id)}" ${slot.enabled !== false ? 'checked ' : ''}class="accent-[#64101B]" />
-                        <span>Visible</span>
-                      </label>
-                    </div>
-                    ${previewBox}
-                    <div class="flex flex-wrap items-center gap-2">
-                      <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#64101B] hover:bg-[#4e0b14] text-white text-xs font-semibold cursor-pointer transition-colors">
-                        ${iconSvg('upload', 'w-3.5 h-3.5')}
-                        <span>${adminUi.uploadingSlotId === slot.id ? 'Optimizando HD...' : 'Subir imagen HD'}</span>
-                        <input type="file" accept="image/*" data-input="admin-slot-file" data-slot-id="${escapeAttr(slot.id)}" class="hidden" />
-                      </label>
-                      ${
-                        slot.imageUrl
-                          ? `<button type="button" data-action="admin-slot-clear-img" data-slot-id="${escapeAttr(slot.id)}" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[#D8C9B8] text-xs font-medium text-[#64101B] hover:bg-[#FCEEEF]">${iconSvg('trash-2', 'w-3.5 h-3.5')}<span>Quitar imagen</span></button>`
-                          : ''
-                      }
-                      ${
-                        !isDefaultSlot
-                          ? `<button type="button" data-action="admin-slot-delete" data-slot-id="${escapeAttr(slot.id)}" class="ml-auto text-xs font-semibold text-[#8C7B6E] hover:text-[#64101B]">Eliminar espacio</button>`
-                          : ''
-                      }
-                    </div>
-                    <div>
-                      <label class="block text-[11px] font-semibold text-[#66584E] mb-1">O pega enlace URL de imagen HD (opcional)</label>
-                      <input type="url" data-input="admin-slot-url" data-slot-id="${escapeAttr(slot.id)}" value="${escapeAttr(String(slot.imageUrl || '').startsWith('data:') ? '' : slot.imageUrl)}" placeholder="${escapeAttr(String(slot.imageUrl || '').startsWith('data:') ? 'Imagen HD cargada desde archivo local' : 'https://.../pagina-menu-hd.jpg')}" class="w-full px-3 py-1.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs font-mono-tabular" />
-                    </div>
-                  </div>
-                </div>`;
-            })
-            .join('');
-
           tabBodyHtml = `
-            <div class="space-y-6">
-              <div class="bg-white border border-[#E2D5C5] rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="space-y-1">
-                  <h3 class="font-display text-2xl font-bold text-[#1D1815]">Editar Menú Visual en HD (Carta completa)</h3>
-                  <p class="text-xs text-[#66584E] max-w-2xl leading-relaxed">Sube las imágenes en HD de cada página/espacio de tu menú (reemplazan automáticamente los bloques actuales de la pestaña <strong>Menú</strong>) o pega el enlace URL de cada imagen. Al descargar tu <strong>index.html</strong> para GitHub, todas las imágenes subidas quedan guardadas dentro de ese único archivo.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <button type="button" data-action="admin-save-visual-menu" ${adminUi.busyAction === 'save-visual-menu' ? 'disabled ' : ''}class="px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-60">
-                    ${adminUi.busyAction === 'save-visual-menu' ? 'Guardando...' : 'Guardar Menú Visual HD'}
-                  </button>
-                  <button type="button" data-action="download-standalone-html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#181513] hover:bg-[#332E2A] text-white text-xs sm:text-sm font-semibold transition-colors">
-                    ${iconSvg('download', 'w-4 h-4')}
-                    <span>Descargar 1 HTML (GitHub)</span>
-                  </button>
-                </div>
-              </div>
-              ${adminUi.visualMenuSavedMsg ? `<div class="p-3.5 rounded-xl bg-[#EEF6F0] border border-[#B7DBC2] text-[#2D6A4F] text-xs sm:text-sm font-semibold">${escapeHtml(adminUi.visualMenuSavedMsg)}</div>` : ''}
-              <label class="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#D8C9B8] cursor-pointer">
+            <div class="max-w-3xl bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-5">
+              <div class="flex items-center gap-2.5">
+                ${iconSvg('file-text', 'w-5 h-5 text-[#64101B]')}
                 <div>
-                  <div class="text-sm font-semibold text-[#1D1815]">Mostrar únicamente mis imágenes HD subidas</div>
-                  <div class="text-xs text-[#66584E]">Oculta las tarjetas de texto por defecto en los espacios donde aún no hayas subido imagen HD.</div>
+                  <h3 class="font-display text-2xl font-bold text-[#1D1815]">Configurar PDF del Menú</h3>
+                  <p class="text-xs text-[#66584E]">Todas las páginas del PDF se dibujan automáticamente una debajo de otra en la pestaña <strong>Menú</strong>.</p>
                 </div>
-                <input type="checkbox" data-input="admin-hide-defaults" ${adminUi.draftHideDefaults ? 'checked ' : ''}class="w-4 h-4 accent-[#EB6B1D]" />
-              </label>
-              <div class="grid md:grid-cols-2 gap-6">${slotsHtml}</div>
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <button type="button" data-action="admin-add-extra-slot" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D8C9B8] bg-white hover:bg-[#F2EAE0] text-xs font-semibold text-[#1D1815]">
-                  ${iconSvg('plus', 'w-4 h-4 text-[#EB6B1D]')}
-                  <span>Agregar otro espacio HD</span>
-                </button>
-                <button type="button" data-action="admin-restore-slots" class="text-xs font-semibold text-[#66584E] hover:text-[#64101B] underline">Restaurar espacios iniciales</button>
               </div>
+              <form data-form="admin-save-pdf" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Ruta o enlace directo al archivo PDF</label>
+                  <input required type="text" data-input="admin-pdf-url" value="${escapeAttr(adminUi.draftPdfUrl)}" placeholder="./menu.pdf" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm font-mono-tabular" />
+                  <p class="text-[11px] text-[#66584E] mt-1.5 leading-relaxed">
+                    Deja <code class="font-mono-tabular font-semibold">./menu.pdf</code> y sube tu archivo PDF con ese nombre junto a <code class="font-mono-tabular font-semibold">index.html</code>, o pega aquí una URL pública directa a tu PDF.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">Guardar Ruta PDF</button>
+                  ${adminUi.pdfSavedMsg ? `<span class="text-xs font-semibold text-[#2D6A4F]">${escapeHtml(adminUi.pdfSavedMsg)}</span>` : ''}
+                </div>
+              </form>
             </div>`;
         } else if (adminUi.activeTab === 'menu') {
           const categoriesHtml = MENU_CATEGORIES.map((cat) => {
@@ -2474,7 +2043,7 @@
                       ${isOn ? iconSvg('check', 'w-3.5 h-3.5 shrink-0') : ''}
                       <span>${escapeHtml(opt.label)}</span>
                     </button>
-                    <button type="button" data-action="admin-remove-capsule" data-menu-key="${escapeAttr(cat.menuKey)}" data-preset-key="${escapeAttr(cat.presetKey)}" data-label="${escapeAttr(opt.label)}" title="Quitar &quot;${escapeAttr(opt.label)}&quot; de las cápsulas" aria-label="Quitar ${escapeAttr(opt.label)}" class="px-1.5 py-1.5 rounded-r-lg border border-l-0 text-xs transition-colors ${stateCls} ${isOn ? 'opacity-90 hover:opacity-100' : 'opacity-60 hover:opacity-100'}">×</button>
+                    <button type="button" data-action="admin-remove-capsule" data-menu-key="${escapeAttr(cat.menuKey)}" data-preset-key="${escapeAttr(cat.presetKey)}" data-label="${escapeAttr(opt.label)}" title="Quitar" aria-label="Quitar ${escapeAttr(opt.label)}" class="px-1.5 py-1.5 rounded-r-lg border border-l-0 text-xs transition-colors ${stateCls} ${isOn ? 'opacity-90 hover:opacity-100' : 'opacity-60 hover:opacity-100'}">×</button>
                   </div>`;
               })
               .join('');
@@ -2581,7 +2150,7 @@
                 <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Nombre completo</label><input required type="text" data-input="admin-client-name" value="${escapeAttr(adminUi.clientName)}" placeholder="Ej. Andrés Felipe Ruiz" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
                 <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Número celular</label><input required type="tel" data-input="admin-client-phone" value="${escapeAttr(adminUi.clientPhone)}" placeholder="312 456 7890" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
                 <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Código único de tarjeta (opcional)</label><input type="text" data-input="admin-client-code" value="${escapeAttr(adminUi.clientCode)}" placeholder="Aleatorio automático (ej. CAT-1235-TRE)" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm font-mono-tabular" /></div>
-                <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Dirección frecuente (sugerida en la lupa de domicilio)</label><input type="text" data-input="admin-client-address" value="${escapeAttr(adminUi.clientAddress)}" placeholder="Ej. Calle 63 #9-42, Piso 4" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
+                <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Dirección frecuente</label><input type="text" data-input="admin-client-address" value="${escapeAttr(adminUi.clientAddress)}" placeholder="Ej. Calle 63 #9-42, Piso 4" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
                 <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Notas (opcional)</label><input type="text" data-input="admin-client-notes" value="${escapeAttr(adminUi.clientNotes)}" placeholder="Ej. Sin cilantro en la ensalada" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
                 <button type="submit" ${adminUi.busyAction === 'create-client' ? 'disabled ' : ''}class="w-full py-2.5 rounded-lg bg-[#64101B] hover:bg-[#4e0b14] text-white text-sm font-semibold transition-colors disabled:opacity-60">
                   ${adminUi.busyAction === 'create-client' ? 'Registrando...' : 'Registrar Plan (10 Almuerzos)'}
@@ -2648,7 +2217,6 @@
                             <span aria-hidden="true">·</span>
                             <span>Estado: ${escapeHtml(ORDER_STATUS_LABELS[order.status] || order.status)}</span>
                             ${order.planCardCode ? `<span aria-hidden="true">·</span><span class="font-mono-tabular font-semibold text-[#1D1815]">Plan ${escapeHtml(order.planCardCode)}</span>` : ''}
-                            ${order.paymentReference ? `<span aria-hidden="true">·</span><span class="font-mono-tabular text-[#64101B]">Ref: ${escapeHtml(order.paymentReference)}</span>` : ''}
                           </div>
                           <h4 class="font-semibold text-base text-[#1D1815]">${escapeHtml(order.customerName)} · <span class="font-mono-tabular text-sm font-normal">${escapeHtml(order.customerPhone)}</span></h4>
                           <p class="text-xs text-[#4B3F37]">${escapeHtml(order.deliveryAddress)} (${escapeHtml(order.deliveryNeighborhood)})${order.notes ? ' · Nota: ' + escapeHtml(order.notes) : ''}</p>
@@ -2674,24 +2242,13 @@
                   })
                   .join('')}</div>`;
         } else if (adminUi.activeTab === 'gastos') {
-          const descPlaceholders = {
-            factura: 'Ej. Factura de energía / Arriendo',
-            inventario: 'Ej. Compra proteína, verduras y envases',
-            salario: 'Ej. Turno cocina / Domiciliario',
-            gasto_diario: 'Ej. Hielo, gas, bolsas',
-          };
-
           const expRowsHtml =
             filteredExpenses.length === 0
               ? '<tr><td colspan="5" class="py-8 text-center text-xs text-[#66584E]">No hay gastos ni facturas registradas para este filtro.</td></tr>'
               : filteredExpenses
                   .map((exp) => {
                     const isOverdue = exp.status === 'pendiente' && Boolean(exp.dueDate) && exp.dueDate < todayISO;
-                    const badgeMap = {
-                      factura: 'bg-[#FCEEEF] text-[#64101B]',
-                      inventario: 'bg-[#FFF3EA] text-[#9A3E08]',
-                      salario: 'bg-[#EFECE8] text-[#181513]',
-                    };
+                    const badgeMap = { factura: 'bg-[#FCEEEF] text-[#64101B]', inventario: 'bg-[#FFF3EA] text-[#9A3E08]', salario: 'bg-[#EFECE8] text-[#181513]' };
                     const badgeCls = badgeMap[exp.category] || 'bg-[#F2EAE0] text-[#4B3F37]';
 
                     return `
@@ -2701,11 +2258,7 @@
                         <td class="py-3 pr-3">
                           <div class="font-medium text-[#1D1815]">${escapeHtml(exp.description)}</div>
                           <div class="flex flex-wrap items-center gap-2 text-xs text-[#66584E]">
-                            ${
-                              exp.dueDate
-                                ? `<span class="inline-flex items-center gap-1 font-mono-tabular ${isOverdue ? 'text-[#64101B] font-semibold' : 'text-[#5A2E1B]'}">${iconSvg('calendar-clock', 'w-3 h-3')}Límite: ${escapeHtml(exp.dueDate)}${isOverdue ? ' (Vencida)' : ''}</span>`
-                                : ''
-                            }
+                            ${exp.dueDate ? `<span class="inline-flex items-center gap-1 font-mono-tabular ${isOverdue ? 'text-[#64101B] font-semibold' : 'text-[#5A2E1B]'}">${iconSvg('calendar-clock', 'w-3 h-3')}Límite: ${escapeHtml(exp.dueDate)}${isOverdue ? ' (Vencida)' : ''}</span>` : ''}
                             ${exp.notes ? `<span>· ${escapeHtml(exp.notes)}</span>` : ''}
                           </div>
                         </td>
@@ -2715,7 +2268,7 @@
                             <button type="button" data-action="admin-toggle-expense" data-expense-id="${escapeAttr(exp.id)}" class="px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ${
                               exp.status === 'pagado' ? 'bg-[#EEF6F0] text-[#2D6A4F] border-[#B7DBC2]' : 'bg-[#FFF3EA] text-[#9A3E08] border-[#F3C8A8]'
                             }">${exp.status === 'pagado' ? 'Pagado' : 'Pendiente'}</button>
-                            <button type="button" data-action="admin-delete-expense" data-expense-id="${escapeAttr(exp.id)}" aria-label="Eliminar ${escapeAttr(exp.description)}" class="p-1.5 rounded-md text-[#8C7B6E] hover:text-[#64101B] hover:bg-[#FCEEEF]">${iconSvg('trash-2', 'w-3.5 h-3.5')}</button>
+                            <button type="button" data-action="admin-delete-expense" data-expense-id="${escapeAttr(exp.id)}" aria-label="Eliminar" class="p-1.5 rounded-md text-[#8C7B6E] hover:text-[#64101B] hover:bg-[#FCEEEF]">${iconSvg('trash-2', 'w-3.5 h-3.5')}</button>
                           </div>
                         </td>
                       </tr>`;
@@ -2726,7 +2279,6 @@
             <div class="grid lg:grid-cols-12 gap-8 items-start">
               <form data-form="admin-create-expense" class="lg:col-span-4 bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-4">
                 <div class="flex items-center gap-2">${iconSvg('receipt', 'w-5 h-5 text-[#64101B]')}<h3 class="font-display text-xl font-bold text-[#1D1815]">Registrar Gasto o Factura</h3></div>
-                <p class="text-xs text-[#66584E]">Anota tus gastos diarios, reposición de inventario, salarios y facturas a pagar con fecha límite del mes.</p>
                 <div>
                   <label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Categoría</label>
                   <div class="grid grid-cols-2 gap-1.5">
@@ -2744,12 +2296,12 @@
                   <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Fecha</label><input required type="date" data-input="admin-exp-date" value="${escapeAttr(adminUi.expDate)}" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs font-mono-tabular" /></div>
                   <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Monto (COP)</label><input required type="number" min="100" step="100" data-input="admin-exp-amount" value="${escapeAttr(adminUi.expAmount)}" placeholder="Ej. 85000" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm font-mono-tabular" /></div>
                 </div>
-                <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Descripción</label><input required type="text" data-input="admin-exp-desc" value="${escapeAttr(adminUi.expDescription)}" placeholder="${escapeAttr(descPlaceholders[adminUi.expCategory] || descPlaceholders.gasto_diario)}" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
+                <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Descripción</label><input required type="text" data-input="admin-exp-desc" value="${escapeAttr(adminUi.expDescription)}" placeholder="Detalle del gasto o factura" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
                 <div class="grid grid-cols-2 gap-3">
-                  <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">${adminUi.expCategory === 'factura' ? 'Fecha límite del mes' : 'Fecha límite (opcional)'}</label><input ${adminUi.expCategory === 'factura' ? 'required ' : ''}type="date" data-input="admin-exp-due" value="${escapeAttr(adminUi.expDueDate)}" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs font-mono-tabular" /></div>
+                  <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Fecha límite</label><input ${adminUi.expCategory === 'factura' ? 'required ' : ''}type="date" data-input="admin-exp-due" value="${escapeAttr(adminUi.expDueDate)}" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs font-mono-tabular" /></div>
                   <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Estado</label><select data-input="admin-exp-status" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs font-semibold"><option value="pagado"${adminUi.expStatus === 'pagado' ? ' selected' : ''}>Pagado</option><option value="pendiente"${adminUi.expStatus === 'pendiente' ? ' selected' : ''}>Pendiente por pagar</option></select></div>
                 </div>
-                <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Notas (opcional)</label><input type="text" data-input="admin-exp-notes" value="${escapeAttr(adminUi.expNotes)}" placeholder="Proveedor, referencia, observaciones..." class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
+                <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Notas (opcional)</label><input type="text" data-input="admin-exp-notes" value="${escapeAttr(adminUi.expNotes)}" placeholder="Proveedor, referencia..." class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm" /></div>
                 <button type="submit" ${adminUi.busyAction === 'create-expense' ? 'disabled ' : ''}class="w-full py-2.5 rounded-lg bg-[#64101B] hover:bg-[#4e0b14] text-white text-sm font-semibold transition-colors disabled:opacity-60">
                   ${adminUi.busyAction === 'create-expense' ? 'Guardando...' : 'Guardar Movimiento'}
                 </button>
@@ -2793,7 +2345,7 @@
         } else if (adminUi.activeTab === 'pagos') {
           const previewCardHtml =
             !adminUi.draftShowBbva && !adminUi.draftShowNequi
-              ? '<p class="text-[#66584E]">No hay medios marcados todavía. Marca Llave BBVA y/o Nequi a la izquierda para que aparezcan aquí.</p>'
+              ? '<p class="text-[#66584E]">No hay medios marcados todavía.</p>'
               : `<div class="space-y-2">
                   ${
                     adminUi.draftShowBbva
@@ -2811,7 +2363,6 @@
             <div class="grid lg:grid-cols-12 gap-8 items-start">
               <form data-form="admin-save-payments" class="lg:col-span-7 bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-5">
                 <div class="flex items-center gap-2">${iconSvg('credit-card', 'w-5 h-5 text-[#64101B]')}<h3 class="font-display text-xl font-bold text-[#1D1815]">Métodos de Pago de Catatumbo</h3></div>
-                <p class="text-xs text-[#66584E] leading-relaxed">Marca en el menú admin cuál método de pago de tu celular quieres mostrar al cliente cuando pida domicilio sin plan. Los pedidos con <strong>Plan Tiquetera</strong> siguen siendo sin costo.</p>
                 <div class="rounded-xl border p-4 space-y-3 transition-colors ${adminUi.draftShowBbva ? 'border-[#181513] bg-[#FAF7F2]' : 'border-[#E2D5C5] bg-white opacity-75'}">
                   <label class="flex items-center justify-between gap-3 cursor-pointer">
                     <div><div class="font-semibold text-sm text-[#1D1815]">Llave BBVA (<span class="font-mono-tabular">@bbva</span>)</div><div class="text-xs text-[#66584E]">Mostrar la llave BBVA al cliente en Pedir Domicilio</div></div>
@@ -2821,7 +2372,7 @@
                 </div>
                 <div class="rounded-xl border p-4 space-y-3 transition-colors ${adminUi.draftShowNequi ? 'border-[#64101B] bg-[#FCEEEF]/40' : 'border-[#E2D5C5] bg-white opacity-75'}">
                   <label class="flex items-center justify-between gap-3 cursor-pointer">
-                    <div><div class="font-semibold text-sm text-[#1D1815]">Nequi (Número celular)</div><div class="text-xs text-[#66584E]">Mostrar el número Nequi de tu celular al cliente en Pedir Domicilio</div></div>
+                    <div><div class="font-semibold text-sm text-[#1D1815]">Nequi (Número celular)</div><div class="text-xs text-[#66584E]">Mostrar el número Nequi al cliente en Pedir Domicilio</div></div>
                     <input type="checkbox" data-input="admin-show-nequi" ${adminUi.draftShowNequi ? 'checked ' : ''}class="w-4 h-4 accent-[#EB6B1D]" />
                   </label>
                   <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Número Nequi</label><input type="text" data-input="admin-nequi-number" value="${escapeAttr(adminUi.draftNequiNumber)}" placeholder="314 764 3790" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-white text-sm font-mono-tabular" /></div>
@@ -2851,7 +2402,7 @@
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E2D5C5]">
               <div>
                 <div class="flex flex-wrap items-center gap-3">
-                  <span class="text-xs font-semibold text-[#64101B] uppercase tracking-wider">Consola Operativa · <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-[#EB6B1D]">${escapeHtml(CATATUMBO_INFO.address)}</a></span>
+                  <span class="text-xs font-semibold text-[#64101B] uppercase tracking-wider">Consola Operativa · ${escapeHtml(CATATUMBO_INFO.address)}</span>
                   <button type="button" data-action="admin-toggle-store" class="px-3 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                     storeOpen ? 'bg-[#EEF6F0] text-[#2D6A4F] border-[#B7DBC2]' : 'bg-[#FCEEEF] text-[#64101B] border-[#E6B8BE]'
                   }">${storeOpen ? '● Local abierto (clic para cerrar)' : '○ Local cerrado (clic para abrir)'}</button>
@@ -2879,7 +2430,7 @@
       function renderMainSection() {
         const views = {
           'menu-hoy': renderDailyMenuHero,
-          'menu': renderRegularMenuTab,
+          'menu': renderPdfMenuTab,
           'plan': renderPlanLookupSection,
           'cola': renderOrderQueueSection,
           'admin': renderAdminConsole,
@@ -2899,7 +2450,7 @@
 
         if (activeEl && root.contains(activeEl) && activeEl.dataset?.input) {
           focusKey = activeEl.dataset.input;
-          focusAttr = activeEl.dataset.slotId || activeEl.dataset.presetKey || activeEl.dataset.orderId || '';
+          focusAttr = activeEl.dataset.presetKey || activeEl.dataset.orderId || '';
           try {
             selStart = activeEl.selectionStart;
             selEnd = activeEl.selectionEnd;
@@ -2921,13 +2472,17 @@
 
         updateToastElementOnly();
 
+        if (appUi.activeSection === 'menu') {
+          mountPdfPagesIntoStack();
+        }
+
         const nextScroller = document.getElementById('order-drawer-scroll');
         if (nextScroller && prevDrawerScroll > 0) nextScroller.scrollTop = prevDrawerScroll;
 
         if (focusKey) {
           const candidates = root.querySelectorAll(`[data-input="${focusKey}"]`);
           for (const c of candidates) {
-            const cAttr = c.dataset?.slotId || c.dataset?.presetKey || c.dataset?.orderId || '';
+            const cAttr = c.dataset?.presetKey || c.dataset?.orderId || '';
             if (cAttr === focusAttr) {
               try {
                 c.focus({ preventScroll: true });
@@ -2947,14 +2502,14 @@
 
       async function syncRemoteBootstrap() {
         const url = String(portalState.settings.appsScriptUrl || '').trim();
-        if (!url) return { ok: false, message: 'No hay URL de Apps Script configurada.' };
+        if (!url) return { ok: false };
         const res = await callAppsScriptGet(url, 'bootstrap');
         if (res.ok && res.data?.ok) {
           setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
           renderApp();
-          return { ok: true, message: 'Sincronización exitosa con Google Sheets.' };
+          return { ok: true };
         }
-        return { ok: false, message: res.error || 'No se pudo sincronizar con Google Sheets.' };
+        return { ok: false };
       }
 
       function navigateTo(section) {
@@ -3415,38 +2970,29 @@
         }, 3500);
       }
 
-      async function handleAdminSaveVisualSlots() {
-        adminUi.busyAction = 'save-visual-menu';
-        renderApp();
-
+      async function handleAdminSavePdfUrl() {
+        const nextPdfUrl = adminUi.draftPdfUrl.trim() || DEFAULT_MENU_PDF_URL;
         setPortalState(
           Object.assign({}, portalState, {
-            settings: Object.assign({}, portalState.settings, {
-              visualMenuSlots: cloneData(adminUi.draftVisualSlots),
-              hideDefaultMenuCards: Boolean(adminUi.draftHideDefaults),
-            }),
+            settings: Object.assign({}, portalState.settings, { menuPdfUrl: nextPdfUrl }),
           }),
           false
         );
 
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
-          await callAppsScriptPost(url, 'updateConfig', {
-            visualMenuSlots: adminUi.draftVisualSlots,
-            hideDefaultMenuCards: adminUi.draftHideDefaults,
-          });
+          await callAppsScriptPost(url, 'updateConfig', { menuPdfUrl: nextPdfUrl });
         }
 
-        adminUi.busyAction = '';
-        adminUi.visualMenuSavedMsg = 'Menú Visual HD guardado. Ya se muestra en la pestaña Menú y se incluirá en tu index.html único.';
-        showToast('Menú Visual HD actualizado.');
+        adminUi.pdfSavedMsg = 'Ruta del PDF guardada.';
+        showToast('Enlace del PDF actualizado.');
         renderApp();
 
-        if (visualSavedTimer) clearTimeout(visualSavedTimer);
-        visualSavedTimer = setTimeout(() => {
-          adminUi.visualMenuSavedMsg = '';
+        if (pdfSavedTimer) clearTimeout(pdfSavedTimer);
+        pdfSavedTimer = setTimeout(() => {
+          adminUi.pdfSavedMsg = '';
           renderApp();
-        }, 4000);
+        }, 3500);
       }
 
       async function handleAdminUpdateOrderStatus(orderId, status) {
@@ -3649,38 +3195,6 @@
         }
       }
 
-      function downloadStandaloneHtmlForGithub() {
-        const seedPayload = {
-          appsScriptUrl: (adminUi.urlInput || portalState.settings.appsScriptUrl || '').trim() || DEFAULT_APPS_SCRIPT_URL,
-          adminPin: adminUi.pinConfigInput || portalState.settings.adminPin || '1990',
-          bbvaKey: portalState.settings.bbvaKey || CATATUMBO_INFO.bbvaHandle,
-          nequiNumber: portalState.settings.nequiNumber || CATATUMBO_INFO.nequiNumber,
-          showBbvaToClient: portalState.settings.showBbvaToClient,
-          showNequiToClient: portalState.settings.showNequiToClient,
-          visualMenuSlots: portalState.settings.visualMenuSlots || [],
-          hideDefaultMenuCards: Boolean(portalState.settings.hideDefaultMenuCards),
-        };
-
-        const rawHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
-        const cleanedHtml = rawHtml
-          .replace(/<div id="root">[\s\S]*?<\/body>/i, '<div id="root"></div>\n  </body>')
-          .replace(
-            /<script id="catatumbo-seed" type="application\/json">[\s\S]*?<\/script>/i,
-            `<script id="catatumbo-seed" type="application/json">${JSON.stringify(seedPayload).replace(/<\/script>/gi, '<\\/script>')}<\/script>`
-          );
-
-        const blob = new Blob([cleanedHtml], { type: 'text/html;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(blobUrl);
-        showToast('Descargado index.html autocontenido (listo para GitHub Pages).');
-      }
-
       // =========================================================================
       // 10. DELEGACIÓN DE EVENTOS DOM (CLICK, INPUT, CHANGE, SUBMIT)
       // =========================================================================
@@ -3856,17 +3370,6 @@
             drawerUi.bowls[idx].includeJuice = !drawerUi.bowls[idx].includeJuice;
             renderApp();
           }
-        } else if (action === 'cart-qty') {
-          const id = target.dataset.id;
-          const delta = Number(target.dataset.delta) || 0;
-          appUi.cart = appUi.cart
-            .map((it) => (it.id === id ? Object.assign({}, it, { quantity: it.quantity + delta }) : it))
-            .filter((it) => it.quantity > 0);
-          renderApp();
-        } else if (action === 'cart-remove') {
-          const id = target.dataset.id;
-          appUi.cart = appUi.cart.filter((it) => it.id !== id);
-          renderApp();
         } else if (action === 'drawer-toggle-addr-suggestions') {
           drawerUi.showAddressSuggestions = !drawerUi.showAddressSuggestions;
           renderApp();
@@ -3976,32 +3479,6 @@
             adminUi.copiedMenuWhatsapp = false;
             renderApp();
           }, 2500);
-        } else if (action === 'admin-save-visual-menu') {
-          handleAdminSaveVisualSlots();
-        } else if (action === 'download-standalone-html') {
-          downloadStandaloneHtmlForGithub();
-        } else if (action === 'admin-slot-clear-img') {
-          const slotId = target.dataset.slotId;
-          adminUi.draftVisualSlots = adminUi.draftVisualSlots.map((s) =>
-            s.id === slotId ? Object.assign({}, s, { imageUrl: '' }) : s
-          );
-          renderApp();
-        } else if (action === 'admin-slot-delete') {
-          const slotId = target.dataset.slotId;
-          adminUi.draftVisualSlots = adminUi.draftVisualSlots.filter((s) => s.id !== slotId);
-          renderApp();
-        } else if (action === 'admin-add-extra-slot') {
-          adminUi.draftVisualSlots.push({
-            id: 'slot-extra-' + Date.now(),
-            title: `Página extra #${adminUi.draftVisualSlots.length + 1}`,
-            imageUrl: '',
-            enabled: true,
-          });
-          renderApp();
-        } else if (action === 'admin-restore-slots') {
-          adminUi.draftVisualSlots = cloneData(DEFAULT_VISUAL_MENU_SLOTS);
-          adminUi.draftHideDefaults = false;
-          renderApp();
         } else if (action === 'admin-client-filter') {
           adminUi.clientFilter = target.dataset.filter || 'todos';
           renderApp();
@@ -4088,22 +3565,14 @@
         } else if (key === 'admin-pin-unlock') {
           adminUi.pinInput = el.value;
           adminUi.pinError = '';
+        } else if (key === 'admin-pdf-url') {
+          adminUi.draftPdfUrl = el.value;
         } else if (key === 'admin-new-capsule') {
           adminUi.newInputs[el.dataset.presetKey] = el.value;
         } else if (key === 'admin-menu-notes') {
           adminUi.draftMenu.notes = el.value;
           const prev = document.getElementById('admin-whatsapp-menu-preview');
           if (prev) prev.textContent = buildWhatsappMenuText();
-        } else if (key === 'admin-slot-title') {
-          const slotId = el.dataset.slotId;
-          adminUi.draftVisualSlots = adminUi.draftVisualSlots.map((s) =>
-            s.id === slotId ? Object.assign({}, s, { title: el.value }) : s
-          );
-        } else if (key === 'admin-slot-url') {
-          const slotId = el.dataset.slotId;
-          adminUi.draftVisualSlots = adminUi.draftVisualSlots.map((s) =>
-            s.id === slotId ? Object.assign({}, s, { imageUrl: el.value }) : s
-          );
         } else if (key === 'admin-client-name') {
           adminUi.clientName = el.value;
         } else if (key === 'admin-client-phone') {
@@ -4145,38 +3614,13 @@
         }
       });
 
-      document.addEventListener('change', async (event) => {
+      document.addEventListener('change', (event) => {
         const el = event.target;
         const key = el.dataset?.input;
         if (!key) return;
 
         if (key === 'drawer-delivery-time') {
           drawerUi.deliveryTime = el.value;
-        } else if (key === 'admin-slot-enabled') {
-          const slotId = el.dataset.slotId;
-          adminUi.draftVisualSlots = adminUi.draftVisualSlots.map((s) =>
-            s.id === slotId ? Object.assign({}, s, { enabled: el.checked }) : s
-          );
-          renderApp();
-        } else if (key === 'admin-slot-file') {
-          const slotId = el.dataset.slotId;
-          const file = el.files?.[0];
-          if (!file) return;
-          adminUi.uploadingSlotId = slotId;
-          renderApp();
-          try {
-            const hdDataUrl = await compressHdMenuImage(file);
-            adminUi.draftVisualSlots = adminUi.draftVisualSlots.map((s) =>
-              s.id === slotId ? Object.assign({}, s, { imageUrl: hdDataUrl, enabled: true }) : s
-            );
-          } catch (err) {
-            showToast('No se pudo procesar la imagen seleccionada.');
-          }
-          adminUi.uploadingSlotId = '';
-          renderApp();
-        } else if (key === 'admin-hide-defaults') {
-          adminUi.draftHideDefaults = el.checked;
-          renderApp();
         } else if (key === 'admin-order-status') {
           handleAdminUpdateOrderStatus(el.dataset.orderId, el.value);
         } else if (key === 'admin-exp-status') {
@@ -4236,6 +3680,8 @@
             adminUi.pinError = 'PIN incorrecto. Verifica con la administración de Catatumbo.';
             renderApp();
           }
+        } else if (formName === 'admin-save-pdf') {
+          handleAdminSavePdfUrl();
         } else if (formName === 'admin-create-client') {
           handleAdminCreateClient();
         } else if (formName === 'admin-create-expense') {
@@ -4250,7 +3696,7 @@
       // =========================================================================
 
       renderApp();
-      if (String(portalState.settings.appsScriptUrl || '').trim()) {
+      if (portalState.settings.appsScriptUrl && portalState.settings.appsScriptUrl.trim()) {
         syncRemoteBootstrap();
       }
     })();
