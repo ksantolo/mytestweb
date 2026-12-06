@@ -368,6 +368,10 @@
       // 3. UTILIDADES DE SEGURIDAD, FORMATO Y ALMACENAMIENTO GOOGLE SHEETS
       // =========================================================================
 
+      const STORAGE_KEY_PDF_DATA = 'catatumbo_menu_pdf_data_v1';
+      let memoryPdfDataUrl = '';
+      let memoryPdfFileName = '';
+
       function escapeHtml(value) {
         return String(value == null ? '' : value)
           .replace(/&/g, '&amp;')
@@ -428,6 +432,51 @@
         });
       }
 
+      function readPdfFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function dataUrlToUint8Array(dataUrl) {
+        const base64Part = String(dataUrl || '').split(',')[1] || '';
+        const binaryString = atob(base64Part);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function savePdfDataLocal(dataUrl, fileName) {
+        memoryPdfDataUrl = dataUrl || '';
+        if (fileName) memoryPdfFileName = fileName;
+        try {
+          if (dataUrl) {
+            localStorage.setItem(STORAGE_KEY_PDF_DATA, dataUrl);
+          } else {
+            localStorage.removeItem(STORAGE_KEY_PDF_DATA);
+          }
+        } catch (err) {
+          // Si supera la cuota de localStorage, queda en memoria para la sesión actual
+        }
+      }
+
+      function getStoredPdfDataUrl() {
+        if (memoryPdfDataUrl) return memoryPdfDataUrl;
+        try {
+          const fromStorage = localStorage.getItem(STORAGE_KEY_PDF_DATA) || '';
+          if (fromStorage) memoryPdfDataUrl = fromStorage;
+          return fromStorage;
+        } catch (err) {
+          return '';
+        }
+      }
+
       function loadLocalState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -445,6 +494,7 @@
               settings: {
                 appsScriptUrl: (ps.appsScriptUrl || '').trim() || DEFAULT_APPS_SCRIPT_URL,
                 menuPdfUrl: (ps.menuPdfUrl || '').trim() || DEFAULT_MENU_PDF_URL,
+                menuPdfName: typeof ps.menuPdfName === 'string' ? ps.menuPdfName : '',
                 adminPin: ps.adminPin != null ? ps.adminPin : '1990',
                 storeOpen: ps.storeOpen !== undefined ? ps.storeOpen : true,
                 bbvaKey: ps.bbvaKey != null ? ps.bbvaKey : CATATUMBO_INFO.bbvaHandle,
@@ -468,6 +518,7 @@
           settings: {
             appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
             menuPdfUrl: DEFAULT_MENU_PDF_URL,
+            menuPdfName: '',
             adminPin: '1990',
             storeOpen: true,
             bbvaKey: CATATUMBO_INFO.bbvaHandle,
@@ -615,6 +666,7 @@
           settings: {
             appsScriptUrl: current.settings.appsScriptUrl,
             menuPdfUrl: typeof rs.menuPdfUrl === 'string' && rs.menuPdfUrl ? rs.menuPdfUrl : current.settings.menuPdfUrl,
+            menuPdfName: typeof rs.menuPdfName === 'string' && rs.menuPdfName ? rs.menuPdfName : (current.settings.menuPdfName || ''),
             adminPin: typeof rs.adminPin === 'string' && rs.adminPin ? rs.adminPin : current.settings.adminPin,
             storeOpen: rs.storeOpen !== undefined ? Boolean(rs.storeOpen) : current.settings.storeOpen,
             bbvaKey: typeof rs.bbvaKey === 'string' && rs.bbvaKey ? rs.bbvaKey : current.settings.bbvaKey,
@@ -732,6 +784,8 @@
         draftShowNequi: portalState.settings.showNequiToClient,
         paymentSavedMsg: '',
         draftPdfUrl: portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL,
+        draftPdfDataUrl: getStoredPdfDataUrl(),
+        draftPdfFileName: portalState.settings.menuPdfName || memoryPdfFileName || '',
         pdfSavedMsg: '',
         deliveryFees: {},
       };
@@ -745,6 +799,10 @@
         adminUi.draftShowBbva = portalState.settings.showBbvaToClient;
         adminUi.draftShowNequi = portalState.settings.showNequiToClient;
         adminUi.draftPdfUrl = portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL;
+        adminUi.draftPdfFileName = portalState.settings.menuPdfName || memoryPdfFileName || '';
+        if (!adminUi.draftPdfDataUrl) {
+          adminUi.draftPdfDataUrl = getStoredPdfDataUrl();
+        }
       }
 
       function setPortalState(nextState, syncAdminDrafts) {
@@ -967,12 +1025,12 @@
       }
 
       // =========================================================================
-      // PESTAÑA MENÚ: RENDERIZA TODAS LAS PÁGINAS DEL PDF EN CASCADA VERTICAL
+      // PESTAÑA MENÚ: RENDERIZA TODAS LAS PÁGINAS DEL PDF EN HD EN CASCADA
       // =========================================================================
 
       function renderPdfMenuTab() {
         return `
-          <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
+          <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
             <div class="flex items-center justify-between gap-4 bg-[#181513] text-white rounded-2xl px-5 py-4">
               <h1 class="font-display text-2xl sm:text-3xl font-bold">Menú Catatumbo</h1>
               <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0">
@@ -983,7 +1041,7 @@
 
             <div id="pdf-progress-banner" class="bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
               <div class="flex items-center justify-between text-xs font-medium text-[#5A4D44]">
-                <span id="pdf-progress-text">Cargando menú...</span>
+                <span id="pdf-progress-text">Cargando menú en HD...</span>
                 <span id="pdf-progress-pct" class="font-mono-tabular font-bold text-[#64101B]">0%</span>
               </div>
               <div class="w-full h-2 bg-[#F2EAE0] rounded-full overflow-hidden">
@@ -991,7 +1049,7 @@
               </div>
             </div>
 
-            <div id="pdf-pages-stack" class="space-y-4"></div>
+            <div id="pdf-pages-stack" class="space-y-5"></div>
           </section>
         `;
       }
@@ -1004,7 +1062,11 @@
         const progressBar = document.getElementById('pdf-progress-bar');
         if (!container) return;
 
+        const uploadedPdfDataUrl = getStoredPdfDataUrl();
         const pdfUrl = (portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL).trim();
+        const pdfSource = uploadedPdfDataUrl
+          ? { data: dataUrlToUint8Array(uploadedPdfDataUrl) }
+          : { url: pdfUrl };
 
         const setProgress = (label, pct) => {
           const clamped = Math.max(0, Math.min(100, Math.round(pct)));
@@ -1015,35 +1077,37 @@
 
         if (!window.pdfjsLib) {
           if (banner) banner.classList.add('hidden');
-          container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
+          const fallbackSrc = uploadedPdfDataUrl || pdfUrl;
+          container.innerHTML = `<iframe src="${escapeAttr(fallbackSrc)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
           return;
         }
 
         try {
-          setProgress('Cargando PDF...', 10);
-          const loadingTask = window.pdfjsLib.getDocument({
-            url: pdfUrl,
-            onProgress: function (prog) {
-              if (prog && prog.total > 0) {
-                const dlPct = 10 + (prog.loaded / prog.total) * 35;
-                setProgress('Cargando PDF...', dlPct);
-              }
-            },
-          });
+          setProgress('Cargando PDF en HD...', 10);
+          const loadingTask = window.pdfjsLib.getDocument(
+            Object.assign({}, pdfSource, {
+              onProgress: function (prog) {
+                if (prog && prog.total > 0) {
+                  const dlPct = 10 + (prog.loaded / prog.total) * 35;
+                  setProgress('Cargando PDF en HD...', dlPct);
+                }
+              },
+            })
+          );
 
           const pdf = await loadingTask.promise;
           container.innerHTML = '';
 
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const targetCssWidth = Math.min(container.clientWidth || 840, 860);
+          const dpr = Math.min(window.devicePixelRatio || 1, 3);
+          const hdBaseWidth = Math.max(container.clientWidth || 960, 1600);
 
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const renderPct = 45 + ((pageNum - 1) / pdf.numPages) * 55;
-            setProgress(`Cargando página ${pageNum} de ${pdf.numPages}...`, renderPct);
+            setProgress(`Renderizando página ${pageNum} de ${pdf.numPages} en HD...`, renderPct);
 
             const page = await pdf.getPage(pageNum);
             const unscaledViewport = page.getViewport({ scale: 1 });
-            const scale = (targetCssWidth / unscaledViewport.width) * dpr;
+            const scale = (hdBaseWidth / unscaledViewport.width) * Math.max(1.5, dpr);
             const viewport = page.getViewport({ scale });
 
             const wrapper = document.createElement('div');
@@ -1055,22 +1119,25 @@
             canvas.style.width = '100%';
             canvas.style.height = 'auto';
             canvas.style.display = 'block';
-            canvas.setAttribute('aria-label', `Página ${pageNum} de ${pdf.numPages}`);
+            canvas.setAttribute('aria-label', `Página ${pageNum} de ${pdf.numPages} en HD`);
 
             wrapper.appendChild(canvas);
             container.appendChild(wrapper);
 
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
             await page.render({ canvasContext: ctx, viewport }).promise;
           }
 
-          setProgress('Listo', 100);
+          setProgress('Listo en HD', 100);
           if (banner) {
             setTimeout(() => banner.classList.add('hidden'), 400);
           }
         } catch (err) {
           if (banner) banner.classList.add('hidden');
-          container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
+          const fallbackSrc = uploadedPdfDataUrl || pdfUrl;
+          container.innerHTML = `<iframe src="${escapeAttr(fallbackSrc)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
         }
       }
 
@@ -1990,7 +2057,7 @@
                 <div class="w-11 h-11 rounded-xl bg-[#181513] text-white flex items-center justify-center">${iconSvg('lock', 'w-5 h-5')}</div>
                 <div class="space-y-1">
                   <h2 data-action="admin-autofill-pin" title="Clic para colocar PIN automáticamente" class="font-display text-2xl font-bold text-[#1D1815] cursor-pointer select-none">Panel Administrativo Catatumbo</h2>
-                  <p class="text-sm text-[#66584E]">Ingresa el PIN de administración para actualizar el menú diario, gestionar tiqueteras, pedidos y el enlace del PDF de la carta.</p>
+                  <p class="text-sm text-[#66584E]">Ingresa el PIN de administración para actualizar el menú diario, gestionar tiqueteras, pedidos y adjuntar el PDF de la carta en HD.</p>
                 </div>
                 <form data-form="admin-unlock" class="space-y-4">
                   <div>
@@ -2044,25 +2111,47 @@
         let tabBodyHtml = '';
 
         if (adminUi.activeTab === 'carta') {
+          const hasAttachedPdf = Boolean(adminUi.draftPdfDataUrl);
+          const attachedLabel = adminUi.draftPdfFileName
+            ? `PDF adjunto: ${adminUi.draftPdfFileName}`
+            : hasAttachedPdf
+              ? 'PDF adjunto listo para ver en HD'
+              : 'Ningún PDF adjunto todavía (usando ./menu.pdf por defecto si existe)';
+
           tabBodyHtml = `
             <div class="max-w-3xl bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-5">
-              <div class="flex items-center gap-2.5">
-                ${iconSvg('file-text', 'w-5 h-5 text-[#64101B]')}
-                <div>
-                  <h3 class="font-display text-2xl font-bold text-[#1D1815]">Configurar PDF del Menú</h3>
-                  <p class="text-xs text-[#66584E]">Todas las páginas del PDF se dibujan automáticamente una debajo de otra en la pestaña <strong>Menú</strong>.</p>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  ${iconSvg('file-text', 'w-5 h-5 text-[#64101B]')}
+                  <div>
+                    <h3 class="font-display text-2xl font-bold text-[#1D1815]">Adjuntar PDF del Menú en HD</h3>
+                    <p class="text-xs text-[#66584E]">Adjunta el archivo PDF y todas sus páginas se mostrarán en alta definición en la pestaña <strong>Menú</strong>.</p>
+                  </div>
                 </div>
+                ${
+                  hasAttachedPdf
+                    ? `<button type="button" data-action="admin-clear-pdf-file" class="px-3 py-1.5 rounded-lg border border-[#E6B8BE] bg-[#FCEEEF] text-[#64101B] text-xs font-semibold hover:opacity-90">Quitar PDF</button>`
+                    : ''
+                }
               </div>
+
               <form data-form="admin-save-pdf" class="space-y-4">
-                <div>
-                  <label class="block text-xs font-semibold text-[#5A2E1B] mb-1">Ruta o enlace directo al archivo PDF</label>
-                  <input required type="text" data-input="admin-pdf-url" value="${escapeAttr(adminUi.draftPdfUrl)}" placeholder="./menu.pdf" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm font-mono-tabular" />
-                  <p class="text-[11px] text-[#66584E] mt-1.5 leading-relaxed">
-                    Deja <code class="font-mono-tabular font-semibold">./menu.pdf</code> y sube tu archivo PDF con ese nombre junto a <code class="font-mono-tabular font-semibold">index.html</code>, o pega aquí una URL pública directa a tu PDF.
-                  </p>
+                <div class="rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] p-4 space-y-2.5">
+                  <label class="block text-xs font-semibold text-[#5A2E1B]">Seleccionar archivo PDF</label>
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    data-input="admin-menu-pdf-file"
+                    class="block w-full text-xs text-[#4B3F37] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#181513] file:text-white hover:file:bg-[#332E2A] cursor-pointer"
+                  />
+                  <div class="text-xs font-medium ${hasAttachedPdf ? 'text-[#2D6A4F]' : 'text-[#66584E]'}">
+                    ${escapeHtml(attachedLabel)}
+                  </div>
                 </div>
+
                 <div class="flex flex-wrap items-center gap-3">
-                  <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">Guardar Ruta PDF</button>
+                  <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">Guardar PDF en HD</button>
+                  <button type="button" data-action="navigate" data-section="menu" class="px-4 py-2.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#F2EAE0] text-xs sm:text-sm font-semibold text-[#181513] transition-colors">Ver pestaña Menú →</button>
                   ${adminUi.pdfSavedMsg ? `<span class="text-xs font-semibold text-[#2D6A4F]">${escapeHtml(adminUi.pdfSavedMsg)}</span>` : ''}
                 </div>
               </form>
@@ -3043,21 +3132,20 @@
       }
 
       async function handleAdminSavePdfUrl() {
-        const nextPdfUrl = adminUi.draftPdfUrl.trim() || DEFAULT_MENU_PDF_URL;
+        const fileName = adminUi.draftPdfFileName || portalState.settings.menuPdfName || '';
+        savePdfDataLocal(adminUi.draftPdfDataUrl || '', fileName);
+
         setPortalState(
           Object.assign({}, portalState, {
-            settings: Object.assign({}, portalState.settings, { menuPdfUrl: nextPdfUrl }),
+            settings: Object.assign({}, portalState.settings, {
+              menuPdfName: fileName,
+            }),
           }),
           false
         );
 
-        const url = String(portalState.settings.appsScriptUrl || '').trim();
-        if (url) {
-          await callAppsScriptPost(url, 'updateConfig', { menuPdfUrl: nextPdfUrl });
-        }
-
-        adminUi.pdfSavedMsg = 'Ruta del PDF guardada.';
-        showToast('Enlace del PDF actualizado.');
+        adminUi.pdfSavedMsg = 'PDF guardado en HD.';
+        showToast('Carta PDF actualizada en HD.');
         renderApp();
 
         if (pdfSavedTimer) clearTimeout(pdfSavedTimer);
@@ -3476,6 +3564,18 @@
         } else if (action === 'admin-tab') {
           adminUi.activeTab = target.dataset.tab || 'menu';
           renderApp();
+        } else if (action === 'admin-clear-pdf-file') {
+          adminUi.draftPdfDataUrl = '';
+          adminUi.draftPdfFileName = '';
+          savePdfDataLocal('', '');
+          setPortalState(
+            Object.assign({}, portalState, {
+              settings: Object.assign({}, portalState.settings, { menuPdfName: '' }),
+            }),
+            false
+          );
+          showToast('PDF adjunto quitado.');
+          renderApp();
         } else if (action === 'admin-toggle-capsule') {
           const mKey = target.dataset.menuKey;
           const lbl = target.dataset.label;
@@ -3609,8 +3709,6 @@
         } else if (key === 'admin-pin-unlock') {
           adminUi.pinInput = el.value;
           adminUi.pinError = '';
-        } else if (key === 'admin-pdf-url') {
-          adminUi.draftPdfUrl = el.value;
         } else if (key === 'admin-new-capsule') {
           adminUi.newInputs[el.dataset.presetKey] = el.value;
         } else if (key === 'admin-menu-notes') {
@@ -3663,7 +3761,28 @@
         const key = el.dataset?.input;
         if (!key) return;
 
-        if (key === 'admin-daily-menu-image') {
+        if (key === 'admin-menu-pdf-file') {
+          const file = el.files && el.files[0];
+          if (file) {
+            readPdfFileAsDataUrl(file)
+              .then((dataUrl) => {
+                adminUi.draftPdfDataUrl = dataUrl;
+                adminUi.draftPdfFileName = file.name;
+                savePdfDataLocal(dataUrl, file.name);
+                setPortalState(
+                  Object.assign({}, portalState, {
+                    settings: Object.assign({}, portalState.settings, { menuPdfName: file.name }),
+                  }),
+                  false
+                );
+                showToast(`PDF "${file.name}" adjuntado en HD.`);
+                renderApp();
+              })
+              .catch(() => {
+                showToast('No se pudo leer el archivo PDF.');
+              });
+          }
+        } else if (key === 'admin-daily-menu-image') {
           const file = el.files && el.files[0];
           if (file) {
             readMenuImageAsDataUrl(file)
