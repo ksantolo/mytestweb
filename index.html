@@ -5874,7 +5874,7 @@
               iconSvg('lock', 'w-5 h-5') +
               '</div>',
             '    <div class="space-y-1">',
-            '      <h2 class="font-display text-2xl font-bold text-[#1D1815]">Panel Administrativo Catatumbo</h2>',
+            '      <h2 data-action="admin-autofill-pin" title="Clic para colocar PIN automáticamente" class="font-display text-2xl font-bold text-[#1D1815] cursor-pointer select-none">Panel Administrativo Catatumbo</h2>',
             '      <p class="text-sm text-[#66584E]">Ingresa el PIN de administración para actualizar el menú diario a las 10:00 a.m., gestionar tiqueteras de clientes, pedidos de almuerzo y Google Sheets.</p>',
             '    </div>',
             '    <form data-form="admin-unlock" class="space-y-4">',
@@ -5891,7 +5891,7 @@
               : '',
             '      <button type="submit" class="w-full py-2.5 rounded-lg bg-[#181513] hover:bg-[#332E2A] text-white text-sm font-semibold transition-colors">Desbloquear Panel</button>',
             '    </form>',
-            '    <p class="text-xs text-[#8C7B6E] pt-2 border-t border-[#F2EAE0]">PIN inicial por defecto: <span class="font-mono-tabular font-semibold">1990</span> (puedes cambiarlo en la pestaña Google Sheets y Deploy).</p>',
+            '    <p class="text-xs text-[#8C7B6E] pt-2 border-t border-[#F2EAE0]">PIN inicial por defecto: <span class="font-mono-tabular font-semibold">1990</span>.</p>',
             '  </div>',
             '</section>',
           ].join('\n');
@@ -5942,7 +5942,6 @@
           { id: 'pedidos', label: 'Pedidos Domicilio (' + portalState.orders.length + ')' },
           { id: 'gastos', label: 'Gastos y Facturas' },
           { id: 'pagos', label: 'Métodos de Pago' },
-          { id: 'sheets', label: 'Google Sheets & Deploy' },
         ];
 
         const adminTabsHtml = adminTabs
@@ -6818,87 +6817,6 @@
             '    <div class="bg-[#FAF7F2] text-[#181513] rounded-xl p-4 space-y-3 text-xs">',
             '      <div class="font-bold text-sm text-[#181513]">Medios de pago habilitados por Catatumbo:</div>',
             '      ' + previewCardHtml,
-            '    </div>',
-            '  </div>',
-            '</div>',
-          ].join('\n');
-        } else if (adminUi.activeTab === 'sheets') {
-          tabBodyHtml = [
-            '<div class="grid lg:grid-cols-12 gap-8 items-start">',
-            '  <div class="lg:col-span-5 space-y-6">',
-            '    <div class="bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-4">',
-            '      <h3 class="font-display text-xl font-bold text-[#1D1815]">Conexión con Google Sheets</h3>',
-            '      <p class="text-xs text-[#66584E] leading-relaxed">Pega aquí la URL de implementación web de tu Apps Script (termina en <span class="font-mono-tabular">/exec</span>). Mientras esté vacía, el portal funciona en modo local con almacenamiento en el navegador.</p>',
-            '      <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">URL de Aplicación Web (Apps Script)</label><input type="url" data-input="admin-sheets-url" value="' +
-              escapeAttr(adminUi.urlInput) +
-              '" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs font-mono-tabular" /></div>',
-            '      <div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">PIN de Administrador</label><input type="text" data-input="admin-pin-config" value="' +
-              escapeAttr(adminUi.pinConfigInput) +
-              '" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs font-mono-tabular" /></div>',
-            '      <div class="flex flex-wrap gap-2 pt-1">',
-            '        <button type="button" data-action="admin-save-settings" class="px-4 py-2 rounded-lg bg-[#181513] text-white text-xs font-semibold">Guardar configuración</button>',
-            '        <button type="button" data-action="admin-test-sync" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EB6B1D] text-white text-xs font-semibold">' +
-              iconSvg('refresh-cw', 'w-3.5 h-3.5') +
-              '<span>Probar y sincronizar</span></button>',
-            '      </div>',
-            adminUi.syncMessage
-              ? '<p class="text-xs font-medium text-[#64101B]">' +
-                escapeHtml(adminUi.syncMessage) +
-                '</p>'
-              : '',
-            portalState.settings.lastSyncAt
-              ? '<p class="text-[11px] text-[#66584E] font-mono-tabular">Última sincronización: ' +
-                escapeHtml(
-                  new Date(portalState.settings.lastSyncAt).toLocaleString('es-CO'),
-                ) +
-                '</p>'
-              : '',
-            '    </div>',
-            '    <div class="bg-[#64101B] text-white rounded-xl p-6 space-y-4">',
-            '      <div class="flex items-center gap-2">' +
-              iconSvg('sparkles', 'w-5 h-5 text-[#EB6B1D]') +
-              '<h3 class="font-display text-xl font-bold">HTML único para GitHub Pages y catatumbo.app</h3></div>',
-            '      <p class="text-xs text-rose-100 leading-relaxed">Descarga <strong>1 solo archivo</strong> <span class="font-mono-tabular font-semibold">index.html</span> autocontenido (con tu URL de Apps Script y tus imágenes HD de menú ya incrustadas). Súbelo directo a tu repositorio de GitHub (GitHub Pages, 0 carpetas) o Vercel bajo <strong>catatumbo.app</strong>.</p>',
-            '      <div class="space-y-2.5">',
-            '        <button type="button" data-action="download-standalone-html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-sm font-semibold transition-colors">' +
-              iconSvg('download', 'w-4 h-4') +
-              '<span>Descargar 1 solo index.html para GitHub / Vercel</span></button>',
-            '        <a href="./deploy/catatumbo-github-pages.zip" download="catatumbo-github-pages.zip" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#181513] hover:bg-black text-white text-sm font-semibold border border-white/20 transition-colors">' +
-              iconSvg('download', 'w-4 h-4 text-[#EB6B1D]') +
-              '<span>Descargar proyecto completo (.zip con carpetas para GitHub Pages)</span></a>',
-            '      </div>',
-            '      <ol class="text-xs text-rose-100 space-y-1.5 pt-2 border-t border-white/15 list-decimal pl-4">',
-            '        <li>Crea una hoja de cálculo en Google Sheets y abre Extensiones → Apps Script.</li>',
-            '        <li>Pega el archivo <span class="font-mono-tabular">codigo.gs</span> y ejecuta <span class="font-mono-tabular">initDatabase</span> una vez.</li>',
-            '        <li>Implementar → Nueva implementación → Aplicación web (acceso: Cualquier persona).</li>',
-            '        <li>Pega la URL <span class="font-mono-tabular">/exec</span> arriba y descarga tu <span class="font-mono-tabular">index.html</span> único o el <strong>.zip con todas las carpetas</strong> para GitHub Pages.</li>',
-            '      </ol>',
-            '    </div>',
-            '  </div>',
-            '  <div class="lg:col-span-7 bg-[#181513] text-white rounded-xl p-5 space-y-4">',
-            '    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">',
-            '      <div class="flex items-center gap-2">' +
-              iconSvg('code-xml', 'w-4 h-4 text-[#EB6B1D]') +
-              '<h3 class="font-mono-tabular text-sm font-semibold">codigo.gs (Google Apps Script)</h3></div>',
-            '      <div class="flex items-center gap-2">',
-            '        <button type="button" data-action="admin-copy-gs" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium">' +
-              iconSvg('copy', 'w-3.5 h-3.5') +
-              '<span>' +
-              (adminUi.copiedGs ? 'Copiado' : 'Copiar codigo.gs') +
-              '</span></button>',
-            '        <button type="button" data-action="admin-download-gs" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-xs font-semibold">' +
-              iconSvg('download', 'w-3.5 h-3.5') +
-              '<span>Descargar</span></button>',
-            '      </div>',
-            '    </div>',
-            '    <pre class="text-[11px] leading-relaxed font-mono-tabular text-stone-200 overflow-x-auto max-h-[540px] bg-black/30 rounded-lg p-4">' +
-              escapeHtml(CODIGO_GS_SOURCE) +
-              '</pre>',
-            '    <div class="flex items-center justify-between text-xs text-stone-400 pt-1">',
-            '      <span>Crea automáticamente 6 pestañas en Google Sheets.</span>',
-            '      <a href="./deploy/codigo.gs" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-[#EB6B1D] hover:underline"><span>Abrir archivo directo</span>' +
-              iconSvg('external-link', 'w-3 h-3') +
-              '</a>',
             '    </div>',
             '  </div>',
             '</div>',
@@ -8355,6 +8273,10 @@
             return it.id !== id;
           });
           renderApp();
+        } else if (action === 'admin-autofill-pin') {
+          adminUi.pinInput = portalState.settings.adminPin || '1990';
+          adminUi.pinError = '';
+          renderApp();
         } else if (action === 'admin-toggle-store') {
           void handleAdminToggleStoreOpen();
         } else if (action === 'admin-tab') {
@@ -8464,57 +8386,6 @@
           void handleAdminToggleExpenseStatus(btn.dataset.expenseId || '');
         } else if (action === 'admin-delete-expense') {
           void handleAdminDeleteExpense(btn.dataset.expenseId || '');
-        } else if (action === 'admin-save-settings') {
-          void handleAdminSaveSettings(
-            adminUi.urlInput.trim(),
-            adminUi.pinConfigInput.trim() || '1990',
-          ).then(function () {
-            adminUi.syncMessage = 'Configuración guardada.';
-            renderApp();
-          });
-        } else if (action === 'admin-test-sync') {
-          const targetUrl = adminUi.urlInput.trim();
-          if (!targetUrl) {
-            adminUi.syncMessage = 'Primero pega la URL /exec de Apps Script.';
-            renderApp();
-            return;
-          }
-          adminUi.syncMessage = 'Probando conexión...';
-          renderApp();
-          void callAppsScriptGet(targetUrl, 'ping').then(async function (ping) {
-            if (ping.ok) {
-              await handleAdminSaveSettings(
-                targetUrl,
-                adminUi.pinConfigInput.trim() || '1990',
-              );
-              const syncRes = await syncRemoteBootstrap();
-              adminUi.syncMessage = syncRes.message;
-            } else {
-              adminUi.syncMessage = 'Error: ' + ping.error;
-            }
-            renderApp();
-          });
-        } else if (action === 'admin-copy-gs') {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            void navigator.clipboard.writeText(CODIGO_GS_SOURCE);
-          }
-          adminUi.copiedGs = true;
-          renderApp();
-          if (copiedGsTimer) clearTimeout(copiedGsTimer);
-          copiedGsTimer = setTimeout(function () {
-            adminUi.copiedGs = false;
-            renderApp();
-          }, 2400);
-        } else if (action === 'admin-download-gs') {
-          const blob = new Blob([CODIGO_GS_SOURCE], {
-            type: 'text/plain;charset=utf-8',
-          });
-          const href = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = href;
-          a.download = 'codigo.gs';
-          a.click();
-          URL.revokeObjectURL(href);
         }
       });
 
