@@ -393,39 +393,35 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
-      function readHighQualityMenuImage(file) {
+      function readMenuImageAsDataUrl(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
-            const rawDataUrl = String(reader.result || '');
             const img = new Image();
             img.onload = () => {
-              const natW = img.naturalWidth || img.width;
-              const natH = img.naturalHeight || img.height;
-              // Si es JPEG y pesa moderado o no supera 1800px de ancho, preserva el archivo original sin alterar píxeles
-              if (file.type === 'image/jpeg' && natW <= 1800) {
-                resolve(rawDataUrl);
-                return;
+              const maxWidth = 1600;
+              let width = img.naturalWidth || img.width;
+              let height = img.naturalHeight || img.height;
+
+              if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
               }
-              const maxWidth = 1800;
-              let targetW = natW;
-              let targetH = natH;
-              if (natW > maxWidth) {
-                targetW = maxWidth;
-                targetH = Math.round((natH * maxWidth) / natW);
-              }
+
               const canvas = document.createElement('canvas');
-              canvas.width = targetW;
-              canvas.height = targetH;
+              canvas.width = width;
+              canvas.height = height;
               const ctx = canvas.getContext('2d');
               ctx.imageSmoothingEnabled = true;
               ctx.imageSmoothingQuality = 'high';
-              ctx.drawImage(img, 0, 0, targetW, targetH);
-              const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-              resolve(outMime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.92));
+              ctx.drawImage(img, 0, 0, width, height);
+
+              const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              const quality = mime === 'image/jpeg' ? 0.92 : undefined;
+              resolve(canvas.toDataURL(mime, quality));
             };
             img.onerror = reject;
-            img.src = rawDataUrl;
+            img.src = reader.result;
           };
           reader.onerror = reject;
           reader.readAsDataURL(file);
@@ -442,7 +438,7 @@
               clients: parsed.clients || cloneData(INITIAL_CLIENTS),
               transactions: parsed.transactions || cloneData(INITIAL_TRANSACTIONS),
               dailyMenu: parsed.dailyMenu || cloneData(INITIAL_DAILY_MENU),
-              dailyMenuImage: parsed.dailyMenuImage || '',
+              dailyMenuImage: typeof parsed.dailyMenuImage === 'string' ? parsed.dailyMenuImage : '',
               presets: parsed.presets || cloneData(DEFAULT_PRESETS),
               orders: parsed.orders || cloneData(INITIAL_ORDERS),
               expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
@@ -612,7 +608,7 @@
           clients: Array.isArray(remote.clients) ? remote.clients : current.clients,
           transactions: Array.isArray(remote.transactions) ? remote.transactions : current.transactions,
           dailyMenu: remote.dailyMenu?.bases ? remote.dailyMenu : current.dailyMenu,
-          dailyMenuImage: remote.dailyMenuImage || rs.dailyMenuImage || current.dailyMenuImage || '',
+          dailyMenuImage: typeof remote.dailyMenuImage === 'string' && remote.dailyMenuImage ? remote.dailyMenuImage : (current.dailyMenuImage || ''),
           presets: remote.presets?.proteins ? remote.presets : current.presets,
           orders: Array.isArray(remote.orders) ? remote.orders : current.orders,
           expenses: Array.isArray(remote.expenses) ? remote.expenses : current.expenses,
@@ -862,10 +858,9 @@
           )
           .join('');
 
-        // Sitio específico en Pestaña 1 para la imagen adjunta desde el administrador (100% del ancho disponible y alta calidad)
-        const adminMenuImageHtml = portalState.dailyMenuImage
+        const menuImageHtml = portalState.dailyMenuImage
           ? `
-            <div class="w-full overflow-hidden rounded-xl border border-white/10 bg-[#181513]">
+            <div class="w-full rounded-xl overflow-hidden border border-white/10 bg-[#181513]">
               <img
                 src="${escapeAttr(portalState.dailyMenuImage)}"
                 alt="Imagen del Menú del Día ${escapeAttr(dailyMenu.dateISO)}"
@@ -913,7 +908,7 @@
                       </span>
                     </div>
 
-                    ${adminMenuImageHtml}
+                    ${menuImageHtml}
 
                     <div class="grid sm:grid-cols-2 gap-x-6 gap-y-4">${sectionsHtml}</div>
                     ${dailyMenu.notes ? `<p class="pt-3 border-t border-white/10 text-xs text-stone-300">${escapeHtml(dailyMenu.notes)}</p>` : ''}
@@ -986,13 +981,13 @@
               </button>
             </div>
 
-            <div id="pdf-loading-status" class="bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
+            <div id="pdf-progress-banner" class="bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
               <div class="flex items-center justify-between text-xs font-medium text-[#5A4D44]">
-                <span id="pdf-loading-label">Cargando menú...</span>
-                <span id="pdf-loading-pct" class="font-mono-tabular font-bold text-[#64101B]">0%</span>
+                <span id="pdf-progress-text">Cargando menú...</span>
+                <span id="pdf-progress-pct" class="font-mono-tabular font-bold text-[#64101B]">0%</span>
               </div>
               <div class="w-full h-2 bg-[#F2EAE0] rounded-full overflow-hidden">
-                <div id="pdf-loading-bar" class="h-full bg-[#EB6B1D] transition-all duration-150" style="width: 5%"></div>
+                <div id="pdf-progress-bar" class="h-full bg-[#EB6B1D] transition-all duration-200" style="width: 5%"></div>
               </div>
             </div>
 
@@ -1003,34 +998,35 @@
 
       async function mountPdfPagesIntoStack() {
         const container = document.getElementById('pdf-pages-stack');
-        const statusBox = document.getElementById('pdf-loading-status');
-        const labelEl = document.getElementById('pdf-loading-label');
-        const pctEl = document.getElementById('pdf-loading-pct');
-        const barEl = document.getElementById('pdf-loading-bar');
+        const banner = document.getElementById('pdf-progress-banner');
+        const progressText = document.getElementById('pdf-progress-text');
+        const progressPct = document.getElementById('pdf-progress-pct');
+        const progressBar = document.getElementById('pdf-progress-bar');
         if (!container) return;
 
         const pdfUrl = (portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL).trim();
 
-        const updateProgress = (text, pct) => {
-          const val = Math.max(0, Math.min(100, Math.round(pct)));
-          if (labelEl) labelEl.textContent = text;
-          if (pctEl) pctEl.textContent = val + '%';
-          if (barEl) barEl.style.width = val + '%';
+        const setProgress = (label, pct) => {
+          const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+          if (progressText) progressText.textContent = label;
+          if (progressPct) progressPct.textContent = clamped + '%';
+          if (progressBar) progressBar.style.width = clamped + '%';
         };
 
         if (!window.pdfjsLib) {
-          if (statusBox) statusBox.classList.add('hidden');
+          if (banner) banner.classList.add('hidden');
           container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
           return;
         }
 
         try {
-          updateProgress('Cargando menú...', 10);
+          setProgress('Cargando PDF...', 10);
           const loadingTask = window.pdfjsLib.getDocument({
             url: pdfUrl,
             onProgress: function (prog) {
               if (prog && prog.total > 0) {
-                updateProgress('Cargando menú...', 10 + (prog.loaded / prog.total) * 35);
+                const dlPct = 10 + (prog.loaded / prog.total) * 35;
+                setProgress('Cargando PDF...', dlPct);
               }
             },
           });
@@ -1042,7 +1038,8 @@
           const targetCssWidth = Math.min(container.clientWidth || 840, 860);
 
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-            updateProgress(`Cargando página ${pageNum} de ${pdf.numPages}...`, 45 + ((pageNum - 1) / pdf.numPages) * 55);
+            const renderPct = 45 + ((pageNum - 1) / pdf.numPages) * 55;
+            setProgress(`Cargando página ${pageNum} de ${pdf.numPages}...`, renderPct);
 
             const page = await pdf.getPage(pageNum);
             const unscaledViewport = page.getViewport({ scale: 1 });
@@ -1067,12 +1064,12 @@
             await page.render({ canvasContext: ctx, viewport }).promise;
           }
 
-          updateProgress('Listo', 100);
-          if (statusBox) {
-            setTimeout(() => statusBox.classList.add('hidden'), 400);
+          setProgress('Listo', 100);
+          if (banner) {
+            setTimeout(() => banner.classList.add('hidden'), 400);
           }
         } catch (err) {
-          if (statusBox) statusBox.classList.add('hidden');
+          if (banner) banner.classList.add('hidden');
           container.innerHTML = `<iframe src="${escapeAttr(pdfUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
         }
       }
@@ -2121,12 +2118,12 @@
             <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 class="font-semibold text-sm text-[#1D1815]">Imagen en Alta Calidad para Pestaña 1 (Menú de Hoy)</h4>
-                  <p class="text-xs text-[#66584E]">Adjunta una imagen sin alterar para mostrarla en su espacio de la pestaña uno con su anchura y calidad.</p>
+                  <h4 class="font-semibold text-sm text-[#1D1815]">Imagen del Menú del Día (Pestaña 1)</h4>
+                  <p class="text-xs text-[#66584E]">Adjunta la imagen para mostrarla en el espacio del Menú de Hoy con su ancho completo y alta calidad.</p>
                 </div>
                 ${
                   adminUi.draftDailyMenuImage
-                    ? `<button type="button" data-action="admin-clear-menu-image" class="px-3 py-1.5 rounded-lg border border-[#E6B8BE] bg-[#FCEEEF] text-[#64101B] text-xs font-semibold">Quitar imagen</button>`
+                    ? `<button type="button" data-action="admin-clear-menu-image" class="px-3 py-1.5 rounded-lg border border-[#E6B8BE] bg-[#FCEEEF] text-[#64101B] text-xs font-semibold hover:opacity-90">Quitar imagen</button>`
                     : ''
                 }
               </div>
@@ -2139,9 +2136,9 @@
               ${
                 adminUi.draftDailyMenuImage
                   ? `<div class="pt-2 space-y-1.5">
-                      <div class="text-[11px] font-semibold text-[#5A2E1B]">Vista previa (se guarda al pulsar "Publicar Menú de Hoy"):</div>
+                      <div class="text-[11px] font-semibold text-[#5A2E1B]">Vista previa:</div>
                       <div class="w-full rounded-xl overflow-hidden border border-[#E2D5C5] bg-[#181513]">
-                        <img src="${escapeAttr(adminUi.draftDailyMenuImage)}" alt="Vista previa Menú del Día" class="w-full h-auto block object-contain" />
+                        <img src="${escapeAttr(adminUi.draftDailyMenuImage)}" alt="Vista previa Menú del Día" class="w-full h-auto block" />
                       </div>
                     </div>`
                   : ''
@@ -2151,17 +2148,6 @@
           tabBodyHtml = `
             <div class="grid lg:grid-cols-12 gap-8 items-start">
               <div class="lg:col-span-8 space-y-6">
-                <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <h3 class="font-semibold text-base text-[#1D1815]">Constructor Rápido con Cápsulas</h3>
-                    <p class="text-xs text-[#66584E]">Marca con un clic las opciones disponibles hoy o agrega una nueva si no existe.</p>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-action="admin-template" data-template="clasico" class="px-3 py-1.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#EFE6DA] text-xs font-medium text-[#1D1815]">Plantilla Clásica</button>
-                    <button type="button" data-action="admin-template" data-template="colombiano" class="px-3 py-1.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#EFE6DA] text-xs font-medium text-[#1D1815]">Día Colombiano</button>
-                    <button type="button" data-action="admin-template" data-template="fit" class="px-3 py-1.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#EFE6DA] text-xs font-medium text-[#1D1815]">Bowl Fit</button>
-                  </div>
-                </div>
                 ${categoriesHtml}
                 ${menuImageUploaderHtml}
                 <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-2">
@@ -3490,37 +3476,6 @@
         } else if (action === 'admin-tab') {
           adminUi.activeTab = target.dataset.tab || 'menu';
           renderApp();
-        } else if (action === 'admin-template') {
-          const tpl = target.dataset.template;
-          if (tpl === 'clasico') {
-            Object.assign(adminUi.draftMenu, {
-              soupOrCream: ['Crema de espinaca'],
-              bases: ['Arroz blanco 🍚', 'Arroz amarillo', 'Pasta en salsa bechamel'],
-              proteins: ['Pollo desmechado', 'Lomo de cerdo en salsa rose con champiñones', 'Goulash de res'],
-              sides: ['Lentejas', 'Arvejas', 'Madurito', 'Zuchini salteado', 'Puré a la napolitana', 'Habichuela salteada en salsa negra', 'Espinacas con huevo y papitas'],
-              salads: ['Papas con mostaza y perejil', 'Lechuga con huevo', 'Pepino', 'Zanahoria rayada'],
-              juices: ['Jugo de mora'],
-            });
-          } else if (tpl === 'colombiano') {
-            Object.assign(adminUi.draftMenu, {
-              soupOrCream: ['Ajiaco santafereño'],
-              bases: ['Arroz blanco 🍚', 'Arroz con coco'],
-              proteins: ['Chicharrón crocante', 'Pollo desmechado', 'Goulash de res'],
-              sides: ['Fríjoles de la casa', 'Madurito', 'Aguacate 🥑', 'Puré a la napolitana'],
-              salads: ['Tomate y maíz tierno', 'Pepino', 'Zanahoria rayada'],
-              juices: ['Jugo de lulo'],
-            });
-          } else if (tpl === 'fit') {
-            Object.assign(adminUi.draftMenu, {
-              soupOrCream: ['Crema de ahuyama'],
-              bases: ['Arroz integral', 'Arroz blanco 🍚'],
-              proteins: ['Pechuga a la plancha', 'Pollo desmechado', 'Camarones salteados'],
-              sides: ['Zuchini salteado', 'Aguacate 🥑', 'Espinacas con huevo y papitas', 'Lentejas'],
-              salads: ['Pepino', 'Zanahoria rayada', 'Tomate y maíz tierno'],
-              juices: ['Limonada natural'],
-            });
-          }
-          renderApp();
         } else if (action === 'admin-toggle-capsule') {
           const mKey = target.dataset.menuKey;
           const lbl = target.dataset.label;
@@ -3708,12 +3663,10 @@
         const key = el.dataset?.input;
         if (!key) return;
 
-        if (key === 'drawer-delivery-time') {
-          drawerUi.deliveryTime = el.value;
-        } else if (key === 'admin-daily-menu-image') {
+        if (key === 'admin-daily-menu-image') {
           const file = el.files && el.files[0];
           if (file) {
-            readHighQualityMenuImage(file)
+            readMenuImageAsDataUrl(file)
               .then((dataUrl) => {
                 adminUi.draftDailyMenuImage = dataUrl;
                 renderApp();
@@ -3722,6 +3675,8 @@
                 showToast('No se pudo cargar la imagen.');
               });
           }
+        } else if (key === 'drawer-delivery-time') {
+          drawerUi.deliveryTime = el.value;
         } else if (key === 'admin-order-status') {
           handleAdminUpdateOrderStatus(el.dataset.orderId, el.value);
         } else if (key === 'admin-exp-status') {
