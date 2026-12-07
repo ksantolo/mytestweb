@@ -49,10 +49,9 @@
 
       const STORAGE_KEY = 'catatumbo_portal_v3';
       const DEFAULT_APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycbyTDS6w2S3P3snCxoU-z60m7MCA0oY2Hh4hxoLqGPpxzUQ45hFHQq0cjyDyw7FAUMw1/exec';
+        'https://script.google.com/macros/s/AKfycby8ZSIBQVRCyQFCxQ1PyViTwlhsV4GG1P2jc3zqwqwpmAbM2MiZhhmV2g90LmVN9Nyk/exec';
       const LEGACY_APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycbz8Ov7OTp_8U8SNBLLJH7klt5g16E8mxbk4mEmHgN_GJd21HvP7E_Xzm1sh-3Eo80V7/exec';
-      const DEFAULT_MENU_PDF_URL = './menu.pdf';
+        'https://script.google.com/macros/s/AKfycbyTDS6w2S3P3snCxoU-z60m7MCA0oY2Hh4hxoLqGPpxzUQ45hFHQq0cjyDyw7FAUMw1/exec';
       const DEFAULT_PLAN_FLYER_URL = './plan.jpeg';
 
       const CATATUMBO_INFO = {
@@ -470,6 +469,8 @@
               !savedScriptUrl || savedScriptUrl === LEGACY_APPS_SCRIPT_URL
                 ? DEFAULT_APPS_SCRIPT_URL
                 : savedScriptUrl;
+            const savedPdfUrl = (ps.menuPdfUrl || '').trim();
+            const cleanPdfUrl = savedPdfUrl === './menu.pdf' ? '' : savedPdfUrl;
             return {
               clients: parsed.clients || cloneData(INITIAL_CLIENTS),
               transactions: parsed.transactions || cloneData(INITIAL_TRANSACTIONS),
@@ -480,7 +481,7 @@
               expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
               settings: {
                 appsScriptUrl: resolvedScriptUrl,
-                menuPdfUrl: (ps.menuPdfUrl || '').trim() || DEFAULT_MENU_PDF_URL,
+                menuPdfUrl: cleanPdfUrl,
                 menuPdfName: typeof ps.menuPdfName === 'string' ? ps.menuPdfName : '',
                 menuPdfFileId: typeof ps.menuPdfFileId === 'string' ? ps.menuPdfFileId : '',
                 adminPin: ps.adminPin != null ? ps.adminPin : '1990',
@@ -504,7 +505,7 @@
           expenses: [],
           settings: {
             appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
-            menuPdfUrl: DEFAULT_MENU_PDF_URL,
+            menuPdfUrl: '',
             menuPdfName: '',
             menuPdfFileId: '',
             adminPin: '1990',
@@ -651,6 +652,7 @@
         } else if (nextPdfFileId && nextPdfFileId !== current.settings.menuPdfFileId) {
           memoryPdfDataUrl = '';
         }
+        const remotePdfUrl = typeof rs.menuPdfUrl === 'string' ? rs.menuPdfUrl.trim() : '';
         return {
           clients: Array.isArray(remote.clients) ? remote.clients : current.clients,
           transactions: Array.isArray(remote.transactions) ? remote.transactions : current.transactions,
@@ -661,7 +663,7 @@
           expenses: Array.isArray(remote.expenses) ? remote.expenses : current.expenses,
           settings: {
             appsScriptUrl: current.settings.appsScriptUrl,
-            menuPdfUrl: typeof rs.menuPdfUrl === 'string' && rs.menuPdfUrl ? rs.menuPdfUrl : DEFAULT_MENU_PDF_URL,
+            menuPdfUrl: remotePdfUrl === './menu.pdf' ? '' : remotePdfUrl,
             menuPdfName: nextPdfName,
             menuPdfFileId: nextPdfFileId,
             adminPin: typeof rs.adminPin === 'string' && rs.adminPin ? rs.adminPin : current.settings.adminPin,
@@ -775,7 +777,7 @@
         draftShowBbva: portalState.settings.showBbvaToClient,
         draftShowNequi: portalState.settings.showNequiToClient,
         paymentSavedMsg: '',
-        draftPdfUrl: portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL,
+        draftPdfUrl: portalState.settings.menuPdfUrl || '',
         draftPdfDataUrl: '',
         draftPdfFileName: portalState.settings.menuPdfName || memoryPdfFileName || '',
         pdfSavedMsg: '',
@@ -790,7 +792,7 @@
         adminUi.draftNequiNumber = portalState.settings.nequiNumber;
         adminUi.draftShowBbva = portalState.settings.showBbvaToClient;
         adminUi.draftShowNequi = portalState.settings.showNequiToClient;
-        adminUi.draftPdfUrl = portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL;
+        adminUi.draftPdfUrl = portalState.settings.menuPdfUrl || '';
         adminUi.draftPdfFileName = portalState.settings.menuPdfName || memoryPdfFileName || '';
       }
 
@@ -1020,7 +1022,7 @@
 
             <div id="pdf-progress-banner" class="bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
               <div class="flex items-center justify-between text-xs font-medium text-[#5A4D44]">
-                <span id="pdf-progress-text">Cargando menú en HD desde la nube...</span>
+                <span id="pdf-progress-text">Cargando menú en HD desde Google Drive...</span>
                 <span id="pdf-progress-pct" class="font-mono-tabular font-bold text-[#64101B]">0%</span>
               </div>
               <div class="w-full h-2 bg-[#F2EAE0] rounded-full overflow-hidden">
@@ -1048,39 +1050,43 @@
           if (progressBar) progressBar.style.width = clamped + '%';
         };
 
+        const renderEmptyState = () => {
+          if (banner) banner.classList.add('hidden');
+          container.innerHTML = `
+            <div class="bg-white border border-[#E2D5C5] rounded-2xl p-10 text-center space-y-2">
+              <p class="font-display text-xl font-bold text-[#1D1815]">Carta en PDF no cargada aún</p>
+              <p class="text-sm text-[#66584E]">Sube el PDF desde la pestaña <strong>Carta PDF</strong> en el panel administrativo para mostrarlo aquí en HD.</p>
+            </div>`;
+        };
+
         let pdfDataUrl = adminUi.draftPdfDataUrl || memoryPdfDataUrl || '';
-        const hasCloudPdf = Boolean(portalState.settings.menuPdfFileId || portalState.settings.menuPdfName);
+        const hasCloudPdf = Boolean(
+          portalState.settings.menuPdfFileId ||
+          portalState.settings.menuPdfName ||
+          (portalState.settings.menuPdfUrl && portalState.settings.menuPdfUrl.includes('drive.google.com'))
+        );
 
         if (!pdfDataUrl && hasCloudPdf) {
-          setProgress('Descargando PDF desde la nube...', 15);
+          setProgress('Descargando PDF desde Google Drive...', 15);
           pdfDataUrl = await fetchRemoteMenuPdfDataUrl();
         }
 
-        const pdfUrl = (portalState.settings.menuPdfUrl || DEFAULT_MENU_PDF_URL).trim();
-        const pdfSource = pdfDataUrl
-          ? { data: dataUrlToUint8Array(pdfDataUrl) }
-          : { url: pdfUrl };
+        if (!pdfDataUrl) {
+          renderEmptyState();
+          return;
+        }
+
+        const pdfBytes = dataUrlToUint8Array(pdfDataUrl);
 
         if (!window.pdfjsLib) {
           if (banner) banner.classList.add('hidden');
-          const fallbackSrc = pdfDataUrl || pdfUrl;
-          container.innerHTML = `<iframe src="${escapeAttr(fallbackSrc)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
+          container.innerHTML = `<iframe src="${escapeAttr(pdfDataUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
           return;
         }
 
         try {
-          setProgress('Cargando PDF en HD...', 20);
-          const loadingTask = window.pdfjsLib.getDocument(
-            Object.assign({}, pdfSource, {
-              onProgress: function (prog) {
-                if (prog && prog.total > 0) {
-                  const dlPct = 20 + (prog.loaded / prog.total) * 25;
-                  setProgress('Cargando PDF en HD...', dlPct);
-                }
-              },
-            })
-          );
-
+          setProgress('Renderizando PDF en HD...', 30);
+          const loadingTask = window.pdfjsLib.getDocument({ data: pdfBytes });
           const pdf = await loadingTask.promise;
           container.innerHTML = '';
 
@@ -1088,7 +1094,7 @@
           const hdBaseWidth = Math.max(container.clientWidth || 960, 1600);
 
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-            const renderPct = 45 + ((pageNum - 1) / pdf.numPages) * 55;
+            const renderPct = 35 + ((pageNum - 1) / pdf.numPages) * 65;
             setProgress(`Renderizando página ${pageNum} de ${pdf.numPages} en HD...`, renderPct);
 
             const page = await pdf.getPage(pageNum);
@@ -1122,8 +1128,7 @@
           }
         } catch (err) {
           if (banner) banner.classList.add('hidden');
-          const fallbackSrc = pdfDataUrl || pdfUrl;
-          container.innerHTML = `<iframe src="${escapeAttr(fallbackSrc)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
+          container.innerHTML = `<iframe src="${escapeAttr(pdfDataUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
         }
       }
 
@@ -2095,7 +2100,7 @@
             ? `PDF en nube: ${adminUi.draftPdfFileName}`
             : hasAttachedPdf
               ? 'PDF sincronizado en Google Drive para ver en HD'
-              : 'Ningún PDF en nube todavía (usando ./menu.pdf por defecto si existe)';
+              : 'Ningún PDF en nube todavía';
 
           tabBodyHtml = `
             <div class="max-w-3xl bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-5">
@@ -2104,7 +2109,7 @@
                   ${iconSvg('file-text', 'w-5 h-5 text-[#64101B]')}
                   <div>
                     <h3 class="font-display text-2xl font-bold text-[#1D1815]">Adjuntar PDF del Menú en HD</h3>
-                    <p class="text-xs text-[#66584E]">Se sube directo a Google Drive (sin memoria local) para mostrarse en alta definición en todos los dispositivos en la pestaña <strong>Menú</strong>.</p>
+                    <p class="text-xs text-[#66584E]">Se sube directo a Google Drive y se carga al entrar en la pestaña <strong>Menú</strong> en alta definición.</p>
                   </div>
                 </div>
                 ${
@@ -3526,7 +3531,7 @@
           setPortalState(
             Object.assign({}, portalState, {
               settings: Object.assign({}, portalState.settings, {
-                menuPdfUrl: DEFAULT_MENU_PDF_URL,
+                menuPdfUrl: '',
                 menuPdfName: '',
                 menuPdfFileId: '',
               }),
@@ -3825,9 +3830,7 @@
       renderApp();
       syncRemoteBootstrap();
       setInterval(() => {
-        const activeTag = document.activeElement?.tagName;
-        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
-        syncRemoteBootstrap();
+        if (!drawerUi.submitting && !adminUi.busyAction) syncRemoteBootstrap();
       }, 30000);
     })();
     </script>
