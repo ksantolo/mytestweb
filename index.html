@@ -65,8 +65,10 @@
         phoneRaw: '573147643790',
         secondaryPhone: '302 849 9309',
         instagram: 'catatumbo.col',
-        scheduleText: 'Horario laboral: Lun–Vie 8:00 a. m. a 3:00–3:30 p. m. · Fines de semana y feriados no abrimos',
-        scheduleShort: 'Lun–Vie 8:00 a. m. – 3:00/3:30 p. m. · Fines de semana y feriados cerrado',
+        scheduleWeekday: 'Lunes a viernes: 8:00 a. m. a 3:00–3:30 p. m.',
+        scheduleWeekend: 'Fines de semana y feriados: No abrimos',
+        scheduleText: 'Lun–Vie 8:00 a. m. – 3:00/3:30 p. m. · Fines de semana y feriados no abrimos',
+        scheduleShort: 'Lun–Vie 8:00 a. m. – 3:00/3:30 p. m. · Fines de semana y feriados no abrimos',
         bbvaHandle: '@bbva3147643790',
         nequiNumber: '314 764 3790',
         bowlStandardPrice: 19900,
@@ -322,7 +324,7 @@
         'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
         'calendar-clock': '<path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/>',
         'user-plus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
-        'history': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+        'history': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M12 7v5l4 2"/>',
       };
 
       function iconSvg(name, className) {
@@ -595,12 +597,6 @@
         return 'PED-' + Math.floor(1000 + Math.random() * 8999);
       }
 
-      function getBogotaDateInfo() {
-        const now = new Date();
-        const dayName = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', weekday: 'long' }).format(now);
-        return dayName.charAt(0).toUpperCase() + dayName.slice(1) + ' · ' + getBogotaDateISO();
-      }
-
       function parseAppsScriptBody(rawText) {
         const trimmed = String(rawText || '').trim();
         if (trimmed.startsWith('<')) return { ok: false, error: 'Apps Script pidió inicio de sesión.' };
@@ -853,7 +849,7 @@
         const mobileNavHtml = navItems
           .map((item) => {
             const isActive = appUi.activeSection === item.id;
-            return `<button type="button" data-action="navigate" data-section="${escapeAttr(item.id)}" class="px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+            return `<button type="button" data-action="navigate" data-section="${escapeAttr(item.id)}" class="px-2.5 py-1.5 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
               isActive ? 'bg-[#EB6B1D] text-white' : 'text-stone-300 hover:text-white'
             }">${escapeHtml(item.label)}</button>`;
           })
@@ -865,20 +861,20 @@
 
         return `
           <header class="sticky top-0 z-40 bg-[#181513] text-white border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 sm:gap-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 sm:gap-8">
               <button type="button" data-action="toggle-admin-nav" title="Abrir panel administrativo" class="flex items-center text-left whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EB6B1D] rounded group">
-                ${renderHeroEmblemSvg('h-12 sm:h-14 w-auto text-white group-hover:text-stone-200 transition-colors')}
+                ${renderHeroEmblemSvg('h-11 sm:h-14 w-auto text-white group-hover:text-stone-200 transition-colors')}
               </button>
               <nav class="hidden md:flex items-center gap-7 text-sm font-medium">${desktopNavHtml}</nav>
               <div class="flex items-center shrink-0">
-                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   ${iconSvg('shopping-bag', 'w-4 h-4')}
                   <span>Pedir Domicilio</span>
                   ${cartBadge}
                 </button>
               </div>
             </div>
-            <nav aria-label="Navegación móvil" class="md:hidden border-t border-white/10 px-3 py-2 flex items-center justify-around gap-2 overflow-x-auto bg-[#1D1916]">
+            <nav aria-label="Navegación móvil" class="md:hidden border-t border-white/10 px-2.5 py-2 flex items-center justify-between gap-1.5 overflow-x-auto bg-[#1D1916]">
               ${mobileNavHtml}
             </nav>
           </header>
@@ -886,7 +882,6 @@
       }
 
       function renderDailyMenuHero() {
-        const dateLabel = getBogotaDateInfo();
         const dailyMenu = portalState.dailyMenu;
 
         const sections = [
@@ -922,20 +917,23 @@
         return `
           <section class="bg-[#181513] text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-stone-300 mb-6">
-                <span class="inline-flex items-center gap-1.5 text-stone-200 font-medium">
-                  ${iconSvg('clock', 'w-3.5 h-3.5 text-[#EB6B1D]')}
-                  <span>${escapeHtml(CATATUMBO_INFO.scheduleText)}</span>
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>${escapeHtml(dateLabel)}</span>
-                <span aria-hidden="true">·</span>
-                <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#EB6B1D] underline underline-offset-2 transition-colors">
-                  ${iconSvg('map-pin', 'w-3.5 h-3.5 text-[#EB6B1D]')}
-                  <span>${escapeHtml(CATATUMBO_INFO.address)}</span>
-                </a>
-                <span aria-hidden="true">·</span>
-                <span class="font-mono-tabular">Tel. ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
+              <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#231E1B] border border-white/10 rounded-xl px-4 py-3.5">
+                <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+                  ${iconSvg('clock', 'w-4 h-4 text-[#EB6B1D] shrink-0 mt-0.5')}
+                  <div class="space-y-0.5 leading-snug">
+                    <div class="font-semibold text-white">Horario laboral</div>
+                    <div class="text-stone-200">${escapeHtml(CATATUMBO_INFO.scheduleWeekday)}</div>
+                    <div class="text-[#F5B082] font-medium">${escapeHtml(CATATUMBO_INFO.scheduleWeekend)}</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap sm:flex-col sm:items-end justify-center gap-x-3 gap-y-1 text-xs sm:text-sm text-stone-300 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                  <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#EB6B1D] underline underline-offset-2 transition-colors">
+                    ${iconSvg('map-pin', 'w-3.5 h-3.5 text-[#EB6B1D] shrink-0')}
+                    <span>${escapeHtml(CATATUMBO_INFO.address)}</span>
+                  </a>
+                  <span class="font-mono-tabular text-stone-300">Tel. ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
+                </div>
               </div>
 
               <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -1434,7 +1432,7 @@
                 ${renderWordmarkSvg('h-6 w-auto text-white')}
                 <p class="text-xs text-stone-400">${escapeHtml(CATATUMBO_INFO.tagline)} · ${escapeHtml(CATATUMBO_INFO.subtagline)}</p>
               </div>
-              <div class="flex flex-wrap gap-x-8 gap-y-2 text-xs">
+              <div class="flex flex-wrap gap-x-8 gap-y-3 text-xs">
                 <div>
                   <span class="text-stone-400 block">Dirección (Google Maps)</span>
                   <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="text-white font-medium hover:text-[#EB6B1D] underline underline-offset-2">${escapeHtml(CATATUMBO_INFO.address)}</a>
@@ -1443,9 +1441,10 @@
                   <span class="text-stone-400 block">Domicilios y Planes</span>
                   <span class="text-white font-mono-tabular font-medium">${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
                 </div>
-                <div>
+                <div class="space-y-0.5">
                   <span class="text-stone-400 block">Horario laboral</span>
-                  <span class="text-white font-medium">${escapeHtml(CATATUMBO_INFO.scheduleShort)}</span>
+                  <span class="text-white font-medium block">${escapeHtml(CATATUMBO_INFO.scheduleWeekday)}</span>
+                  <span class="text-[#F5B082] font-medium block">${escapeHtml(CATATUMBO_INFO.scheduleWeekend)}</span>
                 </div>
                 <div>
                   <span class="text-stone-400 block">Instagram</span>
