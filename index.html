@@ -917,9 +917,9 @@
         return `
           <section class="bg-[#181513] text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-              <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#231E1B] border border-white/10 rounded-xl px-4 py-3.5">
-                <div class="flex items-start gap-2.5 text-xs sm:text-sm">
-                  ${iconSvg('clock', 'w-4 h-4 text-[#EB6B1D] shrink-0 mt-0.5')}
+              <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-[#231E1B] border border-white/10 rounded-xl px-3.5 py-3 sm:px-4 sm:py-3.5">
+                <div class="flex items-start gap-2 text-[11px] sm:text-sm">
+                  ${iconSvg('clock', 'w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#EB6B1D] shrink-0 mt-0.5')}
                   <div class="space-y-0.5 leading-snug">
                     <div class="font-semibold text-white">Horario laboral</div>
                     <div class="text-stone-200">${escapeHtml(CATATUMBO_INFO.scheduleWeekday)}</div>
@@ -927,12 +927,12 @@
                   </div>
                 </div>
 
-                <div class="flex flex-wrap sm:flex-col sm:items-end justify-center gap-x-3 gap-y-1 text-xs sm:text-sm text-stone-300 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-white/10">
-                  <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#EB6B1D] underline underline-offset-2 transition-colors">
+                <div class="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-2 sm:gap-1 text-[11px] sm:text-sm text-stone-300 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                  <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#EB6B1D] underline underline-offset-2 transition-colors leading-none">
                     ${iconSvg('map-pin', 'w-3.5 h-3.5 text-[#EB6B1D] shrink-0')}
                     <span>${escapeHtml(CATATUMBO_INFO.address)}</span>
                   </a>
-                  <span class="font-mono-tabular text-stone-300">Tel. ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
+                  <span class="font-mono-tabular text-stone-300 shrink-0 leading-none">Tel. ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
                 </div>
               </div>
 
