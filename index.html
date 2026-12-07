@@ -872,11 +872,11 @@
 
         return `
           <header class="sticky top-0 z-40 bg-[#181513] text-white border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 sm:gap-8">
               <button type="button" data-action="toggle-admin-nav" title="Abrir panel administrativo" class="flex items-center text-left whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EB6B1D] rounded group">
-                ${renderWordmarkSvg('h-6 sm:h-7 w-auto text-white group-hover:text-stone-200 transition-colors')}
+                ${renderHeroEmblemSvg('h-12 sm:h-14 w-auto text-white group-hover:text-stone-200 transition-colors')}
               </button>
-              <nav class="hidden md:flex items-center gap-8 text-sm font-medium">${desktopNavHtml}</nav>
+              <nav class="hidden md:flex items-center gap-7 text-sm font-medium">${desktopNavHtml}</nav>
               <div class="flex items-center shrink-0">
                 <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   ${iconSvg('shopping-bag', 'w-4 h-4')}
