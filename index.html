@@ -65,7 +65,8 @@
         phoneRaw: '573147643790',
         secondaryPhone: '302 849 9309',
         instagram: 'catatumbo.col',
-        openHourText: '8:00 a.m.',
+        scheduleText: 'Horario laboral: Lun–Vie 8:00 a. m. a 3:00–3:30 p. m. · Fines de semana y feriados no abrimos',
+        scheduleShort: 'Lun–Vie 8:00 a. m. – 3:00/3:30 p. m. · Fines de semana y feriados cerrado',
         bbvaHandle: '@bbva3147643790',
         nequiNumber: '314 764 3790',
         bowlStandardPrice: 19900,
@@ -122,14 +123,29 @@
         { menuKey: 'juices', presetKey: 'juices', title: 'Jugo del día', placeholder: 'Agregar jugo...', defaultColor: 'vinotinto' },
       ];
 
+      function getBogotaParts(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Bogota',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        });
+        const map = {};
+        for (const part of formatter.formatToParts(d)) {
+          if (part.type !== 'literal') map[part.type] = part.value;
+        }
+        return {
+          year: map.year,
+          month: map.month,
+          day: map.day,
+          isoDate: `${map.year}-${map.month}-${map.day}`,
+        };
+      }
+
       function getBogotaDateISO() {
         try {
-          return new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'America/Bogota',
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-          }).format(new Date());
+          return getBogotaParts(new Date()).isoDate;
         } catch (err) {
           return new Date().toISOString().slice(0, 10);
         }
@@ -489,7 +505,6 @@
                 menuPdfUrl: (ps.menuPdfUrl || '').trim() || DEFAULT_MENU_PDF_URL,
                 menuPdfName: typeof ps.menuPdfName === 'string' ? ps.menuPdfName : '',
                 adminPin: ps.adminPin != null ? ps.adminPin : '1990',
-                storeOpen: ps.storeOpen !== undefined ? ps.storeOpen : true,
                 bbvaKey: ps.bbvaKey != null ? ps.bbvaKey : CATATUMBO_INFO.bbvaHandle,
                 nequiNumber: ps.nequiNumber != null ? ps.nequiNumber : CATATUMBO_INFO.nequiNumber,
                 showBbvaToClient: ps.showBbvaToClient ?? true,
@@ -513,7 +528,6 @@
             menuPdfUrl: DEFAULT_MENU_PDF_URL,
             menuPdfName: '',
             adminPin: '1990',
-            storeOpen: true,
             bbvaKey: CATATUMBO_INFO.bbvaHandle,
             nequiNumber: CATATUMBO_INFO.nequiNumber,
             showBbvaToClient: true,
@@ -567,12 +581,7 @@
 
       function toBogotaDateISO(isoString) {
         try {
-          return new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'America/Bogota',
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-          }).format(new Date(isoString));
+          return getBogotaParts(new Date(isoString)).isoDate;
         } catch (err) {
           return String(isoString || '').slice(0, 10);
         }
@@ -586,10 +595,10 @@
         return 'PED-' + Math.floor(1000 + Math.random() * 8999);
       }
 
-      function getBogotaScheduleInfo() {
+      function getBogotaDateInfo() {
         const now = new Date();
         const dayName = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', weekday: 'long' }).format(now);
-        return { dayLabel: dayName.charAt(0).toUpperCase() + dayName.slice(1) + ' · ' + getBogotaDateISO() };
+        return dayName.charAt(0).toUpperCase() + dayName.slice(1) + ' · ' + getBogotaDateISO();
       }
 
       function parseAppsScriptBody(rawText) {
@@ -661,7 +670,6 @@
             menuPdfUrl: typeof rs.menuPdfUrl === 'string' && rs.menuPdfUrl ? rs.menuPdfUrl : current.settings.menuPdfUrl,
             menuPdfName: typeof rs.menuPdfName === 'string' && rs.menuPdfName ? rs.menuPdfName : (current.settings.menuPdfName || ''),
             adminPin: typeof rs.adminPin === 'string' && rs.adminPin ? rs.adminPin : current.settings.adminPin,
-            storeOpen: rs.storeOpen !== undefined ? Boolean(rs.storeOpen) : current.settings.storeOpen,
             bbvaKey: typeof rs.bbvaKey === 'string' && rs.bbvaKey ? rs.bbvaKey : current.settings.bbvaKey,
             nequiNumber: typeof rs.nequiNumber === 'string' && rs.nequiNumber ? rs.nequiNumber : current.settings.nequiNumber,
             showBbvaToClient: rs.showBbvaToClient !== undefined ? String(rs.showBbvaToClient).toLowerCase() !== 'false' : current.settings.showBbvaToClient,
@@ -878,9 +886,8 @@
       }
 
       function renderDailyMenuHero() {
-        const schedule = getBogotaScheduleInfo();
+        const dateLabel = getBogotaDateInfo();
         const dailyMenu = portalState.dailyMenu;
-        const storeOpen = portalState.settings.storeOpen;
 
         const sections = [
           { label: '🍚 Base (escoge 1)', items: dailyMenu.bases || [] },
@@ -916,12 +923,12 @@
           <section class="bg-[#181513] text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-stone-300 mb-6">
-                <span class="inline-flex items-center gap-1.5 font-semibold ${storeOpen ? 'text-[#EB6B1D]' : 'text-rose-300'}">
-                  ${iconSvg('clock', 'w-3.5 h-3.5')}
-                  ${storeOpen ? 'Local abierto' : 'Local cerrado'}
+                <span class="inline-flex items-center gap-1.5 text-stone-200 font-medium">
+                  ${iconSvg('clock', 'w-3.5 h-3.5 text-[#EB6B1D]')}
+                  <span>${escapeHtml(CATATUMBO_INFO.scheduleText)}</span>
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>${escapeHtml(schedule.dayLabel)}</span>
+                <span>${escapeHtml(dateLabel)}</span>
                 <span aria-hidden="true">·</span>
                 <a href="${escapeAttr(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#EB6B1D] underline underline-offset-2 transition-colors">
                   ${iconSvg('map-pin', 'w-3.5 h-3.5 text-[#EB6B1D]')}
@@ -1437,8 +1444,8 @@
                   <span class="text-white font-mono-tabular font-medium">${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
                 </div>
                 <div>
-                  <span class="text-stone-400 block">Estado</span>
-                  <span class="text-white font-medium">${portalState.settings.storeOpen ? 'Local abierto' : 'Local cerrado'}</span>
+                  <span class="text-stone-400 block">Horario laboral</span>
+                  <span class="text-white font-medium">${escapeHtml(CATATUMBO_INFO.scheduleShort)}</span>
                 </div>
                 <div>
                   <span class="text-stone-400 block">Instagram</span>
@@ -2518,17 +2525,13 @@
             </div>`;
         }
 
-        const storeOpen = portalState.settings.storeOpen;
-
         return `
           <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E2D5C5]">
               <div>
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
                   <span class="text-xs font-semibold text-[#64101B] uppercase tracking-wider">Consola Operativa · ${escapeHtml(CATATUMBO_INFO.address)}</span>
-                  <button type="button" data-action="admin-toggle-store" class="px-3 py-1 rounded-lg text-xs font-semibold border transition-colors ${
-                    storeOpen ? 'bg-[#EEF6F0] text-[#2D6A4F] border-[#B7DBC2]' : 'bg-[#FCEEEF] text-[#64101B] border-[#E6B8BE]'
-                  }">${storeOpen ? '● Local abierto (clic para cerrar)' : '○ Local cerrado (clic para abrir)'}</button>
+                  <span class="text-xs font-medium text-[#5A2E1B]">· ${escapeHtml(CATATUMBO_INFO.scheduleText)}</span>
                   <button type="button" data-action="navigate" data-section="menu-hoy" class="text-xs font-semibold text-[#EB6B1D] hover:underline">← Volver al portal</button>
                 </div>
                 <h2 class="font-display text-3xl font-bold text-[#1D1815] mt-1">Administración Catatumbo</h2>
@@ -3318,21 +3321,6 @@
         }, 3500);
       }
 
-      async function handleAdminToggleStoreOpen() {
-        const nextOpen = !portalState.settings.storeOpen;
-        setPortalState(
-          Object.assign({}, portalState, { settings: Object.assign({}, portalState.settings, { storeOpen: nextOpen }) }),
-          false
-        );
-        renderApp();
-        showToast(nextOpen ? 'Local marcado como abierto.' : 'Local marcado como cerrado.');
-
-        const url = String(portalState.settings.appsScriptUrl || '').trim();
-        if (url) {
-          await callAppsScriptPost(url, 'updateConfig', { storeOpen: nextOpen });
-        }
-      }
-
       document.addEventListener('click', (event) => {
         const target = event.target.closest('[data-action]');
         if (!target) return;
@@ -3533,8 +3521,6 @@
           adminUi.pinInput = portalState.settings.adminPin || '1990';
           adminUi.pinError = '';
           renderApp();
-        } else if (action === 'admin-toggle-store') {
-          handleAdminToggleStoreOpen();
         } else if (action === 'admin-tab') {
           adminUi.activeTab = target.dataset.tab || 'menu';
           renderApp();
@@ -3713,11 +3699,11 @@
           const tbody = document.getElementById('admin-clients-tbody');
           if (tbody) tbody.innerHTML = renderAdminClientsTbodyHtml();
         } else if (key === 'admin-delivery-fee') {
-          const orderId = el.dataset.orderId;
-          adminUi.deliveryFees[orderId] = el.value;
-          const order = portalState.orders.find((o) => o.id === orderId);
-          const link = document.getElementById('wa-reply-' + orderId);
-          if (order && link) link.setAttribute('href', buildAdminOrderWaHref(order));
+          const ordId = el.dataset.orderId;
+          adminUi.deliveryFees[ordId] = el.value;
+          const ord = portalState.orders.find((o) => o.id === ordId);
+          const link = document.getElementById('wa-reply-' + ordId);
+          if (ord && link) link.href = buildAdminOrderWaHref(ord);
         } else if (key === 'admin-exp-date') {
           adminUi.expDate = el.value;
         } else if (key === 'admin-exp-amount') {
@@ -3730,54 +3716,21 @@
           adminUi.expNotes = el.value;
         } else if (key === 'admin-bbva-key') {
           adminUi.draftBbvaKey = el.value;
-          const prevEl = document.getElementById('admin-preview-bbva');
-          if (prevEl) prevEl.textContent = el.value || CATATUMBO_INFO.bbvaHandle;
+          const p = document.getElementById('admin-preview-bbva');
+          if (p) p.textContent = el.value || CATATUMBO_INFO.bbvaHandle;
         } else if (key === 'admin-nequi-number') {
           adminUi.draftNequiNumber = el.value;
-          const prevEl = document.getElementById('admin-preview-nequi');
-          if (prevEl) prevEl.textContent = el.value || CATATUMBO_INFO.nequiNumber;
+          const p = document.getElementById('admin-preview-nequi');
+          if (p) p.textContent = el.value || CATATUMBO_INFO.nequiNumber;
         }
       });
 
-      document.addEventListener('change', (event) => {
+      document.addEventListener('change', async (event) => {
         const el = event.target;
         const key = el.dataset?.input;
         if (!key) return;
 
-        if (key === 'admin-menu-pdf-file') {
-          const file = el.files && el.files[0];
-          if (file) {
-            readPdfFileAsDataUrl(file)
-              .then((dataUrl) => {
-                adminUi.draftPdfDataUrl = dataUrl;
-                adminUi.draftPdfFileName = file.name;
-                savePdfDataLocal(dataUrl, file.name);
-                setPortalState(
-                  Object.assign({}, portalState, {
-                    settings: Object.assign({}, portalState.settings, { menuPdfName: file.name }),
-                  }),
-                  false
-                );
-                showToast(`PDF "${file.name}" adjuntado en HD.`);
-                renderApp();
-              })
-              .catch(() => {
-                showToast('No se pudo leer el archivo PDF.');
-              });
-          }
-        } else if (key === 'admin-daily-menu-image') {
-          const file = el.files && el.files[0];
-          if (file) {
-            readMenuImageAsDataUrl(file)
-              .then((dataUrl) => {
-                adminUi.draftDailyMenuImage = dataUrl;
-                renderApp();
-              })
-              .catch(() => {
-                showToast('No se pudo cargar la imagen.');
-              });
-          }
-        } else if (key === 'drawer-delivery-time') {
+        if (key === 'drawer-delivery-time') {
           drawerUi.deliveryTime = el.value;
         } else if (key === 'admin-order-status') {
           handleAdminUpdateOrderStatus(el.dataset.orderId, el.value);
@@ -3787,21 +3740,44 @@
           adminUi.expFilterMonth = el.value || currentMonthISO;
           renderApp();
         } else if (key === 'admin-show-bbva') {
-          adminUi.draftShowBbva = el.checked;
+          adminUi.draftShowBbva = Boolean(el.checked);
           renderApp();
         } else if (key === 'admin-show-nequi') {
-          adminUi.draftShowNequi = el.checked;
+          adminUi.draftShowNequi = Boolean(el.checked);
           renderApp();
+        } else if (key === 'admin-daily-menu-image') {
+          const file = el.files?.[0];
+          if (!file) return;
+          try {
+            adminUi.draftDailyMenuImage = await readMenuImageAsDataUrl(file);
+            renderApp();
+            showToast('Imagen del Menú del Día cargada.');
+          } catch (err) {
+            showToast('No se pudo leer la imagen seleccionada.');
+          }
+        } else if (key === 'admin-menu-pdf-file') {
+          const file = el.files?.[0];
+          if (!file) return;
+          try {
+            const dataUrl = await readPdfFileAsDataUrl(file);
+            adminUi.draftPdfDataUrl = dataUrl;
+            adminUi.draftPdfFileName = file.name || 'menu.pdf';
+            savePdfDataLocal(dataUrl, adminUi.draftPdfFileName);
+            renderApp();
+            showToast(`PDF "${adminUi.draftPdfFileName}" listo para guardar.`);
+          } catch (err) {
+            showToast('No se pudo leer el archivo PDF seleccionado.');
+          }
         }
       });
 
       document.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter') return;
         const el = event.target;
-        if (el.dataset?.input === 'admin-new-capsule') {
+        if (el?.dataset?.input === 'admin-new-capsule') {
           event.preventDefault();
-          const mKey = el.dataset.menuKey;
           const pKey = el.dataset.presetKey;
+          const mKey = el.dataset.menuKey;
           const defCol = el.dataset.defaultColor || 'naranja';
           const text = String(adminUi.newInputs[pKey] || '').trim();
           if (!text) return;
@@ -3819,40 +3795,37 @@
       });
 
       document.addEventListener('submit', (event) => {
-        const form = event.target;
-        const formName = form.dataset?.form;
-        if (!formName) return;
-
+        const form = event.target.closest('[data-form]');
+        if (!form) return;
         event.preventDefault();
 
-        if (formName === 'plan-lookup') {
+        const formType = form.dataset.form;
+
+        if (formType === 'plan-lookup') {
           handlePlanSearch();
-        } else if (formName === 'drawer-confirm') {
+        } else if (formType === 'drawer-confirm') {
           handleConfirmDrawerOrder();
-        } else if (formName === 'admin-unlock') {
-          if (adminUi.pinInput.trim() === portalState.settings.adminPin) {
+        } else if (formType === 'admin-unlock') {
+          if (adminUi.pinInput.trim() === String(portalState.settings.adminPin || '1990')) {
             adminUi.unlocked = true;
             adminUi.pinError = '';
-            renderApp();
           } else {
-            adminUi.pinError = 'PIN incorrecto. Verifica con la administración de Catatumbo.';
-            renderApp();
+            adminUi.pinError = 'PIN incorrecto. Usa 1990 o el PIN configurado.';
           }
-        } else if (formName === 'admin-save-pdf') {
-          handleAdminSavePdfUrl();
-        } else if (formName === 'admin-create-client') {
+          renderApp();
+        } else if (formType === 'admin-create-client') {
           handleAdminCreateClient();
-        } else if (formName === 'admin-create-expense') {
+        } else if (formType === 'admin-create-expense') {
           handleAdminCreateExpense();
-        } else if (formName === 'admin-save-payments') {
+        } else if (formType === 'admin-save-payments') {
           handleAdminSavePaymentSettings();
+        } else if (formType === 'admin-save-pdf') {
+          handleAdminSavePdfUrl();
         }
       });
 
       renderApp();
-      if (portalState.settings.appsScriptUrl && portalState.settings.appsScriptUrl.trim()) {
-        syncRemoteBootstrap();
-      }
+      syncRemoteBootstrap();
     })();
     </script>
   </body>
