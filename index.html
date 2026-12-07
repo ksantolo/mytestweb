@@ -49,6 +49,8 @@
 
       const STORAGE_KEY = 'catatumbo_portal_v3';
       const DEFAULT_APPS_SCRIPT_URL =
+        'https://script.google.com/macros/s/AKfycbyTDS6w2S3P3snCxoU-z60m7MCA0oY2Hh4hxoLqGPpxzUQ45hFHQq0cjyDyw7FAUMw1/exec';
+      const LEGACY_APPS_SCRIPT_URL =
         'https://script.google.com/macros/s/AKfycbz8Ov7OTp_8U8SNBLLJH7klt5g16E8mxbk4mEmHgN_GJd21HvP7E_Xzm1sh-3Eo80V7/exec';
       const DEFAULT_MENU_PDF_URL = './menu.pdf';
       const DEFAULT_PLAN_FLYER_URL = './plan.jpeg';
@@ -469,6 +471,11 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             const ps = parsed.settings || {};
+            const savedScriptUrl = (ps.appsScriptUrl || '').trim();
+            const resolvedScriptUrl =
+              !savedScriptUrl || savedScriptUrl === LEGACY_APPS_SCRIPT_URL
+                ? DEFAULT_APPS_SCRIPT_URL
+                : savedScriptUrl;
             return {
               clients: parsed.clients || cloneData(INITIAL_CLIENTS),
               transactions: parsed.transactions || cloneData(INITIAL_TRANSACTIONS),
@@ -478,7 +485,7 @@
               orders: parsed.orders || cloneData(INITIAL_ORDERS),
               expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
               settings: {
-                appsScriptUrl: (ps.appsScriptUrl || '').trim() || DEFAULT_APPS_SCRIPT_URL,
+                appsScriptUrl: resolvedScriptUrl,
                 menuPdfUrl: (ps.menuPdfUrl || '').trim() || DEFAULT_MENU_PDF_URL,
                 menuPdfName: typeof ps.menuPdfName === 'string' ? ps.menuPdfName : '',
                 adminPin: ps.adminPin != null ? ps.adminPin : '1990',
@@ -599,7 +606,7 @@
         const url = String(appsScriptUrl || '').trim();
         if (!url) return { ok: false, error: 'No hay URL de Apps Script configurada.' };
         try {
-          const query = new URLSearchParams(Object.assign({ action }, params || {}));
+          const query = new URLSearchParams(Object.assign({ action, _ts: Date.now() }, params || {}));
           const response = await fetch(url + (url.includes('?') ? '&' : '?') + query.toString(), { method: 'GET', redirect: 'follow' });
           if (!response.ok) return { ok: false, error: 'HTTP ' + response.status };
           return parseAppsScriptBody(await response.text());
@@ -2074,7 +2081,7 @@
         let tabBodyHtml = '';
 
         if (adminUi.activeTab === 'carta') {
-          const hasAttachedPdf = Boolean(adminUi.draftPdfDataUrl);
+          const hasAttachedPdf = Boolean(adminUi.draftPdfDataUrl) || (portalState.settings.menuPdfUrl && portalState.settings.menuPdfUrl !== DEFAULT_MENU_PDF_URL);
           const attachedLabel = adminUi.draftPdfFileName
             ? `PDF adjunto: ${adminUi.draftPdfFileName}`
             : hasAttachedPdf
@@ -2113,7 +2120,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                  <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">Guardar PDF en HD</button>
+                  <button type="submit" ${adminUi.busyAction === 'save-pdf' ? 'disabled ' : ''}class="px-5 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-60">${adminUi.busyAction === 'save-pdf' ? 'Sincronizando PDF...' : 'Guardar PDF en HD'}</button>
                   <button type="button" data-action="navigate" data-section="menu" class="px-4 py-2.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#F2EAE0] text-xs sm:text-sm font-semibold text-[#181513] transition-colors">Ver pestaña Menú →</button>
                   ${adminUi.pdfSavedMsg ? `<span class="text-xs font-semibold text-[#2D6A4F]">${escapeHtml(adminUi.pdfSavedMsg)}</span>` : ''}
                 </div>
@@ -3087,8 +3094,12 @@
       }
 
       async function handleAdminSavePdfUrl() {
+        adminUi.busyAction = 'save-pdf';
+        renderApp();
+
         const fileName = adminUi.draftPdfFileName || portalState.settings.menuPdfName || '';
-        savePdfDataLocal(adminUi.draftPdfDataUrl || '', fileName);
+        const pdfDataUrl = adminUi.draftPdfDataUrl || '';
+        savePdfDataLocal(pdfDataUrl, fileName);
 
         setPortalState(
           Object.assign({}, portalState, {
@@ -3099,7 +3110,19 @@
           false
         );
 
-        adminUi.pdfSavedMsg = 'PDF guardado en HD.';
+        const url = String(portalState.settings.appsScriptUrl || '').trim();
+        if (url) {
+          const res = await callAppsScriptPost(url, 'saveMenuPdf', {
+            fileName: fileName,
+            pdfDataUrl: pdfDataUrl,
+          });
+          if (res.ok && res.data && typeof res.data === 'object') {
+            setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
+          }
+        }
+
+        adminUi.busyAction = '';
+        adminUi.pdfSavedMsg = 'PDF guardado en HD y sincronizado.';
         showToast('Carta PDF actualizada en HD.');
         renderApp();
 
@@ -3521,10 +3544,19 @@
           savePdfDataLocal('', '');
           setPortalState(
             Object.assign({}, portalState, {
-              settings: Object.assign({}, portalState.settings, { menuPdfName: '' }),
+              settings: Object.assign({}, portalState.settings, { menuPdfUrl: DEFAULT_MENU_PDF_URL, menuPdfName: '' }),
             }),
             false
           );
+          const url = String(portalState.settings.appsScriptUrl || '').trim();
+          if (url) {
+            callAppsScriptPost(url, 'saveMenuPdf', { fileName: '', pdfDataUrl: '' }).then((res) => {
+              if (res.ok && res.data && typeof res.data === 'object') {
+                setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
+                renderApp();
+              }
+            });
+          }
           showToast('PDF adjunto quitado.');
           renderApp();
         } else if (action === 'admin-toggle-capsule') {
