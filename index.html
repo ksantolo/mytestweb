@@ -268,7 +268,7 @@
       let memoryPdfDataUrl = '';
       let memoryPdfFileName = '';
       let preloadedPdfSignature = '';
-      let preloadedPdfPages = null; // [{ pageNum, dataUrl, width, height }]
+      let preloadedPdfPages = null;
       let pdfPreloadPromise = null;
       const timers = {};
 
@@ -619,6 +619,7 @@
         clientNotes: '',
         clientSearch: '',
         clientFilter: 'todos',
+        clientsRefreshing: false,
         selectedHistoryCode: null,
         busyAction: '',
         expCategory: 'gasto_diario',
@@ -820,11 +821,10 @@
         || (portalState.settings.menuPdfFileId ? `https://drive.google.com/file/d/${encodeURIComponent(portalState.settings.menuPdfFileId)}/preview` : '');
 
       function renderPdfMenuTab() {
-        const previewHref = getDrivePdfPreviewUrl();
         const sig = getCurrentPdfSignature();
         const isAlreadyPreloaded = Boolean(preloadedPdfPages && preloadedPdfPages.length > 0 && preloadedPdfSignature === sig);
         const hasCloudPdf = Boolean(portalState.settings.menuPdfFileId || portalState.settings.menuPdfName || (portalState.settings.menuPdfUrl || '').includes('drive.google.com'));
-        const hasAnyPdf = Boolean(adminUi.draftPdfDataUrl || memoryPdfDataUrl || hasCloudPdf || previewHref);
+        const hasAnyPdf = Boolean(adminUi.draftPdfDataUrl || memoryPdfDataUrl || hasCloudPdf || getDrivePdfPreviewUrl());
 
         const showProgressBanner = !isAlreadyPreloaded && hasAnyPdf;
 
@@ -832,13 +832,6 @@
           <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
             <div class="flex items-center justify-between gap-3 bg-[#181513] text-white rounded-2xl px-5 py-4">
               <h1 class="font-display text-2xl sm:text-3xl font-bold">Menú Catatumbo</h1>
-              <div class="flex items-center gap-2 shrink-0">
-                ${previewHref ? `<a href="${escapeHtml(previewHref)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors whitespace-nowrap">Abrir en Drive</a>` : ''}
-                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
-                  ${iconSvg('shopping-bag', 'w-4 h-4')}
-                  <span>Pedir Domicilio</span>
-                </button>
-              </div>
             </div>
 
             <div id="pdf-progress-banner" class="${showProgressBanner ? '' : 'hidden '}bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
@@ -1582,7 +1575,9 @@
           return '<tr><td colspan="5" class="py-8 text-center text-xs text-[#66584E]">No hay clientes registrados en la nube todavía.</td></tr>';
         }
 
-        return filteredClients.map((c) => `
+        return filteredClients.map((c) => {
+          const canAddLunch = c.remainingLunches < c.totalLunches;
+          return `
           <tr class="border-b border-[#FAF7F2] hover:bg-[#FAF7F2]/70">
             <td class="py-3 pr-3 font-mono-tabular font-semibold text-[#64101B] whitespace-nowrap">${escapeHtml(c.cardCode)}</td>
             <td class="py-3 pr-3">
@@ -1600,12 +1595,15 @@
             </td>
             <td class="py-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
-                <button type="button" data-action="admin-redeem-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${c.remainingLunches <= 0 ? 'disabled ' : ''}class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs font-semibold disabled:opacity-40">${iconSvg('minus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
-                <button type="button" data-action="admin-renew-plan" data-card-code="${escapeHtml(c.cardCode)}" title="Renueva el plan asignando un nuevo código único de tarjeta" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#181513] hover:bg-[#332E2A] text-white text-xs font-semibold">${iconSvg('plus', 'w-3 h-3')}<span>Renovar</span></button>
-                <button type="button" data-action="admin-select-history" data-card-code="${escapeHtml(c.cardCode)}" aria-label="Ver historial de ${escapeHtml(c.name)}" class="p-1.5 rounded-md border border-[#D8C9B8] text-[#5A2E1B] hover:bg-[#F2EAE0]">${iconSvg('history', 'w-3.5 h-3.5')}</button>
+                <button type="button" data-action="admin-redeem-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${c.remainingLunches <= 0 ? 'disabled ' : ''}title="Descontar 1 almuerzo" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs font-semibold disabled:opacity-40">${iconSvg('minus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
+                <button type="button" data-action="admin-add-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${!canAddLunch ? 'disabled ' : ''}title="Sumar 1 almuerzo (corregir error)" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md bg-[#2D6A4F] hover:bg-[#23543e] text-white text-xs font-semibold disabled:opacity-40">${iconSvg('plus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
+                <button type="button" data-action="admin-renew-plan" data-card-code="${escapeHtml(c.cardCode)}" title="Renueva el plan creando una nueva tarjeta de 10 almuerzos" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#181513] hover:bg-[#332E2A] text-white text-xs font-semibold">${iconSvg('plus', 'w-3 h-3')}<span>Renovar</span></button>
+                <button type="button" data-action="admin-select-history" data-card-code="${escapeHtml(c.cardCode)}" title="Ver historial" aria-label="Ver historial de ${escapeHtml(c.name)}" class="p-1.5 rounded-md border border-[#D8C9B8] text-[#5A2E1B] hover:bg-[#F2EAE0]">${iconSvg('history', 'w-3.5 h-3.5')}</button>
+                <button type="button" data-action="admin-delete-client" data-card-code="${escapeHtml(c.cardCode)}" title="Eliminar tiquetera" aria-label="Eliminar tiquetera ${escapeHtml(c.cardCode)}" class="p-1.5 rounded-md border border-[#E6B8BE] text-[#64101B] hover:bg-[#FCEEEF]">${iconSvg('trash-2', 'w-3.5 h-3.5')}</button>
               </div>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       }
 
       function buildAdminOrderWaHref(order) {
@@ -1852,6 +1850,13 @@
               </form>
               <div class="lg:col-span-8 space-y-4">
                 <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-[#5A2E1B]">Tiqueteras registradas (${portalState.clients.length})</span>
+                    <button type="button" data-action="admin-refresh-clients" ${adminUi.clientsRefreshing ? 'disabled ' : ''}class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#F2EAE0] text-xs font-semibold text-[#181513] disabled:opacity-60">
+                      ${iconSvg('refresh-cw', 'w-3.5 h-3.5' + (adminUi.clientsRefreshing ? ' animate-spin' : ''))}
+                      <span>${adminUi.clientsRefreshing ? 'Actualizando...' : 'Actualizar listado'}</span>
+                    </button>
+                  </div>
                   <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="relative flex-1 min-w-[220px]">
                       <span class="w-4 h-4 text-[#8C7B6E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">${iconSvg('search', 'w-4 h-4')}</span>
@@ -2324,6 +2329,42 @@
         renderApp();
       }
 
+      async function handleAdminAddLunch(cardCode) {
+        const target = portalState.clients.find((c) => c.cardCode === cardCode);
+        if (!target || target.remainingLunches >= target.totalLunches) return;
+
+        const nextRemaining = Math.min(target.totalLunches, target.remainingLunches + 1);
+        const optimisticClients = portalState.clients.map((c) =>
+          c.cardCode === cardCode
+            ? Object.assign({}, c, { remainingLunches: nextRemaining, status: 'activo', updatedAt: new Date().toISOString() })
+            : c
+        );
+        const optimisticTx = createTransaction(target, 'ajuste_suma', 1, nextRemaining, 'Suma manual (+1 almuerzo por corrección)');
+        setPortalState(Object.assign({}, portalState, { clients: optimisticClients, transactions: [optimisticTx].concat(portalState.transactions) }), false);
+        renderApp();
+        showToast(`Sumado +1 almuerzo a ${cardCode} (${nextRemaining}/${target.totalLunches}).`);
+
+        await postAndSync('addLunch', { cardCode, count: 1, note: 'Suma manual (+1 almuerzo por corrección)' });
+        renderApp();
+      }
+
+      async function handleAdminDeleteClient(cardCode) {
+        const target = portalState.clients.find((c) => c.cardCode === cardCode);
+        if (!target) return;
+        const confirmed = window.confirm(`¿Eliminar la tiquetera ${cardCode} de ${target.name}? Esta acción quitará la tarjeta del listado.`);
+        if (!confirmed) return;
+
+        const nextClients = portalState.clients.filter((c) => c.cardCode !== cardCode);
+        const nextTxs = portalState.transactions.filter((tx) => tx.cardCode !== cardCode);
+        setPortalState(Object.assign({}, portalState, { clients: nextClients, transactions: nextTxs }), false);
+        if (adminUi.selectedHistoryCode === cardCode) adminUi.selectedHistoryCode = null;
+        renderApp();
+        showToast(`Tiquetera ${cardCode} eliminada.`);
+
+        await postAndSync('deleteClient', { cardCode });
+        renderApp();
+      }
+
       async function handleAdminPublishMenu() {
         adminUi.busyAction = 'menu';
         renderApp();
@@ -2593,6 +2634,16 @@
             scheduleFlagReset('whatsappCopied', 2500, () => { adminUi.copiedMenuWhatsapp = false; renderApp(); });
             return;
           }
+          if (action === 'admin-refresh-clients') {
+            adminUi.clientsRefreshing = true;
+            renderApp();
+            syncRemoteBootstrap().finally(() => {
+              adminUi.clientsRefreshing = false;
+              renderApp();
+              showToast('Listado de tiqueteras actualizado.');
+            });
+            return;
+          }
           if (action === 'admin-client-filter') {
             adminUi.clientFilter = actionEl.dataset.filter;
             const tbody = document.getElementById('admin-clients-tbody');
@@ -2608,11 +2659,17 @@
             showToast(`Descontado 1 almuerzo de ${cardCode}.`);
             return;
           }
+          if (action === 'admin-add-lunch') {
+            return handleAdminAddLunch(actionEl.dataset.cardCode);
+          }
           if (action === 'admin-renew-plan') {
             const newCardCode = generateCardCode(portalState.clients);
             postAndSync('renewPlan', { cardCode: actionEl.dataset.cardCode, newCardCode, addCount: CATATUMBO_INFO.planLunchesCount }).then(() => renderApp());
-            showToast(`Nueva tarjeta ${newCardCode} asignada al titular (+10 almuerzos).`);
+            showToast(`Nueva tarjeta ${newCardCode} creada en lote de 10 almuerzos.`);
             return;
+          }
+          if (action === 'admin-delete-client') {
+            return handleAdminDeleteClient(actionEl.dataset.cardCode);
           }
           if (action === 'admin-select-history') { adminUi.selectedHistoryCode = actionEl.dataset.cardCode; return renderApp(); }
           if (action === 'admin-close-history') { adminUi.selectedHistoryCode = null; return renderApp(); }
