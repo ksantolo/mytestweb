@@ -3,77 +3,76 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CATATUMBO · Cocina & Tiquetera Digital · Chapinero, Bogotá</title>
+    <title>CATATUMBO · Menú Diario, Domicilios y Plan de Almuerzos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&family=JetBrains+Mono:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <style>
+    <style id="catatumbo-styles">
       :root {
         --bg-cream: #FAF7F2;
-        --bg-card: #FFFFFF;
-        --ink-primary: #1D1815;
-        --ink-secondary: #66584E;
+        --text-ink: #1D1815;
         --brand-burgundy: #64101B;
         --brand-orange: #EB6B1D;
-        --brand-black: #181513;
-        --border-subtle: #E2D5C5;
+        --brand-dark: #181513;
       }
-      body {
-        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      html {
+        scroll-behavior: smooth;
         background-color: var(--bg-cream);
-        color: var(--ink-primary);
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
+        color: var(--text-ink);
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       }
       .font-display { font-family: 'Fraunces', Georgia, serif; }
       .font-mono-tabular { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-      ::-webkit-scrollbar { width: 6px; height: 6px; }
-      ::-webkit-scrollbar-track { background: #FAF7F2; }
-      ::-webkit-scrollbar-thumb { background: #D8C9B8; border-radius: 9999px; }
-      ::-webkit-scrollbar-thumb:hover { background: #B8A48E; }
     </style>
   </head>
-  <body>
+  <body class="bg-[#FAF7F2] text-[#1D1815] antialiased selection:bg-[#EB6B1D] selection:text-white">
     <div id="root"></div>
 
     <script>
     (function () {
       'use strict';
 
-      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      if (window.pdfjsLib) {
         window.pdfjsLib.GlobalWorkerOptions.workerSrc =
           'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
 
       const DEFAULT_APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycbxbQ3sR020u8T0w7Z45n8498-28178_oS27k-k5387n4524m48k/exec';
+        'https://script.google.com/macros/s/AKfycbwaXN921TNtAw_NY6dRAP1lXNxNDDyFKgoCoHTslRg0uvXh-i5y7ncK2ElmigIOonQ3/exec';
 
       const CATATUMBO_INFO = {
         name: 'CATATUMBO',
-        tagline: 'Sabor que abraza',
-        subtagline: 'Almuerzos caseros, bowls y tiqueteras en Chapinero',
-        address: 'Carrera 13 # 58-24, Chapinero, Bogotá',
-        neighborhood: 'Chapinero, Bogotá',
-        phoneDisplay: '+57 314 764 3790',
+        tagline: 'El balance perfecto, en las combinaciones de sabores.',
+        subtagline: 'Desayunos que enamoran · Bowls tradicionales y premium',
+        address: 'Calle 63 # 9-42, Chapinero, Bogotá',
+        mapsUrl: 'https://maps.google.com/?q=Calle+63+%239-42+Bogota',
+        phoneDisplay: '314 764 3790',
         phoneRaw: '573147643790',
-        whatsappDisplay: '314 764 3790',
-        scheduleText: 'Lun a Vie · 11:30 AM – 3:30 PM',
-        mapsUrl: 'https://maps.google.com/?q=Carrera+13+%23+58-24,+Chapinero,+Bogota',
+        secondaryPhone: '302 849 9309',
+        instagramHandle: '@catatumbo.col',
+        instagramUrl: 'https://www.instagram.com/catatumbo.col/',
+        scheduleWeekday: 'Lunes a viernes: 8:00 a. m. a 3:00–3:30 p. m.',
+        scheduleWeekend: 'Fines de semana y feriados: No abrimos',
+        scheduleText: 'Lun–Vie 8:00 a. m. – 3:00/3:30 p. m. · Fines de semana y feriados no abrimos',
+        scheduleShort: 'Lun–Vie 8:00 a. m. – 3:00/3:30 p. m. · Fines de semana y feriados no abrimos',
+        bbvaHandle: '@bbva3147643790',
+        nequiNumber: '314 764 3790',
         bowlStandardPrice: 19900,
+        bowlPremiumPrice: 25900,
         extraProteinPrice: 6000,
         planPrice: 179900,
         planPricePerLunch: 17990,
         planLunchesCount: 10,
-        bbvaHandle: '@bbva3147643790',
-        nequiNumber: '314 764 3790',
       };
 
       const DELIVERY_TIMES = [
-        '12:00 PM', '12:15 PM', '12:30 PM', '12:45 PM',
-        '1:00 PM', '1:15 PM', '1:30 PM', '1:45 PM',
-        '2:00 PM', '2:15 PM', '2:30 PM', '3:00 PM',
+        '11:45 a.m.', '12:00 m.', '12:15 p.m.', '12:30 p.m.', '12:45 p.m.',
+        '1:00 p.m.', '1:15 p.m.', '1:30 p.m.', '1:45 p.m.', '2:00 p.m.', '2:30 p.m.',
       ];
 
       const ORDER_STATUS_LABELS = {
@@ -85,123 +84,279 @@
       };
 
       const STATUS_BADGE_STYLES = {
-        pendiente: 'bg-[#FEF7E6] text-[#8A5308] border-[#F3D999]',
-        preparando: 'bg-[#FFF3EA] text-[#9A3E08] border-[#F3C8A8]',
-        en_camino: 'bg-[#FCEEEF] text-[#64101B] border-[#E6B8BE]',
+        pendiente: 'bg-[#FFF3EA] text-[#9A3E08] border-[#F3C8A8]',
+        preparando: 'bg-[#FCEEEF] text-[#64101B] border-[#E6B8BE]',
+        en_camino: 'bg-[#181513] text-white border-[#181513]',
         entregado: 'bg-[#EEF6F0] text-[#2D6A4F] border-[#B7DBC2]',
-        cancelado: 'bg-[#F3F1EE] text-[#66584E] border-[#DDD5CA]',
+        cancelado: 'bg-[#F5F5F4] text-[#66584E] border-[#D6D3D1]',
       };
 
       const EXPENSE_CATEGORY_LABELS = {
         gasto_diario: 'Gasto diario',
         inventario: 'Inventario',
         salario: 'Salarios',
-        factura: 'Factura por pagar',
+        factura: 'Factura a pagar',
       };
 
       const CAPSULE_COLORS = {
-        naranja: { activeBg: 'bg-[#EB6B1D]', activeText: 'text-white', activeBorder: 'border-[#EB6B1D]', idleBg: 'bg-[#FFF3EA]', idleText: 'text-[#9A3E08]', idleBorder: 'border-[#F3C8A8]', swatch: '#EB6B1D', label: 'Naranja Catatumbo' },
-        vinotinto: { activeBg: 'bg-[#64101B]', activeText: 'text-white', activeBorder: 'border-[#64101B]', idleBg: 'bg-[#FCEEEF]', idleText: 'text-[#64101B]', idleBorder: 'border-[#E6B8BE]', swatch: '#64101B', label: 'Vinotinto Catatumbo' },
-        carbon: { activeBg: 'bg-[#181513]', activeText: 'text-white', activeBorder: 'border-[#181513]', idleBg: 'bg-[#EFECE8]', idleText: 'text-[#181513]', idleBorder: 'border-[#CFC7BD]', swatch: '#181513', label: 'Carbón' },
-        esmeralda: { activeBg: 'bg-[#2D6A4F]', activeText: 'text-white', activeBorder: 'border-[#2D6A4F]', idleBg: 'bg-[#EAF5EF]', idleText: 'text-[#1E4D38]', idleBorder: 'border-[#B7DEC9]', swatch: '#2D6A4F', label: 'Verde hoja' },
-        mostaza: { activeBg: 'bg-[#B45309]', activeText: 'text-white', activeBorder: 'border-[#B45309]', idleBg: 'bg-[#FEF6E6]', idleText: 'text-[#854D0E]', idleBorder: 'border-[#F5D89B]', swatch: '#D97706', label: 'Dorado' },
+        naranja: { label: 'Naranja', swatch: '#EB6B1D', activeBg: 'bg-[#EB6B1D]', activeText: 'text-white', activeBorder: 'border-[#EB6B1D]', idleBg: 'bg-[#FFF3EA]', idleText: 'text-[#9A3E08]', idleBorder: 'border-[#F3C8A8]' },
+        vinotinto: { label: 'Vinotinto', swatch: '#64101B', activeBg: 'bg-[#64101B]', activeText: 'text-white', activeBorder: 'border-[#64101B]', idleBg: 'bg-[#FCEEEF]', idleText: 'text-[#64101B]', idleBorder: 'border-[#E6B8BE]' },
+        negro: { label: 'Carbón', swatch: '#181513', activeBg: 'bg-[#181513]', activeText: 'text-white', activeBorder: 'border-[#181513]', idleBg: 'bg-[#EFECE8]', idleText: 'text-[#181513]', idleBorder: 'border-[#D5CEC6]' },
+        verde: { label: 'Verde', swatch: '#2D6A4F', activeBg: 'bg-[#2D6A4F]', activeText: 'text-white', activeBorder: 'border-[#2D6A4F]', idleBg: 'bg-[#EEF6F0]', idleText: 'text-[#2D6A4F]', idleBorder: 'border-[#B7DBC2]' },
       };
 
-      const COLOR_KEYS = ['naranja', 'vinotinto', 'carbon', 'esmeralda', 'mostaza'];
-
-      const DEFAULT_MENU_PRESETS = {
-        bases: [
-          { id: 'b-1', label: 'Arroz blanco 🍚', colorKey: 'carbon' },
-          { id: 'b-2', label: 'Arroz con verduras 🥦', colorKey: 'esmeralda' },
-        ],
-        proteins: [
-          { id: 'p-1', label: 'Pechuga a la plancha', colorKey: 'vinotinto' },
-          { id: 'p-2', label: 'Cerdo en salsa BBQ', colorKey: 'naranja' },
-          { id: 'p-3', label: 'Carne desmechada', colorKey: 'vinotinto' },
-          { id: 'p-4', label: 'Tilapia apanada', colorKey: 'mostaza' },
-        ],
-        sides: [
-          { id: 's-1', label: 'Papa criolla', colorKey: 'naranja' },
-          { id: 's-2', label: 'Tajadas de maduro', colorKey: 'mostaza' },
-          { id: 's-3', label: 'Yuca al vapor', colorKey: 'esmeralda' },
-          { id: 's-4', label: 'Frijol cargamanto', colorKey: 'vinotinto' },
-        ],
-        salads: [
-          { id: 'e-1', label: 'Lechuga crespa', colorKey: 'esmeralda' },
-          { id: 'e-2', label: 'Tomate cherry', colorKey: 'vinotinto' },
-          { id: 'e-3', label: 'Aguacate', colorKey: 'esmeralda' },
-          { id: 'e-4', label: 'Maíz tierno', colorKey: 'mostaza' },
-        ],
-        soups: [
-          { id: 'sp-1', label: 'Sopa de verduras casera', colorKey: 'naranja' },
-          { id: 'sp-2', label: 'Crema de ahuyama', colorKey: 'mostaza' },
-        ],
-        juices: [
-          { id: 'j-1', label: 'Jugo de maracuyá', colorKey: 'mostaza' },
-          { id: 'j-2', label: 'Limonada de hierbabuena', colorKey: 'esmeralda' },
-        ],
-      };
+      const COLOR_KEYS = ['naranja', 'vinotinto', 'negro', 'verde'];
 
       const MENU_CATEGORIES = [
-        { menuKey: 'bases', presetKey: 'bases', title: 'Base del plato', placeholder: 'Ej. Arroz integral', defaultColor: 'carbon' },
-        { menuKey: 'proteins', presetKey: 'proteins', title: 'Proteínas del día', placeholder: 'Ej. Pollo al curry', defaultColor: 'vinotinto' },
-        { menuKey: 'sides', presetKey: 'sides', title: 'Acompañamientos', placeholder: 'Ej. Ensalada de papa', defaultColor: 'naranja' },
-        { menuKey: 'salads', presetKey: 'salads', title: 'Ensalada y toppings', placeholder: 'Ej. Pepino y limón', defaultColor: 'esmeralda' },
-        { menuKey: 'soupOrCream', presetKey: 'soups', title: 'Sopa o crema', placeholder: 'Ej. Ajiaco santafereño', defaultColor: 'naranja' },
-        { menuKey: 'juices', presetKey: 'juices', title: 'Jugos naturales', placeholder: 'Ej. Guayaba en agua', defaultColor: 'mostaza' },
+        { menuKey: 'soupOrCream', presetKey: 'soups', title: 'Sopa o Crema del día', placeholder: 'Agregar nueva sopa o crema...', defaultColor: 'naranja' },
+        { menuKey: 'bases', presetKey: 'bases', title: 'Bases (escoge 1)', placeholder: 'Agregar nueva base...', defaultColor: 'negro' },
+        { menuKey: 'proteins', presetKey: 'proteins', title: 'Proteínas', placeholder: 'Agregar nueva proteína...', defaultColor: 'vinotinto' },
+        { menuKey: 'sides', presetKey: 'sides', title: 'Acompañamientos (2 tradicional / 3 con Plan)', placeholder: 'Agregar acompañamiento...', defaultColor: 'naranja' },
+        { menuKey: 'salads', presetKey: 'salads', title: 'Toppings para ensalada', placeholder: 'Agregar topping de ensalada...', defaultColor: 'verde' },
+        { menuKey: 'juices', presetKey: 'juices', title: 'Jugo del día', placeholder: 'Agregar jugo...', defaultColor: 'vinotinto' },
       ];
 
-      function getBogotaDateISO(d = new Date()) {
-        try {
-          const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
-          const y = parts.find((p) => p.type === 'year')?.value;
-          const m = parts.find((p) => p.type === 'month')?.value;
-          const day = parts.find((p) => p.type === 'day')?.value;
-          if (y && m && day) return `${y}-${m}-${day}`;
-        } catch (err) {}
-        return d.toISOString().slice(0, 10);
+      function getBogotaParts(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        const map = {};
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Bogota',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(d).forEach((p) => { if (p.type !== 'literal') map[p.type] = p.value; });
+        return { year: map.year, month: map.month, day: map.day, isoDate: `${map.year}-${map.month}-${map.day}` };
       }
 
-      function isBogotaToday(isoStr) {
-        if (!isoStr) return false;
-        const parsed = new Date(isoStr);
-        if (Number.isNaN(parsed.getTime())) return String(isoStr).slice(0, 10) === getBogotaDateISO();
-        return getBogotaDateISO(parsed) === getBogotaDateISO();
+      function getBogotaDateISO() {
+        try { return getBogotaParts(new Date()).isoDate; } catch (err) { return new Date().toISOString().slice(0, 10); }
       }
 
-      function cloneData(obj) { return JSON.parse(JSON.stringify(obj)); }
+      const DEFAULT_PRESETS = {
+        soups: [
+          { id: 's-1', label: 'Crema de espinaca', colorKey: 'verde' },
+          { id: 's-2', label: 'Crema de ahuyama', colorKey: 'naranja' },
+          { id: 's-3', label: 'Ajiaco santafereño', colorKey: 'negro' },
+          { id: 's-4', label: 'Sopa de verduras', colorKey: 'verde' },
+        ],
+        bases: [
+          { id: 'b-1', label: 'Arroz blanco 🍚', colorKey: 'negro' },
+          { id: 'b-2', label: 'Arroz amarillo', colorKey: 'naranja' },
+          { id: 'b-3', label: 'Pasta en salsa bechamel', colorKey: 'vinotinto' },
+          { id: 'b-4', label: 'Arroz con coco', colorKey: 'negro' },
+          { id: 'b-5', label: 'Arroz integral', colorKey: 'verde' },
+        ],
+        proteins: [
+          { id: 'p-1', label: 'Pollo desmechado', colorKey: 'naranja' },
+          { id: 'p-2', label: 'Lomo de cerdo en salsa rose con champiñones', colorKey: 'vinotinto' },
+          { id: 'p-3', label: 'Goulash de res', colorKey: 'vinotinto' },
+          { id: 'p-4', label: 'Pechuga a la plancha', colorKey: 'naranja' },
+          { id: 'p-5', label: 'Camarones salteados', colorKey: 'vinotinto' },
+          { id: 'p-6', label: 'Chicharrón crocante', colorKey: 'negro' },
+        ],
+        sides: [
+          { id: 'a-1', label: 'Lentejas', colorKey: 'negro' },
+          { id: 'a-2', label: 'Arvejas', colorKey: 'verde' },
+          { id: 'a-3', label: 'Madurito', colorKey: 'naranja' },
+          { id: 'a-4', label: 'Zuchini salteado', colorKey: 'verde' },
+          { id: 'a-5', label: 'Puré a la napolitana', colorKey: 'vinotinto' },
+          { id: 'a-6', label: 'Habichuela salteada en salsa negra', colorKey: 'verde' },
+          { id: 'a-7', label: 'Espinacas con huevo y papitas', colorKey: 'verde' },
+          { id: 'a-8', label: 'Aguacate 🥑', colorKey: 'verde' },
+          { id: 'a-9', label: 'Fríjoles de la casa', colorKey: 'vinotinto' },
+        ],
+        salads: [
+          { id: 'e-1', label: 'Papas con mostaza y perejil', colorKey: 'naranja' },
+          { id: 'e-2', label: 'Lechuga con huevo', colorKey: 'verde' },
+          { id: 'e-3', label: 'Pepino', colorKey: 'verde' },
+          { id: 'e-4', label: 'Zanahoria rayada', colorKey: 'naranja' },
+          { id: 'e-5', label: 'Tomate y maíz tierno', colorKey: 'vinotinto' },
+        ],
+        juices: [
+          { id: 'j-1', label: 'Jugo de mora', colorKey: 'vinotinto' },
+          { id: 'j-2', label: 'Jugo de lulo', colorKey: 'verde' },
+          { id: 'j-3', label: 'Jugo de maracuyá', colorKey: 'naranja' },
+          { id: 'j-4', label: 'Limonada natural', colorKey: 'verde' },
+        ],
+      };
 
-      function createInitialDailyMenu() {
-        return {
-          dateISO: getBogotaDateISO(),
-          publishedAt: '',
-          bases: ['Arroz blanco 🍚', 'Arroz con verduras 🥦'],
-          proteins: ['Pechuga a la plancha', 'Cerdo en salsa BBQ', 'Carne desmechada', 'Tilapia apanada'],
-          sides: ['Papa criolla', 'Tajadas de maduro', 'Yuca al vapor', 'Frijol cargamanto'],
-          salads: ['Lechuga crespa', 'Tomate cherry', 'Aguacate', 'Maíz tierno'],
-          soupOrCream: ['Sopa de verduras casera'],
-          juices: ['Jugo de maracuyá', 'Limonada de hierbabuena'],
-          notes: '¡Todo fresco y preparado cada mañana en nuestra cocina de Chapinero!',
-        };
+      const INITIAL_DAILY_MENU = {
+        dateISO: getBogotaDateISO(),
+        publishedAt: '',
+        soupOrCream: ['Crema de espinaca'],
+        bases: ['Arroz blanco 🍚', 'Arroz amarillo', 'Pasta en salsa bechamel'],
+        proteins: ['Pollo desmechado', 'Lomo de cerdo en salsa rose con champiñones', 'Goulash de res'],
+        sides: ['Lentejas', 'Arvejas', 'Madurito', 'Zuchini salteado', 'Puré a la napolitana', 'Habichuela salteada en salsa negra', 'Espinacas con huevo y papitas'],
+        salads: ['Papas con mostaza y perejil', 'Lechuga con huevo', 'Pepino', 'Zanahoria rayada'],
+        juices: ['Jugo de mora'],
+        notes: 'Bowl tradicional: 2 acompañamientos · Con Plan de Almuerzos: 3 acompañamientos + domicilio gratis.',
+      };
+
+      const LUCIDE_NODES = {
+        'shopping-bag': '<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',
+        'clock': '<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>',
+        'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+        'phone': '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+        'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+        'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+        'search': '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+        'ticket': '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+        'check': '<path d="M20 6 9 17l-5-5"/>',
+        'gift': '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+        'credit-card': '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+        'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        'message-circle': '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
+        'minus': '<path d="M5 12h14"/>',
+        'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        'sparkles': '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>',
+        'trash-2': '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+        'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        'send': '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+        'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+        'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+        'calendar-clock': '<path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/>',
+        'user-plus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
+        'history': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M12 7v5l4 2"/>',
+        'instagram': '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+      };
+
+      const iconSvg = (name, className = 'w-4 h-4') =>
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${escapeHtml(className)}" aria-hidden="true">${LUCIDE_NODES[name] || ''}</svg>`;
+
+      const WORDMARK_PATHS = (bolt) => `
+        <path d="M27.5 13.8C25.3 11.7 22.6 10.6 19.6 10.6C13.7 10.6 9.5 14.9 9.5 21C9.5 27.1 13.7 31.4 19.6 31.4C22.7 31.4 25.4 30.2 27.6 28L31.4 31.7C28.3 34.8 24.3 36.4 19.4 36.4C10.5 36.4 4 29.8 4 21C4 12.2 10.5 5.6 19.4 5.6C24.2 5.6 28.2 7.2 31.2 10.2L27.5 13.8Z" fill="currentColor" />
+        <path d="M44.5 6H50.5L62.2 35.8H56.2L53.7 29.2H41.3L38.8 35.8H32.8L44.5 6ZM43.1 24.2H51.9L47.5 12.6L43.1 24.2Z" fill="currentColor" />
+        <path d="M59.5 8.5L83.2 5.2L82.2 10.8L73.5 11.8L70.2 19.4L76.4 18.8L68.4 31.2L73.2 30.6L61.2 41.4L65.4 27.2L60.2 27.8L66.2 12.8L59 13.6L59.5 8.5Z" fill="${escapeHtml(bolt)}" />
+        <path d="M87.2 6H93.2L104.9 35.8H98.9L96.4 29.2H84L81.5 35.8H75.5L87.2 6ZM85.8 24.2H94.6L90.2 12.6L85.8 24.2Z" fill="currentColor" />
+        <path d="M104.5 6H128.5V11.2H119.3V35.8H113.7V11.2H104.5V6Z" fill="currentColor" />
+        <path d="M132.5 6H138.1V23.8C138.1 28.5 140.8 31.4 145.1 31.4C149.4 31.4 152.1 28.5 152.1 23.8V6H157.7V24C157.7 31.7 152.6 36.4 145.1 36.4C137.6 36.4 132.5 31.7 132.5 24V6Z" fill="currentColor" />
+        <path d="M164.2 6H170.3L179.5 22.8L188.7 6H194.8V35.8H189.3V15.4L180.9 30.5H178.1L169.7 15.4V35.8H164.2V6Z" fill="currentColor" />
+        <path d="M201.8 6H213.6C219.4 6 223.1 9.1 223.1 13.7C223.1 16.8 221.3 19.2 218.4 20.2C222 21.1 224.2 23.9 224.2 27.6C224.2 32.7 220.2 35.8 213.9 35.8H201.8V6ZM207.4 18.4H212.9C215.9 18.4 217.6 16.9 217.6 14.5C217.6 12.1 215.9 10.8 212.9 10.8H207.4V18.4ZM207.4 31H213.5C216.9 31 218.7 29.5 218.7 26.8C218.7 24.1 216.8 22.7 213.5 22.7H207.4V31Z" fill="currentColor" />
+        <path d="M236.8 5.6C244.6 5.6 250 11.9 250 21C250 30.1 244.6 36.4 236.8 36.4C229 36.4 223.6 30.1 223.6 21C223.6 11.9 229 5.6 236.8 5.6ZM236.8 10.6C232.1 10.6 229.1 14.9 229.1 21C229.1 27.1 232.1 31.4 236.8 31.4C241.5 31.4 244.5 27.1 244.5 21C244.5 14.9 241.5 10.6 236.8 10.6Z" fill="currentColor" />
+      `;
+
+      const renderWordmarkSvg = (className = 'h-7 w-auto', boltColor = '#EB6B1D') =>
+        `<svg viewBox="0 0 250 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="${escapeHtml(className)}" role="img" aria-label="CATATUMBO">${WORDMARK_PATHS(boltColor)}</svg>`;
+
+      const renderHeroEmblemSvg = (className = 'w-64 sm:w-72 h-auto') => `
+        <svg viewBox="0 0 320 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="${escapeHtml(className)}" role="img" aria-label="Emblema oficial CATATUMBO">
+          <path d="M92 67C108 32 141 18 176 23C191 25 204 31 212 38" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M99 69C116 39 148 26 180 31C194 33 204 38 210 43" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M107 72C125 46 155 34 185 38" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M97 59C86 58 78 63 75 72C82 74 88 73 93 70" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M89 72C77 73 70 79 69 87C77 88 84 86 90 83" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M84 86C74 89 69 94 70 101C77 101 84 99 89 96" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M204 29C209 24 217 25 220 31C221 35 218 39 213 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M89 98C93 58 126 36 164 36C205 36 235 64 236 102" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+          <path d="M116 86C125 77 132 69 138 60" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M138 92C151 79 162 66 171 53" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M167 93C179 81 190 69 198 58" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M192 92C201 84 208 76 213 69" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M113 66C116 62 119 59 122 57" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M142 68C145 64 148 61 151 58" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="111" cy="77" r="2.2" fill="currentColor" /><circle cx="131" cy="83" r="2" fill="currentColor" />
+          <circle cx="159" cy="84" r="2.2" fill="currentColor" /><circle cx="183" cy="65" r="1.9" fill="currentColor" />
+          <circle cx="206" cy="91" r="2.3" fill="currentColor" /><circle cx="177" cy="91" r="1.8" fill="currentColor" />
+          <g transform="translate(34, 102)">${WORDMARK_PATHS('#EB6B1D')}</g>
+          <path d="M111 153C126 166 144 173 163 173C183 173 201 166 216 153" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+        </svg>
+      `;
+
+      let memoryPdfDataUrl = '';
+      let memoryPdfFileName = '';
+      let preloadedPdfSignature = '';
+      let preloadedPdfPages = null;
+      let pdfPreloadPromise = null;
+      const timers = {};
+
+      function scheduleFlagReset(key, delay, callback) {
+        if (timers[key]) clearTimeout(timers[key]);
+        timers[key] = setTimeout(callback, delay);
       }
 
-      function createInitialState() {
+      const escapeHtml = (v) => String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const formatCOP = (amount) => new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        maximumFractionDigits: 0,
+      }).format(amount);
+
+      const cloneData = (obj) => JSON.parse(JSON.stringify(obj));
+
+      function readMenuImageAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxWidth = 1600;
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
+              }
+              const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+              const ctx = canvas.getContext('2d');
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, w, h);
+              const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              resolve(canvas.toDataURL(mime, mime === 'image/jpeg' ? 0.92 : undefined));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function readPdfFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function dataUrlToUint8Array(dataUrl) {
+        const binary = atob(String(dataUrl || '').split(',')[1] || '');
+        return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      }
+
+      function getCurrentPdfSignature() {
+        const s = portalState.settings;
+        return `${s.menuPdfFileId || ''}::${s.menuPdfName || ''}::${(memoryPdfDataUrl || adminUi?.draftPdfDataUrl || '').slice(0, 64)}`;
+      }
+
+      function createInitialOnlineState() {
         return {
           clients: [],
           transactions: [],
+          dailyMenu: cloneData(INITIAL_DAILY_MENU),
+          dailyMenuImage: '',
+          presets: cloneData(DEFAULT_PRESETS),
           orders: [],
           expenses: [],
-          dailyMenu: createInitialDailyMenu(),
-          dailyMenuImage: '',
-          presets: cloneData(DEFAULT_MENU_PRESETS),
           settings: {
-            adminPin: '1990',
             appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
             menuPdfUrl: '',
             menuPdfName: '',
             menuPdfFileId: '',
             planImageUrl: '',
             planImageFileId: '',
+            adminPin: '1990',
             bbvaKey: CATATUMBO_INFO.bbvaHandle,
             nequiNumber: CATATUMBO_INFO.nequiNumber,
             showBbvaToClient: true,
@@ -210,622 +365,557 @@
         };
       }
 
-      const STORAGE_KEY = 'catatumbo_portal_state_v1';
-      let memoryFallbackState = null;
+      const normalizeQuery = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      const normalizePhone = (p) => String(p || '').replace(/\D/g, '');
 
-      function readLocalStorageSafe() {
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          const initial = createInitialState();
-          const mergedMenu = Object.assign({}, initial.dailyMenu, parsed.dailyMenu || {});
-          mergedMenu.dateISO = getBogotaDateISO();
-          mergedMenu.publishedAt = '';
-          const mergedSettings = Object.assign({}, initial.settings, parsed.settings || {});
-          if (!mergedSettings.appsScriptUrl) mergedSettings.appsScriptUrl = DEFAULT_APPS_SCRIPT_URL;
-          return {
-            clients: Array.isArray(parsed.clients) ? parsed.clients : [],
-            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-            dailyMenu: mergedMenu,
-            dailyMenuImage: typeof parsed.dailyMenuImage === 'string' ? parsed.dailyMenuImage : '',
-            presets: Object.assign({}, cloneData(DEFAULT_MENU_PRESETS), parsed.presets || {}),
-            settings: mergedSettings,
-          };
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function writeLocalStorageSafe(state) {
-        try {
-          const slimState = Object.assign({}, state, {
-            dailyMenuImage: typeof state.dailyMenuImage === 'string' && state.dailyMenuImage.length < 350000 ? state.dailyMenuImage : '',
-          });
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(slimState));
-        } catch (err) {}
-      }
-
-      function loadState() {
-        const fromLs = readLocalStorageSafe();
-        if (fromLs) { memoryFallbackState = fromLs; return fromLs; }
-        if (memoryFallbackState) return memoryFallbackState;
-        const fresh = createInitialState();
-        memoryFallbackState = fresh;
-        return fresh;
-      }
-
-      let portalState = loadState();
-
-      function setPortalState(nextState, persist = true) {
-        portalState = nextState;
-        memoryFallbackState = nextState;
-        if (persist) writeLocalStorageSafe(nextState);
-      }
-
-      function mergeRemoteBootstrap(current, remote) {
-        const initial = createInitialState();
-        const mergedMenu = remote.dailyMenu
-          ? Object.assign({}, initial.dailyMenu, remote.dailyMenu, { dateISO: getBogotaDateISO(), publishedAt: '' })
-          : Object.assign({}, current.dailyMenu, { dateISO: getBogotaDateISO(), publishedAt: '' });
-
-        const hasRemoteMenuImg = typeof remote.dailyMenuImage === 'string' && remote.dailyMenuImage.trim() !== '';
-        const mergedMenuImg = hasRemoteMenuImg ? remote.dailyMenuImage : (current.dailyMenuImage || '');
-
-        const mergedSettings = Object.assign({}, initial.settings, current.settings, remote.settings || {});
-        if (!mergedSettings.appsScriptUrl) mergedSettings.appsScriptUrl = DEFAULT_APPS_SCRIPT_URL;
-        if (remote.settings && Object.prototype.hasOwnProperty.call(remote.settings, 'planImageUrl') && !remote.settings.planImageUrl) {
-          mergedSettings.planImageUrl = '';
-          mergedSettings.planImageFileId = '';
-        }
-
-        return {
-          clients: Array.isArray(remote.clients) ? remote.clients : current.clients,
-          transactions: Array.isArray(remote.transactions) ? remote.transactions : current.transactions,
-          orders: Array.isArray(remote.orders) ? remote.orders : current.orders,
-          expenses: Array.isArray(remote.expenses) ? remote.expenses : current.expenses,
-          dailyMenu: mergedMenu,
-          dailyMenuImage: mergedMenuImg,
-          presets: remote.presets ? Object.assign({}, cloneData(DEFAULT_MENU_PRESETS), remote.presets) : current.presets,
-          settings: mergedSettings,
-        };
-      }
-
-      function formatCOP(amount) {
-        const n = Number(amount || 0);
-        try {
-          return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
-        } catch (err) {
-          return '$' + Math.round(n).toLocaleString('es-CO');
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      }
-
-      function normalizeQuery(str) {
-        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-      }
-
-      function normalizeAlnum(str) {
-        return normalizeQuery(str).replace(/[^a-z0-9]/g, '');
-      }
-
-      function stripLeadingCat(alnum) {
-        return alnum.indexOf('cat') === 0 ? alnum.slice(3) : alnum;
-      }
-
-      function normalizePhone(str) { return String(str || '').replace(/\D/g, ''); }
-
-      function matchesCardCodeFlexible(cardCode, rawQuery) {
-        const codeAlnum = normalizeAlnum(cardCode);
-        const qAlnum = normalizeAlnum(rawQuery);
-        if (!codeAlnum || !qAlnum) return false;
-
-        const codeWithoutCat = stripLeadingCat(codeAlnum);
-        const qWithoutCat = stripLeadingCat(qAlnum);
-        const codeLastSix = codeAlnum.slice(-6);
-
-        if (codeAlnum.includes(qAlnum)) return true;
-        if (qWithoutCat.length >= 2 && codeWithoutCat.includes(qWithoutCat)) return true;
-        if (qAlnum.length === 6 && (codeLastSix === qAlnum || codeLastSix.includes(qAlnum))) return true;
-        return false;
-      }
-
-      function findClientsByQuery(clients, query) {
-        const q = normalizeQuery(query);
-        const qDigits = normalizePhone(query);
-        if (!q && !qDigits) return [];
-        return clients.filter((c) => {
-          const codeMatch = matchesCardCodeFlexible(c.cardCode, query);
-          const nameMatch = normalizeQuery(c.name).includes(q);
-          const phoneMatch = qDigits.length >= 3 && normalizePhone(c.phone).includes(qDigits);
-          return codeMatch || nameMatch || phoneMatch;
-        });
+      function findClientsByQuery(clients, rawQuery) {
+        const q = normalizeQuery(rawQuery);
+        const qDigits = normalizePhone(rawQuery);
+        if (!q) return [];
+        return clients.filter((c) =>
+          normalizeQuery(c.cardCode).includes(q) ||
+          normalizeQuery(c.name).includes(q) ||
+          (qDigits.length >= 3 && normalizePhone(c.phone).includes(qDigits))
+        );
       }
 
       function generateCardCode(existingClients) {
         const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const used = new Set(existingClients.map((c) => c.cardCode.toUpperCase()));
-        for (let i = 0; i < 60; i++) {
+        const existingSet = new Set(existingClients.map((c) => String(c.cardCode || '').toUpperCase()));
+        for (let i = 0; i < 80; i++) {
           const digits = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
-          const suffix = Array.from({ length: 3 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
-          const candidate = `CAT-${digits}-${suffix}`;
-          if (!used.has(candidate)) return candidate;
+          const chars = Array.from({ length: 3 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
+          const candidate = `CAT-${digits}-${chars}`;
+          if (!existingSet.has(candidate)) return candidate;
         }
         return `CAT-${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}-CAT`;
       }
 
-      function generateOrderCode() {
-        const now = new Date();
-        const dd = String(now.getDate()).padStart(2, '0');
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const rand = String(Math.floor(Math.random() * 90) + 10);
-        return `PED-${dd}${mm}-${rand}`;
+      function toBogotaDateISO(isoString) {
+        try { return getBogotaParts(new Date(isoString)).isoDate; } catch (err) { return String(isoString || '').slice(0, 10); }
       }
 
-      function createTransaction(client, type, delta, balanceAfter, note, orderId) {
-        return {
-          id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          cardCode: client.cardCode,
-          clientName: client.name,
-          type,
-          delta,
-          balanceAfter,
-          note,
-          timestamp: new Date().toISOString(),
-          orderId,
-        };
+      const isBogotaToday = (isoString) => toBogotaDateISO(isoString) === getBogotaDateISO();
+      const generateOrderCode = () => 'PED-' + Math.floor(1000 + Math.random() * 8999);
+
+      function parseAppsScriptBody(rawText) {
+        const trimmed = String(rawText || '').trim();
+        if (trimmed.startsWith('<')) return { ok: false, error: 'Apps Script pidió inicio de sesión.' };
+        try { return { ok: true, data: JSON.parse(trimmed) }; } catch (err) { return { ok: false, error: 'Respuesta inválida de Apps Script.' }; }
       }
 
-      function buildTicketWhatsappMessage(client) {
-        return `Hola esta es tu tickera este es el codigo unico de tu tickera para que visualices el status de los almuerzo disponibles de la misma ${client.cardCode}`;
-      }
-
-      function buildTicketWhatsappUrl(client) {
-        const digits = normalizePhone(client.phone || '');
-        const waTarget = digits.length >= 10
-          ? (digits.startsWith('57') ? digits : '57' + digits)
-          : CATATUMBO_INFO.phoneRaw;
-        return `https://wa.me/${waTarget}?text=${encodeURIComponent(buildTicketWhatsappMessage(client))}`;
-      }
-
-      function getEffectiveAppsScriptUrl() {
-        const custom = String(portalState.settings.appsScriptUrl || '').trim();
-        return custom || DEFAULT_APPS_SCRIPT_URL;
-      }
-
-      async function callAppsScript(method, actionOrParams, payload) {
-        const url = getEffectiveAppsScriptUrl();
-        if (!url) return { ok: false, skipped: true };
+      async function callAppsScript(method, action, data) {
+        const url = String(portalState.settings.appsScriptUrl || '').trim();
+        if (!url) return { ok: false, error: 'Sin URL de Apps Script configurada.' };
         try {
-          if (method === 'GET') {
-            const qs = new URLSearchParams(Object.assign({ action: actionOrParams || 'bootstrap' }, payload || {})).toString();
-            const sep = url.includes('?') ? '&' : '?';
-            const resp = await fetch(`${url}${sep}${qs}`, { method: 'GET', cache: 'no-store' });
-            const text = await resp.text();
-            try { return { ok: true, data: JSON.parse(text) }; } catch (err) { return { ok: false, error: 'Respuesta no JSON de Apps Script', rawText: text }; }
-          }
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: actionOrParams, payload: payload || {} }),
-          });
-          const text = await resp.text();
-          try { return { ok: true, data: JSON.parse(text) }; } catch (err) { return { ok: false, error: 'Respuesta no JSON de Apps Script', rawText: text }; }
+          const isGet = method === 'GET';
+          const targetUrl = isGet
+            ? `${url}${url.includes('?') ? '&' : '?'}${new URLSearchParams({ action, _ts: Date.now(), ...(data || {}) })}`
+            : url;
+          const opts = isGet
+            ? { method: 'GET', redirect: 'follow' }
+            : { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, payload: data }) };
+          const response = await fetch(targetUrl, opts);
+          if (!response.ok) return { ok: false, error: 'HTTP ' + response.status };
+          return parseAppsScriptBody(await response.text());
         } catch (err) {
-          return { ok: false, error: err && err.message ? err.message : 'Error de red con Apps Script' };
+          return { ok: false, error: err instanceof Error ? err.message : 'Error de red con Google Sheets' };
         }
       }
 
-      async function postAndSync(action, payload) {
+      async function postAndSync(action, payload, shouldSyncDrafts = true) {
         const res = await callAppsScript('POST', action, payload);
-        if (res.ok && res.data && res.data.ok) {
-          setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
+        if (res.ok && res.data && typeof res.data === 'object') {
+          setPortalState(mergeRemoteBootstrap(portalState, res.data), shouldSyncDrafts);
         }
         return res;
       }
 
-      function iconSvg(name, cls = 'w-4 h-4') {
-        const paths = {
-          utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
-          'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
-          ticket: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
-          clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-          settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
-          'shopping-bag': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
-          'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
-          search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-          check: '<path d="M20 6 9 17l-5-5"/>',
-          plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
-          minus: '<path d="M5 12h14"/>',
-          x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-          'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-          gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
-          sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
-          'credit-card': '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
-          copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-          'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
-          'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
-          lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-          send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
-          'user-plus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
-          history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
-          receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/>',
-          'calendar-clock': '<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16v-2.5"/><circle cx="16" cy="16" r="6"/>',
-          'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
-          'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
-          eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
-        };
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${paths[name] || ''}</svg>`;
-      }
-
-      function renderWordmarkSvg(cls = 'h-7 w-auto') {
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 44" class="${cls}" role="img" aria-label="CATATUMBO"><text x="2" y="33" fill="currentColor" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="31" letter-spacing="1.2">CATATUMBO</text></svg>`;
-      }
-
-      function createDefaultBowl(dailyMenu) {
-        return {
-          base: dailyMenu.bases?.[0] || 'Arroz blanco 🍚',
-          protein: dailyMenu.proteins?.[0] || 'Pechuga a la plancha',
-          sides: (dailyMenu.sides || []).slice(0, 2),
-          saladToppings: (dailyMenu.salads || []).slice(0, 2),
-          includeSoup: false,
-          includeJuice: false,
-          useBonusProtein: false,
-          manualExtraProtein: false,
-          extraProteinName: dailyMenu.proteins?.[1] || dailyMenu.proteins?.[0] || 'Carne desmechada',
-        };
-      }
-
-      const appUi = { activeSection: 'menu-hoy', cartOpen: false, drawerWithPlan: false, cart: [], activePlanForOrder: null, toastMessage: null };
-      const planUi = { query: '', searched: false, loading: false, errorMsg: '', results: [], remoteTxs: null };
-      const queueUi = { query: '', filter: 'activos', syncing: false };
-      const drawerUi = {
-        usePlanMode: false, bowls: [createDefaultBowl(portalState.dailyMenu)], planCardCode: '',
-        verifiedPlan: null, checkingPlan: false, planLookupMsg: '', customerName: '', customerPhone: '',
-        deliveryAddress: '', showAddressSuggestions: false, deliveryTime: '12:30 PM', notes: '',
-        submitting: false, confirmedOrder: null, copiedPaymentKey: null,
-      };
-      const currentMonthISO = getBogotaDateISO().slice(0, 7);
-      const adminUi = {
-        unlocked: false, pinInput: '', pinError: '', activeTab: 'menu',
-        draftMenu: cloneData(portalState.dailyMenu), draftDailyMenuImage: portalState.dailyMenuImage || '',
-        draftPresets: cloneData(portalState.presets), newInputs: {}, newColors: {}, copiedMenuWhatsapp: false, menuSavedMsg: '',
-        draftPlanImageDataUrl: '', draftPlanImageUrl: portalState.settings.planImageUrl || '', planImageSavedMsg: '',
-        draftPdfDataUrl: '', draftPdfFileName: portalState.settings.menuPdfName || '', pdfSavedMsg: '',
-        clientName: '', clientPhone: '', clientCode: '', clientAddress: '', clientNotes: '',
-        clientSearch: '', clientFilter: 'todos', clientsRefreshing: false, selectedHistoryCode: null, previewTicketCode: null,
-        deliveryFees: {}, expCategory: 'gasto_diario', expDate: getBogotaDateISO(), expAmount: '', expDescription: '',
-        expDueDate: '', expStatus: 'pagado', expNotes: '', expFilterCategory: 'todas', expFilterMonth: currentMonthISO,
-        draftBbvaKey: portalState.settings.bbvaKey || CATATUMBO_INFO.bbvaHandle,
-        draftNequiNumber: portalState.settings.nequiNumber || CATATUMBO_INFO.nequiNumber,
-        draftShowBbva: portalState.settings.showBbvaToClient !== false,
-        draftShowNequi: portalState.settings.showNequiToClient !== false,
-        paymentSavedMsg: '', busyAction: '',
-      };
-
-      let toastTimer = null;
-      const flagTimers = {};
-      function scheduleFlagReset(key, ms, fn) {
-        if (flagTimers[key]) clearTimeout(flagTimers[key]);
-        flagTimers[key] = setTimeout(() => { flagTimers[key] = null; fn(); }, ms);
-      }
-      function updateToastElementOnly() {
-        const host = document.getElementById('catatumbo-toast-host');
-        if (!host) return;
-        host.innerHTML = appUi.toastMessage
-          ? `<div class="fixed bottom-5 right-5 z-50 max-w-sm bg-[#181513] text-white px-4 py-3 rounded-xl border border-white/15 text-xs sm:text-sm font-medium">${escapeHtml(appUi.toastMessage)}</div>`
-          : '';
-      }
-      function showToast(msg) {
-        appUi.toastMessage = msg;
-        updateToastElementOnly();
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { appUi.toastMessage = null; updateToastElementOnly(); }, 3200);
-      }
-
-      let memoryPdfDataUrl = '';
-      let memoryPdfFileName = '';
-      let preloadedPdfPages = null;
-      let preloadedPdfSignature = '';
-      let pdfPrefetchPromise = null;
-
-      function getCurrentPdfSignature() {
-        return [portalState.settings.menuPdfFileId || '', portalState.settings.menuPdfName || '', memoryPdfFileName || '', memoryPdfDataUrl ? memoryPdfDataUrl.length : 0].join('|');
-      }
-
-      function readFileAsDataUrl(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ''));
-          reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
-          reader.readAsDataURL(file);
-        });
-      }
-      const readMenuImageAsDataUrl = readFileAsDataUrl;
-      const readPdfFileAsDataUrl = readFileAsDataUrl;
-
       async function fetchRemoteMenuPdfDataUrl() {
-        if (memoryPdfDataUrl) return memoryPdfDataUrl;
         const res = await callAppsScript('GET', 'getMenuPdf');
         if (res.ok && res.data?.ok && res.data.pdfDataUrl) {
-          memoryPdfDataUrl = res.data.pdfDataUrl;
-          memoryPdfFileName = res.data.fileName || portalState.settings.menuPdfName || 'menu.pdf';
+          memoryPdfDataUrl = String(res.data.pdfDataUrl);
+          if (res.data.fileName) memoryPdfFileName = String(res.data.fileName);
+          if (res.data.previewUrl && !portalState.settings.menuPdfUrl) {
+            portalState.settings.menuPdfUrl = String(res.data.previewUrl);
+          }
           return memoryPdfDataUrl;
         }
         return '';
       }
 
-      function dataUrlToUint8Array(dataUrl) {
-        const idx = dataUrl.indexOf(',');
-        const b64 = idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return bytes;
-      }
-
-      async function renderPdfDataUrlToPageImages(pdfDataUrl) {
-        if (!window.pdfjsLib || !pdfDataUrl) return [];
-        const loadingTask = window.pdfjsLib.getDocument({ data: dataUrlToUint8Array(pdfDataUrl) });
-        const pdf = await loadingTask.promise;
-        const pages = [];
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          const page = await pdf.getPage(pageNum);
-          const viewport = page.getViewport({ scale: 2.0 });
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          canvas.width = Math.floor(viewport.width);
-          canvas.height = Math.floor(viewport.height);
-          await page.render({ canvasContext: ctx, viewport }).promise;
-          pages.push({ pageNum, width: canvas.width, height: canvas.height, dataUrl: canvas.toDataURL('image/jpeg', 0.92) });
-        }
-        return pages;
-      }
-
       async function preloadPdfPagesToCache(pdfDataUrl, signature) {
-        if (preloadedPdfPages && preloadedPdfSignature === signature) return preloadedPdfPages;
-        const pages = await renderPdfDataUrlToPageImages(pdfDataUrl);
-        if (pages.length > 0) { preloadedPdfPages = pages; preloadedPdfSignature = signature; }
-        return pages;
+        if (!pdfDataUrl || !window.pdfjsLib) return null;
+        try {
+          const pdf = await window.pdfjsLib.getDocument({ data: dataUrlToUint8Array(pdfDataUrl) }).promise;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          const hdBaseWidth = Math.max(window.innerWidth ? window.innerWidth - 64 : 720, 1280);
+          const renderedPages = [];
+
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const viewport = page.getViewport({ scale: (hdBaseWidth / page.getViewport({ scale: 1 }).width) * Math.max(1.25, dpr) });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            renderedPages.push({
+              pageNum,
+              numPages: pdf.numPages,
+              dataUrl: canvas.toDataURL('image/jpeg', 0.9),
+              width: canvas.width,
+              height: canvas.height,
+            });
+          }
+
+          preloadedPdfSignature = signature;
+          preloadedPdfPages = renderedPages;
+          return renderedPages;
+        } catch (err) {
+          return null;
+        }
       }
 
       function prefetchMenuPdfInBackground() {
+        const hasCloudPdf = Boolean(
+          portalState.settings.menuPdfFileId ||
+          portalState.settings.menuPdfName ||
+          (portalState.settings.menuPdfUrl || '').includes('drive.google.com')
+        );
+        const directUrl = (typeof adminUi !== 'undefined' && adminUi.draftPdfDataUrl) || memoryPdfDataUrl || '';
+        if (!directUrl && !hasCloudPdf) return Promise.resolve(null);
+
         const sig = getCurrentPdfSignature();
-        if (preloadedPdfPages && preloadedPdfSignature === sig) return Promise.resolve(preloadedPdfPages);
-        if (pdfPrefetchPromise) return pdfPrefetchPromise;
-        pdfPrefetchPromise = (async () => {
+        if (preloadedPdfPages && preloadedPdfSignature === sig) {
+          return Promise.resolve(preloadedPdfPages);
+        }
+        if (pdfPreloadPromise) return pdfPreloadPromise;
+
+        pdfPreloadPromise = (async () => {
           try {
-            const pdfDataUrl = memoryPdfDataUrl || await fetchRemoteMenuPdfDataUrl();
-            if (!pdfDataUrl || !window.pdfjsLib) return null;
+            let pdfDataUrl = directUrl;
+            if (!pdfDataUrl && hasCloudPdf) {
+              pdfDataUrl = await fetchRemoteMenuPdfDataUrl();
+            }
+            if (!pdfDataUrl) return null;
             return await preloadPdfPagesToCache(pdfDataUrl, getCurrentPdfSignature());
-          } catch (err) {
-            return null;
           } finally {
-            pdfPrefetchPromise = null;
+            pdfPreloadPromise = null;
           }
         })();
-        return pdfPrefetchPromise;
+
+        return pdfPreloadPromise;
+      }
+
+      const createTransaction = (client, type, delta, balanceAfter, note, orderId) => ({
+        id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        cardCode: client.cardCode,
+        clientName: client.name,
+        type,
+        delta,
+        balanceAfter,
+        note,
+        timestamp: new Date().toISOString(),
+        orderId,
+      });
+
+      function mergeRemoteBootstrap(current, remote) {
+        const rs = remote?.settings || {};
+        const nextPdfFileId = typeof rs.menuPdfFileId === 'string' ? rs.menuPdfFileId : (current.settings.menuPdfFileId || '');
+        const nextPdfName = typeof rs.menuPdfName === 'string' ? rs.menuPdfName : (current.settings.menuPdfName || '');
+        if (!nextPdfFileId && !nextPdfName) {
+          memoryPdfDataUrl = '';
+          memoryPdfFileName = '';
+          preloadedPdfPages = null;
+          preloadedPdfSignature = '';
+        } else if (nextPdfFileId && nextPdfFileId !== current.settings.menuPdfFileId) {
+          memoryPdfDataUrl = '';
+          preloadedPdfPages = null;
+          preloadedPdfSignature = '';
+        }
+        const remotePdfUrl = typeof rs.menuPdfUrl === 'string' ? rs.menuPdfUrl.trim() : '';
+        return {
+          clients: Array.isArray(remote.clients) ? remote.clients : current.clients,
+          transactions: Array.isArray(remote.transactions) ? remote.transactions : current.transactions,
+          dailyMenu: remote.dailyMenu?.bases ? Object.assign({}, remote.dailyMenu, { publishedAt: '' }) : current.dailyMenu,
+          dailyMenuImage: typeof remote.dailyMenuImage === 'string' ? remote.dailyMenuImage : (current.dailyMenuImage || ''),
+          presets: remote.presets?.proteins ? remote.presets : current.presets,
+          orders: Array.isArray(remote.orders) ? remote.orders : current.orders,
+          expenses: Array.isArray(remote.expenses) ? remote.expenses : current.expenses,
+          settings: {
+            appsScriptUrl: current.settings.appsScriptUrl,
+            menuPdfUrl: remotePdfUrl === './menu.pdf' ? '' : remotePdfUrl,
+            menuPdfName: nextPdfName,
+            menuPdfFileId: nextPdfFileId,
+            planImageUrl: typeof rs.planImageUrl === 'string' ? rs.planImageUrl.trim() : (current.settings.planImageUrl || ''),
+            planImageFileId: typeof rs.planImageFileId === 'string' ? rs.planImageFileId.trim() : (current.settings.planImageFileId || ''),
+            adminPin: typeof rs.adminPin === 'string' && rs.adminPin ? rs.adminPin : current.settings.adminPin,
+            bbvaKey: typeof rs.bbvaKey === 'string' && rs.bbvaKey ? rs.bbvaKey : current.settings.bbvaKey,
+            nequiNumber: typeof rs.nequiNumber === 'string' && rs.nequiNumber ? rs.nequiNumber : current.settings.nequiNumber,
+            showBbvaToClient: rs.showBbvaToClient !== undefined ? String(rs.showBbvaToClient).toLowerCase() !== 'false' : current.settings.showBbvaToClient,
+            showNequiToClient: rs.showNequiToClient !== undefined ? String(rs.showNequiToClient).toLowerCase() !== 'false' : current.settings.showNequiToClient,
+            lastSyncAt: new Date().toISOString(),
+          },
+        };
+      }
+
+      let portalState = createInitialOnlineState();
+
+      const createDefaultBowl = (dailyMenu) => ({
+        base: dailyMenu.bases[0] || '',
+        protein: dailyMenu.proteins[0] || '',
+        manualExtraProtein: false,
+        extraProteinName: dailyMenu.proteins[1] || dailyMenu.proteins[0] || '',
+        sides: dailyMenu.sides.slice(0, 2),
+        saladToppings: dailyMenu.salads.slice(0, 2),
+        includeSoup: true,
+        includeJuice: true,
+        useBonusProtein: false,
+      });
+
+      const appUi = { activeSection: 'menu-hoy', cart: [], cartOpen: false, drawerWithPlan: false, activePlanForOrder: null, toast: '' };
+      const planUi = { query: '', searched: false, loading: false, results: [], remoteTxs: null, errorMsg: '' };
+      const queueUi = { query: '', filter: 'activos', syncing: false };
+
+      const drawerUi = {
+        usePlanMode: false,
+        bowls: [createDefaultBowl(portalState.dailyMenu)],
+        planCardCode: '',
+        verifiedPlan: null,
+        planLookupMsg: '',
+        checkingPlan: false,
+        customerName: '',
+        customerPhone: '',
+        deliveryAddress: '',
+        showAddressSuggestions: false,
+        deliveryTime: '12:30 p.m.',
+        notes: '',
+        submitting: false,
+        confirmedOrder: null,
+        copiedPaymentKey: null,
+      };
+
+      const currentMonthISO = getBogotaDateISO().slice(0, 7);
+
+      const adminUi = {
+        unlocked: false,
+        pinInput: '',
+        pinError: '',
+        activeTab: 'menu',
+        draftMenu: cloneData(portalState.dailyMenu),
+        draftDailyMenuImage: portalState.dailyMenuImage || '',
+        draftPresets: cloneData(portalState.presets),
+        newInputs: {},
+        newColors: {},
+        menuSavedMsg: '',
+        copiedMenuWhatsapp: false,
+        clientName: '',
+        clientPhone: '',
+        clientCode: '',
+        clientAddress: '',
+        clientNotes: '',
+        clientSearch: '',
+        clientFilter: 'todos',
+        clientsRefreshing: false,
+        selectedHistoryCode: null,
+        busyAction: '',
+        expCategory: 'gasto_diario',
+        expDate: getBogotaDateISO(),
+        expDescription: '',
+        expAmount: '',
+        expDueDate: '',
+        expStatus: 'pagado',
+        expNotes: '',
+        expFilterCategory: 'todas',
+        expFilterMonth: currentMonthISO,
+        draftBbvaKey: portalState.settings.bbvaKey,
+        draftNequiNumber: portalState.settings.nequiNumber,
+        draftShowBbva: portalState.settings.showBbvaToClient,
+        draftShowNequi: portalState.settings.showNequiToClient,
+        paymentSavedMsg: '',
+        draftPdfUrl: portalState.settings.menuPdfUrl || '',
+        draftPdfDataUrl: '',
+        draftPdfFileName: portalState.settings.menuPdfName || memoryPdfFileName || '',
+        pdfSavedMsg: '',
+        draftPlanImageDataUrl: '',
+        draftPlanImageUrl: portalState.settings.planImageUrl || '',
+        planImageSavedMsg: '',
+        deliveryFees: {},
+      };
+
+      function syncDraftsWithPortalState() {
+        Object.assign(adminUi, {
+          draftMenu: cloneData(portalState.dailyMenu),
+          draftDailyMenuImage: portalState.dailyMenuImage || '',
+          draftPresets: cloneData(portalState.presets),
+          draftBbvaKey: portalState.settings.bbvaKey,
+          draftNequiNumber: portalState.settings.nequiNumber,
+          draftShowBbva: portalState.settings.showBbvaToClient,
+          draftShowNequi: portalState.settings.showNequiToClient,
+          draftPdfUrl: portalState.settings.menuPdfUrl || '',
+          draftPdfFileName: portalState.settings.menuPdfName || memoryPdfFileName || '',
+          draftPlanImageUrl: portalState.settings.planImageUrl || '',
+        });
+      }
+
+      function setPortalState(nextState, syncAdminDrafts) {
+        portalState = nextState;
+        if (syncAdminDrafts) syncDraftsWithPortalState();
+      }
+
+      function showToast(msg) {
+        appUi.toast = msg;
+        updateToastElementOnly();
+        scheduleFlagReset('toast', 3200, () => {
+          appUi.toast = '';
+          updateToastElementOnly();
+        });
+      }
+
+      function updateToastElementOnly() {
+        const host = document.getElementById('catatumbo-toast-host');
+        if (host) {
+          host.innerHTML = appUi.toast
+            ? `<div class="fixed bottom-5 right-5 z-50 bg-[#181513] text-white px-4 py-3 rounded-xl border border-white/15 shadow-lg text-xs sm:text-sm font-medium">${escapeHtml(appUi.toast)}</div>`
+            : '';
+        }
       }
 
       function renderNavbar() {
+        const cartCount = appUi.cart.reduce((sum, item) => sum + item.quantity, 0);
+        const queueCount = portalState.orders.filter(
+          (o) => isBogotaToday(o.createdAt) && o.status !== 'entregado' && o.status !== 'cancelado'
+        ).length;
+
         const navItems = [
-          { id: 'menu-hoy', label: 'Menú de Hoy', icon: 'utensils' },
-          { id: 'menu', label: 'Menú', icon: 'file-text' },
-          { id: 'plan', label: 'Tiquetera', icon: 'ticket' },
-          { id: 'cola', label: 'Pedidos en Cola', icon: 'clock' },
+          { id: 'menu-hoy', label: 'Menú de Hoy' },
+          { id: 'menu', label: 'Menú' },
+          { id: 'plan', label: 'Consultar tu Plan' },
+          { id: 'cola', label: queueCount > 0 ? `Pedidos en Cola (${queueCount})` : 'Pedidos en Cola' },
         ];
 
-        const desktopNav = navItems.map((item) => {
-          const active = appUi.activeSection === item.id;
-          return `<button type="button" data-action="navigate" data-section="${item.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${active ? 'bg-[#64101B] text-white' : 'text-stone-300 hover:text-white hover:bg-white/10'}">${iconSvg(item.icon, 'w-4 h-4')}<span>${item.label}</span></button>`;
-        }).join('');
-
-        const mobileNav = navItems.map((item) => {
-          const active = appUi.activeSection === item.id;
-          return `<button type="button" data-action="navigate" data-section="${item.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap ${active ? 'bg-[#64101B] text-white' : 'bg-white/5 text-stone-300'}">${iconSvg(item.icon, 'w-3.5 h-3.5')}<span>${item.label}</span></button>`;
+        const renderNavButtons = (isMobile) => navItems.map((item) => {
+          const isActive = appUi.activeSection === item.id;
+          const cls = isMobile
+            ? `px-2.5 py-1.5 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${isActive ? 'bg-[#EB6B1D] text-white' : 'text-stone-300 hover:text-white'}`
+            : `whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EB6B1D] ${isActive ? 'text-[#EB6B1D] border-[#EB6B1D]' : 'text-stone-300 border-transparent hover:text-white hover:border-white/30'}`;
+          return `<button type="button" data-action="navigate" data-section="${escapeHtml(item.id)}" class="${cls}">${escapeHtml(item.label)}</button>`;
         }).join('');
 
         return `
           <header class="sticky top-0 z-40 bg-[#181513] text-white border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-              <button type="button" data-action="navigate" data-section="menu-hoy" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-                ${renderWordmarkSvg('h-7 w-auto text-white')}
-                <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest text-[#EB6B1D] font-semibold border-l border-white/15 pl-2.5">Chapinero</span>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 sm:gap-8">
+              <button type="button" data-action="toggle-admin-nav" title="Abrir panel administrativo" class="flex items-center text-left whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EB6B1D] rounded group">
+                ${renderHeroEmblemSvg('h-11 sm:h-14 w-auto text-white group-hover:text-stone-200 transition-colors')}
               </button>
-              <nav class="hidden md:flex items-center gap-1">${desktopNav}</nav>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+              <nav class="hidden md:flex items-center gap-7 text-sm font-medium">${renderNavButtons(false)}</nav>
+              <div class="flex items-center shrink-0">
+                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   ${iconSvg('shopping-bag', 'w-4 h-4')}
                   <span>Pedir Domicilio</span>
-                </button>
-                <button type="button" data-action="toggle-admin-nav" aria-label="Administración" title="Administración" class="p-2 rounded-lg border transition-colors ${appUi.activeSection === 'admin' ? 'bg-white text-[#181513] border-white' : 'border-white/15 text-stone-300 hover:text-white hover:bg-white/10'}">
-                  ${iconSvg('settings', 'w-4 h-4')}
+                  ${cartCount > 0 ? `<span class="font-mono-tabular bg-[#181513]/80 text-white px-1.5 py-0.5 rounded text-xs">${cartCount}</span>` : ''}
                 </button>
               </div>
             </div>
-            <div class="flex md:hidden items-center gap-1 px-3 py-2 overflow-x-auto border-t border-white/10 bg-[#181513]">${mobileNav}</div>
+            <nav aria-label="Navegación móvil" class="md:hidden border-t border-white/10 px-2.5 py-2 flex items-center justify-between gap-1.5 overflow-x-auto bg-[#1D1916]">
+              ${renderNavButtons(true)}
+            </nav>
           </header>
         `;
       }
 
       function renderDailyMenuHero() {
-        const menu = portalState.dailyMenu;
-        const planImageSrc = portalState.settings.planImageUrl || '';
-        const hasDailyMenuImage = Boolean(portalState.dailyMenuImage);
-        const categories = [
-          { title: 'Base del plato', items: menu.bases || [], pillCls: 'bg-[#F2EAE0] text-[#1D1815] border-[#DFD2C2]' },
-          { title: 'Proteínas del día', items: menu.proteins || [], pillCls: 'bg-[#FCEEEF] text-[#64101B] border-[#E6B8BE]' },
-          { title: 'Acompañamientos', items: menu.sides || [], pillCls: 'bg-[#FFF3EA] text-[#9A3E08] border-[#F3C8A8]' },
-          { title: 'Ensalada y toppings', items: menu.salads || [], pillCls: 'bg-[#F2EAE0] text-[#4B3F37] border-[#DFD2C2]' },
-          { title: 'Sopa o crema', items: menu.soupOrCream || [], pillCls: 'bg-[#FFF3EA] text-[#9A3E08] border-[#F3C8A8]' },
-          { title: 'Jugos naturales', items: menu.juices || [], pillCls: 'bg-[#FCEEEF] text-[#64101B] border-[#E6B8BE]' },
+        const dailyMenu = portalState.dailyMenu;
+        const sections = [
+          { label: '🍚 Base (escoge 1)', items: dailyMenu.bases || [], headingClass: 'text-[#64101B]' },
+          { label: '🍗 Proteína', items: dailyMenu.proteins || [], headingClass: 'text-[#64101B]' },
+          { label: '🥘 Acompañamientos', items: dailyMenu.sides || [], headingClass: 'text-[#EB6B1D]' },
+          { label: '🥗 Arma tu ensalada con toppings', items: dailyMenu.salads || [], headingClass: 'text-[#1D1815]' },
+          { label: '🥣 Sopa o Crema del día', items: dailyMenu.soupOrCream || [], headingClass: 'text-[#64101B]' },
+          { label: '🥤 Jugo del día', items: dailyMenu.juices || [], headingClass: 'text-[#EB6B1D]' },
         ];
 
+        const sectionsHtml = sections.map((sec) => `
+          <div class="space-y-1">
+            <div class="text-xs font-bold ${sec.headingClass} uppercase tracking-wider">${escapeHtml(sec.label)}</div>
+            <p class="text-sm text-[#1D1815] leading-relaxed">${escapeHtml(sec.items.length > 0 ? sec.items.join(' · ') : 'No disponible hoy')}</p>
+          </div>`
+        ).join('');
+
+        const menuImageHtml = portalState.dailyMenuImage
+          ? `<div class="w-full rounded-xl overflow-hidden border border-[#E2D5C5] bg-[#FAF7F2]">
+              <img src="${escapeHtml(portalState.dailyMenuImage)}" alt="Imagen del Menú del Día ${escapeHtml(dailyMenu.dateISO)}" class="w-full h-auto block object-contain" />
+            </div>`
+          : '';
+
+        const planImageHtml = portalState.settings.planImageUrl
+          ? `<img src="${escapeHtml(portalState.settings.planImageUrl)}" alt="Plan de 10 Almuerzos Catatumbo" class="w-full h-auto block object-contain" />`
+          : `<div class="p-8 text-center text-xs text-[#66584E] space-y-1">
+              <p class="font-semibold text-[#1D1815]">Imagen del Plan aún no cargada</p>
+              <p>Adjúntala desde el panel administrativo en la pestaña <strong>Imagen Plan</strong>.</p>
+            </div>`;
+
         return `
-          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              <div class="lg:col-span-7 space-y-6">
-                <div class="space-y-3">
-                  <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#64101B]">
-                    <span class="px-2.5 py-1 rounded-md bg-[#FCEEEF] border border-[#E6B8BE]">Menú de Hoy · ${escapeHtml(menu.dateISO)}</span>
-                    <span class="text-[#66584E] font-medium">${escapeHtml(CATATUMBO_INFO.scheduleText)}</span>
+          <section class="bg-[#181513] text-white border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+              <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-[#231E1B] border border-white/10 rounded-xl px-3.5 py-3 sm:px-4 sm:py-3.5">
+                <div class="flex items-start gap-2 text-[11px] sm:text-sm">
+                  ${iconSvg('clock', 'w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#EB6B1D] shrink-0 mt-0.5')}
+                  <div class="space-y-0.5 leading-snug">
+                    <div class="font-semibold text-white">Horario laboral</div>
+                    <div class="text-stone-200">${escapeHtml(CATATUMBO_INFO.scheduleWeekday)}</div>
+                    <div class="text-[#F5B082] font-medium">${escapeHtml(CATATUMBO_INFO.scheduleWeekend)}</div>
                   </div>
-                  <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#1D1815] tracking-tight leading-[1.08] [text-wrap:balance]">Almuerzos caseros listos para tu mesa</h1>
-                  <p class="text-sm sm:text-base text-[#5A4D44] max-w-2xl leading-relaxed">${escapeHtml(CATATUMBO_INFO.subtagline)}. Elige tus opciones del día y pídelo a domicilio o consulta tu tiquetera.</p>
                 </div>
-
-                ${hasDailyMenuImage ? `
-                  <div class="bg-white border border-[#E2D5C5] rounded-2xl p-3 sm:p-4 space-y-2">
-                    <div class="flex items-center justify-between px-1">
-                      <span class="text-xs font-bold uppercase tracking-wider text-[#64101B]">Carta del Día · Imagen</span>
-                      <span class="text-[11px] font-mono-tabular text-[#66584E]">${escapeHtml(menu.dateISO)}</span>
-                    </div>
-                    <div class="w-full rounded-xl overflow-hidden bg-[#181513] border border-[#E2D5C5]">
-                      <img src="${escapeHtml(portalState.dailyMenuImage)}" alt="Menú del día Catatumbo" class="w-full h-auto block object-contain" />
-                    </div>
-                  </div>` : ''}
-
-                <div class="bg-white border border-[#E2D5C5] rounded-2xl p-5 sm:p-6 space-y-5">
-                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EFE6DA]">
-                    <div>
-                      <h2 class="font-display text-xl font-bold text-[#1D1815]">Opciones disponibles hoy</h2>
-                      <p class="text-xs text-[#66584E]">Almuerzo tradicional <span class="font-mono-tabular font-semibold text-[#1D1815]">${escapeHtml(formatCOP(CATATUMBO_INFO.bowlStandardPrice))}</span> · Proteína extra <span class="font-mono-tabular font-semibold text-[#64101B]">+${escapeHtml(formatCOP(CATATUMBO_INFO.extraProteinPrice))}</span></p>
-                    </div>
-                    <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">
-                      <span>Armar mi pedido</span>
-                      ${iconSvg('arrow-right', 'w-4 h-4')}
-                    </button>
-                  </div>
-                  <div class="grid sm:grid-cols-2 gap-5">
-                    ${categories.map((cat) => `
-                      <div class="space-y-2">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#5A2E1B]">${escapeHtml(cat.title)}</h3>
-                        <div class="flex flex-wrap gap-1.5">
-                          ${(cat.items || []).length > 0
-                            ? cat.items.map((item) => `<span class="px-2.5 py-1 rounded-md border text-xs font-medium ${cat.pillCls}">${escapeHtml(item)}</span>`).join('')
-                            : '<span class="text-xs text-[#8C7B6E]">Por confirmar hoy</span>'}
-                        </div>
-                      </div>`).join('')}
-                  </div>
-                  ${menu.notes ? `<div class="pt-3 border-t border-[#EFE6DA] text-xs text-[#5A4D44] flex items-start gap-2">${iconSvg('sparkles', 'w-4 h-4 text-[#EB6B1D] shrink-0 mt-0.5')}<span>${escapeHtml(menu.notes)}</span></div>` : ''}
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[#5A4D44] pt-1">
-                  <a href="${escapeHtml(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#64101B] font-medium">
-                    ${iconSvg('map-pin', 'w-4 h-4 text-[#64101B]')}
+                <div class="flex flex-col sm:items-end justify-between gap-1.5 sm:gap-1 text-[11px] sm:text-sm text-stone-300 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                  <a href="${escapeHtml(CATATUMBO_INFO.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#F5B082] hover:text-[#EB6B1D] font-medium underline underline-offset-2 transition-colors leading-none">
+                    ${iconSvg('instagram', 'w-3.5 h-3.5 text-[#EB6B1D] shrink-0')}
+                    <span>Instagram ${escapeHtml(CATATUMBO_INFO.instagramHandle)}</span>
+                  </a>
+                  <a href="${escapeHtml(CATATUMBO_INFO.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#EB6B1D] underline underline-offset-2 transition-colors leading-none">
+                    ${iconSvg('map-pin', 'w-3.5 h-3.5 text-[#EB6B1D] shrink-0')}
                     <span>${escapeHtml(CATATUMBO_INFO.address)}</span>
                   </a>
-                  <span class="font-mono-tabular">Tel. ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
+                  <span class="font-mono-tabular text-stone-300 shrink-0 leading-none">Tel. ${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>
                 </div>
               </div>
 
-              <div class="lg:col-span-5 space-y-5">
-                <div class="bg-[#64101B] text-white rounded-2xl p-6 sm:p-7 space-y-5">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-rose-200">Plan Tiquetera</span>
-                      <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">10 Almuerzos</h2>
+              <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+                  <p class="text-stone-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Arma tu <strong class="text-white">Bowl Tradicional por ${escapeHtml(formatCOP(CATATUMBO_INFO.bowlStandardPrice))}</strong> con las combinaciones frescas del día, o utiliza tu Plan de 10 Almuerzos con <strong class="text-white">3 acompañamientos y domicilio gratis</strong>.
+                  </p>
+                  <div class="bg-white text-[#1D1815] border border-[#E2D5C5] rounded-xl p-5 sm:p-6 space-y-5 shadow-sm">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#EFE6DA]">
+                      <div class="flex items-center gap-2">
+                        ${iconSvg('utensils', 'w-4 h-4 text-[#64101B]')}
+                        <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1D1815]">Combinación de Almuerzo · ${escapeHtml(dailyMenu.dateISO)}</h1>
+                      </div>
                     </div>
-                    <div class="text-right">
-                      <div class="font-mono-tabular text-2xl sm:text-3xl font-bold">${escapeHtml(formatCOP(CATATUMBO_INFO.planPrice))}</div>
-                      <div class="text-[11px] text-rose-200 font-mono-tabular">${escapeHtml(formatCOP(CATATUMBO_INFO.planPricePerLunch))} c/u</div>
+                    ${menuImageHtml}
+                    <div class="grid sm:grid-cols-2 gap-x-6 gap-y-4">${sectionsHtml}</div>
+                    <div class="pt-4 border-t border-[#EFE6DA] flex flex-wrap items-center justify-end gap-2.5">
+                      <button type="button" data-action="open-delivery" data-with-plan="true" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#64101B] hover:bg-[#7d1523] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                        <span>Pedir con mi Plan</span>
+                      </button>
+                      <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                        ${iconSvg('shopping-bag', 'w-4 h-4')}
+                        <span>Pedir Domicilio</span>
+                      </button>
                     </div>
-                  </div>
-                  <ul class="space-y-2.5 text-xs sm:text-sm text-rose-50">
-                    <li class="flex items-start gap-2.5">${iconSvg('check', 'w-4 h-4 text-[#EB6B1D] shrink-0 mt-0.5')}<span><strong>10 almuerzos</strong> a tu elección sin vencimiento apresurado.</span></li>
-                    <li class="flex items-start gap-2.5">${iconSvg('check', 'w-4 h-4 text-[#EB6B1D] shrink-0 mt-0.5')}<span><strong>Domicilio GRATIS</strong> en cada entrega dentro de nuestra zona.</span></li>
-                    <li class="flex items-start gap-2.5">${iconSvg('check', 'w-4 h-4 text-[#EB6B1D] shrink-0 mt-0.5')}<span><strong>3 acompañamientos</strong> en lugar de 2 en cada almuerzo.</span></li>
-                    <li class="flex items-start gap-2.5">${iconSvg('gift', 'w-4 h-4 text-[#EB6B1D] shrink-0 mt-0.5')}<span><strong>1 proteína adicional SIN costo</strong> redimible en tu plan.</span></li>
-                  </ul>
-                  <div class="grid sm:grid-cols-2 gap-2.5 pt-2">
-                    <button type="button" data-action="open-delivery" data-with-plan="true" class="w-full py-2.5 px-4 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">Pedir con mi Plan</button>
-                    <button type="button" data-action="navigate" data-section="plan" class="w-full py-2.5 px-4 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition-colors">Consultar mi Saldo</button>
                   </div>
                 </div>
-
-                ${planImageSrc ? `
-                  <div class="bg-white border border-[#E2D5C5] rounded-2xl p-3 space-y-2">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#5A2E1B] px-1">Promoción del Plan</div>
-                    <div class="w-full rounded-xl overflow-hidden bg-[#F4EFE6]">
-                      <img src="${escapeHtml(planImageSrc)}" alt="Plan 10 Almuerzos Catatumbo" class="w-full h-auto block object-contain" />
-                    </div>
-                  </div>` : ''}
+                <div class="lg:col-span-5 flex flex-col bg-[#231E1B] border border-white/10 rounded-xl overflow-hidden">
+                  <div class="w-full bg-[#F4EFE6]">${planImageHtml}</div>
+                </div>
               </div>
             </div>
           </section>
         `;
       }
+
+      const getDrivePdfPreviewUrl = () => portalState.settings.menuPdfUrl
+        || (portalState.settings.menuPdfFileId ? `https://drive.google.com/file/d/${encodeURIComponent(portalState.settings.menuPdfFileId)}/preview` : '');
 
       function renderPdfMenuTab() {
-        const hasPdfConfigured = Boolean(memoryPdfDataUrl || portalState.settings.menuPdfFileId || portalState.settings.menuPdfName);
+        const sig = getCurrentPdfSignature();
+        const isAlreadyPreloaded = Boolean(preloadedPdfPages && preloadedPdfPages.length > 0 && preloadedPdfSignature === sig);
+        const hasCloudPdf = Boolean(portalState.settings.menuPdfFileId || portalState.settings.menuPdfName || (portalState.settings.menuPdfUrl || '').includes('drive.google.com'));
+        const hasAnyPdf = Boolean(adminUi.draftPdfDataUrl || memoryPdfDataUrl || hasCloudPdf || getDrivePdfPreviewUrl());
+
+        const showProgressBanner = !isAlreadyPreloaded && hasAnyPdf;
+
         return `
-          <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-            <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[#E2D5C5]">
-              <div>
-                <div class="text-xs font-semibold text-[#64101B] uppercase tracking-wider">Carta Digital en Alta Definición</div>
-                <h1 class="font-display text-3xl font-bold text-[#1D1815] mt-1">Menú Catatumbo</h1>
+          <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
+            <div class="flex items-center justify-between gap-3 bg-[#181513] text-white rounded-2xl px-5 py-4">
+              <h1 class="font-display text-2xl sm:text-3xl font-bold">Menú Catatumbo</h1>
+            </div>
+
+            <div id="pdf-progress-banner" class="${showProgressBanner ? '' : 'hidden '}bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
+              <div class="flex items-center justify-between text-xs font-medium text-[#5A4D44]">
+                <span id="pdf-progress-text">Preparando menú en HD...</span>
+                <span id="pdf-progress-pct" class="font-mono-tabular font-bold text-[#64101B]">0%</span>
               </div>
-              <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors">
-                ${iconSvg('shopping-bag', 'w-4 h-4')}
-                <span>Pedir Domicilio</span>
-              </button>
+              <div class="w-full h-2 bg-[#F2EAE0] rounded-full overflow-hidden">
+                <div id="pdf-progress-bar" class="h-full bg-[#EB6B1D] transition-all duration-200" style="width: 10%"></div>
+              </div>
             </div>
-            <div id="menu-pdf-status-banner" class="p-3.5 rounded-xl bg-white border border-[#E2D5C5] text-xs text-[#5A4D44] flex items-center gap-3">
-              <span id="menu-pdf-progress-text">${hasPdfConfigured ? 'Cargando carta PDF...' : 'Aún no hay un PDF cargado en la nube.'}</span>
-            </div>
-            <div id="menu-pdf-pages-stack" class="space-y-4"></div>
+            <div id="pdf-pages-stack" class="space-y-5"></div>
           </section>
         `;
       }
 
-      function renderCachedPagesIntoContainer(container, renderedPages) {
-        container.innerHTML = renderedPages.map((p) => `
-          <div class="bg-white border border-[#E2D5C5] rounded-2xl overflow-hidden">
-            <img src="${p.dataUrl}" alt="Página ${p.pageNum} del Menú Catatumbo" class="w-full h-auto block object-contain" />
+      function renderCachedPagesIntoContainer(container, pages) {
+        container.innerHTML = pages.map((p) => `
+          <div class="rounded-2xl overflow-hidden border border-[#E2D5C5] bg-white shadow-sm">
+            <img src="${escapeHtml(p.dataUrl)}" alt="Página ${escapeHtml(p.pageNum)} de ${escapeHtml(p.numPages)} en HD" class="w-full h-auto block" />
           </div>
         `).join('');
       }
 
       async function mountPdfPagesIntoStack() {
-        const container = document.getElementById('menu-pdf-pages-stack');
-        const banner = document.getElementById('menu-pdf-status-banner');
-        const progressText = document.getElementById('menu-pdf-progress-text');
+        const container = document.getElementById('pdf-pages-stack');
+        const banner = document.getElementById('pdf-progress-banner');
+        const progressText = document.getElementById('pdf-progress-text');
+        const progressPct = document.getElementById('pdf-progress-pct');
+        const progressBar = document.getElementById('pdf-progress-bar');
         if (!container) return;
 
         const sig = getCurrentPdfSignature();
-        const setProgress = (msg) => { if (progressText) progressText.textContent = msg; };
-        const renderEmptyOrFallback = () => {
-          if (banner) banner.classList.add('hidden');
-          container.innerHTML = `
-            <div class="bg-white border border-[#E2D5C5] rounded-2xl p-10 text-center space-y-3">
-              ${iconSvg('file-text', 'w-10 h-10 text-[#64101B] mx-auto')}
-              <h2 class="font-display text-xl font-bold text-[#1D1815]">Carta en PDF no disponible aún</h2>
-              <p class="text-sm text-[#66584E] max-w-md mx-auto">Puedes revisar las opciones del día en <strong>Menú de Hoy</strong> o subir el PDF desde <strong>Administración &gt; Carta PDF</strong>.</p>
-            </div>`;
-        };
-
-        if (preloadedPdfPages && preloadedPdfSignature === sig && preloadedPdfPages.length > 0) {
+        if (preloadedPdfPages && preloadedPdfPages.length > 0 && preloadedPdfSignature === sig) {
           if (banner) banner.classList.add('hidden');
           renderCachedPagesIntoContainer(container, preloadedPdfPages);
           return;
         }
 
-        let pdfDataUrl = memoryPdfDataUrl;
-        if (!pdfDataUrl) {
-          setProgress('Descargando PDF desde Google Drive...');
+        const setProgress = (label, pct) => {
+          const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+          if (progressText) progressText.textContent = label;
+          if (progressPct) progressPct.textContent = clamped + '%';
+          if (progressBar) progressBar.style.width = clamped + '%';
+        };
+
+        const renderEmptyOrFallback = () => {
+          if (banner) banner.classList.add('hidden');
+          const drivePreviewUrl = getDrivePdfPreviewUrl();
+          container.innerHTML = drivePreviewUrl
+            ? `<div class="bg-white border border-[#E2D5C5] rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-[#5A2E1B]">Visor de Google Drive</span>
+                  <a href="${escapeHtml(drivePreviewUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#EB6B1D] underline">Abrir en pestaña nueva →</a>
+                </div>
+                <iframe src="${escapeHtml(drivePreviewUrl)}" class="w-full h-[78vh] rounded-xl border border-[#E2D5C5] bg-[#FAF7F2]" allow="autoplay" title="Menú Catatumbo"></iframe>
+              </div>`
+            : `<div class="bg-white border border-[#E2D5C5] rounded-2xl p-10 text-center space-y-2">
+                <p class="font-display text-xl font-bold text-[#1D1815]">Carta en PDF no cargada aún</p>
+                <p class="text-sm text-[#66584E]">Sube el PDF desde la pestaña <strong>Carta PDF</strong> en el panel administrativo para mostrarlo aquí en HD.</p>
+              </div>`;
+        };
+
+        if (pdfPreloadPromise) {
+          setProgress('Finalizando precarga del menú en HD...', 65);
+          const readyPages = await pdfPreloadPromise;
+          if (readyPages && readyPages.length > 0 && preloadedPdfSignature === getCurrentPdfSignature()) {
+            if (banner) banner.classList.add('hidden');
+            renderCachedPagesIntoContainer(container, readyPages);
+            return;
+          }
+        }
+
+        let pdfDataUrl = adminUi.draftPdfDataUrl || memoryPdfDataUrl || '';
+        const hasCloudPdf = Boolean(portalState.settings.menuPdfFileId || portalState.settings.menuPdfName || (portalState.settings.menuPdfUrl || '').includes('drive.google.com'));
+
+        if (!pdfDataUrl && hasCloudPdf) {
+          setProgress('Descargando PDF desde Google Drive...', 20);
           pdfDataUrl = await fetchRemoteMenuPdfDataUrl();
         }
         if (!pdfDataUrl || !window.pdfjsLib) return renderEmptyOrFallback();
 
         try {
-          setProgress('Renderizando PDF en HD...');
+          setProgress('Renderizando PDF en HD...', 45);
           const renderedPages = await preloadPdfPagesToCache(pdfDataUrl, getCurrentPdfSignature());
           if (!renderedPages || renderedPages.length === 0) return renderEmptyOrFallback();
           if (banner) banner.classList.add('hidden');
@@ -833,61 +923,6 @@
         } catch (err) {
           renderEmptyOrFallback();
         }
-      }
-
-      function renderTicketCardHtml(client, options = {}) {
-        const consumedCount = Math.max(0, client.totalLunches - client.remainingLunches);
-        const stampsHtml = Array.from({ length: client.totalLunches }, (_, idx) => {
-          const isConsumed = idx < consumedCount;
-          return `<div class="rounded-lg py-2 px-1 text-center border text-xs font-mono-tabular flex flex-col items-center justify-center gap-0.5 ${
-            isConsumed ? 'bg-black/25 border-white/15 text-rose-200/70' : 'bg-white text-[#64101B] border-white font-bold'
-          }">${isConsumed ? `${iconSvg('check', 'w-3.5 h-3.5')}<span class="text-[10px]">Usado</span>` : `<span>#${idx + 1}</span><span class="text-[10px]">Libre</span>`}</div>`;
-        }).join('');
-
-        const showOrderBtn = Boolean(options.showOrderBtn && client.remainingLunches > 0);
-        const showShareWa = Boolean(options.showShareWa);
-
-        return `
-          <div class="bg-[#64101B] text-white rounded-2xl p-6 sm:p-7 space-y-6">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <div class="text-xs text-rose-200 font-medium uppercase tracking-wider">Tarjeta Oficial · Plan de Almuerzos</div>
-                <h3 class="font-display text-2xl font-bold mt-1">${escapeHtml(client.name)}</h3>
-                <div class="text-xs text-rose-100 mt-0.5 font-mono-tabular">${client.phone ? 'Tel. ' + escapeHtml(client.phone) + ' · ' : ''}Estado: <span class="capitalize font-semibold">${escapeHtml(client.status)}</span></div>
-              </div>
-              <div class="bg-white/15 border border-white/20 rounded-xl px-4 py-2 text-right">
-                <div class="text-[11px] text-rose-200 uppercase">Código único</div>
-                <div class="font-mono-tabular text-lg font-bold tracking-wide">${escapeHtml(client.cardCode)}</div>
-              </div>
-            </div>
-            <div class="space-y-3">
-              <div class="flex items-baseline justify-between">
-                <span class="text-sm text-rose-100">Saldo disponible</span>
-                <span class="font-mono-tabular text-2xl font-bold">${escapeHtml(client.remainingLunches)} / ${escapeHtml(client.totalLunches)} almuerzos</span>
-              </div>
-              <div class="grid grid-cols-5 sm:grid-cols-10 gap-2" aria-label="Tiquetera de ${escapeHtml(client.totalLunches)} almuerzos">${stampsHtml}</div>
-            </div>
-            <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2 text-xs text-rose-100">
-                ${iconSvg('gift', 'w-4 h-4 text-[#EB6B1D] shrink-0')}
-                <span>Proteína extra sin costo: <strong class="text-white">${client.bonusProteinAvailable ? 'Disponible' : 'Ya redimida'}</strong></span>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                ${showShareWa ? `
-                  <a href="${escapeHtml(buildTicketWhatsappUrl(client))}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1fb858] text-[#181513] text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">
-                    ${iconSvg('message-circle', 'w-4 h-4')}
-                    <span>Enviar por WhatsApp</span>
-                  </a>
-                  <button type="button" data-action="admin-copy-ticket-msg" data-card-code="${escapeHtml(client.cardCode)}" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
-                    ${iconSvg('copy', 'w-4 h-4')}
-                    <span>Copiar mensaje</span>
-                  </button>
-                ` : ''}
-                ${showOrderBtn ? `<button type="button" data-action="use-plan-for-order" data-card-code="${escapeHtml(client.cardCode)}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">${iconSvg('credit-card', 'w-4 h-4')}<span>Reservar almuerzo con mi plan</span></button>` : ''}
-              </div>
-            </div>
-          </div>
-        `;
       }
 
       function renderPlanResultsHtml() {
@@ -901,7 +936,7 @@
             <div class="bg-white border border-[#E2D5C5] rounded-2xl p-8 text-center space-y-3">
               ${iconSvg('ticket', 'w-10 h-10 text-[#64101B] mx-auto')}
               <h3 class="font-display text-xl font-bold text-[#1D1815]">Tu Tiquetera Catatumbo en tiempo real</h3>
-              <p class="text-sm text-[#66584E] max-w-md mx-auto">Escribe tu código completo (<span class="font-mono-tabular">CAT-1235-TRE</span>), sin <span class="font-mono-tabular">CAT</span> ni guiones (<span class="font-mono-tabular">1235tre</span>), los últimos 6 caracteres, tu teléfono o tu nombre.</p>
+              <p class="text-sm text-[#66584E] max-w-md mx-auto">Escribe tu código único (por ejemplo <span class="font-mono-tabular">CAT-1235-TRE</span>), tu teléfono o tu nombre para visualizar tus sellos restantes.</p>
             </div>`;
         }
 
@@ -909,12 +944,20 @@
           return `${errBox}
             <div class="bg-white border border-[#E2D5C5] rounded-2xl p-8 text-center space-y-2">
               <h3 class="font-display text-xl font-bold text-[#1D1815]">No encontramos un plan con "${escapeHtml(planUi.query)}"</h3>
-              <p class="text-sm text-[#66584E]">Verifica tu código (completo, sin CAT/guiones o últimos 6 caracteres), teléfono o nombre, o escríbenos al <span class="font-mono-tabular font-semibold">${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>.</p>
+              <p class="text-sm text-[#66584E]">Verifica tu código único de tarjeta o número celular, o escríbenos al <span class="font-mono-tabular font-semibold">${escapeHtml(CATATUMBO_INFO.phoneDisplay)}</span>.</p>
             </div>`;
         }
 
         const cardsHtml = planUi.results.map((client) => {
+          const consumedCount = Math.max(0, client.totalLunches - client.remainingLunches);
           const clientTxs = activeTxs.filter((tx) => String(tx.cardCode || '').toUpperCase() === String(client.cardCode || '').toUpperCase());
+
+          const stampsHtml = Array.from({ length: client.totalLunches }, (_, idx) => {
+            const isConsumed = idx < consumedCount;
+            return `<div class="rounded-lg py-2 px-1 text-center border text-xs font-mono-tabular flex flex-col items-center justify-center gap-0.5 ${
+              isConsumed ? 'bg-black/25 border-white/15 text-rose-200/70' : 'bg-white text-[#64101B] border-white font-bold'
+            }">${isConsumed ? `${iconSvg('check', 'w-3.5 h-3.5')}<span class="text-[10px]">Usado</span>` : `<span>#${idx + 1}</span><span class="text-[10px]">Libre</span>`}</div>`;
+          }).join('');
 
           const txsHtml = clientTxs.length === 0
             ? '<p class="text-xs text-[#66584E]">Aún no hay consumos registrados en esta tarjeta.</p>'
@@ -928,7 +971,33 @@
 
           return `
             <div class="space-y-4">
-              ${renderTicketCardHtml(client, { showOrderBtn: true, showShareWa: false })}
+              <div class="bg-[#64101B] text-white rounded-2xl p-6 sm:p-7 space-y-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <div class="text-xs text-rose-200 font-medium uppercase tracking-wider">Tarjeta Oficial · Plan de Almuerzos</div>
+                    <h3 class="font-display text-2xl font-bold mt-1">${escapeHtml(client.name)}</h3>
+                    <div class="text-xs text-rose-100 mt-0.5 font-mono-tabular">${client.phone ? 'Tel. ' + escapeHtml(client.phone) + ' · ' : ''}Estado: <span class="capitalize font-semibold">${escapeHtml(client.status)}</span></div>
+                  </div>
+                  <div class="bg-white/15 border border-white/20 rounded-xl px-4 py-2 text-right">
+                    <div class="text-[11px] text-rose-200 uppercase">Código único</div>
+                    <div class="font-mono-tabular text-lg font-bold tracking-wide">${escapeHtml(client.cardCode)}</div>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-sm text-rose-100">Saldo disponible</span>
+                    <span class="font-mono-tabular text-2xl font-bold">${escapeHtml(client.remainingLunches)} / ${escapeHtml(client.totalLunches)} almuerzos</span>
+                  </div>
+                  <div class="grid grid-cols-5 sm:grid-cols-10 gap-2" aria-label="Tiquetera de 10 almuerzos">${stampsHtml}</div>
+                </div>
+                <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-center gap-2 text-xs text-rose-100">
+                    ${iconSvg('gift', 'w-4 h-4 text-[#EB6B1D] shrink-0')}
+                    <span>Proteína extra sin costo: <strong class="text-white">${client.bonusProteinAvailable ? 'Disponible' : 'Ya redimida'}</strong></span>
+                  </div>
+                  ${client.remainingLunches > 0 ? `<button type="button" data-action="use-plan-for-order" data-card-code="${escapeHtml(client.cardCode)}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">${iconSvg('credit-card', 'w-4 h-4')}<span>Reservar almuerzo con mi plan</span></button>` : ''}
+                </div>
+              </div>
               <div class="bg-white border border-[#E2D5C5] rounded-xl p-5">
                 <h4 class="text-sm font-bold text-[#1D1815] mb-3">Historial de movimientos (${clientTxs.length})</h4>
                 ${txsHtml}
@@ -948,7 +1017,7 @@
                 <div class="space-y-2">
                   <div class="text-xs font-semibold text-[#64101B] uppercase tracking-wider">Tiquetera Digital · Plan de 10 Almuerzos</div>
                   <h2 class="font-display text-3xl font-bold text-[#1D1815] [text-wrap:balance]">Consulta tu saldo y movimientos</h2>
-                  <p class="text-sm text-[#66584E] leading-relaxed">Busca por nombre, celular o tu código único (completo, sin <span class="font-mono-tabular">CAT</span> ni guiones, o los últimos 6 caracteres en minúscula o número).</p>
+                  <p class="text-sm text-[#66584E] leading-relaxed">Ingresa tu nombre, número de celular o el código único de tu tarjeta de plan para ver tus almuerzos disponibles y reservar tu próximo domicilio.</p>
                 </div>
 
                 <form data-form="plan-lookup" class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-4">
@@ -956,7 +1025,7 @@
                   <div class="flex gap-2">
                     <div class="relative flex-1">
                       <span class="w-4 h-4 text-[#8C7B6E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">${iconSvg('search', 'w-4 h-4')}</span>
-                      <input id="plan-lookup-input" data-input="plan-query" type="text" value="${escapeHtml(planUi.query)}" placeholder="Ej. 2698ikd, 1235TRE, Camila o 3104829130" class="w-full pl-10 pr-3 py-2.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm text-[#1D1815] placeholder:text-[#9A8B7E] focus:outline-none focus:border-[#64101B]" />
+                      <input id="plan-lookup-input" data-input="plan-query" type="text" value="${escapeHtml(planUi.query)}" placeholder="Ej. CAT-1235-TRE, Camila o 3104829130" class="w-full pl-10 pr-3 py-2.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm text-[#1D1815] placeholder:text-[#9A8B7E] focus:outline-none focus:border-[#64101B]" />
                     </div>
                     <button type="submit" ${planUi.loading ? 'disabled ' : ''}class="px-4 py-2.5 rounded-lg bg-[#64101B] hover:bg-[#4e0b14] text-white text-sm font-semibold transition-colors whitespace-nowrap disabled:opacity-60">
                       ${planUi.loading ? 'Buscando...' : 'Consultar'}
@@ -995,10 +1064,7 @@
           .filter(({ order, orderNumber }) => {
             if (queueUi.filter === 'activos' && (order.status === 'entregado' || order.status === 'cancelado')) return false;
             if (!qNorm) return true;
-            return normalizeQuery(order.orderCode).includes(qNorm)
-              || ('#' + orderNumber).includes(qNorm)
-              || String(orderNumber) === qNorm
-              || (order.planCardCode && matchesCardCodeFlexible(order.planCardCode, queueUi.query));
+            return normalizeQuery(order.orderCode).includes(qNorm) || ('#' + orderNumber).includes(qNorm) || String(orderNumber) === qNorm || (order.planCardCode && normalizeQuery(order.planCardCode).includes(qNorm));
           });
 
         if (visibleOrders.length === 0) {
@@ -1394,7 +1460,7 @@
                 <div class="bg-white border border-[#E6B8BE] rounded-xl p-4 space-y-3">
                   <label class="block text-xs font-bold text-[#64101B]">Código único del plan (cruza tu domicilio con tu tiquetera)</label>
                   <div class="flex gap-2">
-                    <input required type="text" data-input="drawer-plan-code" value="${escapeHtml(drawerUi.planCardCode)}" placeholder="Ej. 2698ikd, CAT-1235-TRE o celular" class="flex-1 px-3 py-2 rounded-lg border border-[#D99DA6] bg-[#FAF7F2] text-sm font-mono-tabular" />
+                    <input required type="text" data-input="drawer-plan-code" value="${escapeHtml(drawerUi.planCardCode)}" placeholder="Ej. CAT-1235-TRE o celular" class="flex-1 px-3 py-2 rounded-lg border border-[#D99DA6] bg-[#FAF7F2] text-sm font-mono-tabular" />
                     <button type="button" data-action="drawer-verify-plan" ${drawerUi.checkingPlan ? 'disabled ' : ''}class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#64101B] hover:bg-[#4e0b14] text-white text-xs font-semibold whitespace-nowrap">
                       ${iconSvg('search', 'w-3.5 h-3.5')}
                       <span>${drawerUi.checkingPlan ? 'Validando...' : 'Validar Plan'}</span>
@@ -1511,7 +1577,6 @@
 
         return filteredClients.map((c) => {
           const canAddLunch = c.remainingLunches < c.totalLunches;
-          const isPreviewOpen = adminUi.previewTicketCode === c.cardCode;
           return `
           <tr class="border-b border-[#FAF7F2] hover:bg-[#FAF7F2]/70">
             <td class="py-3 pr-3 font-mono-tabular font-semibold text-[#64101B] whitespace-nowrap">${escapeHtml(c.cardCode)}</td>
@@ -1530,7 +1595,6 @@
             </td>
             <td class="py-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
-                <button type="button" data-action="admin-preview-ticket" data-card-code="${escapeHtml(c.cardCode)}" title="Ver vista previa de tiquetera y compartir por WhatsApp" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-semibold transition-colors ${isPreviewOpen ? 'bg-[#64101B] text-white border-[#64101B]' : 'bg-[#FCEEEF] hover:bg-[#f7dce0] text-[#64101B] border-[#E6B8BE]'}">${iconSvg('eye', 'w-3.5 h-3.5')}<span>Ver tiquetera</span></button>
                 <button type="button" data-action="admin-redeem-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${c.remainingLunches <= 0 ? 'disabled ' : ''}title="Descontar 1 almuerzo" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs font-semibold disabled:opacity-40">${iconSvg('minus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
                 <button type="button" data-action="admin-add-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${!canAddLunch ? 'disabled ' : ''}title="Sumar 1 almuerzo (corregir error)" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md bg-[#2D6A4F] hover:bg-[#23543e] text-white text-xs font-semibold disabled:opacity-40">${iconSvg('plus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
                 <button type="button" data-action="admin-renew-plan" data-card-code="${escapeHtml(c.cardCode)}" title="Renueva el plan creando una nueva tarjeta de 10 almuerzos" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#181513] hover:bg-[#332E2A] text-white text-xs font-semibold">${iconSvg('plus', 'w-3 h-3')}<span>Renovar</span></button>
@@ -1748,22 +1812,6 @@
               </div>
             </div>`;
         } else if (adminUi.activeTab === 'clientes') {
-          const previewClient = adminUi.previewTicketCode
-            ? portalState.clients.find((c) => c.cardCode === adminUi.previewTicketCode) || null
-            : null;
-
-          const previewTicketBox = previewClient ? `
-            <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#64101B]">Vista previa de tiquetera</div>
-                  <p class="text-xs text-[#66584E] mt-0.5">${escapeHtml(buildTicketWhatsappMessage(previewClient))}</p>
-                </div>
-                <button type="button" data-action="admin-close-ticket-preview" aria-label="Cerrar vista previa de tiquetera" class="p-1.5 rounded-lg border border-[#D8C9B8] text-[#5A2E1B] hover:bg-[#F2EAE0]">${iconSvg('x', 'w-4 h-4')}</button>
-              </div>
-              ${renderTicketCardHtml(previewClient, { showOrderBtn: false, showShareWa: true })}
-            </div>` : '';
-
           const historyBox = adminUi.selectedHistoryCode ? (() => {
             const code = adminUi.selectedHistoryCode;
             const txs = portalState.transactions.filter((tx) => tx.cardCode === code);
@@ -1801,7 +1849,6 @@
                 </button>
               </form>
               <div class="lg:col-span-8 space-y-4">
-                ${previewTicketBox}
                 <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-semibold text-[#5A2E1B]">Tiqueteras registradas (${portalState.clients.length})</span>
@@ -1813,7 +1860,7 @@
                   <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="relative flex-1 min-w-[220px]">
                       <span class="w-4 h-4 text-[#8C7B6E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">${iconSvg('search', 'w-4 h-4')}</span>
-                      <input id="admin-client-search" type="text" data-input="admin-client-search" value="${escapeHtml(adminUi.clientSearch)}" placeholder="Filtrar por nombre, teléfono o código (ej. 2698ikd / CAT-1235-TRE)" class="w-full pl-9 pr-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs" />
+                      <input id="admin-client-search" type="text" data-input="admin-client-search" value="${escapeHtml(adminUi.clientSearch)}" placeholder="Filtrar por nombre, teléfono o código CAT-1235-TRE" class="w-full pl-9 pr-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs" />
                     </div>
                     <div class="flex items-center gap-1 p-1 bg-[#F2EAE0] rounded-lg">
                       ${['todos', 'activo', 'agotado'].map((f) => `<button type="button" data-action="admin-client-filter" data-filter="${f}" class="px-3 py-1 rounded-md text-xs font-medium capitalize ${adminUi.clientFilter === f ? 'bg-white text-[#1D1815]' : 'text-[#66584E]'}">${f}</button>`).join('')}
@@ -2131,9 +2178,7 @@
           const res = await callAppsScript('GET', 'lookupPlan', { query: activeQ });
           planUi.loading = false;
           if (res.ok && res.data?.ok && Array.isArray(res.data.clients)) {
-            const matchedRemote = findClientsByQuery(res.data.clients, activeQ);
-            const matchedLocal = findClientsByQuery(portalState.clients, activeQ);
-            planUi.results = matchedRemote.length > 0 ? matchedRemote : (res.data.clients.length > 0 ? res.data.clients : matchedLocal);
+            planUi.results = res.data.clients;
             planUi.remoteTxs = res.data.transactions || [];
             renderApp();
             return;
@@ -2148,7 +2193,7 @@
         const q = String(overrideCode !== undefined ? overrideCode : drawerUi.planCardCode).trim();
         if (!q) {
           drawerUi.verifiedPlan = null;
-          drawerUi.planLookupMsg = 'Ingresa tu código único (ej. 2698ikd o CAT-1235-TRE) o número.';
+          drawerUi.planLookupMsg = 'Ingresa tu código único (ej. CAT-1235-TRE) o número.';
           renderApp();
           return;
         }
@@ -2160,8 +2205,8 @@
         let found = findClientsByQuery(portalState.clients, q)[0] || null;
         if (!found && String(portalState.settings.appsScriptUrl || '').trim()) {
           const res = await callAppsScript('GET', 'lookupPlan', { query: q });
-          if (res.ok && res.data?.ok && Array.isArray(res.data.clients)) {
-            found = findClientsByQuery(res.data.clients, q)[0] || res.data.clients[0] || null;
+          if (res.ok && res.data?.ok && Array.isArray(res.data.clients) && res.data.clients[0]) {
+            found = res.data.clients[0];
           }
         }
         drawerUi.checkingPlan = false;
@@ -2279,15 +2324,7 @@
           setPortalState(Object.assign({}, portalState, { clients: [newClient].concat(portalState.clients), transactions: [tx].concat(portalState.transactions) }), false);
         }
 
-        Object.assign(adminUi, {
-          clientName: '',
-          clientPhone: '',
-          clientCode: '',
-          clientAddress: '',
-          clientNotes: '',
-          previewTicketCode: newClient.cardCode,
-          busyAction: '',
-        });
+        Object.assign(adminUi, { clientName: '', clientPhone: '', clientCode: '', clientAddress: '', clientNotes: '', busyAction: '' });
         showToast(`Cliente ${newClient.name} registrado (${newClient.cardCode}).`);
         renderApp();
       }
@@ -2321,7 +2358,6 @@
         const nextTxs = portalState.transactions.filter((tx) => tx.cardCode !== cardCode);
         setPortalState(Object.assign({}, portalState, { clients: nextClients, transactions: nextTxs }), false);
         if (adminUi.selectedHistoryCode === cardCode) adminUi.selectedHistoryCode = null;
-        if (adminUi.previewTicketCode === cardCode) adminUi.previewTicketCode = null;
         renderApp();
         showToast(`Tiquetera ${cardCode} eliminada.`);
 
@@ -2612,24 +2648,6 @@
             adminUi.clientFilter = actionEl.dataset.filter;
             const tbody = document.getElementById('admin-clients-tbody');
             return tbody ? (tbody.innerHTML = renderAdminClientsTbodyHtml()) : renderApp();
-          }
-          if (action === 'admin-preview-ticket') {
-            const code = actionEl.dataset.cardCode;
-            adminUi.previewTicketCode = adminUi.previewTicketCode === code ? null : code;
-            return renderApp();
-          }
-          if (action === 'admin-close-ticket-preview') {
-            adminUi.previewTicketCode = null;
-            return renderApp();
-          }
-          if (action === 'admin-copy-ticket-msg') {
-            const code = actionEl.dataset.cardCode;
-            const client = portalState.clients.find((c) => c.cardCode === code);
-            if (client) {
-              navigator.clipboard?.writeText(buildTicketWhatsappMessage(client)).catch(() => {});
-              showToast(`Mensaje de tiquetera ${code} copiado.`);
-            }
-            return;
           }
           if (action === 'admin-toggle-bonus') {
             postAndSync('toggleBonusProtein', { cardCode: actionEl.dataset.cardCode }).then(() => renderApp());
