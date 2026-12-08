@@ -48,8 +48,7 @@
       }
 
       const DEFAULT_APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycby8ZSIBQVRCyQFCxQ1PyViTwlhsV4GG1P2jc3zqwqwpmAbM2MiZhhmV2g90LmVN9Nyk/exec';
-      const DEFAULT_PLAN_FLYER_URL = './plan.jpeg';
+        'https://script.google.com/macros/s/AKfycbxoH6r-nctGPyZ4RdzjnNuwuBFpke0Wb2-NgOxBFqAGyw5EqaiGVLOJtBTg9WqwS6hS/exec';
 
       const CATATUMBO_INFO = {
         name: 'CATATUMBO',
@@ -385,6 +384,8 @@
             menuPdfUrl: '',
             menuPdfName: '',
             menuPdfFileId: '',
+            planImageUrl: '',
+            planImageFileId: '',
             adminPin: '1990',
             bbvaKey: CATATUMBO_INFO.bbvaHandle,
             nequiNumber: CATATUMBO_INFO.nequiNumber,
@@ -540,6 +541,8 @@
             menuPdfUrl: remotePdfUrl === './menu.pdf' ? '' : remotePdfUrl,
             menuPdfName: nextPdfName,
             menuPdfFileId: nextPdfFileId,
+            planImageUrl: typeof rs.planImageUrl === 'string' ? rs.planImageUrl.trim() : (current.settings.planImageUrl || ''),
+            planImageFileId: typeof rs.planImageFileId === 'string' ? rs.planImageFileId.trim() : (current.settings.planImageFileId || ''),
             adminPin: typeof rs.adminPin === 'string' && rs.adminPin ? rs.adminPin : current.settings.adminPin,
             bbvaKey: typeof rs.bbvaKey === 'string' && rs.bbvaKey ? rs.bbvaKey : current.settings.bbvaKey,
             nequiNumber: typeof rs.nequiNumber === 'string' && rs.nequiNumber ? rs.nequiNumber : current.settings.nequiNumber,
@@ -556,6 +559,7 @@
       let whatsappCopiedTimer = null;
       let paymentSavedTimer = null;
       let pdfSavedTimer = null;
+      let planImageSavedTimer = null;
       let copiedDrawerPayTimer = null;
 
       function createDefaultBowl(dailyMenu) {
@@ -655,6 +659,9 @@
         draftPdfDataUrl: '',
         draftPdfFileName: portalState.settings.menuPdfName || memoryPdfFileName || '',
         pdfSavedMsg: '',
+        draftPlanImageDataUrl: '',
+        draftPlanImageUrl: portalState.settings.planImageUrl || '',
+        planImageSavedMsg: '',
         deliveryFees: {},
       };
 
@@ -668,6 +675,7 @@
         adminUi.draftShowNequi = portalState.settings.showNequiToClient;
         adminUi.draftPdfUrl = portalState.settings.menuPdfUrl || '';
         adminUi.draftPdfFileName = portalState.settings.menuPdfName || memoryPdfFileName || '';
+        adminUi.draftPlanImageUrl = portalState.settings.planImageUrl || '';
       }
 
       function setPortalState(nextState, syncAdminDrafts) {
@@ -847,11 +855,18 @@
 
                 <div class="lg:col-span-5 flex flex-col bg-[#231E1B] border border-white/10 rounded-xl overflow-hidden">
                   <div class="w-full bg-[#F4EFE6]">
-                    <img
-                      src="${escapeAttr(DEFAULT_PLAN_FLYER_URL)}"
-                      alt="Plan de 10 Almuerzos Catatumbo por $179.900 con domicilio gratis y 3 acompañamientos"
-                      class="w-full h-auto block"
-                    />
+                    ${
+                      portalState.settings.planImageUrl
+                        ? `<img
+                            src="${escapeAttr(portalState.settings.planImageUrl)}"
+                            alt="Plan de 10 Almuerzos Catatumbo"
+                            class="w-full h-auto block object-contain"
+                          />`
+                        : `<div class="p-8 text-center text-xs text-[#66584E] space-y-1">
+                            <p class="font-semibold text-[#1D1815]">Imagen del Plan aún no cargada</p>
+                            <p>Adjúntala desde el panel administrativo en la pestaña <strong>Imagen Plan</strong>.</p>
+                          </div>`
+                    }
                   </div>
                   <div class="p-5 bg-[#64101B] text-white space-y-3">
                     <div class="flex items-baseline justify-between gap-2">
@@ -1968,6 +1983,7 @@
 
         const adminTabs = [
           { id: 'menu', label: 'Menú Rápido (10 AM)' },
+          { id: 'plan-img', label: 'Imagen Plan' },
           { id: 'carta', label: 'Carta PDF' },
           { id: 'clientes', label: 'Clientes & Tiqueteras' },
           { id: 'pedidos', label: `Pedidos Domicilio (${portalState.orders.length})` },
@@ -1986,7 +2002,59 @@
 
         let tabBodyHtml = '';
 
-        if (adminUi.activeTab === 'carta') {
+        if (adminUi.activeTab === 'plan-img') {
+          const previewPlanSrc = adminUi.draftPlanImageDataUrl || adminUi.draftPlanImageUrl || '';
+          const hasPlanImage = Boolean(previewPlanSrc || portalState.settings.planImageFileId);
+
+          tabBodyHtml = `
+            <div class="max-w-3xl bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  ${iconSvg('sparkles', 'w-5 h-5 text-[#64101B]')}
+                  <div>
+                    <h3 class="font-display text-2xl font-bold text-[#1D1815]">Imagen del Plan en Menú de Hoy</h3>
+                    <p class="text-xs text-[#66584E]">Se sube a Google Drive y se muestra en la columna derecha de <strong>Menú de Hoy</strong> para todos los visitantes.</p>
+                  </div>
+                </div>
+                ${
+                  hasPlanImage
+                    ? `<button type="button" data-action="admin-clear-plan-image" class="px-3 py-1.5 rounded-lg border border-[#E6B8BE] bg-[#FCEEEF] text-[#64101B] text-xs font-semibold hover:opacity-90">Quitar imagen</button>`
+                    : ''
+                }
+              </div>
+
+              <form data-form="admin-save-plan-image" class="space-y-4">
+                <div class="rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] p-4 space-y-2.5">
+                  <label class="block text-xs font-semibold text-[#5A2E1B]">Seleccionar imagen del Plan (JPG / PNG)</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    data-input="admin-plan-image-file"
+                    class="block w-full text-xs text-[#4B3F37] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#181513] file:text-white hover:file:bg-[#332E2A] cursor-pointer"
+                  />
+                </div>
+
+                ${
+                  previewPlanSrc
+                    ? `<div class="space-y-1.5">
+                        <div class="text-xs font-semibold text-[#5A2E1B]">Vista previa:</div>
+                        <div class="w-full max-w-md rounded-xl overflow-hidden border border-[#E2D5C5] bg-[#F4EFE6]">
+                          <img src="${escapeAttr(previewPlanSrc)}" alt="Vista previa Imagen del Plan" class="w-full h-auto block object-contain" />
+                        </div>
+                      </div>`
+                    : ''
+                }
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="submit" ${adminUi.busyAction === 'save-plan-image' ? 'disabled ' : ''}class="px-5 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-60">
+                    ${adminUi.busyAction === 'save-plan-image' ? 'Subiendo a Drive...' : 'Guardar Imagen del Plan'}
+                  </button>
+                  <button type="button" data-action="navigate" data-section="menu-hoy" class="px-4 py-2.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#F2EAE0] text-xs sm:text-sm font-semibold text-[#181513] transition-colors">Ver en Menú de Hoy →</button>
+                  ${adminUi.planImageSavedMsg ? `<span class="text-xs font-semibold text-[#2D6A4F]">${escapeHtml(adminUi.planImageSavedMsg)}</span>` : ''}
+                </div>
+              </form>
+            </div>`;
+        } else if (adminUi.activeTab === 'carta') {
           const hasAttachedPdf = Boolean(adminUi.draftPdfDataUrl || portalState.settings.menuPdfFileId || portalState.settings.menuPdfName);
           const attachedLabel = adminUi.draftPdfFileName
             ? `PDF en nube: ${adminUi.draftPdfFileName}`
@@ -2863,6 +2931,34 @@
         }, 3500);
       }
 
+      async function handleAdminSavePlanImage() {
+        adminUi.busyAction = 'save-plan-image';
+        renderApp();
+
+        const dataUrl = adminUi.draftPlanImageDataUrl || '';
+        const url = String(portalState.settings.appsScriptUrl || '').trim();
+        if (url) {
+          const res = await callAppsScriptPost(url, 'savePlanImage', {
+            planImageDataUrl: dataUrl,
+          });
+          if (res.ok && res.data && typeof res.data === 'object') {
+            adminUi.draftPlanImageDataUrl = '';
+            setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
+          }
+        }
+
+        adminUi.busyAction = '';
+        adminUi.planImageSavedMsg = 'Imagen del Plan guardada en Google Drive.';
+        showToast('Imagen del Plan sincronizada.');
+        renderApp();
+
+        if (planImageSavedTimer) clearTimeout(planImageSavedTimer);
+        planImageSavedTimer = setTimeout(() => {
+          adminUi.planImageSavedMsg = '';
+          renderApp();
+        }, 3500);
+      }
+
       async function handleAdminSavePdfUrl() {
         adminUi.busyAction = 'save-pdf';
         renderApp();
@@ -3213,6 +3309,12 @@
             renderApp();
             return;
           }
+          if (action === 'admin-clear-plan-image') {
+            adminUi.draftPlanImageDataUrl = '';
+            adminUi.draftPlanImageUrl = '';
+            renderApp();
+            return;
+          }
           if (action === 'admin-clear-pdf-file') {
             adminUi.draftPdfDataUrl = '';
             adminUi.draftPdfFileName = '';
@@ -3493,6 +3595,18 @@
           if (!inputEl) return;
           const key = inputEl.dataset.input;
 
+          if (key === 'admin-plan-image-file') {
+            const file = inputEl.files?.[0];
+            if (file) {
+              readMenuImageAsDataUrl(file)
+                .then((dataUrl) => {
+                  adminUi.draftPlanImageDataUrl = dataUrl;
+                  renderApp();
+                })
+                .catch(() => showToast('No se pudo cargar la imagen del plan.'));
+            }
+            return;
+          }
           if (key === 'admin-menu-pdf-file') {
             const file = inputEl.files?.[0];
             if (file) {
@@ -3561,6 +3675,10 @@
               adminUi.pinError = 'PIN incorrecto. Verifica e intenta de nuevo.';
             }
             renderApp();
+            return;
+          }
+          if (formType === 'admin-save-plan-image') {
+            handleAdminSavePlanImage();
             return;
           }
           if (formType === 'admin-save-pdf') {
