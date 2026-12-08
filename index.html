@@ -298,11 +298,22 @@
         return clean.split(/\s+/)[0];
       }
 
+      function buildClientTiqueteraDirectLink(cardCode) {
+        const cleanCode = String(cardCode || '').trim().toUpperCase();
+        const url = new URL(window.location.href);
+        url.hash = '';
+        url.search = '';
+        url.searchParams.set('tab', 'plan');
+        if (cleanCode) url.searchParams.set('code', cleanCode);
+        return url.toString();
+      }
+
       function buildClientTiqueteraWhatsappMessage(client) {
         const firstName = getFirstName(client.name);
         const remaining = Number(client.remainingLunches || 0);
         const total = Number(client.totalLunches || CATATUMBO_INFO.planLunchesCount || 10);
         const code = String(client.cardCode || '').trim().toUpperCase();
+        const directLink = buildClientTiqueteraDirectLink(code);
 
         if (remaining >= 10) {
           return [
@@ -311,6 +322,9 @@
             `• *Código único:* ${code}`,
             `• *Saldo disponible:* *10 almuerzos disponibles*`,
             `• *Beneficios:* 3 acompañamientos por almuerzo + domicilio gratis en zona.`,
+            ``,
+            `Consulta tu tiquetera y movimientos con un clic aquí:`,
+            directLink,
             ``,
             `¡Ya puedes pedir tu domicilio cuando quieras! 🍽️`,
           ].join('\n');
@@ -322,7 +336,10 @@
           `• *Código único:* ${code}`,
           `• *Saldo actual:* Tu tiquetera se encuentra actualmente con *${remaining} de ${total} almuerzos disponibles*.`,
           ``,
-          `¡Escríbenos o consulta tu saldo en el portal cuando desees pedir! 🍽️`,
+          `Consulta tu tiquetera y movimientos con un clic aquí:`,
+          directLink,
+          ``,
+          `¡Escríbenos o pide tu domicilio cuando desees! 🍽️`,
         ].join('\n');
       }
 
@@ -360,20 +377,17 @@
         const consumed = Math.max(0, total - remaining);
         const isNewCard = remaining >= 10;
 
-        // Fondo principal vinotinto Catatumbo
         const grad = ctx.createLinearGradient(0, 0, width, height);
         grad.addColorStop(0, '#64101B');
         grad.addColorStop(1, '#3D070E');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
-        // Borde interior crema sutil
         ctx.strokeStyle = 'rgba(250, 247, 242, 0.22)';
         ctx.lineWidth = 3;
         drawRoundedRectCanvas(ctx, 28, 28, width - 56, height - 56, 28);
         ctx.stroke();
 
-        // Encabezado marca + badge código único
         ctx.fillStyle = '#EB6B1D';
         ctx.font = '700 22px "DM Sans", sans-serif';
         ctx.fillText('CATATUMBO · TIQUETERA DIGITAL', 72, 92);
@@ -392,7 +406,6 @@
         ctx.fillText(codeText, width - 207, 94);
         ctx.textAlign = 'left';
 
-        // Nombre del cliente y estado
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 46px "Fraunces", Georgia, serif';
         ctx.fillText(String(client.name || 'Cliente'), 72, 162);
@@ -404,7 +417,6 @@
           : `Saldo actual: ${remaining} de ${total} almuerzos disponibles`;
         ctx.fillText(subtitle, 72, 202);
 
-        // Cuadrícula de sellos
         const cols = 5;
         const rows = Math.ceil(total / cols);
         const gridX = 72;
@@ -450,7 +462,6 @@
           ctx.textAlign = 'left';
         }
 
-        // Pie de tarjeta
         const footerY = height - 66;
         ctx.fillStyle = '#F5E6E8';
         ctx.font = '500 20px "DM Sans", sans-serif';
@@ -730,7 +741,7 @@
         if (!directUrl && !hasCloudPdf) return Promise.resolve(null);
 
         const sig = getCurrentPdfSignature();
-        if (preloadedPdfPages && preloadedPdfSignature === sig) {
+        if (preloadedPdfPages && preloadedPdfPages.length > 0 && preloadedPdfSignature === sig) {
           return Promise.resolve(preloadedPdfPages);
         }
         if (pdfPreloadPromise) return pdfPreloadPromise;
@@ -3122,9 +3133,32 @@
         });
       }
 
+      function applyInitialDeepLink() {
+        const params = new URLSearchParams(window.location.search);
+        const tabParam = String(params.get('tab') || '').trim().toLowerCase();
+        const codeParam = String(params.get('code') || '').trim().toUpperCase();
+
+        if (tabParam === 'plan' || codeParam) {
+          appUi.activeSection = 'plan';
+          if (codeParam) {
+            planUi.query = codeParam;
+            planUi.searched = true;
+            planUi.results = findClientsByQuery(portalState.clients, codeParam);
+            renderApp();
+            handlePlanSearch(codeParam);
+            return;
+          }
+        }
+        renderApp();
+      }
+
       bindGlobalEvents();
-      renderApp();
-      syncRemoteBootstrap();
+      applyInitialDeepLink();
+      syncRemoteBootstrap().then(() => {
+        if (appUi.activeSection === 'plan' && planUi.query.trim()) {
+          handlePlanSearch(planUi.query);
+        }
+      });
     })();
     </script>
   </body>
