@@ -47,11 +47,8 @@
           'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
 
-      const STORAGE_KEY = 'catatumbo_portal_v3';
       const DEFAULT_APPS_SCRIPT_URL =
         'https://script.google.com/macros/s/AKfycby8ZSIBQVRCyQFCxQ1PyViTwlhsV4GG1P2jc3zqwqwpmAbM2MiZhhmV2g90LmVN9Nyk/exec';
-      const LEGACY_APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycbyTDS6w2S3P3snCxoU-z60m7MCA0oY2Hh4hxoLqGPpxzUQ45hFHQq0cjyDyw7FAUMw1/exec';
       const DEFAULT_PLAN_FLYER_URL = './plan.jpeg';
 
       const CATATUMBO_INFO = {
@@ -212,89 +209,6 @@
         notes: 'Bowl tradicional: 2 acompañamientos · Con Plan de Almuerzos: 3 acompañamientos + domicilio gratis.',
       };
 
-      const INITIAL_CLIENTS = [
-        {
-          id: 'cli-1',
-          cardCode: 'CAT-1235-TRE',
-          name: 'Camila Andrea Restrepo',
-          phone: '3104829130',
-          totalLunches: 10,
-          remainingLunches: 7,
-          bonusProteinAvailable: true,
-          status: 'activo',
-          createdAt: '2026-04-28T11:20:00-05:00',
-          updatedAt: '2026-05-06T12:40:00-05:00',
-          address: 'Calle 63 #11-45, Oficina 302',
-          notes: 'Prefiere sin cebolla en la ensalada',
-        },
-        {
-          id: 'cli-2',
-          cardCode: 'CAT-8492-MKL',
-          name: 'Santiago Morales Gómez',
-          phone: '3157294011',
-          totalLunches: 10,
-          remainingLunches: 3,
-          bonusProteinAvailable: false,
-          status: 'activo',
-          createdAt: '2026-04-20T10:15:00-05:00',
-          updatedAt: '2026-05-07T13:10:00-05:00',
-          address: 'Carrera 13 #60-28, Chapinero',
-          notes: 'Entrega en portería Carrera 13',
-        },
-      ];
-
-      const INITIAL_TRANSACTIONS = [
-        {
-          id: 'tx-101',
-          cardCode: 'CAT-1235-TRE',
-          clientName: 'Camila Andrea Restrepo',
-          type: 'compra_plan',
-          delta: 10,
-          balanceAfter: 10,
-          note: 'Activación Plan 10 Almuerzos ($179.900)',
-          timestamp: '2026-04-28T11:20:00-05:00',
-        },
-        {
-          id: 'tx-102',
-          cardCode: 'CAT-1235-TRE',
-          clientName: 'Camila Andrea Restrepo',
-          type: 'consumo',
-          delta: -3,
-          balanceAfter: 7,
-          note: 'Consumos iniciales tiquetera',
-          timestamp: '2026-05-06T12:40:00-05:00',
-        },
-      ];
-
-      const INITIAL_ORDERS = [
-        {
-          id: 'ord-201',
-          orderCode: 'PED-2401',
-          createdAt: new Date().toISOString(),
-          deliveryTime: '12:30 p.m.',
-          customerName: 'Camila Andrea Restrepo',
-          customerPhone: '3104829130',
-          deliveryAddress: 'Calle 63 #11-45, Oficina 302',
-          deliveryNeighborhood: 'Chapinero',
-          items: [
-            {
-              id: 'i-1',
-              name: 'Almuerzo #1 · Plan (3 acomp.)',
-              quantity: 1,
-              unitPrice: 0,
-              isCoveredByPlan: true,
-              details: 'Base: Arroz blanco · Proteína: Pollo desmechado · Acompañamientos (3): Lentejas, Madurito, Zuchini salteado',
-            },
-          ],
-          totalCOP: 0,
-          paymentMethod: 'plan_tiquetera',
-          planCardCode: 'CAT-1235-TRE',
-          planDeducted: false,
-          status: 'pendiente',
-          notes: 'Dejar en recepción piso 3',
-        },
-      ];
-
       const LUCIDE_NODES = {
         'shopping-bag': '<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',
         'clock': '<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>',
@@ -318,7 +232,6 @@
         'trash-2': '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
         'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
         'send': '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
-        'download': '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
         'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
         'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
         'calendar-clock': '<path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/>',
@@ -458,50 +371,14 @@
         return bytes;
       }
 
-      function loadLocalState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            const ps = parsed.settings || {};
-            const savedScriptUrl = (ps.appsScriptUrl || '').trim();
-            const resolvedScriptUrl =
-              !savedScriptUrl || savedScriptUrl === LEGACY_APPS_SCRIPT_URL
-                ? DEFAULT_APPS_SCRIPT_URL
-                : savedScriptUrl;
-            const savedPdfUrl = (ps.menuPdfUrl || '').trim();
-            const cleanPdfUrl = savedPdfUrl === './menu.pdf' ? '' : savedPdfUrl;
-            return {
-              clients: parsed.clients || cloneData(INITIAL_CLIENTS),
-              transactions: parsed.transactions || cloneData(INITIAL_TRANSACTIONS),
-              dailyMenu: parsed.dailyMenu || cloneData(INITIAL_DAILY_MENU),
-              dailyMenuImage: typeof parsed.dailyMenuImage === 'string' ? parsed.dailyMenuImage : '',
-              presets: parsed.presets || cloneData(DEFAULT_PRESETS),
-              orders: parsed.orders || cloneData(INITIAL_ORDERS),
-              expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-              settings: {
-                appsScriptUrl: resolvedScriptUrl,
-                menuPdfUrl: cleanPdfUrl,
-                menuPdfName: typeof ps.menuPdfName === 'string' ? ps.menuPdfName : '',
-                menuPdfFileId: typeof ps.menuPdfFileId === 'string' ? ps.menuPdfFileId : '',
-                adminPin: ps.adminPin != null ? ps.adminPin : '1990',
-                bbvaKey: ps.bbvaKey != null ? ps.bbvaKey : CATATUMBO_INFO.bbvaHandle,
-                nequiNumber: ps.nequiNumber != null ? ps.nequiNumber : CATATUMBO_INFO.nequiNumber,
-                showBbvaToClient: ps.showBbvaToClient ?? true,
-                showNequiToClient: ps.showNequiToClient ?? true,
-                lastSyncAt: ps.lastSyncAt,
-              },
-            };
-          }
-        } catch (err) {}
-
+      function createInitialOnlineState() {
         return {
-          clients: cloneData(INITIAL_CLIENTS),
-          transactions: cloneData(INITIAL_TRANSACTIONS),
+          clients: [],
+          transactions: [],
           dailyMenu: cloneData(INITIAL_DAILY_MENU),
           dailyMenuImage: '',
           presets: cloneData(DEFAULT_PRESETS),
-          orders: cloneData(INITIAL_ORDERS),
+          orders: [],
           expenses: [],
           settings: {
             appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
@@ -515,12 +392,6 @@
             showNequiToClient: true,
           },
         };
-      }
-
-      function saveLocalState(state) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {}
       }
 
       function normalizeQuery(input) {
@@ -601,7 +472,7 @@
 
       async function callAppsScriptPost(appsScriptUrl, action, payload) {
         const url = String(appsScriptUrl || '').trim();
-        if (!url) return { ok: false, error: 'Modo local' };
+        if (!url) return { ok: false, error: 'Sin URL de Apps Script.' };
         try {
           const response = await fetch(url, {
             method: 'POST',
@@ -623,6 +494,9 @@
         if (res.ok && res.data?.ok && res.data.pdfDataUrl) {
           memoryPdfDataUrl = String(res.data.pdfDataUrl);
           if (res.data.fileName) memoryPdfFileName = String(res.data.fileName);
+          if (res.data.previewUrl && !portalState.settings.menuPdfUrl) {
+            portalState.settings.menuPdfUrl = String(res.data.previewUrl);
+          }
           return memoryPdfDataUrl;
         }
         return '';
@@ -676,7 +550,7 @@
         };
       }
 
-      let portalState = loadLocalState();
+      let portalState = createInitialOnlineState();
       let toastTimer = null;
       let menuSavedTimer = null;
       let whatsappCopiedTimer = null;
@@ -798,7 +672,6 @@
 
       function setPortalState(nextState, syncAdminDrafts) {
         portalState = nextState;
-        saveLocalState(portalState);
         if (syncAdminDrafts) syncDraftsWithPortalState();
       }
 
@@ -1010,14 +883,27 @@
       }
 
       function renderPdfMenuTab() {
+        const previewHref = portalState.settings.menuPdfUrl
+          ? portalState.settings.menuPdfUrl
+          : portalState.settings.menuPdfFileId
+            ? `https://drive.google.com/file/d/${encodeURIComponent(portalState.settings.menuPdfFileId)}/preview`
+            : '';
+
+        const externalLinkHtml = previewHref
+          ? `<a href="${escapeAttr(previewHref)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors whitespace-nowrap">Abrir en Drive</a>`
+          : '';
+
         return `
           <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
-            <div class="flex items-center justify-between gap-4 bg-[#181513] text-white rounded-2xl px-5 py-4">
+            <div class="flex items-center justify-between gap-3 bg-[#181513] text-white rounded-2xl px-5 py-4">
               <h1 class="font-display text-2xl sm:text-3xl font-bold">Menú Catatumbo</h1>
-              <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0">
-                ${iconSvg('shopping-bag', 'w-4 h-4')}
-                <span>Pedir Domicilio</span>
-              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                ${externalLinkHtml}
+                <button type="button" data-action="open-delivery" data-with-plan="false" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                  ${iconSvg('shopping-bag', 'w-4 h-4')}
+                  <span>Pedir Domicilio</span>
+                </button>
+              </div>
             </div>
 
             <div id="pdf-progress-banner" class="bg-white border border-[#E2D5C5] rounded-xl px-4 py-3 space-y-2">
@@ -1059,6 +945,27 @@
             </div>`;
         };
 
+        const renderDrivePreviewFallback = () => {
+          if (banner) banner.classList.add('hidden');
+          const drivePreviewUrl = portalState.settings.menuPdfUrl
+            ? portalState.settings.menuPdfUrl
+            : portalState.settings.menuPdfFileId
+              ? `https://drive.google.com/file/d/${encodeURIComponent(portalState.settings.menuPdfFileId)}/preview`
+              : '';
+          if (!drivePreviewUrl) {
+            renderEmptyState();
+            return;
+          }
+          container.innerHTML = `
+            <div class="bg-white border border-[#E2D5C5] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[#5A2E1B]">Visor de Google Drive</span>
+                <a href="${escapeAttr(drivePreviewUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#EB6B1D] underline">Abrir en pestaña nueva →</a>
+              </div>
+              <iframe src="${escapeAttr(drivePreviewUrl)}" class="w-full h-[78vh] rounded-xl border border-[#E2D5C5] bg-[#FAF7F2]" allow="autoplay" title="Menú Catatumbo"></iframe>
+            </div>`;
+        };
+
         let pdfDataUrl = adminUi.draftPdfDataUrl || memoryPdfDataUrl || '';
         const hasCloudPdf = Boolean(
           portalState.settings.menuPdfFileId ||
@@ -1072,15 +979,18 @@
         }
 
         if (!pdfDataUrl) {
-          renderEmptyState();
+          if (hasCloudPdf) {
+            renderDrivePreviewFallback();
+          } else {
+            renderEmptyState();
+          }
           return;
         }
 
         const pdfBytes = dataUrlToUint8Array(pdfDataUrl);
 
         if (!window.pdfjsLib) {
-          if (banner) banner.classList.add('hidden');
-          container.innerHTML = `<iframe src="${escapeAttr(pdfDataUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
+          renderDrivePreviewFallback();
           return;
         }
 
@@ -1090,8 +1000,8 @@
           const pdf = await loadingTask.promise;
           container.innerHTML = '';
 
-          const dpr = Math.min(window.devicePixelRatio || 1, 3);
-          const hdBaseWidth = Math.max(container.clientWidth || 960, 1600);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          const hdBaseWidth = Math.max(container.clientWidth || 720, 1280);
 
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const renderPct = 35 + ((pageNum - 1) / pdf.numPages) * 65;
@@ -1099,7 +1009,7 @@
 
             const page = await pdf.getPage(pageNum);
             const unscaledViewport = page.getViewport({ scale: 1 });
-            const scale = (hdBaseWidth / unscaledViewport.width) * Math.max(1.5, dpr);
+            const scale = (hdBaseWidth / unscaledViewport.width) * Math.max(1.25, dpr);
             const viewport = page.getViewport({ scale });
 
             const wrapper = document.createElement('div');
@@ -1127,8 +1037,7 @@
             setTimeout(() => banner.classList.add('hidden'), 400);
           }
         } catch (err) {
-          if (banner) banner.classList.add('hidden');
-          container.innerHTML = `<iframe src="${escapeAttr(pdfDataUrl)}" class="w-full h-[85vh] rounded-2xl border border-[#E2D5C5] bg-white" title="Menú Catatumbo"></iframe>`;
+          renderDrivePreviewFallback();
         }
       }
 
@@ -1238,20 +1147,6 @@
       }
 
       function renderPlanLookupSection() {
-        const samplesHtml =
-          portalState.clients.length > 0 && !portalState.settings.appsScriptUrl.trim()
-            ? `<div class="pt-2 border-t border-[#F2EAE0] flex flex-wrap items-center gap-2 text-xs text-[#66584E]">
-                <span>Tarjetas de prueba:</span>
-                ${portalState.clients
-                  .slice(0, 3)
-                  .map(
-                    (sample) =>
-                      `<button type="button" data-action="lookup-sample-plan" data-card-code="${escapeAttr(sample.cardCode)}" class="font-mono-tabular underline hover:text-[#64101B]">${escapeHtml(sample.cardCode)}</button>`
-                  )
-                  .join('')}
-              </div>`
-            : '';
-
         const waPlanUrl = `https://wa.me/${CATATUMBO_INFO.phoneRaw}?text=${encodeURIComponent(
           'Hola Catatumbo, quiero adquirir mi Plan de 10 Almuerzos ($179.900).'
         )}`;
@@ -1277,7 +1172,6 @@
                       ${planUi.loading ? 'Buscando...' : 'Consultar'}
                     </button>
                   </div>
-                  ${samplesHtml}
                 </form>
 
                 <div class="bg-[#F2EAE0] border border-[#E2D5C5] rounded-xl p-5 space-y-3">
@@ -1384,12 +1278,10 @@
         const todaysOrders = portalState.orders.filter((order) => isBogotaToday(order.createdAt));
         const activeCount = todaysOrders.filter((o) => o.status !== 'entregado' && o.status !== 'cancelado').length;
 
-        const refreshBtn = portalState.settings.appsScriptUrl.trim()
-          ? `<button type="button" data-action="queue-refresh" ${queueUi.syncing ? 'disabled ' : ''}class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#D8C9B8] bg-white hover:bg-[#F2EAE0] text-xs font-semibold text-[#181513] disabled:opacity-60">
-              ${iconSvg('refresh-cw', 'w-3.5 h-3.5' + (queueUi.syncing ? ' animate-spin' : ''))}
-              <span>${queueUi.syncing ? 'Actualizando...' : 'Actualizar lista'}</span>
-            </button>`
-          : '';
+        const refreshBtn = `<button type="button" data-action="queue-refresh" ${queueUi.syncing ? 'disabled ' : ''}class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#D8C9B8] bg-white hover:bg-[#F2EAE0] text-xs font-semibold text-[#181513] disabled:opacity-60">
+          ${iconSvg('refresh-cw', 'w-3.5 h-3.5' + (queueUi.syncing ? ' animate-spin' : ''))}
+          <span>${queueUi.syncing ? 'Actualizando...' : 'Actualizar lista'}</span>
+        </button>`;
 
         return `
           <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
@@ -1988,7 +1880,7 @@
         );
 
         if (filteredClients.length === 0) {
-          return '<tr><td colspan="5" class="py-8 text-center text-xs text-[#66584E]">No hay clientes que coincidan con la búsqueda.</td></tr>';
+          return '<tr><td colspan="5" class="py-8 text-center text-xs text-[#66584E]">No hay clientes registrados en la nube todavía.</td></tr>';
         }
 
         return filteredClients
@@ -2699,7 +2591,7 @@
             renderApp();
             return;
           }
-          planUi.errorMsg = 'No se pudo consultar en línea; mostrando resultados locales.';
+          planUi.errorMsg = 'No se pudo consultar en línea en este momento.';
         }
 
         planUi.results = findClientsByQuery(portalState.clients, activeQ);
@@ -2802,45 +2694,6 @@
         const shouldCrossDeduct =
           order.paymentMethod === 'plan_tiquetera' && matchedPlan !== null && matchedPlan.remainingLunches >= planBowlsCount;
 
-        let nextClients = portalState.clients;
-        let nextTxs = portalState.transactions;
-
-        if (shouldCrossDeduct && matchedPlan) {
-          let updatedClient = null;
-          nextClients = portalState.clients.map((c) => {
-            if (String(c.cardCode || '').toUpperCase() !== String(matchedPlan.cardCode || '').toUpperCase()) return c;
-            const nextSaldo = Math.max(0, c.remainingLunches - planBowlsCount);
-            updatedClient = Object.assign({}, c, {
-              remainingLunches: nextSaldo,
-              bonusProteinAvailable: usesBonusProtein ? false : c.bonusProteinAvailable,
-              status: nextSaldo > 0 ? 'activo' : 'agotado',
-              updatedAt: new Date().toISOString(),
-            });
-            return updatedClient;
-          });
-
-          if (updatedClient) {
-            const tx = createTransaction(
-              updatedClient,
-              'consumo',
-              -planBowlsCount,
-              updatedClient.remainingLunches,
-              `${planBowlsCount}x almuerzo(s)${usesBonusProtein ? ' + proteína extra gratis' : ''}`,
-              order.id
-            );
-            nextTxs = [tx].concat(portalState.transactions);
-          }
-        }
-
-        setPortalState(
-          Object.assign({}, portalState, {
-            orders: [order].concat(portalState.orders),
-            clients: nextClients,
-            transactions: nextTxs,
-          }),
-          false
-        );
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
           const res = await callAppsScriptPost(url, 'createOrder', order);
@@ -2858,6 +2711,8 @@
               setPortalState(mergeRemoteBootstrap(portalState, deductRes.data), true);
             }
           }
+        } else {
+          setPortalState(Object.assign({}, portalState, { orders: [order].concat(portalState.orders) }), false);
         }
 
         drawerUi.submitting = false;
@@ -2894,22 +2749,21 @@
           notes: adminUi.clientNotes.trim(),
         };
 
-        const tx = createTransaction(newClient, 'compra_plan', 10, 10, 'Activación Plan 10 Almuerzos ($179.900)');
-
-        setPortalState(
-          Object.assign({}, portalState, {
-            clients: [newClient].concat(portalState.clients),
-            transactions: [tx].concat(portalState.transactions),
-          }),
-          false
-        );
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
           const res = await callAppsScriptPost(url, 'registerClient', newClient);
           if (res.ok && res.data && typeof res.data === 'object') {
             setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
           }
+        } else {
+          const tx = createTransaction(newClient, 'compra_plan', 10, 10, 'Activación Plan 10 Almuerzos ($179.900)');
+          setPortalState(
+            Object.assign({}, portalState, {
+              clients: [newClient].concat(portalState.clients),
+              transactions: [tx].concat(portalState.transactions),
+            }),
+            false
+          );
         }
 
         Object.assign(adminUi, {
@@ -2926,28 +2780,6 @@
 
       async function handleAdminRedeemLunch(cardCode, useBonusProtein, note) {
         const movementNote = note || (useBonusProtein ? 'Bowl más proteína extra' : 'Bowl tradicional');
-        let updatedClient = null;
-        const nextClients = portalState.clients.map((c) => {
-          if (String(c.cardCode || '').toUpperCase() !== String(cardCode).toUpperCase() || c.remainingLunches <= 0) return c;
-          const nextSaldo = c.remainingLunches - 1;
-          updatedClient = Object.assign({}, c, {
-            remainingLunches: nextSaldo,
-            bonusProteinAvailable: useBonusProtein ? false : c.bonusProteinAvailable,
-            status: nextSaldo > 0 ? 'activo' : 'agotado',
-            updatedAt: new Date().toISOString(),
-          });
-          return updatedClient;
-        });
-
-        if (updatedClient) {
-          const tx = createTransaction(updatedClient, 'consumo', -1, updatedClient.remainingLunches, movementNote);
-          setPortalState(
-            Object.assign({}, portalState, { clients: nextClients, transactions: [tx].concat(portalState.transactions) }),
-            false
-          );
-          renderApp();
-        }
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
           const res = await callAppsScriptPost(url, 'redeemLunch', {
@@ -2966,44 +2798,6 @@
 
       async function handleAdminRenewPlan(cardCode) {
         const newCardCode = generateCardCode(portalState.clients);
-        const source = portalState.clients.find((c) => String(c.cardCode || '').toUpperCase() === String(cardCode).toUpperCase());
-        if (!source) return;
-
-        const now = new Date().toISOString();
-        const nextRemaining = Math.max(0, source.remainingLunches) + CATATUMBO_INFO.planLunchesCount;
-
-        const renewedClient = {
-          id: 'cli-' + Date.now(),
-          cardCode: newCardCode,
-          name: source.name,
-          phone: source.phone,
-          address: source.address,
-          totalLunches: nextRemaining,
-          remainingLunches: nextRemaining,
-          bonusProteinAvailable: true,
-          status: 'activo',
-          createdAt: now,
-          updatedAt: now,
-          notes: source.notes,
-        };
-
-        const archivedClients = portalState.clients.map((c) =>
-          String(c.cardCode || '').toUpperCase() === String(cardCode).toUpperCase()
-            ? Object.assign({}, c, { remainingLunches: 0, status: 'agotado', updatedAt: now, notes: 'Renovada a nueva tarjeta ' + newCardCode })
-            : c
-        );
-
-        const tx = createTransaction(renewedClient, 'renovacion', nextRemaining, nextRemaining, 'Renovación Plan +10 almuerzos ($179.900)');
-
-        setPortalState(
-          Object.assign({}, portalState, {
-            clients: [renewedClient].concat(archivedClients),
-            transactions: [tx].concat(portalState.transactions),
-          }),
-          false
-        );
-        renderApp();
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
           const res = await callAppsScriptPost(url, 'renewPlan', {
@@ -3020,31 +2814,6 @@
       }
 
       async function handleAdminToggleBonusProtein(cardCode) {
-        let targetClient = null;
-        const nextClients = portalState.clients.map((c) => {
-          if (String(c.cardCode || '').toUpperCase() !== String(cardCode).toUpperCase()) return c;
-          targetClient = Object.assign({}, c, {
-            bonusProteinAvailable: !c.bonusProteinAvailable,
-            updatedAt: new Date().toISOString(),
-          });
-          return targetClient;
-        });
-
-        if (targetClient) {
-          const tx = createTransaction(
-            targetClient,
-            'proteina_extra',
-            0,
-            targetClient.remainingLunches,
-            targetClient.bonusProteinAvailable ? 'Proteína adicional sin costo habilitada' : 'Proteína adicional sin costo redimida'
-          );
-          setPortalState(
-            Object.assign({}, portalState, { clients: nextClients, transactions: [tx].concat(portalState.transactions) }),
-            false
-          );
-          renderApp();
-        }
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
           const res = await callAppsScriptPost(url, 'toggleBonusProtein', { cardCode });
@@ -3069,15 +2838,6 @@
           }).format(new Date()),
         });
         adminUi.draftMenu = updated;
-
-        setPortalState(
-          Object.assign({}, portalState, {
-            dailyMenu: cloneData(updated),
-            dailyMenuImage: adminUi.draftDailyMenuImage || '',
-            presets: cloneData(adminUi.draftPresets),
-          }),
-          false
-        );
 
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
@@ -3136,14 +2896,6 @@
       }
 
       async function handleAdminUpdateOrderStatus(orderId, status) {
-        setPortalState(
-          Object.assign({}, portalState, {
-            orders: portalState.orders.map((o) => (o.id === orderId ? Object.assign({}, o, { status }) : o)),
-          }),
-          false
-        );
-        renderApp();
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
           const res = await callAppsScriptPost(url, 'updateOrderStatus', { orderId, status });
@@ -3161,39 +2913,6 @@
           1,
           order.items.filter((it) => it.isCoveredByPlan).reduce((sum, it) => sum + it.quantity, 0)
         );
-
-        let updatedClient = null;
-        const nextClients = portalState.clients.map((c) => {
-          if (String(c.cardCode || '').toUpperCase() !== String(order.planCardCode).toUpperCase() || c.remainingLunches < planCount) return c;
-          const nextSaldo = c.remainingLunches - planCount;
-          updatedClient = Object.assign({}, c, {
-            remainingLunches: nextSaldo,
-            bonusProteinAvailable: usesBonus ? false : c.bonusProteinAvailable,
-            status: nextSaldo > 0 ? 'activo' : 'agotado',
-            updatedAt: new Date().toISOString(),
-          });
-          return updatedClient;
-        });
-
-        if (updatedClient) {
-          const tx = createTransaction(
-            updatedClient,
-            'consumo',
-            -planCount,
-            updatedClient.remainingLunches,
-            `${planCount}x almuerzo(s)${usesBonus ? ' + proteína extra gratis' : ''}`,
-            order.id
-          );
-          setPortalState(
-            Object.assign({}, portalState, {
-              clients: nextClients,
-              transactions: [tx].concat(portalState.transactions),
-              orders: portalState.orders.map((o) => (o.id === order.id ? Object.assign({}, o, { planDeducted: true }) : o)),
-            }),
-            false
-          );
-          renderApp();
-        }
 
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
@@ -3231,8 +2950,6 @@
           createdAt: new Date().toISOString(),
         };
 
-        setPortalState(Object.assign({}, portalState, { expenses: [newExpense].concat(portalState.expenses) }), false);
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
           const res = await callAppsScriptPost(url, 'saveExpense', newExpense);
@@ -3247,69 +2964,52 @@
       }
 
       async function handleAdminToggleExpenseStatus(expenseId) {
-        let nextStatus = 'pagado';
-        setPortalState(
-          Object.assign({}, portalState, {
-            expenses: portalState.expenses.map((exp) => {
-              if (exp.id !== expenseId) return exp;
-              nextStatus = exp.status === 'pagado' ? 'pendiente' : 'pagado';
-              return Object.assign({}, exp, { status: nextStatus });
-            }),
-          }),
-          false
-        );
-        renderApp();
-
+        const target = portalState.expenses.find((exp) => exp.id === expenseId);
+        if (!target) return;
+        const nextStatus = target.status === 'pagado' ? 'pendiente' : 'pagado';
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
-          await callAppsScriptPost(url, 'toggleExpenseStatus', { id: expenseId, status: nextStatus });
+          const res = await callAppsScriptPost(url, 'toggleExpenseStatus', { id: expenseId, status: nextStatus });
+          if (res.ok && res.data && typeof res.data === 'object') {
+            setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
+            renderApp();
+          }
         }
       }
 
       async function handleAdminDeleteExpense(expenseId) {
-        setPortalState(
-          Object.assign({}, portalState, { expenses: portalState.expenses.filter((exp) => exp.id !== expenseId) }),
-          false
-        );
-        renderApp();
-
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
-          await callAppsScriptPost(url, 'deleteExpense', { id: expenseId });
+          const res = await callAppsScriptPost(url, 'deleteExpense', { id: expenseId });
+          if (res.ok && res.data && typeof res.data === 'object') {
+            setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
+            renderApp();
+          }
         }
       }
 
-      async function handleAdminSavePaymentSettings() {
+      async function handleAdminSavePayments() {
         adminUi.busyAction = 'save-payments';
         renderApp();
 
-        const nextBbva = adminUi.draftBbvaKey.trim() || CATATUMBO_INFO.bbvaHandle;
-        const nextNequi = adminUi.draftNequiNumber.trim() || CATATUMBO_INFO.nequiNumber;
-
-        setPortalState(
-          Object.assign({}, portalState, {
-            settings: Object.assign({}, portalState.settings, {
-              bbvaKey: nextBbva,
-              nequiNumber: nextNequi,
-              showBbvaToClient: Boolean(adminUi.draftShowBbva),
-              showNequiToClient: Boolean(adminUi.draftShowNequi),
-            }),
-          }),
-          false
-        );
+        const bbva = (adminUi.draftBbvaKey || CATATUMBO_INFO.bbvaHandle).trim();
+        const nequi = (adminUi.draftNequiNumber || CATATUMBO_INFO.nequiNumber).trim();
 
         const url = String(portalState.settings.appsScriptUrl || '').trim();
         if (url) {
-          await callAppsScriptPost(url, 'updateConfig', {
-            bbvaKey: nextBbva,
-            nequiNumber: nextNequi,
+          const res = await callAppsScriptPost(url, 'updateConfig', {
+            bbvaKey: bbva,
+            nequiNumber: nequi,
             showBbvaToClient: adminUi.draftShowBbva,
             showNequiToClient: adminUi.draftShowNequi,
           });
+          if (res.ok && res.data && typeof res.data === 'object') {
+            setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
+          }
         }
 
         adminUi.busyAction = '';
-        adminUi.paymentSavedMsg = 'Métodos de pago guardados y visibles para el cliente.';
+        adminUi.paymentSavedMsg = 'Medios de pago guardados y visibles para el cliente.';
         showToast('Métodos de pago actualizados.');
         renderApp();
 
@@ -3320,518 +3020,579 @@
         }, 3500);
       }
 
-      document.addEventListener('click', (event) => {
-        const target = event.target.closest('[data-action]');
-        if (!target) return;
+      function bindGlobalEvents() {
+        document.addEventListener('click', (event) => {
+          const actionEl = event.target.closest('[data-action]');
+          if (!actionEl) return;
+          const action = actionEl.dataset.action;
 
-        const action = target.dataset.action;
-
-        if (action === 'navigate') {
-          navigateTo(target.dataset.section || 'menu-hoy');
-        } else if (action === 'toggle-admin-nav') {
-          navigateTo(appUi.activeSection === 'admin' ? 'menu-hoy' : 'admin');
-        } else if (action === 'open-delivery') {
-          openDeliveryDrawer(target.dataset.withPlan === 'true');
-        } else if (action === 'lookup-sample-plan') {
-          const code = target.dataset.cardCode || '';
-          planUi.query = code;
-          handlePlanSearch(code);
-        } else if (action === 'use-plan-for-order') {
-          const code = target.dataset.cardCode || '';
-          const found =
-            planUi.results.find((c) => c.cardCode === code) ||
-            portalState.clients.find((c) => c.cardCode === code) ||
-            null;
-          if (found) {
-            appUi.activePlanForOrder = found;
-            openDeliveryDrawer(true);
+          if (action === 'navigate') {
+            navigateTo(actionEl.dataset.section);
+            return;
           }
-        } else if (action === 'queue-filter') {
-          queueUi.filter = target.dataset.filter || 'activos';
-          renderApp();
-        } else if (action === 'queue-refresh') {
-          queueUi.syncing = true;
-          renderApp();
-          syncRemoteBootstrap().finally(() => {
-            queueUi.syncing = false;
-            renderApp();
-          });
-        } else if (action === 'drawer-close') {
-          appUi.cartOpen = false;
-          renderApp();
-        } else if (action === 'drawer-view-queue') {
-          appUi.cartOpen = false;
-          navigateTo('cola');
-        } else if (action === 'drawer-mode') {
-          const nextMode = target.dataset.planMode === 'true';
-          drawerUi.usePlanMode = nextMode;
-          drawerUi.planLookupMsg = '';
-          const dailyMenu = portalState.dailyMenu;
-          drawerUi.bowls = drawerUi.bowls.map((b) =>
-            Object.assign({}, b, {
-              useBonusProtein: nextMode ? b.useBonusProtein : false,
-              sides: nextMode
-                ? b.sides.length < 3
-                  ? Array.from(new Set(b.sides.concat(dailyMenu.sides || []))).slice(0, 3)
-                  : b.sides.slice(0, 3)
-                : b.sides.slice(0, 2),
-            })
-          );
-          renderApp();
-        } else if (action === 'drawer-verify-plan') {
-          handleVerifyDrawerPlanCode();
-        } else if (action === 'drawer-qty') {
-          const count = Math.max(1, Math.min(30, Number(target.dataset.qty) || 1));
-          const dailyMenu = portalState.dailyMenu;
-          if (count > drawerUi.bowls.length) {
-            const template = drawerUi.bowls[drawerUi.bowls.length - 1] || createDefaultBowl(dailyMenu);
-            while (drawerUi.bowls.length < count) {
-              drawerUi.bowls.push(Object.assign({}, cloneData(template), { useBonusProtein: false }));
+          if (action === 'toggle-admin-nav') {
+            navigateTo(appUi.activeSection === 'admin' ? 'menu-hoy' : 'admin');
+            return;
+          }
+          if (action === 'open-delivery') {
+            openDeliveryDrawer(actionEl.dataset.withPlan === 'true');
+            return;
+          }
+          if (action === 'use-plan-for-order') {
+            const code = actionEl.dataset.cardCode;
+            const found =
+              portalState.clients.find((c) => c.cardCode === code) ||
+              planUi.results.find((c) => c.cardCode === code) ||
+              null;
+            if (found) {
+              appUi.activePlanForOrder = found;
+              openDeliveryDrawer(true);
             }
-          } else {
-            drawerUi.bowls = drawerUi.bowls.slice(0, count);
+            return;
           }
-          renderApp();
-        } else if (action === 'bowl-repeat-prev') {
-          const idx = Number(target.dataset.idx);
-          if (idx > 0 && drawerUi.bowls[idx - 1]) {
-            drawerUi.bowls[idx] = Object.assign({}, cloneData(drawerUi.bowls[idx - 1]), { useBonusProtein: false });
+          if (action === 'queue-refresh') {
+            queueUi.syncing = true;
             renderApp();
-          }
-        } else if (action === 'bowl-remove') {
-          const idx = Number(target.dataset.idx);
-          if (drawerUi.bowls.length > 1) {
-            drawerUi.bowls.splice(idx, 1);
-            renderApp();
-          }
-        } else if (action === 'bowl-set-base') {
-          const idx = Number(target.dataset.idx);
-          if (drawerUi.bowls[idx]) {
-            drawerUi.bowls[idx].base = target.dataset.val;
-            renderApp();
-          }
-        } else if (action === 'bowl-set-protein') {
-          const idx = Number(target.dataset.idx);
-          if (drawerUi.bowls[idx]) {
-            drawerUi.bowls[idx].protein = target.dataset.val;
-            renderApp();
-          }
-        } else if (action === 'bowl-set-extra-protein') {
-          const idx = Number(target.dataset.idx);
-          if (drawerUi.bowls[idx]) {
-            drawerUi.bowls[idx].extraProteinName = target.dataset.val;
-            renderApp();
-          }
-        } else if (action === 'bowl-toggle-manual-extra') {
-          const idx = Number(target.dataset.idx);
-          const b = drawerUi.bowls[idx];
-          if (b) {
-            b.manualExtraProtein = !b.manualExtraProtein;
-            if (b.manualExtraProtein) b.useBonusProtein = false;
-            if (b.manualExtraProtein && !b.extraProteinName) {
-              b.extraProteinName = portalState.dailyMenu.proteins?.[1] || portalState.dailyMenu.proteins?.[0] || '';
-            }
-            renderApp();
-          }
-        } else if (action === 'bowl-toggle-free-bonus') {
-          const idx = Number(target.dataset.idx);
-          const b = drawerUi.bowls[idx];
-          if (b) {
-            const nextVal = !b.useBonusProtein;
-            drawerUi.bowls.forEach((item, i) => {
-              item.useBonusProtein = i === idx ? nextVal : false;
-              if (i === idx && nextVal) {
-                item.manualExtraProtein = false;
-                if (!item.extraProteinName) {
-                  item.extraProteinName = portalState.dailyMenu.proteins?.[1] || portalState.dailyMenu.proteins?.[0] || '';
-                }
-              }
+            syncRemoteBootstrap().finally(() => {
+              queueUi.syncing = false;
+              renderApp();
+              showToast('Cola actualizada.');
             });
-            renderApp();
+            return;
           }
-        } else if (action === 'bowl-toggle-side') {
-          const idx = Number(target.dataset.idx);
-          const val = target.dataset.val;
-          const b = drawerUi.bowls[idx];
-          const maxSides = drawerUi.usePlanMode ? 3 : 2;
-          if (b) {
-            if (b.sides.includes(val)) {
-              b.sides = b.sides.filter((s) => s !== val);
+          if (action === 'queue-filter') {
+            queueUi.filter = actionEl.dataset.filter;
+            const box = document.getElementById('queue-orders-container');
+            if (box) {
+              box.innerHTML = renderOrderQueueListHtml();
             } else {
-              b.sides = b.sides.length >= maxSides ? b.sides.slice(1).concat([val]) : b.sides.concat([val]);
+              renderApp();
             }
-            renderApp();
+            return;
           }
-        } else if (action === 'bowl-toggle-topping') {
-          const idx = Number(target.dataset.idx);
-          const val = target.dataset.val;
-          const b = drawerUi.bowls[idx];
-          if (b) {
-            b.saladToppings = b.saladToppings.includes(val)
-              ? b.saladToppings.filter((t) => t !== val)
-              : b.saladToppings.concat([val]);
+          if (action === 'drawer-close') {
+            appUi.cartOpen = false;
+            drawerUi.confirmedOrder = null;
             renderApp();
+            return;
           }
-        } else if (action === 'bowl-only-lunch') {
-          const idx = Number(target.dataset.idx);
-          if (drawerUi.bowls[idx]) {
-            drawerUi.bowls[idx].includeSoup = false;
-            drawerUi.bowls[idx].includeJuice = false;
+          if (action === 'drawer-view-queue') {
+            appUi.cartOpen = false;
+            drawerUi.confirmedOrder = null;
+            navigateTo('cola');
+            return;
+          }
+          if (action === 'drawer-mode') {
+            const nextPlan = actionEl.dataset.planMode === 'true';
+            drawerUi.usePlanMode = nextPlan;
+            const maxSides = nextPlan ? 3 : 2;
+            drawerUi.bowls = drawerUi.bowls.map((b) =>
+              Object.assign({}, b, {
+                sides: (b.sides || []).slice(0, maxSides),
+                useBonusProtein: nextPlan ? b.useBonusProtein : false,
+              })
+            );
+            if (!nextPlan) drawerUi.planLookupMsg = '';
             renderApp();
+            return;
           }
-        } else if (action === 'bowl-toggle-soup') {
-          const idx = Number(target.dataset.idx);
-          if (drawerUi.bowls[idx]) {
-            drawerUi.bowls[idx].includeSoup = !drawerUi.bowls[idx].includeSoup;
-            renderApp();
+          if (action === 'drawer-verify-plan') {
+            handleVerifyDrawerPlanCode();
+            return;
           }
-        } else if (action === 'bowl-toggle-juice') {
-          const idx = Number(target.dataset.idx);
-          if (drawerUi.bowls[idx]) {
-            drawerUi.bowls[idx].includeJuice = !drawerUi.bowls[idx].includeJuice;
-            renderApp();
-          }
-        } else if (action === 'drawer-toggle-addr-suggestions') {
-          drawerUi.showAddressSuggestions = !drawerUi.showAddressSuggestions;
-          renderApp();
-          if (drawerUi.showAddressSuggestions) {
-            const addrEl = document.getElementById('drawer-address-input');
-            if (addrEl) addrEl.focus();
-          }
-        } else if (action === 'drawer-close-addr-suggestions') {
-          drawerUi.showAddressSuggestions = false;
-          renderApp();
-        } else if (action === 'drawer-pick-addr') {
-          drawerUi.deliveryAddress = target.dataset.address || '';
-          drawerUi.showAddressSuggestions = false;
-          renderApp();
-        } else if (action === 'drawer-copy-pay') {
-          const payType = target.dataset.payType || 'bbva';
-          const payVal = target.dataset.payValue || '';
-          if (navigator.clipboard) navigator.clipboard.writeText(payVal).catch(() => {});
-          drawerUi.copiedPaymentKey = payType;
-          renderApp();
-          if (copiedDrawerPayTimer) clearTimeout(copiedDrawerPayTimer);
-          copiedDrawerPayTimer = setTimeout(() => {
-            drawerUi.copiedPaymentKey = null;
-            renderApp();
-          }, 2200);
-        } else if (action === 'admin-autofill-pin') {
-          adminUi.pinInput = portalState.settings.adminPin || '1990';
-          adminUi.pinError = '';
-          renderApp();
-        } else if (action === 'admin-tab') {
-          adminUi.activeTab = target.dataset.tab || 'menu';
-          renderApp();
-        } else if (action === 'admin-clear-pdf-file') {
-          adminUi.draftPdfDataUrl = '';
-          adminUi.draftPdfFileName = '';
-          memoryPdfDataUrl = '';
-          memoryPdfFileName = '';
-          setPortalState(
-            Object.assign({}, portalState, {
-              settings: Object.assign({}, portalState.settings, {
-                menuPdfUrl: '',
-                menuPdfName: '',
-                menuPdfFileId: '',
-              }),
-            }),
-            false
-          );
-          const url = String(portalState.settings.appsScriptUrl || '').trim();
-          if (url) {
-            callAppsScriptPost(url, 'saveMenuPdf', { fileName: '', pdfDataUrl: '' }).then((res) => {
-              if (res.ok && res.data && typeof res.data === 'object') {
-                setPortalState(mergeRemoteBootstrap(portalState, res.data), true);
-                renderApp();
+          if (action === 'drawer-qty') {
+            const nextQty = Math.max(1, Math.min(30, Number(actionEl.dataset.qty || 1)));
+            if (nextQty > drawerUi.bowls.length) {
+              while (drawerUi.bowls.length < nextQty) {
+                drawerUi.bowls.push(createDefaultBowl(portalState.dailyMenu));
               }
-            });
-          }
-          showToast('PDF quitado de la nube.');
-          renderApp();
-        } else if (action === 'admin-toggle-capsule') {
-          const mKey = target.dataset.menuKey;
-          const lbl = target.dataset.label;
-          const curr = adminUi.draftMenu[mKey] || [];
-          adminUi.draftMenu[mKey] = curr.includes(lbl) ? curr.filter((x) => x !== lbl) : curr.concat([lbl]);
-          renderApp();
-        } else if (action === 'admin-remove-capsule') {
-          const mKey = target.dataset.menuKey;
-          const pKey = target.dataset.presetKey;
-          const lbl = target.dataset.label;
-          adminUi.draftPresets[pKey] = (adminUi.draftPresets[pKey] || []).filter((o) => o.label !== lbl);
-          adminUi.draftMenu[mKey] = (adminUi.draftMenu[mKey] || []).filter((x) => x !== lbl);
-          renderApp();
-        } else if (action === 'admin-pick-capsule-color') {
-          adminUi.newColors[target.dataset.presetKey] = target.dataset.colorKey;
-          renderApp();
-        } else if (action === 'admin-add-capsule') {
-          const mKey = target.dataset.menuKey;
-          const pKey = target.dataset.presetKey;
-          const defCol = target.dataset.defaultColor || 'naranja';
-          const text = String(adminUi.newInputs[pKey] || '').trim();
-          if (!text) return;
-          const colorKey = adminUi.newColors[pKey] || defCol;
-          const list = adminUi.draftPresets[pKey] || [];
-          if (!list.some((o) => o.label.toLowerCase() === text.toLowerCase())) {
-            list.push({ id: pKey + '-' + Date.now(), label: text, colorKey });
-            adminUi.draftPresets[pKey] = list;
-          }
-          const sel = adminUi.draftMenu[mKey] || [];
-          if (!sel.includes(text)) adminUi.draftMenu[mKey] = sel.concat([text]);
-          adminUi.newInputs[pKey] = '';
-          renderApp();
-        } else if (action === 'admin-clear-menu-image') {
-          adminUi.draftDailyMenuImage = '';
-          renderApp();
-        } else if (action === 'admin-publish-menu') {
-          handleAdminPublishMenu();
-        } else if (action === 'admin-copy-whatsapp-menu') {
-          const txt = buildWhatsappMenuText();
-          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-          adminUi.copiedMenuWhatsapp = true;
-          renderApp();
-          if (whatsappCopiedTimer) clearTimeout(whatsappCopiedTimer);
-          whatsappCopiedTimer = setTimeout(() => {
-            adminUi.copiedMenuWhatsapp = false;
-            renderApp();
-          }, 2500);
-        } else if (action === 'admin-client-filter') {
-          adminUi.clientFilter = target.dataset.filter || 'todos';
-          renderApp();
-        } else if (action === 'admin-toggle-bonus') {
-          handleAdminToggleBonusProtein(target.dataset.cardCode);
-        } else if (action === 'admin-redeem-lunch') {
-          handleAdminRedeemLunch(target.dataset.cardCode, false);
-        } else if (action === 'admin-renew-plan') {
-          handleAdminRenewPlan(target.dataset.cardCode);
-        } else if (action === 'admin-select-history') {
-          const code = target.dataset.cardCode;
-          adminUi.selectedHistoryCode = adminUi.selectedHistoryCode === code ? null : code;
-          renderApp();
-        } else if (action === 'admin-close-history') {
-          adminUi.selectedHistoryCode = null;
-          renderApp();
-        } else if (action === 'admin-deduct-order') {
-          const order = portalState.orders.find((o) => o.id === target.dataset.orderId);
-          if (order) handleAdminDeductOrderFromPlan(order);
-        } else if (action === 'admin-exp-cat') {
-          const cat = target.dataset.cat || 'gasto_diario';
-          adminUi.expCategory = cat;
-          adminUi.expStatus = cat === 'factura' ? 'pendiente' : 'pagado';
-          renderApp();
-        } else if (action === 'admin-exp-filter-cat') {
-          adminUi.expFilterCategory = target.dataset.cat || 'todas';
-          renderApp();
-        } else if (action === 'admin-exp-all-months') {
-          adminUi.expFilterMonth = 'todos';
-          renderApp();
-        } else if (action === 'admin-toggle-expense') {
-          handleAdminToggleExpenseStatus(target.dataset.expenseId);
-        } else if (action === 'admin-delete-expense') {
-          handleAdminDeleteExpense(target.dataset.expenseId);
-        }
-      });
-
-      document.addEventListener('input', (event) => {
-        const el = event.target;
-        const key = el.dataset?.input;
-        if (!key) return;
-
-        if (key === 'plan-query') {
-          planUi.query = el.value;
-          if (!el.value.trim()) {
-            planUi.searched = false;
-            planUi.results = [];
-            planUi.errorMsg = '';
-            const container = document.getElementById('plan-results-container');
-            if (container) container.innerHTML = renderPlanResultsHtml();
-          }
-        } else if (key === 'queue-query') {
-          queueUi.query = el.value;
-          const container = document.getElementById('queue-orders-container');
-          if (container) container.innerHTML = renderOrderQueueListHtml();
-        } else if (key === 'drawer-plan-code') {
-          drawerUi.planCardCode = el.value;
-          drawerUi.verifiedPlan = null;
-          drawerUi.planLookupMsg = '';
-          const box = document.getElementById('drawer-plan-status-box');
-          if (box) box.innerHTML = '';
-        } else if (key === 'drawer-qty') {
-          const count = Math.max(1, Math.min(30, Number(el.value) || 1));
-          const dailyMenu = portalState.dailyMenu;
-          if (count > drawerUi.bowls.length) {
-            const template = drawerUi.bowls[drawerUi.bowls.length - 1] || createDefaultBowl(dailyMenu);
-            while (drawerUi.bowls.length < count) {
-              drawerUi.bowls.push(Object.assign({}, cloneData(template), { useBonusProtein: false }));
+            } else if (nextQty < drawerUi.bowls.length) {
+              drawerUi.bowls = drawerUi.bowls.slice(0, nextQty);
             }
-          } else {
-            drawerUi.bowls = drawerUi.bowls.slice(0, count);
-          }
-          renderApp();
-        } else if (key === 'drawer-name') {
-          drawerUi.customerName = el.value;
-        } else if (key === 'drawer-phone') {
-          drawerUi.customerPhone = el.value;
-        } else if (key === 'drawer-address') {
-          drawerUi.deliveryAddress = el.value;
-          const sugBox = document.getElementById('drawer-address-suggestions');
-          if (sugBox) sugBox.innerHTML = renderDrawerAddressSuggestionsHtml();
-        } else if (key === 'drawer-notes') {
-          drawerUi.notes = el.value;
-        } else if (key === 'admin-pin-unlock') {
-          adminUi.pinInput = el.value;
-          adminUi.pinError = '';
-        } else if (key === 'admin-new-capsule') {
-          adminUi.newInputs[el.dataset.presetKey] = el.value;
-        } else if (key === 'admin-menu-notes') {
-          adminUi.draftMenu.notes = el.value;
-          const prev = document.getElementById('admin-whatsapp-menu-preview');
-          if (prev) prev.textContent = buildWhatsappMenuText();
-        } else if (key === 'admin-client-name') {
-          adminUi.clientName = el.value;
-        } else if (key === 'admin-client-phone') {
-          adminUi.clientPhone = el.value;
-        } else if (key === 'admin-client-code') {
-          adminUi.clientCode = el.value;
-        } else if (key === 'admin-client-address') {
-          adminUi.clientAddress = el.value;
-        } else if (key === 'admin-client-notes') {
-          adminUi.clientNotes = el.value;
-        } else if (key === 'admin-client-search') {
-          adminUi.clientSearch = el.value;
-          const tbody = document.getElementById('admin-clients-tbody');
-          if (tbody) tbody.innerHTML = renderAdminClientsTbodyHtml();
-        } else if (key === 'admin-delivery-fee') {
-          const ordId = el.dataset.orderId;
-          adminUi.deliveryFees[ordId] = el.value;
-          const ord = portalState.orders.find((o) => o.id === ordId);
-          const link = document.getElementById('wa-reply-' + ordId);
-          if (ord && link) link.href = buildAdminOrderWaHref(ord);
-        } else if (key === 'admin-exp-date') {
-          adminUi.expDate = el.value;
-        } else if (key === 'admin-exp-amount') {
-          adminUi.expAmount = el.value;
-        } else if (key === 'admin-exp-desc') {
-          adminUi.expDescription = el.value;
-        } else if (key === 'admin-exp-due') {
-          adminUi.expDueDate = el.value;
-        } else if (key === 'admin-exp-notes') {
-          adminUi.expNotes = el.value;
-        } else if (key === 'admin-bbva-key') {
-          adminUi.draftBbvaKey = el.value;
-          const p = document.getElementById('admin-preview-bbva');
-          if (p) p.textContent = el.value || CATATUMBO_INFO.bbvaHandle;
-        } else if (key === 'admin-nequi-number') {
-          adminUi.draftNequiNumber = el.value;
-          const p = document.getElementById('admin-preview-nequi');
-          if (p) p.textContent = el.value || CATATUMBO_INFO.nequiNumber;
-        }
-      });
-
-      document.addEventListener('change', async (event) => {
-        const el = event.target;
-        const key = el.dataset?.input;
-        if (!key) return;
-
-        if (key === 'drawer-delivery-time') {
-          drawerUi.deliveryTime = el.value;
-        } else if (key === 'admin-order-status') {
-          handleAdminUpdateOrderStatus(el.dataset.orderId, el.value);
-        } else if (key === 'admin-exp-status') {
-          adminUi.expStatus = el.value;
-        } else if (key === 'admin-exp-filter-month') {
-          adminUi.expFilterMonth = el.value || currentMonthISO;
-          renderApp();
-        } else if (key === 'admin-show-bbva') {
-          adminUi.draftShowBbva = Boolean(el.checked);
-          renderApp();
-        } else if (key === 'admin-show-nequi') {
-          adminUi.draftShowNequi = Boolean(el.checked);
-          renderApp();
-        } else if (key === 'admin-daily-menu-image') {
-          const file = el.files?.[0];
-          if (!file) return;
-          try {
-            adminUi.draftDailyMenuImage = await readMenuImageAsDataUrl(file);
             renderApp();
-            showToast('Imagen del Menú del Día cargada.');
-          } catch (err) {
-            showToast('No se pudo leer la imagen seleccionada.');
+            return;
           }
-        } else if (key === 'admin-menu-pdf-file') {
-          const file = el.files?.[0];
-          if (!file) return;
-          try {
-            const dataUrl = await readPdfFileAsDataUrl(file);
-            adminUi.draftPdfDataUrl = dataUrl;
-            adminUi.draftPdfFileName = file.name || 'menu.pdf';
+          if (action === 'drawer-toggle-addr-suggestions') {
+            drawerUi.showAddressSuggestions = !drawerUi.showAddressSuggestions;
+            const box = document.getElementById('drawer-address-suggestions');
+            if (box) box.innerHTML = renderDrawerAddressSuggestionsHtml();
+            return;
+          }
+          if (action === 'drawer-close-addr-suggestions') {
+            drawerUi.showAddressSuggestions = false;
+            const box = document.getElementById('drawer-address-suggestions');
+            if (box) box.innerHTML = '';
+            return;
+          }
+          if (action === 'drawer-pick-addr') {
+            drawerUi.deliveryAddress = actionEl.dataset.address || '';
+            drawerUi.showAddressSuggestions = false;
+            const input = document.getElementById('drawer-address-input');
+            if (input) input.value = drawerUi.deliveryAddress;
+            const box = document.getElementById('drawer-address-suggestions');
+            if (box) box.innerHTML = '';
+            return;
+          }
+          if (action === 'drawer-copy-pay') {
+            const val = actionEl.dataset.payValue || '';
+            const type = actionEl.dataset.payType || '';
+            navigator.clipboard?.writeText(val).catch(() => {});
+            drawerUi.copiedPaymentKey = type;
             renderApp();
-            showToast(`PDF "${adminUi.draftPdfFileName}" listo para subir a la nube.`);
-          } catch (err) {
-            showToast('No se pudo leer el archivo PDF seleccionado.');
+            if (copiedDrawerPayTimer) clearTimeout(copiedDrawerPayTimer);
+            copiedDrawerPayTimer = setTimeout(() => {
+              drawerUi.copiedPaymentKey = null;
+              renderApp();
+            }, 1800);
+            return;
           }
-        }
-      });
+          if (action.startsWith('bowl-')) {
+            const idx = Number(actionEl.dataset.idx);
+            const val = actionEl.dataset.val || '';
+            const maxSides = drawerUi.usePlanMode ? 3 : 2;
+            drawerUi.bowls = drawerUi.bowls.map((b, i) => {
+              if (i !== idx) return b;
+              if (action === 'bowl-set-base') return Object.assign({}, b, { base: val });
+              if (action === 'bowl-set-protein') return Object.assign({}, b, { protein: val });
+              if (action === 'bowl-toggle-manual-extra') {
+                return Object.assign({}, b, {
+                  manualExtraProtein: !b.manualExtraProtein,
+                  extraProteinName: b.extraProteinName || portalState.dailyMenu.proteins?.[1] || b.protein,
+                });
+              }
+              if (action === 'bowl-toggle-free-bonus') {
+                return Object.assign({}, b, {
+                  useBonusProtein: !b.useBonusProtein,
+                  extraProteinName: b.extraProteinName || portalState.dailyMenu.proteins?.[1] || b.protein,
+                });
+              }
+              if (action === 'bowl-set-extra-protein') return Object.assign({}, b, { extraProteinName: val });
+              if (action === 'bowl-toggle-side') {
+                const exists = b.sides.includes(val);
+                if (exists) return Object.assign({}, b, { sides: b.sides.filter((s) => s !== val) });
+                if (b.sides.length >= maxSides) {
+                  return Object.assign({}, b, { sides: b.sides.slice(1).concat([val]) });
+                }
+                return Object.assign({}, b, { sides: b.sides.concat([val]) });
+              }
+              if (action === 'bowl-toggle-topping') {
+                const exists = b.saladToppings.includes(val);
+                return Object.assign({}, b, {
+                  saladToppings: exists
+                    ? b.saladToppings.filter((t) => t !== val)
+                    : b.saladToppings.concat([val]),
+                });
+              }
+              if (action === 'bowl-toggle-soup') return Object.assign({}, b, { includeSoup: !b.includeSoup });
+              if (action === 'bowl-toggle-juice') return Object.assign({}, b, { includeJuice: !b.includeJuice });
+              if (action === 'bowl-only-lunch') return Object.assign({}, b, { includeSoup: false, includeJuice: false });
+              return b;
+            });
 
-      document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Enter') return;
-        const el = event.target;
-        if (el?.dataset?.input === 'admin-new-capsule') {
-          event.preventDefault();
-          const pKey = el.dataset.presetKey;
-          const mKey = el.dataset.menuKey;
-          const defCol = el.dataset.defaultColor || 'naranja';
-          const text = String(adminUi.newInputs[pKey] || '').trim();
-          if (!text) return;
-          const colorKey = adminUi.newColors[pKey] || defCol;
-          const list = adminUi.draftPresets[pKey] || [];
-          if (!list.some((o) => o.label.toLowerCase() === text.toLowerCase())) {
-            list.push({ id: pKey + '-' + Date.now(), label: text, colorKey });
-            adminUi.draftPresets[pKey] = list;
+            if (action === 'bowl-repeat-prev' && idx > 0) {
+              const prev = drawerUi.bowls[idx - 1];
+              if (prev) {
+                drawerUi.bowls[idx] = Object.assign({}, cloneData(prev), { useBonusProtein: false });
+              }
+            }
+            if (action === 'bowl-remove' && drawerUi.bowls.length > 1) {
+              drawerUi.bowls = drawerUi.bowls.filter((_, i) => i !== idx);
+            }
+            renderApp();
+            return;
           }
-          const sel = adminUi.draftMenu[mKey] || [];
-          if (!sel.includes(text)) adminUi.draftMenu[mKey] = sel.concat([text]);
-          adminUi.newInputs[pKey] = '';
-          renderApp();
-        }
-      });
 
-      document.addEventListener('submit', (event) => {
-        const form = event.target.closest('[data-form]');
-        if (!form) return;
-        event.preventDefault();
-
-        const formType = form.dataset.form;
-
-        if (formType === 'plan-lookup') {
-          handlePlanSearch();
-        } else if (formType === 'drawer-confirm') {
-          handleConfirmDrawerOrder();
-        } else if (formType === 'admin-unlock') {
-          if (adminUi.pinInput.trim() === String(portalState.settings.adminPin || '1990')) {
-            adminUi.unlocked = true;
+          if (action === 'admin-autofill-pin') {
+            adminUi.pinInput = portalState.settings.adminPin || '1990';
             adminUi.pinError = '';
-          } else {
-            adminUi.pinError = 'PIN incorrecto. Usa 1990 o el PIN configurado.';
+            renderApp();
+            return;
           }
-          renderApp();
-        } else if (formType === 'admin-create-client') {
-          handleAdminCreateClient();
-        } else if (formType === 'admin-create-expense') {
-          handleAdminCreateExpense();
-        } else if (formType === 'admin-save-payments') {
-          handleAdminSavePaymentSettings();
-        } else if (formType === 'admin-save-pdf') {
-          handleAdminSavePdfUrl();
-        }
-      });
+          if (action === 'admin-tab') {
+            adminUi.activeTab = actionEl.dataset.tab;
+            renderApp();
+            return;
+          }
+          if (action === 'admin-clear-pdf-file') {
+            adminUi.draftPdfDataUrl = '';
+            adminUi.draftPdfFileName = '';
+            memoryPdfDataUrl = '';
+            memoryPdfFileName = '';
+            renderApp();
+            return;
+          }
+          if (action === 'admin-clear-menu-image') {
+            adminUi.draftDailyMenuImage = '';
+            renderApp();
+            return;
+          }
+          if (action === 'admin-toggle-capsule') {
+            const menuKey = actionEl.dataset.menuKey;
+            const label = actionEl.dataset.label;
+            const cur = adminUi.draftMenu[menuKey] || [];
+            adminUi.draftMenu[menuKey] = cur.includes(label) ? cur.filter((x) => x !== label) : cur.concat([label]);
+            renderApp();
+            return;
+          }
+          if (action === 'admin-pick-capsule-color') {
+            adminUi.newColors[actionEl.dataset.presetKey] = actionEl.dataset.colorKey;
+            renderApp();
+            return;
+          }
+          if (action === 'admin-add-capsule') {
+            const menuKey = actionEl.dataset.menuKey;
+            const presetKey = actionEl.dataset.presetKey;
+            const defaultColor = actionEl.dataset.defaultColor || 'naranja';
+            const clean = (adminUi.newInputs[presetKey] || '').trim();
+            if (!clean) return;
+            const list = adminUi.draftPresets[presetKey] || [];
+            const exists = list.some((item) => item.label.toLowerCase() === clean.toLowerCase());
+            if (!exists) {
+              adminUi.draftPresets[presetKey] = list.concat([
+                {
+                  id: `${presetKey}-${Date.now()}`,
+                  label: clean,
+                  colorKey: adminUi.newColors[presetKey] || defaultColor,
+                },
+              ]);
+            }
+            const sel = adminUi.draftMenu[menuKey] || [];
+            if (!sel.includes(clean)) adminUi.draftMenu[menuKey] = sel.concat([clean]);
+            adminUi.newInputs[presetKey] = '';
+            renderApp();
+            return;
+          }
+          if (action === 'admin-remove-capsule') {
+            const menuKey = actionEl.dataset.menuKey;
+            const presetKey = actionEl.dataset.presetKey;
+            const label = actionEl.dataset.label;
+            adminUi.draftPresets[presetKey] = (adminUi.draftPresets[presetKey] || []).filter((x) => x.label !== label);
+            adminUi.draftMenu[menuKey] = (adminUi.draftMenu[menuKey] || []).filter((x) => x !== label);
+            renderApp();
+            return;
+          }
+          if (action === 'admin-publish-menu') {
+            handleAdminPublishMenu();
+            return;
+          }
+          if (action === 'admin-copy-whatsapp-menu') {
+            navigator.clipboard?.writeText(buildWhatsappMenuText()).catch(() => {});
+            adminUi.copiedMenuWhatsapp = true;
+            renderApp();
+            if (whatsappCopiedTimer) clearTimeout(whatsappCopiedTimer);
+            whatsappCopiedTimer = setTimeout(() => {
+              adminUi.copiedMenuWhatsapp = false;
+              renderApp();
+            }, 2500);
+            return;
+          }
+          if (action === 'admin-client-filter') {
+            adminUi.clientFilter = actionEl.dataset.filter;
+            const tbody = document.getElementById('admin-clients-tbody');
+            if (tbody) {
+              tbody.innerHTML = renderAdminClientsTbodyHtml();
+            } else {
+              renderApp();
+            }
+            return;
+          }
+          if (action === 'admin-toggle-bonus') {
+            handleAdminToggleBonusProtein(actionEl.dataset.cardCode);
+            return;
+          }
+          if (action === 'admin-redeem-lunch') {
+            handleAdminRedeemLunch(actionEl.dataset.cardCode, false);
+            return;
+          }
+          if (action === 'admin-renew-plan') {
+            handleAdminRenewPlan(actionEl.dataset.cardCode);
+            return;
+          }
+          if (action === 'admin-select-history') {
+            adminUi.selectedHistoryCode = actionEl.dataset.cardCode;
+            renderApp();
+            return;
+          }
+          if (action === 'admin-close-history') {
+            adminUi.selectedHistoryCode = null;
+            renderApp();
+            return;
+          }
+          if (action === 'admin-deduct-order') {
+            const order = portalState.orders.find((o) => o.id === actionEl.dataset.orderId);
+            if (order) handleAdminDeductOrderFromPlan(order);
+            return;
+          }
+          if (action === 'admin-exp-cat') {
+            adminUi.expCategory = actionEl.dataset.cat;
+            renderApp();
+            return;
+          }
+          if (action === 'admin-exp-filter-cat') {
+            adminUi.expFilterCategory = actionEl.dataset.cat;
+            renderApp();
+            return;
+          }
+          if (action === 'admin-exp-all-months') {
+            adminUi.expFilterMonth = 'todos';
+            renderApp();
+            return;
+          }
+          if (action === 'admin-toggle-expense') {
+            handleAdminToggleExpenseStatus(actionEl.dataset.expenseId);
+            return;
+          }
+          if (action === 'admin-delete-expense') {
+            handleAdminDeleteExpense(actionEl.dataset.expenseId);
+            return;
+          }
+        });
 
-      renderApp();
-      syncRemoteBootstrap();
-      setInterval(() => {
-        if (!drawerUi.submitting && !adminUi.busyAction) syncRemoteBootstrap();
-      }, 30000);
+        document.addEventListener('input', (event) => {
+          const inputEl = event.target.closest('[data-input]');
+          if (!inputEl) return;
+          const key = inputEl.dataset.input;
+
+          if (key === 'plan-query') {
+            planUi.query = inputEl.value;
+            return;
+          }
+          if (key === 'queue-query') {
+            queueUi.query = inputEl.value;
+            const box = document.getElementById('queue-orders-container');
+            if (box) box.innerHTML = renderOrderQueueListHtml();
+            return;
+          }
+          if (key === 'drawer-plan-code') {
+            drawerUi.planCardCode = inputEl.value;
+            return;
+          }
+          if (key === 'drawer-qty') {
+            const parsed = parseInt(inputEl.value, 10);
+            if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 30) {
+              while (drawerUi.bowls.length < parsed) drawerUi.bowls.push(createDefaultBowl(portalState.dailyMenu));
+              if (drawerUi.bowls.length > parsed) drawerUi.bowls = drawerUi.bowls.slice(0, parsed);
+              renderApp();
+            }
+            return;
+          }
+          if (key === 'drawer-name') {
+            drawerUi.customerName = inputEl.value;
+            return;
+          }
+          if (key === 'drawer-phone') {
+            drawerUi.customerPhone = inputEl.value;
+            return;
+          }
+          if (key === 'drawer-address') {
+            drawerUi.deliveryAddress = inputEl.value;
+            drawerUi.showAddressSuggestions = true;
+            const box = document.getElementById('drawer-address-suggestions');
+            if (box) box.innerHTML = renderDrawerAddressSuggestionsHtml();
+            return;
+          }
+          if (key === 'drawer-delivery-time') {
+            drawerUi.deliveryTime = inputEl.value;
+            return;
+          }
+          if (key === 'drawer-notes') {
+            drawerUi.notes = inputEl.value;
+            return;
+          }
+          if (key === 'admin-pin-unlock') {
+            adminUi.pinInput = inputEl.value;
+            return;
+          }
+          if (key === 'admin-new-capsule') {
+            adminUi.newInputs[inputEl.dataset.presetKey] = inputEl.value;
+            return;
+          }
+          if (key === 'admin-menu-notes') {
+            adminUi.draftMenu.notes = inputEl.value;
+            return;
+          }
+          if (key === 'admin-client-name') {
+            adminUi.clientName = inputEl.value;
+            return;
+          }
+          if (key === 'admin-client-phone') {
+            adminUi.clientPhone = inputEl.value;
+            return;
+          }
+          if (key === 'admin-client-code') {
+            adminUi.clientCode = inputEl.value;
+            return;
+          }
+          if (key === 'admin-client-address') {
+            adminUi.clientAddress = inputEl.value;
+            return;
+          }
+          if (key === 'admin-client-notes') {
+            adminUi.clientNotes = inputEl.value;
+            return;
+          }
+          if (key === 'admin-client-search') {
+            adminUi.clientSearch = inputEl.value;
+            const tbody = document.getElementById('admin-clients-tbody');
+            if (tbody) tbody.innerHTML = renderAdminClientsTbodyHtml();
+            return;
+          }
+          if (key === 'admin-delivery-fee') {
+            const ordId = inputEl.dataset.orderId;
+            adminUi.deliveryFees[ordId] = inputEl.value;
+            const order = portalState.orders.find((o) => o.id === ordId);
+            const linkEl = document.getElementById('wa-reply-' + ordId);
+            if (order && linkEl) linkEl.href = buildAdminOrderWaHref(order);
+            return;
+          }
+          if (key === 'admin-exp-date') {
+            adminUi.expDate = inputEl.value;
+            return;
+          }
+          if (key === 'admin-exp-amount') {
+            adminUi.expAmount = inputEl.value;
+            return;
+          }
+          if (key === 'admin-exp-desc') {
+            adminUi.expDescription = inputEl.value;
+            return;
+          }
+          if (key === 'admin-exp-due') {
+            adminUi.expDueDate = inputEl.value;
+            return;
+          }
+          if (key === 'admin-exp-status') {
+            adminUi.expStatus = inputEl.value;
+            return;
+          }
+          if (key === 'admin-exp-notes') {
+            adminUi.expNotes = inputEl.value;
+            return;
+          }
+          if (key === 'admin-exp-filter-month') {
+            adminUi.expFilterMonth = inputEl.value || currentMonthISO;
+            renderApp();
+            return;
+          }
+          if (key === 'admin-bbva-key') {
+            adminUi.draftBbvaKey = inputEl.value;
+            const pv = document.getElementById('admin-preview-bbva');
+            if (pv) pv.textContent = inputEl.value || CATATUMBO_INFO.bbvaHandle;
+            return;
+          }
+          if (key === 'admin-nequi-number') {
+            adminUi.draftNequiNumber = inputEl.value;
+            const pv = document.getElementById('admin-preview-nequi');
+            if (pv) pv.textContent = inputEl.value || CATATUMBO_INFO.nequiNumber;
+            return;
+          }
+        });
+
+        document.addEventListener('change', (event) => {
+          const inputEl = event.target.closest('[data-input]');
+          if (!inputEl) return;
+          const key = inputEl.dataset.input;
+
+          if (key === 'admin-menu-pdf-file') {
+            const file = inputEl.files?.[0];
+            if (file) {
+              readPdfFileAsDataUrl(file)
+                .then((dataUrl) => {
+                  adminUi.draftPdfDataUrl = dataUrl;
+                  adminUi.draftPdfFileName = file.name;
+                  memoryPdfDataUrl = dataUrl;
+                  memoryPdfFileName = file.name;
+                  renderApp();
+                })
+                .catch(() => showToast('No se pudo leer el archivo PDF.'));
+            }
+            return;
+          }
+          if (key === 'admin-daily-menu-image') {
+            const file = inputEl.files?.[0];
+            if (file) {
+              readMenuImageAsDataUrl(file)
+                .then((dataUrl) => {
+                  adminUi.draftDailyMenuImage = dataUrl;
+                  renderApp();
+                })
+                .catch(() => showToast('No se pudo cargar la imagen.'));
+            }
+            return;
+          }
+          if (key === 'admin-order-status') {
+            handleAdminUpdateOrderStatus(inputEl.dataset.orderId, inputEl.value);
+            return;
+          }
+          if (key === 'admin-show-bbva') {
+            adminUi.draftShowBbva = Boolean(inputEl.checked);
+            renderApp();
+            return;
+          }
+          if (key === 'admin-show-nequi') {
+            adminUi.draftShowNequi = Boolean(inputEl.checked);
+            renderApp();
+            return;
+          }
+        });
+
+        document.addEventListener('submit', (event) => {
+          const formEl = event.target.closest('[data-form]');
+          if (!formEl) return;
+          event.preventDefault();
+          const formType = formEl.dataset.form;
+
+          if (formType === 'plan-lookup') {
+            handlePlanSearch();
+            return;
+          }
+          if (formType === 'drawer-confirm') {
+            handleConfirmDrawerOrder();
+            return;
+          }
+          if (formType === 'admin-unlock') {
+            const expectedPin = portalState.settings.adminPin || '1990';
+            if (adminUi.pinInput.trim() === expectedPin) {
+              adminUi.unlocked = true;
+              adminUi.pinError = '';
+              adminUi.pinInput = '';
+              syncDraftsWithPortalState();
+            } else {
+              adminUi.pinError = 'PIN incorrecto. Verifica e intenta de nuevo.';
+            }
+            renderApp();
+            return;
+          }
+          if (formType === 'admin-save-pdf') {
+            handleAdminSavePdfUrl();
+            return;
+          }
+          if (formType === 'admin-create-client') {
+            handleAdminCreateClient();
+            return;
+          }
+          if (formType === 'admin-create-expense') {
+            handleAdminCreateExpense();
+            return;
+          }
+          if (formType === 'admin-save-payments') {
+            handleAdminSavePayments();
+            return;
+          }
+        });
+      }
+
+      function init() {
+        bindGlobalEvents();
+        renderApp();
+        syncRemoteBootstrap();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
     </script>
   </body>
