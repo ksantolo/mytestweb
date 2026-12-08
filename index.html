@@ -548,8 +548,6 @@
           reader.readAsDataURL(file);
         });
       }
-      const readMenuImageAsDataUrl = readFileAsDataUrl;
-      const readPdfFileAsDataUrl = readFileAsDataUrl;
 
       async function fetchRemoteMenuPdfDataUrl() {
         if (memoryPdfDataUrl) return memoryPdfDataUrl;
@@ -2718,10 +2716,20 @@
           }
           if (key === 'drawer-plan-code') {
             drawerUi.planCardCode = target.value;
-            drawerUi.verifiedPlan = null;
-            drawerUi.planLookupMsg = '';
-            const box = document.getElementById('drawer-plan-status-box');
-            if (box) box.innerHTML = '';
+            if (drawerUi.verifiedPlan && !matchesCardCodeFlexible(drawerUi.verifiedPlan.cardCode, target.value)) {
+              drawerUi.verifiedPlan = null;
+              const statusBox = document.getElementById('drawer-plan-status-box');
+              if (statusBox) statusBox.innerHTML = renderDrawerVerifiedPlanBoxHtml();
+            }
+            return;
+          }
+          if (key === 'drawer-qty') {
+            const parsed = parseInt(target.value, 10);
+            if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 30) {
+              while (drawerUi.bowls.length < parsed) drawerUi.bowls.push(createDefaultBowl(portalState.dailyMenu));
+              if (drawerUi.bowls.length > parsed) drawerUi.bowls = drawerUi.bowls.slice(0, parsed);
+              renderApp();
+            }
             return;
           }
           if (key === 'drawer-address') {
@@ -2731,22 +2739,12 @@
             if (box) box.innerHTML = renderDrawerAddressSuggestionsHtml();
             return;
           }
-          if (key === 'drawer-qty') {
-            const rawVal = Number(target.value);
-            if (!Number.isFinite(rawVal) || rawVal < 1) return;
-            const nextQty = Math.min(30, Math.floor(rawVal));
-            while (drawerUi.bowls.length < nextQty) drawerUi.bowls.push(createDefaultBowl(portalState.dailyMenu));
-            if (drawerUi.bowls.length > nextQty) drawerUi.bowls = drawerUi.bowls.slice(0, nextQty);
-            return renderApp();
-          }
           if (key === 'admin-new-capsule') {
             adminUi.newInputs[target.dataset.presetKey] = target.value;
             return;
           }
           if (key === 'admin-menu-notes') {
             adminUi.draftMenu.notes = target.value;
-            const previewEl = document.getElementById('admin-whatsapp-menu-preview');
-            if (previewEl) previewEl.textContent = buildWhatsappMenuText();
             return;
           }
           if (key === 'admin-client-search') {
@@ -2759,8 +2757,8 @@
             const orderId = target.dataset.orderId;
             adminUi.deliveryFees[orderId] = target.value;
             const order = portalState.orders.find((o) => o.id === orderId);
-            const waLink = document.getElementById('wa-reply-' + orderId);
-            if (order && waLink) waLink.href = buildAdminOrderWaHref(order);
+            const linkEl = document.getElementById('wa-reply-' + orderId);
+            if (order && linkEl) linkEl.href = buildAdminOrderWaHref(order);
             return;
           }
           if (key === 'admin-bbva-key') {
@@ -2782,80 +2780,93 @@
           if (!key) return;
 
           if (key === 'drawer-delivery-time') { drawerUi.deliveryTime = target.value; return; }
+          if (key === 'admin-exp-status') { adminUi.expStatus = target.value; return; }
+          if (key === 'admin-exp-filter-month') { adminUi.expFilterMonth = target.value || currentMonthISO; return renderApp(); }
+          if (key === 'admin-show-bbva') { adminUi.draftShowBbva = Boolean(target.checked); return renderApp(); }
+          if (key === 'admin-show-nequi') { adminUi.draftShowNequi = Boolean(target.checked); return renderApp(); }
+
+          if (key === 'admin-order-status') {
+            const orderId = target.dataset.orderId;
+            const nextStatus = target.value;
+            setPortalState(Object.assign({}, portalState, {
+              orders: portalState.orders.map((o) => o.id === orderId ? Object.assign({}, o, { status: nextStatus }) : o),
+            }), false);
+            await postAndSync('updateOrderStatus', { orderId, status: nextStatus });
+            showToast(`Estado actualizado a ${ORDER_STATUS_LABELS[nextStatus] || nextStatus}.`);
+            renderApp();
+            return;
+          }
+
           if (key === 'admin-daily-menu-image') {
             const file = target.files?.[0];
             if (!file) return;
-            try { adminUi.draftDailyMenuImage = await readMenuImageAsDataUrl(file); renderApp(); } catch (err) { showToast('No se pudo cargar la imagen.'); }
+            try {
+              adminUi.draftDailyMenuImage = await readFileAsDataUrl(file);
+              renderApp();
+              showToast('Imagen del Menú del Día lista para publicar.');
+            } catch (err) {
+              showToast('No se pudo cargar la imagen.');
+            }
             return;
           }
+
           if (key === 'admin-plan-image-file') {
             const file = target.files?.[0];
             if (!file) return;
-            try { adminUi.draftPlanImageDataUrl = await readMenuImageAsDataUrl(file); renderApp(); } catch (err) { showToast('No se pudo leer la imagen del Plan.'); }
+            try {
+              adminUi.draftPlanImageDataUrl = await readFileAsDataUrl(file);
+              renderApp();
+              showToast('Imagen del Plan lista. Pulsa "Guardar Imagen del Plan".');
+            } catch (err) {
+              showToast('No se pudo cargar la imagen.');
+            }
             return;
           }
+
           if (key === 'admin-menu-pdf-file') {
             const file = target.files?.[0];
             if (!file) return;
             try {
-              const dataUrl = await readPdfFileAsDataUrl(file);
-              adminUi.draftPdfDataUrl = dataUrl;
+              adminUi.draftPdfDataUrl = await readFileAsDataUrl(file);
               adminUi.draftPdfFileName = file.name;
-              memoryPdfDataUrl = dataUrl;
+              memoryPdfDataUrl = adminUi.draftPdfDataUrl;
               memoryPdfFileName = file.name;
               preloadedPdfPages = null;
               preloadedPdfSignature = '';
               renderApp();
-              prefetchMenuPdfInBackground();
+              showToast(`PDF "${file.name}" listo. Pulsa "Guardar PDF en Nube".`);
             } catch (err) {
               showToast('No se pudo leer el archivo PDF.');
             }
-            return;
-          }
-          if (key === 'admin-order-status') {
-            const orderId = target.dataset.orderId;
-            const status = target.value;
-            setPortalState(Object.assign({}, portalState, { orders: portalState.orders.map((o) => o.id === orderId ? Object.assign({}, o, { status }) : o) }), false);
-            renderApp();
-            postAndSync('updateOrderStatus', { orderId, status }).then(() => renderApp());
-            return;
-          }
-          if (key === 'admin-exp-status') { adminUi.expStatus = target.value; return; }
-          if (key === 'admin-exp-filter-month') { adminUi.expFilterMonth = target.value; return; }
-          if (key === 'admin-show-bbva') { adminUi.draftShowBbva = target.checked; return; }
-          if (key === 'admin-show-nequi') { adminUi.draftShowNequi = target.checked; return; }
-        });
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' && event.target.dataset?.input === 'admin-new-capsule') {
-            event.preventDefault();
-            const { menuKey, presetKey, defaultColor } = event.target.dataset;
-            document.querySelector(`[data-action="admin-add-capsule"][data-menu-key="${menuKey}"][data-preset-key="${presetKey}"][data-default-color="${defaultColor}"]`)?.click();
           }
         });
 
-        document.addEventListener('submit', (event) => {
-          const form = event.target;
-          const formKey = form.dataset?.form;
-          if (!formKey) return;
+        document.addEventListener('submit', async (event) => {
+          const form = event.target.closest('[data-form]');
+          if (!form) return;
           event.preventDefault();
+          const formType = form.dataset.form;
 
-          if (formKey === 'plan-lookup') return handlePlanSearch();
-          if (formKey === 'drawer-confirm') return handleConfirmDrawerOrder();
-          if (formKey === 'admin-unlock') {
-            if (adminUi.pinInput.trim() === (portalState.settings.adminPin || '1990')) {
-              adminUi.unlocked = true;
-              adminUi.pinError = '';
+          if (formType === 'plan-lookup') return handlePlanSearch();
+          if (formType === 'drawer-confirm') return handleConfirmDrawerOrder();
+
+          if (formType === 'admin-unlock') {
+            const expectedPin = String(portalState.settings.adminPin || '1990');
+            if (adminUi.pinInput.trim() === expectedPin) {
+              Object.assign(adminUi, { unlocked: true, pinError: '', draftMenu: cloneData(portalState.dailyMenu), draftPresets: cloneData(portalState.presets) });
+              renderApp();
             } else {
-              adminUi.pinError = 'PIN incorrecto. Verifica e intenta nuevamente.';
+              adminUi.pinError = 'PIN incorrecto. Intenta nuevamente.';
+              renderApp();
             }
-            return renderApp();
+            return;
           }
-          if (formKey === 'admin-create-client') return handleAdminCreateClient();
-          if (formKey === 'admin-save-plan-image') return handleAdminSavePlanImage();
-          if (formKey === 'admin-save-pdf') return handleAdminSavePdfUrl();
-          if (formKey === 'admin-create-expense') return handleAdminCreateExpense();
-          if (formKey === 'admin-save-payments') return handleAdminSavePayments();
+
+          if (formType === 'admin-save-plan-image') return handleAdminSavePlanImage();
+          if (formType === 'admin-save-pdf') return handleAdminSavePdfUrl();
+          if (formType === 'admin-create-client') return handleAdminCreateClient();
+          if (formType === 'admin-create-expense') return handleAdminCreateExpense();
+          if (formType === 'admin-save-payments') return handleAdminSavePayments();
         });
       }
 
