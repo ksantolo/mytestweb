@@ -292,6 +292,247 @@
 
       const cloneData = (obj) => JSON.parse(JSON.stringify(obj));
 
+      function getFirstName(fullName) {
+        const clean = String(fullName || '').trim();
+        if (!clean) return 'Cliente';
+        return clean.split(/\s+/)[0];
+      }
+
+      function buildClientTiqueteraWhatsappMessage(client) {
+        const firstName = getFirstName(client.name);
+        const remaining = Number(client.remainingLunches || 0);
+        const total = Number(client.totalLunches || CATATUMBO_INFO.planLunchesCount || 10);
+        const code = String(client.cardCode || '').trim().toUpperCase();
+
+        if (remaining >= 10) {
+          return [
+            `¡Hola ${firstName}! 👋 Te compartimos tu *tiquetera nueva* de *CATATUMBO*.`,
+            ``,
+            `• *Código único:* ${code}`,
+            `• *Saldo disponible:* *10 almuerzos disponibles*`,
+            `• *Beneficios:* 3 acompañamientos por almuerzo + domicilio gratis en zona.`,
+            ``,
+            `¡Ya puedes pedir tu domicilio cuando quieras! 🍽️`,
+          ].join('\n');
+        }
+
+        return [
+          `¡Hola ${firstName}! 👋 Te compartimos el estado actual de tu tiquetera de *CATATUMBO*.`,
+          ``,
+          `• *Código único:* ${code}`,
+          `• *Saldo actual:* Tu tiquetera se encuentra actualmente con *${remaining} de ${total} almuerzos disponibles*.`,
+          ``,
+          `¡Escríbenos o consulta tu saldo en el portal cuando desees pedir! 🍽️`,
+        ].join('\n');
+      }
+
+      function buildClientTiqueteraWhatsappUrl(client) {
+        const text = buildClientTiqueteraWhatsappMessage(client);
+        const digits = normalizePhone(client.phone);
+        if (digits.length >= 7) {
+          const waPhone = digits.startsWith('57') ? digits : '57' + digits;
+          return `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
+        }
+        return `https://wa.me/?text=${encodeURIComponent(text)}`;
+      }
+
+      function drawRoundedRectCanvas(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      async function generateTiqueteraImageFile(client) {
+        const width = 1080;
+        const height = 675;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+
+        const total = Math.max(1, Number(client.totalLunches || CATATUMBO_INFO.planLunchesCount || 10));
+        const remaining = Math.max(0, Math.min(total, Number(client.remainingLunches || 0)));
+        const consumed = Math.max(0, total - remaining);
+        const isNewCard = remaining >= 10;
+
+        // Fondo principal vinotinto Catatumbo
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, '#64101B');
+        grad.addColorStop(1, '#3D070E');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Borde interior crema sutil
+        ctx.strokeStyle = 'rgba(250, 247, 242, 0.22)';
+        ctx.lineWidth = 3;
+        drawRoundedRectCanvas(ctx, 28, 28, width - 56, height - 56, 28);
+        ctx.stroke();
+
+        // Encabezado marca + badge código único
+        ctx.fillStyle = '#EB6B1D';
+        ctx.font = '700 22px "DM Sans", sans-serif';
+        ctx.fillText('CATATUMBO · TIQUETERA DIGITAL', 72, 92);
+
+        const codeText = String(client.cardCode || '').toUpperCase();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        drawRoundedRectCanvas(ctx, width - 342, 58, 270, 56, 14);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 24px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(codeText, width - 207, 94);
+        ctx.textAlign = 'left';
+
+        // Nombre del cliente y estado
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 46px "Fraunces", Georgia, serif';
+        ctx.fillText(String(client.name || 'Cliente'), 72, 162);
+
+        ctx.fillStyle = '#F5B082';
+        ctx.font = '600 23px "DM Sans", sans-serif';
+        const subtitle = isNewCard
+          ? 'Tiquetera nueva · 10 almuerzos disponibles'
+          : `Saldo actual: ${remaining} de ${total} almuerzos disponibles`;
+        ctx.fillText(subtitle, 72, 202);
+
+        // Cuadrícula de sellos
+        const cols = 5;
+        const rows = Math.ceil(total / cols);
+        const gridX = 72;
+        const gridY = 242;
+        const gap = 16;
+        const cellW = (width - 144 - gap * (cols - 1)) / cols;
+        const cellH = rows === 2 ? 126 : 104;
+
+        for (let i = 0; i < total; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = gridX + c * (cellW + gap);
+          const y = gridY + r * (cellH + gap);
+          const isUsed = i < consumed;
+
+          if (isUsed) {
+            ctx.fillStyle = 'rgba(24, 21, 19, 0.35)';
+            drawRoundedRectCanvas(ctx, x, y, cellW, cellH, 14);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.font = '600 18px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(`#${i + 1}`, x + cellW / 2, y + cellH / 2 - 4);
+            ctx.font = '500 15px "DM Sans", sans-serif';
+            ctx.fillText('Usado', x + cellW / 2, y + cellH / 2 + 22);
+          } else {
+            ctx.fillStyle = '#FAF7F2';
+            drawRoundedRectCanvas(ctx, x, y, cellW, cellH, 14);
+            ctx.fill();
+
+            ctx.fillStyle = '#64101B';
+            ctx.font = '700 20px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(`#${i + 1}`, x + cellW / 2, y + cellH / 2 - 4);
+            ctx.font = '700 16px "DM Sans", sans-serif';
+            ctx.fillStyle = '#EB6B1D';
+            ctx.fillText('Disponible', x + cellW / 2, y + cellH / 2 + 22);
+          }
+          ctx.textAlign = 'left';
+        }
+
+        // Pie de tarjeta
+        const footerY = height - 66;
+        ctx.fillStyle = '#F5E6E8';
+        ctx.font = '500 20px "DM Sans", sans-serif';
+        const bonusLabel = client.bonusProteinAvailable
+          ? 'Proteína extra sin costo: Disponible'
+          : 'Proteína extra sin costo: Redimida';
+        ctx.fillText(`${bonusLabel}  ·  ${CATATUMBO_INFO.address}`, 72, footerY);
+
+        return new Promise((resolve) => {
+          canvas.toBlob((blob) => {
+            const safeName = `tiquetera-${(codeText || 'catatumbo').toLowerCase()}.png`;
+            if (blob) {
+              resolve(new File([blob], safeName, { type: 'image/png' }));
+            } else {
+              resolve(null);
+            }
+          }, 'image/png');
+        });
+      }
+
+      function triggerImageDownload(file) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = file.name || 'tiquetera-catatumbo.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      async function tryCopyImageToClipboard(file) {
+        if (!file || !navigator.clipboard || typeof ClipboardItem === 'undefined') return false;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ [file.type || 'image/png']: file })]);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      async function handleAdminShareTiqueteraWhatsapp(cardCode) {
+        const client = portalState.clients.find((c) => c.cardCode === cardCode);
+        if (!client) return;
+
+        const message = buildClientTiqueteraWhatsappMessage(client);
+        const waUrl = buildClientTiqueteraWhatsappUrl(client);
+        const imageFile = await generateTiqueteraImageFile(client);
+
+        if (imageFile && navigator.share) {
+          const canShareFiles = typeof navigator.canShare === 'function'
+            ? navigator.canShare({ files: [imageFile], text: message })
+            : true;
+
+          if (canShareFiles) {
+            try {
+              await navigator.share({
+                title: `Tiquetera Catatumbo · ${client.cardCode}`,
+                text: message,
+                files: [imageFile],
+              });
+              showToast(`Tiquetera de ${getFirstName(client.name)} compartida con imagen.`);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+        }
+
+        const copiedImg = await tryCopyImageToClipboard(imageFile);
+        if (imageFile) {
+          triggerImageDownload(imageFile);
+        }
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast(
+          copiedImg
+            ? `Imagen descargada y copiada + WhatsApp abierto para ${getFirstName(client.name)}.`
+            : `Imagen descargada + WhatsApp abierto para ${getFirstName(client.name)}.`
+        );
+      }
+
       function readMenuImageAsDataUrl(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1595,6 +1836,7 @@
             </td>
             <td class="py-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
+                <button type="button" data-action="admin-share-tiquetera-wa" data-card-code="${escapeHtml(c.cardCode)}" title="Compartir tiquetera vía WhatsApp con imagen" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#1B5E20] text-xs font-semibold">${iconSvg('message-circle', 'w-3 h-3')}<span>Compartir tiquetera vía WhatsApp con imagen</span></button>
                 <button type="button" data-action="admin-redeem-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${c.remainingLunches <= 0 ? 'disabled ' : ''}title="Descontar 1 almuerzo" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-xs font-semibold disabled:opacity-40">${iconSvg('minus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
                 <button type="button" data-action="admin-add-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${!canAddLunch ? 'disabled ' : ''}title="Sumar 1 almuerzo (corregir error)" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md bg-[#2D6A4F] hover:bg-[#23543e] text-white text-xs font-semibold disabled:opacity-40">${iconSvg('plus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
                 <button type="button" data-action="admin-renew-plan" data-card-code="${escapeHtml(c.cardCode)}" title="Renueva el plan creando una nueva tarjeta de 10 almuerzos" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#181513] hover:bg-[#332E2A] text-white text-xs font-semibold">${iconSvg('plus', 'w-3 h-3')}<span>Renovar</span></button>
@@ -2648,6 +2890,9 @@
             adminUi.clientFilter = actionEl.dataset.filter;
             const tbody = document.getElementById('admin-clients-tbody');
             return tbody ? (tbody.innerHTML = renderAdminClientsTbodyHtml()) : renderApp();
+          }
+          if (action === 'admin-share-tiquetera-wa') {
+            return handleAdminShareTiqueteraWhatsapp(actionEl.dataset.cardCode);
           }
           if (action === 'admin-toggle-bonus') {
             postAndSync('toggleBonusProtein', { cardCode: actionEl.dataset.cardCode }).then(() => renderApp());
