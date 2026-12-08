@@ -43,7 +43,7 @@
       }
 
       const DEFAULT_APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycbwaXN921TNtAw_NY6dRAP1lXNxNDDyFKgoCoHTslRg0uvXh-i5y7ncK2ElmigIOonQ3/exec';
+        'https://script.google.com/macros/s/AKfycbwSXGNutjq33c8w7wHdBg1r5umd0W7BxF-_9hZG53HNdacjKDHlxe14FDvBW7T55paqqQ/exec';
 
       const CATATUMBO_INFO = {
         name: 'CATATUMBO',
@@ -3263,11 +3263,13 @@
           const orderId = target.dataset.orderId, nextStatus = target.value;
           setPortalState(Object.assign({}, portalState, { orders: portalState.orders.map((o) => o.id === orderId ? Object.assign({}, o, { status: nextStatus }) : o) }), false);
           renderApp();
-          postAndSync('updateOrderStatus', { orderId, status: nextStatus }, false)
-            .then((res) => showToast(res.ok ? `Estado actualizado a ${ORDER_STATUS_LABELS[nextStatus] || nextStatus}.` : `Error al sincronizar: ${res.error}`));
+          postAndSync('updateOrderStatus', { orderId, status: nextStatus }, false).then((res) => {
+            if (!res.ok) showToast(`Error al actualizar estado: ${res.error}`);
+          });
         } else if (key === 'admin-delivery-fee') {
-          adminUi.deliveryFees[target.dataset.orderId] = target.value;
-          updateAdminOrderWaLinkOnly(target.dataset.orderId);
+          const orderId = target.dataset.orderId;
+          adminUi.deliveryFees[orderId] = target.value;
+          updateAdminOrderWaLinkOnly(orderId);
         } else if (key === 'admin-exp-date') adminUi.expDate = target.value;
         else if (key === 'admin-exp-amount') adminUi.expAmount = target.value;
         else if (key === 'admin-exp-desc') adminUi.expDescription = target.value;
@@ -3277,212 +3279,187 @@
         else if (key === 'admin-exp-filter-month') {
           adminUi.expFilterMonth = target.value || getBogotaDateISO().slice(0, 7);
           renderApp();
-        } else if (key === 'admin-bbva-key') {
-          adminUi.draftBbvaKey = target.value;
-          const el = document.getElementById('admin-preview-bbva');
-          if (el) el.textContent = target.value || CATATUMBO_INFO.bbvaHandle;
-        } else if (key === 'admin-nequi-number') {
-          adminUi.draftNequiNumber = target.value;
-          const el = document.getElementById('admin-preview-nequi');
-          if (el) el.textContent = target.value || CATATUMBO_INFO.nequiNumber;
         } else if (key === 'admin-show-bbva') {
-          adminUi.draftShowBbva = Boolean(target.checked);
+          adminUi.draftShowBbva = target.checked;
           renderApp();
         } else if (key === 'admin-show-nequi') {
-          adminUi.draftShowNequi = Boolean(target.checked);
+          adminUi.draftShowNequi = target.checked;
           renderApp();
-        } else if (key === 'admin-menu-pdf-file') {
-          const file = target.files?.[0];
-          if (file) readPdfFileAsDataUrl(file).then((dataUrl) => {
-            memoryPdfDataUrl = dataUrl;
-            memoryPdfFileName = file.name;
-            preloadedPdfPages = null;
-            preloadedPdfSignature = '';
-            adminUi.draftPdfDataUrl = dataUrl;
-            adminUi.draftPdfFileName = file.name;
-            adminUi.pdfSavedMsg = `Archivo "${file.name}" listo. Presiona "Guardar PDF en Nube".`;
-            renderApp();
-            preloadPdfPagesToCache(dataUrl, getCurrentPdfSignature());
-          });
+        } else if (key === 'admin-bbva-key') {
+          adminUi.draftBbvaKey = target.value;
+          const prevEl = document.getElementById('admin-preview-bbva');
+          if (prevEl) prevEl.textContent = target.value || CATATUMBO_INFO.bbvaHandle;
+        } else if (key === 'admin-nequi-number') {
+          adminUi.draftNequiNumber = target.value;
+          const prevEl = document.getElementById('admin-preview-nequi');
+          if (prevEl) prevEl.textContent = target.value || CATATUMBO_INFO.nequiNumber;
         } else if (key === 'admin-plan-image-file') {
           const file = target.files?.[0];
           if (file) readMenuImageAsDataUrl(file).then((dataUrl) => {
             adminUi.draftPlanImageDataUrl = dataUrl;
-            adminUi.planImageSavedMsg = `Imagen "${file.name}" lista. Presiona "Guardar Imagen del Plan".`;
+            adminUi.planImageSavedMsg = '';
+            renderApp();
+          });
+        } else if (key === 'admin-menu-pdf-file') {
+          const file = target.files?.[0];
+          if (file) readPdfFileAsDataUrl(file).then((dataUrl) => {
+            adminUi.draftPdfDataUrl = dataUrl;
+            adminUi.draftPdfFileName = file.name;
+            adminUi.pdfSavedMsg = '';
             renderApp();
           });
         }
       }
 
-      function handleDocumentKeydown(event) {
-        if (event.key === 'Escape' && appUi.cartOpen) {
-          appUi.cartOpen = false;
-          drawerUi.confirmedOrder = null;
-          return renderApp();
-        }
-        if (event.key === 'Enter' && event.target instanceof Element && event.target.dataset?.input === 'admin-new-capsule') {
-          event.preventDefault();
-          const t = event.target, rawVal = String(t.value || '').trim();
-          if (!rawVal) return;
-          const pKey = t.dataset.presetKey, mKey = t.dataset.menuKey, defCol = t.dataset.defaultColor || 'naranja';
-          const pList = adminUi.draftPresets[pKey] || [];
-          if (!pList.some((o) => o.label.toLowerCase() === rawVal.toLowerCase())) {
-            pList.push({ id: `${pKey}-${Date.now()}`, label: rawVal, colorKey: adminUi.newColors[pKey] || defCol });
-          }
-          adminUi.draftPresets[pKey] = pList;
-          const mList = adminUi.draftMenu[mKey] || [];
-          if (!mList.includes(rawVal)) adminUi.draftMenu[mKey] = [...mList, rawVal];
-          adminUi.newInputs[pKey] = '';
-          renderApp();
-          updateAdminMenuPreviewOnly();
-        }
-      }
-
-      function handleDocumentSubmit(event) {
+      async function handleDocumentSubmit(event) {
         const form = event.target instanceof Element ? event.target.closest('form[data-form]') : null;
         if (!form) return;
         event.preventDefault();
-        const formName = form.dataset.form;
 
-        if (formName === 'plan-lookup') {
+        const formType = form.dataset.form;
+
+        if (formType === 'plan-lookup') {
           const q = planUi.query.trim();
-          if (!q) return;
-          planUi.searched = true;
-          planUi.loading = true;
+          planUi.searched = Boolean(q);
           planUi.errorMsg = '';
-          const localMatches = findClientsByQuery(portalState.clients, q);
+          const localMatches = q ? findClientsByQuery(portalState.clients, q) : [];
           planUi.results = localMatches;
+          if (!q) {
+            planUi.remoteTxs = null;
+            return renderApp();
+          }
+          planUi.loading = true;
           renderApp();
 
-          callAppsScript('GET', 'lookupPlan', { query: q }).then((res) => {
-            planUi.loading = false;
-            if (res.ok && res.data?.ok) {
-              planUi.results = Array.isArray(res.data.clients) ? res.data.clients : [];
-              planUi.remoteTxs = Array.isArray(res.data.transactions) ? res.data.transactions : [];
-            } else {
-              planUi.results = localMatches;
-              planUi.remoteTxs = null;
-              planUi.errorMsg = `Mostrando datos locales · ${res.error || 'Sin conexión en línea'}`;
-            }
-            renderApp();
-          });
-          return;
+          const res = await callAppsScript('GET', 'lookupPlan', { query: q });
+          planUi.loading = false;
+          if (res.ok && res.data?.ok) {
+            planUi.results = Array.isArray(res.data.clients) ? res.data.clients : [];
+            planUi.remoteTxs = Array.isArray(res.data.transactions) ? res.data.transactions : [];
+          } else {
+            planUi.results = localMatches;
+            planUi.remoteTxs = null;
+            planUi.errorMsg = `Mostrando datos locales (${res.error || 'sin conexión a Google Sheets'}).`;
+          }
+          return renderApp();
         }
 
-        if (formName === 'drawer-confirm') {
+        if (formType === 'drawer-confirm') {
           if (drawerUi.submitting) return;
-          const code = drawerUi.planCardCode.trim().toUpperCase();
-          const hasAnyFreeBonus = drawerUi.bowls.some((b) => b.useBonusProtein);
-          const items = drawerUi.usePlanMode ? drawerUi.bowls.map((b, i) => buildBowlCartItem(b, i)) : [...appUi.cart, ...drawerUi.bowls.map((b, i) => buildBowlCartItem(b, i))];
-          const totalCOP = items.reduce((s, it) => s + it.unitPrice * it.quantity, 0);
-          const bowlCount = items.reduce((s, it) => s + (it.isCoveredByPlan ? it.quantity : 0), 0) || drawerUi.bowls.length;
 
-          if (drawerUi.usePlanMode && !code) {
-            drawerUi.planLookupMsg = 'Ingresa o valida primero el código único de tu plan (ej. CAT-1235-TRE).';
-            return updateDrawerPlanBoxOnly();
-          }
-
-          let matchedClient = drawerUi.verifiedPlan || findClientsByQuery(portalState.clients, code).find((c) => c.cardCode === code) || null;
-          if (drawerUi.usePlanMode && matchedClient && matchedClient.remainingLunches < bowlCount) {
-            drawerUi.planLookupMsg = `Saldo insuficiente en ${matchedClient.cardCode}: tienes ${matchedClient.remainingLunches} almuerzo(s) y pediste ${bowlCount}.`;
-            return updateDrawerPlanBoxOnly();
+          if (drawerUi.usePlanMode) {
+            const typedCode = drawerUi.planCardCode.trim().toUpperCase();
+            if (!typedCode) {
+              drawerUi.planLookupMsg = 'Ingresa el código único de tu plan para cruzarlo con tu domicilio.';
+              return updateDrawerPlanBoxOnly();
+            }
+            if (!drawerUi.verifiedPlan) {
+              await verifyDrawerPlanCode();
+              if (!drawerUi.verifiedPlan) return;
+            }
+            if (drawerUi.bowls.length > drawerUi.verifiedPlan.remainingLunches) {
+              drawerUi.planLookupMsg = `Saldo insuficiente: tu plan tiene ${drawerUi.verifiedPlan.remainingLunches} almuerzos disponibles.`;
+              return updateDrawerPlanBoxOnly();
+            }
           }
 
           drawerUi.submitting = true;
           renderApp();
 
-          const finishOrder = (resolvedClient) => {
-            const canAutoDeduct = Boolean(drawerUi.usePlanMode && resolvedClient && resolvedClient.remainingLunches >= bowlCount);
-            const newOrder = {
-              id: 'ord-' + Date.now(),
-              orderCode: generateOrderCode(),
-              createdAt: new Date().toISOString(),
-              deliveryTime: drawerUi.deliveryTime,
-              customerName: drawerUi.customerName.trim(),
-              customerPhone: drawerUi.customerPhone.trim(),
-              deliveryAddress: drawerUi.deliveryAddress.trim(),
-              deliveryNeighborhood: 'Chapinero / Zona de cobertura',
-              items,
-              totalCOP,
-              paymentMethod: drawerUi.usePlanMode ? 'plan_tiquetera' : 'solicitud_domicilio',
-              planCardCode: drawerUi.usePlanMode ? (resolvedClient?.cardCode || code) : '',
-              planDeducted: canAutoDeduct,
-              notes: drawerUi.notes.trim() || undefined,
-              status: 'pendiente',
-            };
+          const items = [
+            ...appUi.cart.map((it) => Object.assign({}, it, { isCoveredByPlan: drawerUi.usePlanMode })),
+            ...drawerUi.bowls.map((b, idx) => buildBowlCartItem(b, idx)),
+          ];
 
-            const nextClients = canAutoDeduct
-              ? portalState.clients.map((c) => {
-                  if (c.cardCode !== resolvedClient.cardCode) return c;
-                  const nextRem = Math.max(0, c.remainingLunches - bowlCount);
-                  return Object.assign({}, c, {
-                    remainingLunches: nextRem,
-                    bonusProteinAvailable: hasAnyFreeBonus ? false : c.bonusProteinAvailable,
-                    status: nextRem === 0 ? 'agotado' : 'activo',
-                    updatedAt: new Date().toISOString(),
-                  });
-                })
-              : portalState.clients;
+          const subtotal = items.reduce((s, it) => s + it.unitPrice * it.quantity, 0);
+          const verifiedCode = drawerUi.usePlanMode ? (drawerUi.verifiedPlan?.cardCode || drawerUi.planCardCode.trim().toUpperCase()) : '';
+          const deductCount = drawerUi.usePlanMode ? items.filter((it) => it.isCoveredByPlan).reduce((s, it) => s + it.quantity, 0) : 0;
+          const usedFreeBonusInOrder = drawerUi.usePlanMode && drawerUi.bowls.some((b) => b.useBonusProtein);
 
-            const updatedTarget = canAutoDeduct ? nextClients.find((c) => c.cardCode === resolvedClient.cardCode) : null;
-            const nextTxs = canAutoDeduct && updatedTarget
-              ? [createTransaction(updatedTarget, 'consumo', -bowlCount, updatedTarget.remainingLunches, `Domicilio ${newOrder.orderCode}${hasAnyFreeBonus ? ' + Proteína extra gratis' : ''}`, newOrder.id), ...portalState.transactions]
-              : portalState.transactions;
-
-            setPortalState(Object.assign({}, portalState, { orders: [newOrder, ...portalState.orders], clients: nextClients, transactions: nextTxs }), false);
-            appUi.cart = [];
-            if (appUi.inviteCode && updatedTarget) {
-              appUi.activePlanForOrder = updatedTarget;
-              if (updatedTarget.remainingLunches <= 0) {
-                appUi.inviteValidated = false;
-                appUi.inviteUnlocked = false;
-                appUi.inviteStatusMsg = `Tu tiquetera ${updatedTarget.cardCode} ya completó su último almuerzo con este pedido.`;
-              } else {
-                appUi.inviteStatusMsg = `Pedido ${newOrder.orderCode} registrado. Te quedan ${updatedTarget.remainingLunches} de ${updatedTarget.totalLunches} almuerzos disponibles.`;
-              }
-            }
-            drawerUi.submitting = false;
-            drawerUi.confirmedOrder = newOrder;
-            renderApp();
-
-            postAndSync('createOrder', newOrder, false).then(() => {
-              if (canAutoDeduct) {
-                postAndSync('deductOrderFromPlan', { orderId: newOrder.id, cardCode: resolvedClient.cardCode, count: bowlCount, useBonusProtein: hasAnyFreeBonus }, false);
-              }
-            });
+          const order = {
+            id: 'ord-' + Date.now(),
+            orderCode: generateOrderCode(),
+            createdAt: new Date().toISOString(),
+            deliveryTime: drawerUi.deliveryTime,
+            customerName: drawerUi.customerName.trim(),
+            customerPhone: drawerUi.customerPhone.trim(),
+            deliveryAddress: drawerUi.deliveryAddress.trim(),
+            deliveryNeighborhood: CATATUMBO_INFO.address,
+            items,
+            totalCOP: subtotal,
+            paymentMethod: drawerUi.usePlanMode ? 'plan_tiquetera' : 'solicitud_domicilio',
+            planCardCode: verifiedCode,
+            planDeducted: Boolean(drawerUi.usePlanMode && verifiedCode && deductCount > 0),
+            notes: drawerUi.notes.trim(),
+            status: 'pendiente',
           };
 
-          if (drawerUi.usePlanMode && !matchedClient && String(portalState.settings.appsScriptUrl || '').trim()) {
-            callAppsScript('GET', 'lookupPlan', { query: code }).then((res) => {
-              if (res.ok && res.data?.ok && Array.isArray(res.data.clients) && res.data.clients.length > 0) {
-                matchedClient = res.data.clients[0];
-              }
-              finishOrder(matchedClient);
-            });
-          } else {
-            finishOrder(matchedClient);
+          const updatedClients = (drawerUi.usePlanMode && verifiedCode && deductCount > 0)
+            ? portalState.clients.map((c) => {
+                if (c.cardCode !== verifiedCode) return c;
+                const nextRem = Math.max(0, c.remainingLunches - deductCount);
+                return Object.assign({}, c, {
+                  remainingLunches: nextRem,
+                  bonusProteinAvailable: usedFreeBonusInOrder ? false : c.bonusProteinAvailable,
+                  status: nextRem === 0 ? 'agotado' : 'activo',
+                  updatedAt: new Date().toISOString(),
+                });
+              })
+            : portalState.clients;
+
+          const matchedClientAfter = updatedClients.find((c) => c.cardCode === verifiedCode);
+          const newTxs = (drawerUi.usePlanMode && verifiedCode && deductCount > 0 && matchedClientAfter)
+            ? [createTransaction(matchedClientAfter, 'consumo', -deductCount, matchedClientAfter.remainingLunches, `Domicilio ${order.orderCode}${usedFreeBonusInOrder ? ' + Proteína extra gratis' : ''}`, order.id), ...portalState.transactions]
+            : portalState.transactions;
+
+          setPortalState(Object.assign({}, portalState, {
+            orders: [order, ...portalState.orders],
+            clients: updatedClients,
+            transactions: newTxs,
+          }), false);
+
+          appUi.cart = [];
+          if (appUi.inviteCode && matchedClientAfter) {
+            appUi.activePlanForOrder = matchedClientAfter;
+            if (matchedClientAfter.remainingLunches <= 0) {
+              appUi.inviteValidated = false;
+              appUi.inviteUnlocked = false;
+              appUi.inviteStatusMsg = `Has completado el último almuerzo de tu tiquetera ${matchedClientAfter.cardCode} con el pedido ${order.orderCode}.`;
+            } else {
+              appUi.inviteStatusMsg = `Pedido ${order.orderCode} registrado. Te quedan ${matchedClientAfter.remainingLunches} de ${matchedClientAfter.totalLunches} almuerzos en ${matchedClientAfter.cardCode}.`;
+            }
           }
+
+          await postAndSync('createOrder', order, false);
+          if (drawerUi.usePlanMode && verifiedCode && deductCount > 0) {
+            await postAndSync('deductOrderFromPlan', { orderId: order.id, cardCode: verifiedCode, count: deductCount, useBonusProtein: usedFreeBonusInOrder }, false);
+          }
+
+          drawerUi.submitting = false;
+          drawerUi.confirmedOrder = order;
+          renderApp();
+          showToast(`Pedido ${order.orderCode} registrado.`);
           return;
         }
 
-        if (formName === 'admin-unlock') {
+        if (formType === 'admin-unlock') {
           if (adminUi.pinInput.trim() === (portalState.settings.adminPin || '1990')) {
             adminUi.unlocked = true;
             adminUi.pinError = '';
+            adminUi.pinInput = '';
           } else {
-            adminUi.pinError = 'PIN incorrecto. Verifica e intenta de nuevo.';
+            adminUi.pinError = 'PIN incorrecto.';
           }
           return renderApp();
         }
 
-        if (formName === 'admin-create-client') {
+        if (formType === 'admin-create-client') {
           if (!adminUi.clientName.trim()) return;
           adminUi.busyAction = 'create-client';
           renderApp();
 
+          const finalCode = adminUi.clientCode.trim().toUpperCase() || generateCardCode(portalState.clients);
           const now = new Date().toISOString();
-          const finalCode = adminUi.clientCode.trim() ? adminUi.clientCode.trim().toUpperCase() : generateCardCode(portalState.clients);
-          const finalAddress = adminUi.clientAddress.trim() || CATATUMBO_INFO.address;
           const newClient = {
             id: 'cli-' + Date.now(),
             cardCode: finalCode,
@@ -3494,27 +3471,30 @@
             status: 'activo',
             createdAt: now,
             updatedAt: now,
-            address: finalAddress,
-            notes: adminUi.clientNotes.trim() || undefined,
+            address: adminUi.clientAddress.trim() || CATATUMBO_INFO.address,
+            notes: adminUi.clientNotes.trim(),
           };
 
           setPortalState(Object.assign({}, portalState, {
             clients: [newClient, ...portalState.clients],
             transactions: [createTransaction(newClient, 'compra_plan', CATATUMBO_INFO.planLunchesCount, CATATUMBO_INFO.planLunchesCount, 'Activación Plan 10 Almuerzos ($179.900)'), ...portalState.transactions],
           }), false);
-          Object.assign(adminUi, { clientName: '', clientPhone: '', clientCode: '', clientAddress: '', clientNotes: '' });
 
-          postAndSync('registerClient', newClient, false).then((res) => {
-            adminUi.busyAction = '';
-            renderApp();
-            showToast(res.ok ? `Tiquetera ${finalCode} creada para ${newClient.name}.` : `Error al sincronizar: ${res.error}`);
-          });
+          const res = await postAndSync('registerClient', newClient, false);
+          adminUi.busyAction = '';
+          adminUi.clientName = '';
+          adminUi.clientPhone = '';
+          adminUi.clientCode = '';
+          adminUi.clientAddress = '';
+          adminUi.clientNotes = '';
+          renderApp();
+          showToast(res.ok ? `Plan activado para ${newClient.name} (${finalCode}).` : `Guardado local · Error nube: ${res.error}`);
           return;
         }
 
-        if (formName === 'admin-create-expense') {
-          const amt = Number(adminUi.expAmount);
-          if (!adminUi.expDescription.trim() || Number.isNaN(amt) || amt <= 0) return;
+        if (formType === 'admin-create-expense') {
+          const amount = Number(adminUi.expAmount);
+          if (!adminUi.expDescription.trim() || !amount || amount <= 0) return;
           adminUi.busyAction = 'create-expense';
           renderApp();
 
@@ -3523,100 +3503,119 @@
             dateISO: adminUi.expDate || getBogotaDateISO(),
             category: adminUi.expCategory,
             description: adminUi.expDescription.trim(),
-            amountCOP: amt,
-            dueDate: adminUi.expDueDate || undefined,
+            amountCOP: amount,
+            dueDate: adminUi.expDueDate || '',
             status: adminUi.expStatus,
-            notes: adminUi.expNotes.trim() || undefined,
+            notes: adminUi.expNotes.trim(),
             createdAt: new Date().toISOString(),
           };
 
           setPortalState(Object.assign({}, portalState, { expenses: [newExp, ...portalState.expenses] }), false);
-          Object.assign(adminUi, { expDescription: '', expAmount: '', expDueDate: '', expNotes: '' });
-
-          postAndSync('saveExpense', newExp, false).then((res) => {
-            adminUi.busyAction = '';
-            renderApp();
-            showToast(res.ok ? 'Movimiento guardado en la nube.' : `Error al sincronizar: ${res.error}`);
-          });
+          const res = await postAndSync('saveExpense', newExp, false);
+          adminUi.busyAction = '';
+          adminUi.expDescription = '';
+          adminUi.expAmount = '';
+          adminUi.expDueDate = '';
+          adminUi.expNotes = '';
+          renderApp();
+          showToast(res.ok ? 'Movimiento guardado en Google Sheets.' : `Guardado local · Error nube: ${res.error}`);
           return;
         }
 
-        if (formName === 'admin-save-payments') {
+        if (formType === 'admin-save-payments') {
           adminUi.busyAction = 'save-payments';
           renderApp();
-          const nextSettings = Object.assign({}, portalState.settings, {
-            bbvaKey: adminUi.draftBbvaKey.trim() || CATATUMBO_INFO.bbvaHandle,
-            nequiNumber: adminUi.draftNequiNumber.trim() || CATATUMBO_INFO.nequiNumber,
-            showBbvaToClient: adminUi.draftShowBbva,
-            showNequiToClient: adminUi.draftShowNequi,
-          });
-          setPortalState(Object.assign({}, portalState, { settings: nextSettings }), false);
+          const nextBbva = adminUi.draftBbvaKey.trim() || CATATUMBO_INFO.bbvaHandle;
+          const nextNequi = adminUi.draftNequiNumber.trim() || CATATUMBO_INFO.nequiNumber;
 
-          postAndSync('updateConfig', {
-            bbvaKey: nextSettings.bbvaKey,
-            nequiNumber: nextSettings.nequiNumber,
-            showBbvaToClient: nextSettings.showBbvaToClient,
-            showNequiToClient: nextSettings.showNequiToClient,
-          }, false).then((res) => {
-            adminUi.busyAction = '';
-            adminUi.paymentSavedMsg = res.ok ? 'Medios de pago guardados y visibles para el cliente.' : `Error al guardar: ${res.error}`;
-            renderApp();
-          });
+          setPortalState(Object.assign({}, portalState, {
+            settings: Object.assign({}, portalState.settings, {
+              bbvaKey: nextBbva,
+              nequiNumber: nextNequi,
+              showBbvaToClient: Boolean(adminUi.draftShowBbva),
+              showNequiToClient: Boolean(adminUi.draftShowNequi),
+            }),
+          }), false);
+
+          const res = await postAndSync('updateConfig', {
+            bbvaKey: nextBbva,
+            nequiNumber: nextNequi,
+            showBbvaToClient: Boolean(adminUi.draftShowBbva),
+            showNequiToClient: Boolean(adminUi.draftShowNequi),
+          }, false);
+          adminUi.busyAction = '';
+          adminUi.paymentSavedMsg = res.ok ? 'Medios de pago guardados en la nube y visibles para el cliente.' : `Guardado local · Error nube: ${res.error}`;
+          renderApp();
           return;
         }
 
-        if (formName === 'admin-save-pdf') {
-          adminUi.busyAction = 'save-pdf';
+        if (formType === 'admin-save-plan-image') {
+          adminUi.busyAction = 'save-plan-image';
+          adminUi.planImageSavedMsg = '';
           renderApp();
-          const pdfData = adminUi.draftPdfDataUrl || memoryPdfDataUrl;
-          const fileName = adminUi.draftPdfFileName || memoryPdfFileName || 'menu-catatumbo.pdf';
-          if (pdfData) {
-            memoryPdfDataUrl = pdfData;
-            memoryPdfFileName = fileName;
+
+          const dataUrlToUpload = adminUi.draftPlanImageDataUrl || adminUi.draftPlanImageUrl || '';
+          const res = await postAndSync('savePlanImage', { planImageDataUrl: dataUrlToUpload }, false);
+          adminUi.busyAction = '';
+          if (res.ok && res.data?.ok) {
+            adminUi.draftPlanImageDataUrl = '';
+            adminUi.draftPlanImageUrl = res.data.settings?.planImageUrl || portalState.settings.planImageUrl || '';
+            adminUi.planImageSavedMsg = 'Imagen del Plan guardada en Google Drive y visible en Menú de Hoy.';
+          } else {
+            adminUi.planImageSavedMsg = `Error al subir imagen: ${res.error || res.data?.error || 'revisa Apps Script'}`;
+          }
+          return renderApp();
+        }
+
+        if (formType === 'admin-save-pdf') {
+          adminUi.busyAction = 'save-pdf';
+          adminUi.pdfSavedMsg = '';
+          renderApp();
+
+          const fileNameToSave = adminUi.draftPdfFileName || portalState.settings.menuPdfName || 'menu-catatumbo.pdf';
+          const pdfDataToUpload = adminUi.draftPdfDataUrl || memoryPdfDataUrl || '';
+
+          if (!pdfDataToUpload) {
+            adminUi.busyAction = '';
+            adminUi.pdfSavedMsg = 'Selecciona primero un archivo PDF desde tu dispositivo.';
+            return renderApp();
           }
 
-          postAndSync('saveMenuPdf', { fileName, pdfDataUrl: pdfData || '' }, false).then((res) => {
-            adminUi.busyAction = '';
-            if (res.ok) {
-              adminUi.draftPdfDataUrl = '';
-              adminUi.draftPdfUrl = portalState.settings.menuPdfUrl || '';
-              adminUi.pdfSavedMsg = 'PDF guardado en Google Drive.';
-              prefetchMenuPdfInBackground();
-            } else {
-              adminUi.pdfSavedMsg = `Error al subir PDF: ${res.error}`;
-            }
-            renderApp();
-          });
-          return;
-        }
-
-        if (formName === 'admin-save-plan-image') {
-          adminUi.busyAction = 'save-plan-image';
+          const res = await postAndSync('saveMenuPdf', { fileName: fileNameToSave, pdfDataUrl: pdfDataToUpload }, false);
+          adminUi.busyAction = '';
+          if (res.ok && res.data?.ok) {
+            memoryPdfDataUrl = pdfDataToUpload;
+            memoryPdfFileName = fileNameToSave;
+            preloadedPdfPages = null;
+            preloadedPdfSignature = '';
+            adminUi.draftPdfDataUrl = '';
+            adminUi.draftPdfFileName = res.data.settings?.menuPdfName || fileNameToSave;
+            adminUi.draftPdfUrl = res.data.settings?.menuPdfUrl || portalState.settings.menuPdfUrl || '';
+            adminUi.pdfSavedMsg = 'PDF guardado en Google Drive y precargado en HD.';
+            prefetchMenuPdfInBackground();
+          } else {
+            adminUi.pdfSavedMsg = `Error al subir PDF: ${res.error || res.data?.error || 'revisa Apps Script'}`;
+          }
           renderApp();
-          const planDataUrl = adminUi.draftPlanImageDataUrl || adminUi.draftPlanImageUrl || '';
-          postAndSync('savePlanImage', { planImageDataUrl: planDataUrl }, false).then((res) => {
-            adminUi.busyAction = '';
-            if (res.ok) {
-              adminUi.draftPlanImageDataUrl = '';
-              adminUi.draftPlanImageUrl = portalState.settings.planImageUrl || '';
-              adminUi.planImageSavedMsg = 'Imagen del Plan guardada en Google Drive.';
-            } else {
-              adminUi.planImageSavedMsg = `Error al guardar imagen: ${res.error}`;
-            }
-            renderApp();
-          });
         }
       }
 
       document.addEventListener('click', handleDocumentClick);
       document.addEventListener('input', handleDocumentInput);
       document.addEventListener('change', handleDocumentInput);
-      document.addEventListener('keydown', handleDocumentKeydown);
       document.addEventListener('submit', handleDocumentSubmit);
 
-      applyUrlQueryRouting();
-      renderApp();
-      syncRemoteBootstrap();
+      function init() {
+        applyUrlQueryRouting();
+        renderApp();
+        syncRemoteBootstrap();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+      } else {
+        init();
+      }
     })();
     </script>
   </body>
