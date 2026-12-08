@@ -1959,31 +1959,32 @@
         return filteredClients.map((c) => {
           const canAddLunch = c.remainingLunches < c.totalLunches;
           return `
-          <tr class="border-b border-[#FAF7F2] hover:bg-[#FAF7F2]/70 align-top">
-            <td class="py-3 pr-2.5 font-mono-tabular text-xs font-semibold text-[#64101B] whitespace-nowrap">${escapeHtml(c.cardCode)}</td>
-            <td class="py-3 pr-2.5 min-w-[130px] max-w-[180px]">
-              <div class="font-medium text-xs sm:text-sm text-[#1D1815] leading-snug">${escapeHtml(c.name)}</div>
+          <tr class="block sm:table-row py-4 sm:py-0 border-b border-[#E2D5C5] sm:border-[#FAF7F2] hover:bg-[#FAF7F2]/70 sm:align-top">
+            <td class="block sm:table-cell py-0.5 sm:py-3 sm:pr-2.5 font-mono-tabular text-xs font-semibold text-[#64101B] sm:whitespace-nowrap">${escapeHtml(c.cardCode)}</td>
+            <td class="block sm:table-cell py-1 sm:py-3 sm:pr-2.5 sm:min-w-[130px] sm:max-w-[180px]">
+              <div class="font-semibold sm:font-medium text-sm text-[#1D1815] leading-snug">${escapeHtml(c.name)}</div>
               <div class="text-[11px] text-[#66584E] leading-snug mt-0.5">${c.phone ? `<span class="font-mono-tabular">${escapeHtml(c.phone)}</span> · ` : ''}${c.address ? escapeHtml(c.address) : ''}${c.notes ? ` · ${escapeHtml(c.notes)}` : ''}</div>
             </td>
-            <td class="py-3 pr-2.5 text-right font-mono-tabular font-bold text-xs sm:text-sm whitespace-nowrap">
+            <td class="inline-block sm:table-cell py-1 sm:py-3 pr-4 sm:pr-2.5 sm:text-right font-mono-tabular font-bold text-xs sm:text-sm sm:whitespace-nowrap">
+              <span class="sm:hidden text-[11px] font-sans font-normal text-[#66584E]">Saldo: </span>
               <span class="${c.remainingLunches === 0 ? 'text-[#64101B]' : 'text-[#1D1815]'}">${c.remainingLunches}</span> <span class="text-xs font-normal text-[#66584E]">/ ${c.totalLunches}</span>
             </td>
-            <td class="py-3 pr-2.5 whitespace-nowrap">
+            <td class="inline-block sm:table-cell py-1 sm:py-3 sm:pr-2.5 sm:whitespace-nowrap">
               <button type="button" data-action="admin-toggle-bonus" data-card-code="${escapeHtml(c.cardCode)}" class="inline-flex items-center gap-1 text-xs font-medium underline-offset-2 hover:underline ${c.bonusProteinAvailable ? 'text-[#2D6A4F]' : 'text-[#8C7B6E]'}">
                 ${iconSvg('gift', 'w-3.5 h-3.5 shrink-0')}
                 <span>${c.bonusProteinAvailable ? 'Disponible' : 'Usada'}</span>
               </button>
             </td>
-            <td class="py-3 text-right">
-              <div class="flex flex-col items-end gap-1.5">
-                <div class="flex flex-wrap justify-end items-center gap-1">
-                  <button type="button" data-action="admin-redeem-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${c.remainingLunches <= 0 ? 'disabled ' : ''}title="Descontar 1 almuerzo" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-[11px] font-semibold whitespace-nowrap disabled:opacity-40">${iconSvg('minus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
-                  <button type="button" data-action="admin-add-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${!canAddLunch ? 'disabled ' : ''}title="Sumar 1 almuerzo (corregir error)" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#2D6A4F] hover:bg-[#23543e] text-white text-[11px] font-semibold whitespace-nowrap disabled:opacity-40">${iconSvg('plus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
-                  <button type="button" data-action="admin-renew-plan" data-card-code="${escapeHtml(c.cardCode)}" title="Renueva el plan creando una nueva tarjeta de 10 almuerzos" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#181513] hover:bg-[#332E2A] text-white text-[11px] font-semibold whitespace-nowrap">${iconSvg('plus', 'w-3 h-3')}<span>Renovar</span></button>
+            <td class="block sm:table-cell pt-2.5 sm:py-3 sm:text-right">
+              <div class="flex flex-col sm:items-end gap-1.5 w-full">
+                <div class="grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-end items-center gap-1 w-full">
+                  <button type="button" data-action="admin-redeem-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${c.remainingLunches <= 0 ? 'disabled ' : ''}title="Descontar 1 almuerzo" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:py-1 rounded-md bg-[#EB6B1D] hover:bg-[#d65c12] text-white text-[11px] font-semibold whitespace-nowrap disabled:opacity-40">${iconSvg('minus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
+                  <button type="button" data-action="admin-add-lunch" data-card-code="${escapeHtml(c.cardCode)}" ${!canAddLunch ? 'disabled ' : ''}title="Sumar 1 almuerzo (corregir error)" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:py-1 rounded-md bg-[#2D6A4F] hover:bg-[#23543e] text-white text-[11px] font-semibold whitespace-nowrap disabled:opacity-40">${iconSvg('plus', 'w-3 h-3')}<span>1 Almuerzo</span></button>
+                  <button type="button" data-action="admin-renew-plan" data-card-code="${escapeHtml(c.cardCode)}" title="Renueva el plan creando una nueva tarjeta de 10 almuerzos" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:py-1 rounded-md bg-[#181513] hover:bg-[#332E2A] text-white text-[11px] font-semibold whitespace-nowrap">${iconSvg('plus', 'w-3 h-3')}<span>Renovar</span></button>
                 </div>
-                <div class="flex flex-wrap justify-end items-center gap-1">
-                  <button type="button" data-action="admin-share-invite-link" data-card-code="${escapeHtml(c.cardCode)}" title="Enviar enlace de invitación para pedir con tiquetera" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md bg-[#FFF3EA] hover:bg-[#F3C8A8]/60 border border-[#F3C8A8] text-[#9A3E08] text-[11px] font-semibold whitespace-nowrap">${iconSvg('link', 'w-3 h-3 shrink-0')}<span>Invitar</span></button>
-                  <button type="button" data-action="admin-share-tiquetera-wa" data-card-code="${escapeHtml(c.cardCode)}" title="Compartir tiquetera vía WhatsApp con imagen" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#1B5E20] text-[11px] font-semibold leading-tight text-left">${iconSvg('message-circle', 'w-3.5 h-3.5 shrink-0')}<span>Compartir tiquetera<br/>WhatsApp + imagen</span></button>
+                <div class="flex flex-wrap sm:justify-end items-center gap-1 w-full">
+                  <button type="button" data-action="admin-share-invite-link" data-card-code="${escapeHtml(c.cardCode)}" title="Enviar enlace de invitación para pedir con tiquetera" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-md bg-[#FFF3EA] hover:bg-[#F3C8A8]/60 border border-[#F3C8A8] text-[#9A3E08] text-[11px] font-semibold whitespace-nowrap">${iconSvg('link', 'w-3 h-3 shrink-0')}<span>Invitar</span></button>
+                  <button type="button" data-action="admin-share-tiquetera-wa" data-card-code="${escapeHtml(c.cardCode)}" title="Compartir tiquetera vía WhatsApp con imagen" class="flex-1 sm:flex-initial inline-flex items-center justify-center sm:justify-start gap-1.5 px-2.5 py-1.5 rounded-md bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#1B5E20] text-[11px] font-semibold leading-tight text-left">${iconSvg('message-circle', 'w-3.5 h-3.5 shrink-0')}<span>Compartir tiquetera<br/>WhatsApp + imagen</span></button>
                   <button type="button" data-action="admin-select-history" data-card-code="${escapeHtml(c.cardCode)}" title="Ver historial" aria-label="Ver historial de ${escapeHtml(c.name)}" class="p-1.5 rounded-md border border-[#D8C9B8] text-[#5A2E1B] hover:bg-[#F2EAE0]">${iconSvg('history', 'w-3.5 h-3.5')}</button>
                   <button type="button" data-action="admin-delete-client" data-card-code="${escapeHtml(c.cardCode)}" title="Eliminar tiquetera" aria-label="Eliminar tiquetera ${escapeHtml(c.cardCode)}" class="p-1.5 rounded-md border border-[#E6B8BE] text-[#64101B] hover:bg-[#FCEEEF]">${iconSvg('trash-2', 'w-3.5 h-3.5')}</button>
                 </div>
@@ -2227,7 +2228,7 @@
 
           tabBodyHtml = `
             <div class="grid lg:grid-cols-12 gap-8 items-start">
-              <form data-form="admin-create-client" class="lg:col-span-4 bg-white border border-[#E2D5C5] rounded-xl p-6 space-y-4">
+              <form data-form="admin-create-client" class="lg:col-span-4 bg-white border border-[#E2D5C5] rounded-xl p-5 sm:p-6 space-y-4">
                 <div class="flex items-center gap-2">${iconSvg('user-plus', 'w-5 h-5 text-[#64101B]')}<h3 class="font-display text-xl font-bold text-[#1D1815]">Registrar Cliente y Plan</h3></div>
                 <p class="text-xs text-[#66584E]">Solo el <strong>nombre</strong> es obligatorio. Si dejas la dirección vacía se usará la del local (${escapeHtml(CATATUMBO_INFO.address)}).</p>
                 ${clientFields.map((f) => `<div><label class="block text-xs font-semibold text-[#5A2E1B] mb-1">${f.label}</label><input ${f.req ? 'required ' : ''}type="${f.type}" data-input="${f.key}" value="${escapeHtml(f.val)}" placeholder="${escapeHtml(f.ph)}" class="w-full px-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-sm${f.mono ? ' font-mono-tabular' : ''}" /></div>`).join('')}
@@ -2236,7 +2237,7 @@
                 </button>
               </form>
               <div class="lg:col-span-8 space-y-4">
-                <div class="bg-white border border-[#E2D5C5] rounded-xl p-5 space-y-4">
+                <div class="bg-white border border-[#E2D5C5] rounded-xl p-4 sm:p-5 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-semibold text-[#5A2E1B]">Tiqueteras registradas (${portalState.clients.length})</span>
                     <button type="button" data-action="admin-refresh-clients" ${adminUi.clientsRefreshing ? 'disabled ' : ''}class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] hover:bg-[#F2EAE0] text-xs font-semibold text-[#181513] disabled:opacity-60">
@@ -2244,19 +2245,19 @@
                       <span>${adminUi.clientsRefreshing ? 'Actualizando...' : 'Actualizar listado'}</span>
                     </button>
                   </div>
-                  <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="relative flex-1 min-w-[220px]">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="relative flex-1 sm:min-w-[220px]">
                       <span class="w-4 h-4 text-[#8C7B6E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">${iconSvg('search', 'w-4 h-4')}</span>
                       <input id="admin-client-search" type="text" data-input="admin-client-search" value="${escapeHtml(adminUi.clientSearch)}" placeholder="Filtrar por nombre, teléfono o código CAT-1235-TRE" class="w-full pl-9 pr-3 py-2 rounded-lg border border-[#D8C9B8] bg-[#FAF7F2] text-xs" />
                     </div>
-                    <div class="flex items-center gap-1 p-1 bg-[#F2EAE0] rounded-lg">
+                    <div class="flex items-center gap-1 p-1 bg-[#F2EAE0] rounded-lg w-fit">
                       ${['todos', 'activo', 'agotado'].map((f) => `<button type="button" data-action="admin-client-filter" data-filter="${f}" class="px-3 py-1 rounded-md text-xs font-medium capitalize ${adminUi.clientFilter === f ? 'bg-white text-[#1D1815]' : 'text-[#66584E]'}">${f}</button>`).join('')}
                     </div>
                   </div>
-                  <div class="overflow-x-auto">
+                  <div class="sm:overflow-x-auto">
                     <table class="w-full text-sm">
-                      <thead><tr class="text-left text-xs text-[#66584E] border-b border-[#E2D5C5]"><th class="py-2.5 pr-2.5 font-semibold">Código</th><th class="py-2.5 pr-2.5 font-semibold">Cliente</th><th class="py-2.5 pr-2.5 font-semibold text-right">Saldo</th><th class="py-2.5 pr-2.5 font-semibold">Prot. Extra</th><th class="py-2.5 font-semibold text-right">Control Tiquetera</th></tr></thead>
-                      <tbody id="admin-clients-tbody">${renderAdminClientsTbodyHtml()}</tbody>
+                      <thead class="hidden sm:table-header-group"><tr class="text-left text-xs text-[#66584E] border-b border-[#E2D5C5]"><th class="py-2.5 pr-2.5 font-semibold">Código</th><th class="py-2.5 pr-2.5 font-semibold">Cliente</th><th class="py-2.5 pr-2.5 font-semibold text-right">Saldo</th><th class="py-2.5 pr-2.5 font-semibold">Prot. Extra</th><th class="py-2.5 font-semibold text-right">Control Tiquetera</th></tr></thead>
+                      <tbody id="admin-clients-tbody" class="block sm:table-row-group">${renderAdminClientsTbodyHtml()}</tbody>
                     </table>
                   </div>
                 </div>
@@ -2429,7 +2430,7 @@
         }
 
         return `
-          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6 sm:space-y-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E2D5C5]">
               <div>
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -2446,7 +2447,7 @@
                 <div><div class="text-xs text-[#66584E]">Facturas pendientes</div><div class="font-mono-tabular text-xl font-bold text-[#1D1815]">${pendingBills.length}</div></div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F2EAE0] rounded-xl w-fit">${adminTabsHtml}</div>
+            <div class="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F2EAE0] rounded-xl w-full sm:w-fit">${adminTabsHtml}</div>
             ${tabBodyHtml}
           </section>
         `;
@@ -2476,10 +2477,10 @@
         };
 
         root.innerHTML = `
-          <div class="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1D1815]">
+          <div class="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1D1815] overflow-x-hidden">
             ${renderNavbar()}
             <div id="catatumbo-toast-host"></div>
-            <main class="flex-1">${(views[appUi.activeSection] || renderDailyMenuHero)()}</main>
+            <main class="flex-1 overflow-x-hidden">${(views[appUi.activeSection] || renderDailyMenuHero)()}</main>
             ${renderOrderDrawer()}
             ${renderFooter()}
           </div>
@@ -3227,11 +3228,8 @@
           drawerUi.planCardCode = target.value.toUpperCase();
           drawerUi.verifiedPlan = null;
           drawerUi.planLookupMsg = '';
-          updateDrawerPlanBoxOnly();
-        } else if (key === 'drawer-qty') {
-          const parsed = parseInt(target.value, 10);
-          if (!Number.isNaN(parsed) && parsed >= 1) setBowlCount(Math.min(30, parsed));
-        } else if (key === 'drawer-name') drawerUi.customerName = target.value;
+        } else if (key === 'drawer-qty') setBowlCount(Number(target.value));
+        else if (key === 'drawer-name') drawerUi.customerName = target.value;
         else if (key === 'drawer-phone') drawerUi.customerPhone = target.value;
         else if (key === 'drawer-address') {
           drawerUi.deliveryAddress = target.value;
@@ -3240,14 +3238,12 @@
           if (host) host.innerHTML = renderDrawerAddressSuggestionsHtml();
         } else if (key === 'drawer-delivery-time') drawerUi.deliveryTime = target.value;
         else if (key === 'drawer-notes') drawerUi.notes = target.value;
-        else if (key === 'admin-pin-unlock') {
-          adminUi.pinInput = target.value;
-          adminUi.pinError = '';
-        } else if (key === 'admin-new-capsule') adminUi.newInputs[target.dataset.presetKey] = target.value;
+        else if (key === 'admin-pin-unlock') adminUi.pinInput = target.value;
+        else if (key === 'admin-new-capsule') adminUi.newInputs[target.dataset.presetKey] = target.value;
         else if (key === 'admin-menu-notes') adminUi.draftMenu.notes = target.value;
         else if (key === 'admin-client-name') adminUi.clientName = target.value;
         else if (key === 'admin-client-phone') adminUi.clientPhone = target.value;
-        else if (key === 'admin-client-code') adminUi.clientCode = target.value.toUpperCase();
+        else if (key === 'admin-client-code') adminUi.clientCode = target.value;
         else if (key === 'admin-client-address') adminUi.clientAddress = target.value;
         else if (key === 'admin-client-notes') adminUi.clientNotes = target.value;
         else if (key === 'admin-client-search') {
@@ -3260,6 +3256,7 @@
         } else if (key === 'admin-order-status') {
           const orderId = target.dataset.orderId, nextStatus = target.value;
           setPortalState(Object.assign({}, portalState, { orders: portalState.orders.map((o) => o.id === orderId ? Object.assign({}, o, { status: nextStatus }) : o) }), false);
+          renderApp();
           postAndSync('updateOrderStatus', { orderId, status: nextStatus }, false).then((res) => {
             showToast(res.ok ? `Estado actualizado a ${ORDER_STATUS_LABELS[nextStatus] || nextStatus}.` : `Error al sincronizar: ${res.error}`);
           });
@@ -3270,191 +3267,170 @@
         else if (key === 'admin-exp-status') adminUi.expStatus = target.value;
         else if (key === 'admin-exp-notes') adminUi.expNotes = target.value;
         else if (key === 'admin-exp-filter-month') {
-          adminUi.expFilterMonth = target.value || currentMonthISO;
+          adminUi.expFilterMonth = target.value || getBogotaDateISO().slice(0, 7);
           renderApp();
-        } else if (key === 'admin-bbva-key') {
-          adminUi.draftBbvaKey = target.value;
-          const el = document.getElementById('admin-preview-bbva');
-          if (el) el.textContent = target.value || CATATUMBO_INFO.bbvaHandle;
-        } else if (key === 'admin-nequi-number') {
-          adminUi.draftNequiNumber = target.value;
-          const el = document.getElementById('admin-preview-nequi');
-          if (el) el.textContent = target.value || CATATUMBO_INFO.nequiNumber;
-        } else if (key === 'admin-show-bbva') {
+        } else if (key === 'admin-bbva-key') adminUi.draftBbvaKey = target.value;
+        else if (key === 'admin-nequi-number') adminUi.draftNequiNumber = target.value;
+        else if (key === 'admin-show-bbva') {
           adminUi.draftShowBbva = Boolean(target.checked);
           renderApp();
         } else if (key === 'admin-show-nequi') {
           adminUi.draftShowNequi = Boolean(target.checked);
           renderApp();
-        }
-      }
-
-      function handleDocumentChange(event) {
-        const target = event.target instanceof Element ? event.target : null;
-        if (!target) return;
-        const key = target.dataset?.input;
-        const file = target.files?.[0];
-        if (!file) return;
-
-        if (key === 'admin-daily-menu-image') {
-          readMenuImageAsDataUrl(file).then((dataUrl) => {
-            adminUi.draftDailyMenuImage = dataUrl;
-            renderApp();
-            showToast('Imagen del Menú del Día cargada. Pulsa "Publicar Menú de Hoy" para guardarla.');
-          });
+        } else if (key === 'admin-daily-menu-image') {
+          const file = target.files && target.files[0];
+          if (file) {
+            readMenuImageAsDataUrl(file).then((dataUrl) => {
+              adminUi.draftDailyMenuImage = dataUrl;
+              renderApp();
+            }).catch(() => showToast('No se pudo cargar la imagen del menú.'));
+          }
         } else if (key === 'admin-menu-pdf-file') {
-          readPdfFileAsDataUrl(file).then((dataUrl) => {
-            adminUi.draftPdfDataUrl = dataUrl;
-            adminUi.draftPdfFileName = file.name;
+          const file = target.files && target.files[0];
+          if (file) {
+            adminUi.draftPdfFileName = file.name || 'menu.pdf';
             adminUi.pdfSavedMsg = '';
-            renderApp();
-            showToast(`PDF "${file.name}" listo. Pulsa "Guardar PDF en Nube" para subirlo a Google Drive.`);
-          });
+            readPdfFileAsDataUrl(file).then((dataUrl) => {
+              adminUi.draftPdfDataUrl = dataUrl;
+              memoryPdfDataUrl = dataUrl;
+              memoryPdfFileName = adminUi.draftPdfFileName;
+              renderApp();
+            }).catch(() => showToast('No se pudo leer el archivo PDF seleccionado.'));
+          }
         } else if (key === 'admin-plan-image-file') {
-          readMenuImageAsDataUrl(file).then((dataUrl) => {
-            adminUi.draftPlanImageDataUrl = dataUrl;
+          const file = target.files && target.files[0];
+          if (file) {
             adminUi.planImageSavedMsg = '';
-            renderApp();
-            showToast(`Imagen "${file.name}" lista. Pulsa "Guardar Imagen del Plan" para subirla.`);
-          });
+            readMenuImageAsDataUrl(file).then((dataUrl) => {
+              adminUi.draftPlanImageDataUrl = dataUrl;
+              renderApp();
+            }).catch(() => showToast('No se pudo cargar la imagen del Plan.'));
+          }
         }
       }
 
       function handleDocumentSubmit(event) {
-        const form = event.target instanceof Element ? event.target.closest('form[data-form]') : null;
+        const form = event.target instanceof HTMLFormElement ? event.target : null;
         if (!form) return;
+        const formType = form.dataset?.form;
+        if (!formType) return;
         event.preventDefault();
-        const fType = form.dataset.form;
 
-        if (fType === 'plan-lookup') {
-          const trimmed = planUi.query.trim();
+        if (formType === 'plan-lookup') {
+          const q = planUi.query.trim();
           planUi.searched = true;
           planUi.errorMsg = '';
-          if (!trimmed) {
-            planUi.results = [];
+          const localMatches = findClientsByQuery(portalState.clients, q);
+          if (!String(portalState.settings.appsScriptUrl || '').trim()) {
+            planUi.results = localMatches;
             planUi.remoteTxs = null;
             return renderApp();
           }
           planUi.loading = true;
-          planUi.results = findClientsByQuery(portalState.clients, trimmed);
           renderApp();
-          callAppsScript('GET', 'lookupPlan', { query: trimmed }).then((res) => {
+          callAppsScript('GET', 'lookupPlan', { query: q }).then((res) => {
             planUi.loading = false;
             if (res.ok && res.data?.ok) {
               planUi.results = Array.isArray(res.data.clients) ? res.data.clients : [];
               planUi.remoteTxs = Array.isArray(res.data.transactions) ? res.data.transactions : [];
             } else {
-              planUi.results = findClientsByQuery(portalState.clients, trimmed);
+              planUi.results = localMatches;
               planUi.remoteTxs = null;
-              planUi.errorMsg = 'Mostrando caché local: ' + (res.error || 'sin conexión a Google Sheets');
+              if (localMatches.length === 0) planUi.errorMsg = 'No se pudo consultar en línea: ' + (res.error || 'Error de conexión');
             }
             renderApp();
           });
           return;
         }
 
-        if (fType === 'drawer-confirm') {
-          if (drawerUi.submitting) return;
-          const hasCart = appUi.cart.length > 0;
-          const bowlsCount = drawerUi.bowls.length;
-          if (!hasCart && bowlsCount === 0) return;
-
-          if (drawerUi.usePlanMode) {
-            let vp = drawerUi.verifiedPlan;
-            if (!vp && drawerUi.planCardCode.trim()) {
-              vp = findClientsByQuery(portalState.clients, drawerUi.planCardCode.trim())[0] || null;
-              drawerUi.verifiedPlan = vp;
-            }
-            if (!vp) {
-              drawerUi.planLookupMsg = 'Valida primero tu código de plan para cruzar el consumo con tu tiquetera.';
-              return updateDrawerPlanBoxOnly();
-            }
-            if (bowlsCount > vp.remainingLunches) {
-              drawerUi.planLookupMsg = `Tu tarjeta ${vp.cardCode} tiene ${vp.remainingLunches} almuerzos disponibles y pediste ${bowlsCount}.`;
-              return updateDrawerPlanBoxOnly();
-            }
+        if (formType === 'drawer-confirm') {
+          const code = drawerUi.planCardCode.trim().toUpperCase();
+          const matchedClient = drawerUi.usePlanMode ? (drawerUi.verifiedPlan || findClientsByQuery(portalState.clients, code)[0] || null) : null;
+          if (drawerUi.usePlanMode && !matchedClient) {
+            drawerUi.planLookupMsg = 'Valida primero tu código único de tarjeta o número celular.';
+            return updateDrawerPlanBoxOnly();
+          }
+          if (drawerUi.usePlanMode && matchedClient && drawerUi.bowls.length > matchedClient.remainingLunches) {
+            drawerUi.planLookupMsg = `Saldo insuficiente: tu tarjeta tiene ${matchedClient.remainingLunches} almuerzos disponibles.`;
+            return updateDrawerPlanBoxOnly();
           }
 
           drawerUi.submitting = true;
           renderApp();
 
-          const builtBowls = drawerUi.bowls.map(buildBowlCartItem);
-          const mergedItems = [...appUi.cart, ...builtBowls];
-          const subtotalCOP = mergedItems.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
+          const items = drawerUi.bowls.map((b, idx) => buildBowlCartItem(b, idx));
+          const usedFreeBonus = drawerUi.usePlanMode && drawerUi.bowls.some((b) => b.useBonusProtein);
+          const totalCOP = items.reduce((s, it) => s + it.unitPrice * it.quantity, 0);
           const orderCode = generateOrderCode();
-          const orderId = 'ord-' + Date.now();
-          const vp = drawerUi.verifiedPlan;
-          const usesFreeBonusAny = drawerUi.bowls.some((b) => drawerUi.usePlanMode && b.useBonusProtein);
-          const planLunchesCount = drawerUi.usePlanMode ? bowlsCount : 0;
+          const cleanAddress = drawerUi.deliveryAddress.trim() || matchedClient?.address || CATATUMBO_INFO.address;
+          const isPlanOrder = drawerUi.usePlanMode && Boolean(matchedClient);
 
-          const newOrder = {
-            id: orderId,
+          const orderPayload = {
+            id: 'ord-' + Date.now(),
             orderCode,
             customerName: drawerUi.customerName.trim(),
             customerPhone: drawerUi.customerPhone.trim(),
-            deliveryAddress: drawerUi.deliveryAddress.trim(),
-            deliveryNeighborhood: 'Chapinero / Bogotá',
+            deliveryAddress: cleanAddress,
+            deliveryNeighborhood: isPlanOrder ? 'Zona Plan Catatumbo' : 'Por confirmar según dirección',
             deliveryTime: drawerUi.deliveryTime,
-            paymentMethod: drawerUi.usePlanMode ? 'plan_tiquetera' : 'transferencia_domicilio',
-            planCardCode: drawerUi.usePlanMode && vp ? vp.cardCode : undefined,
-            planDeducted: Boolean(drawerUi.usePlanMode && vp),
-            items: mergedItems,
-            totalCOP: subtotalCOP,
+            paymentMethod: isPlanOrder ? 'plan_tiquetera' : 'domicilio_por_confirmar',
+            planCardCode: isPlanOrder ? matchedClient.cardCode : undefined,
+            useBonusProtein: usedFreeBonus,
+            items,
+            totalCOP,
             status: 'pendiente',
-            notes: drawerUi.notes.trim() || undefined,
             createdAt: new Date().toISOString(),
+            notes: drawerUi.notes.trim() || undefined,
+            planDeducted: isPlanOrder,
           };
 
-          const nextClients = drawerUi.usePlanMode && vp
-            ? portalState.clients.map((c) => {
-                if (c.cardCode !== vp.cardCode) return c;
-                const nextRem = Math.max(0, c.remainingLunches - planLunchesCount);
-                return Object.assign({}, c, {
-                  remainingLunches: nextRem,
-                  bonusProteinAvailable: usesFreeBonusAny ? false : c.bonusProteinAvailable,
-                  status: nextRem === 0 ? 'agotado' : 'activo',
-                  updatedAt: new Date().toISOString(),
-                });
-              })
-            : portalState.clients;
+          const lunchesUsed = isPlanOrder ? items.reduce((s, it) => s + (it.isCoveredByPlan ? it.quantity : 0), 0) : 0;
+          const nextRemaining = isPlanOrder ? Math.max(0, matchedClient.remainingLunches - lunchesUsed) : 0;
+          const nextBonus = isPlanOrder && usedFreeBonus ? false : matchedClient?.bonusProteinAvailable;
 
-          const nextTxs = drawerUi.usePlanMode && vp
-            ? [createTransaction(vp, 'consumo', -planLunchesCount, Math.max(0, vp.remainingLunches - planLunchesCount), `Domicilio ${orderCode} (${planLunchesCount} almuerzo/s)`, orderId), ...portalState.transactions]
-            : portalState.transactions;
+          const finishOrder = () => {
+            drawerUi.submitting = false;
+            drawerUi.confirmedOrder = orderPayload;
+            appUi.cart = [];
+            if (isPlanOrder && appUi.activePlanForOrder && appUi.activePlanForOrder.cardCode === matchedClient.cardCode) {
+              appUi.activePlanForOrder = Object.assign({}, appUi.activePlanForOrder, {
+                remainingLunches: nextRemaining,
+                status: nextRemaining === 0 ? 'agotado' : 'activo',
+                bonusProteinAvailable: nextBonus,
+              });
+            }
+            renderApp();
+          };
 
-          setPortalState(Object.assign({}, portalState, { orders: [newOrder, ...portalState.orders], clients: nextClients, transactions: nextTxs }), false);
-          appUi.cart = [];
-          drawerUi.submitting = false;
-          drawerUi.confirmedOrder = newOrder;
-          renderApp();
+          setPortalState(Object.assign({}, portalState, {
+            orders: [orderPayload, ...portalState.orders],
+            clients: isPlanOrder ? portalState.clients.map((c) => c.cardCode === matchedClient.cardCode ? Object.assign({}, c, { remainingLunches: nextRemaining, status: nextRemaining === 0 ? 'agotado' : 'activo', bonusProteinAvailable: nextBonus, updatedAt: new Date().toISOString() }) : c) : portalState.clients,
+            transactions: isPlanOrder ? [createTransaction(matchedClient, 'consumo', -lunchesUsed, nextRemaining, `Domicilio ${orderCode} (${items.length} almuerzo/s)`, orderPayload.id), ...portalState.transactions] : portalState.transactions,
+          }), false);
 
-          postAndSync('createOrder', { order: newOrder, deductPlan: Boolean(drawerUi.usePlanMode && vp), useBonusProtein: usesFreeBonusAny }, false)
-            .then((res) => { if (!res.ok) showToast(`Guardado local · Sincronización pendiente: ${res.error}`); });
+          postAndSync('createOrder', { order: orderPayload, deductPlan: isPlanOrder, useBonusProtein: usedFreeBonus }, false).then(finishOrder);
           return;
         }
 
-        if (fType === 'admin-unlock') {
-          const expectedPin = portalState.settings.adminPin || '1990';
-          if (adminUi.pinInput.trim() === expectedPin) {
+        if (formType === 'admin-unlock') {
+          if (adminUi.pinInput.trim() === (portalState.settings.adminPin || '1990')) {
             adminUi.unlocked = true;
             adminUi.pinError = '';
-            syncDraftsWithPortalState();
-            renderApp();
-            syncRemoteBootstrap();
+            adminUi.pinInput = '';
           } else {
-            adminUi.pinError = 'PIN incorrecto. Verifica e intenta nuevamente.';
-            renderApp();
+            adminUi.pinError = 'PIN incorrecto. Usa 1990.';
           }
-          return;
+          return renderApp();
         }
 
-        if (fType === 'admin-create-client') {
+        if (formType === 'admin-create-client') {
           if (!adminUi.clientName.trim()) return;
           adminUi.busyAction = 'create-client';
           renderApp();
 
           const code = (adminUi.clientCode.trim() || generateCardCode(portalState.clients)).toUpperCase();
           const now = new Date().toISOString();
+          const cleanAddress = adminUi.clientAddress.trim() || CATATUMBO_INFO.address;
           const newClient = {
             id: 'cli-' + Date.now(),
             cardCode: code,
@@ -3466,24 +3442,27 @@
             status: 'activo',
             createdAt: now,
             updatedAt: now,
-            address: adminUi.clientAddress.trim() || CATATUMBO_INFO.address,
+            address: cleanAddress,
             notes: adminUi.clientNotes.trim() || undefined,
           };
-          const initTx = createTransaction(newClient, 'apertura_plan', CATATUMBO_INFO.planLunchesCount, CATATUMBO_INFO.planLunchesCount, 'Apertura Plan 10 Almuerzos');
 
-          setPortalState(Object.assign({}, portalState, { clients: [newClient, ...portalState.clients], transactions: [initTx, ...portalState.transactions] }), false);
-          Object.assign(adminUi, { clientName: '', clientPhone: '', clientCode: '', clientAddress: '', clientNotes: '', busyAction: '' });
-          renderApp();
+          Object.assign(adminUi, { clientName: '', clientPhone: '', clientCode: '', clientAddress: '', clientNotes: '' });
+          setPortalState(Object.assign({}, portalState, {
+            clients: [newClient, ...portalState.clients],
+            transactions: [createTransaction(newClient, 'apertura_plan', CATATUMBO_INFO.planLunchesCount, CATATUMBO_INFO.planLunchesCount, 'Apertura Plan 10 Almuerzos ($179.900)'), ...portalState.transactions],
+          }), false);
 
           postAndSync('createClient', { client: newClient }, false).then((res) => {
-            showToast(res.ok ? `Plan creado para ${newClient.name} (${code}).` : `Guardado local · Pendiente nube: ${res.error}`);
+            adminUi.busyAction = '';
+            renderApp();
+            showToast(res.ok ? `Plan creado para ${newClient.name} · Código ${newClient.cardCode}` : `Error al sincronizar: ${res.error}`);
           });
           return;
         }
 
-        if (fType === 'admin-create-expense') {
+        if (formType === 'admin-create-expense') {
           const amountNum = Number(adminUi.expAmount);
-          if (!adminUi.expDescription.trim() || Number.isNaN(amountNum) || amountNum <= 0) return;
+          if (!adminUi.expDescription.trim() || !amountNum || amountNum <= 0) return;
           adminUi.busyAction = 'create-expense';
           renderApp();
 
@@ -3492,69 +3471,85 @@
             category: adminUi.expCategory,
             dateISO: adminUi.expDate || getBogotaDateISO(),
             description: adminUi.expDescription.trim(),
-            amountCOP: amountNum,
+            amountCOP: Math.round(amountNum),
             dueDate: adminUi.expDueDate || undefined,
             status: adminUi.expStatus,
             notes: adminUi.expNotes.trim() || undefined,
             createdAt: new Date().toISOString(),
           };
 
+          Object.assign(adminUi, { expDescription: '', expAmount: '', expDueDate: '', expNotes: '' });
           setPortalState(Object.assign({}, portalState, { expenses: [newExp, ...portalState.expenses] }), false);
-          Object.assign(adminUi, { expDescription: '', expAmount: '', expDueDate: '', expNotes: '', busyAction: '' });
-          renderApp();
 
           postAndSync('createExpense', { expense: newExp }, false).then((res) => {
-            showToast(res.ok ? 'Movimiento guardado en Google Sheets.' : `Guardado local · Pendiente nube: ${res.error}`);
+            adminUi.busyAction = '';
+            renderApp();
+            showToast(res.ok ? 'Movimiento guardado en Google Sheets.' : `Error al sincronizar: ${res.error}`);
           });
           return;
         }
 
-        if (fType === 'admin-save-payments') {
+        if (formType === 'admin-save-payments') {
           adminUi.busyAction = 'save-payments';
           adminUi.paymentSavedMsg = '';
           renderApp();
 
-          const nextBbva = adminUi.draftBbvaKey.trim() || CATATUMBO_INFO.bbvaHandle;
-          const nextNequi = adminUi.draftNequiNumber.trim() || CATATUMBO_INFO.nequiNumber;
           const nextSettings = Object.assign({}, portalState.settings, {
-            bbvaKey: nextBbva,
-            nequiNumber: nextNequi,
-            showBbvaToClient: Boolean(adminUi.draftShowBbva),
-            showNequiToClient: Boolean(adminUi.draftShowNequi),
+            bbvaKey: adminUi.draftBbvaKey.trim() || CATATUMBO_INFO.bbvaHandle,
+            nequiNumber: adminUi.draftNequiNumber.trim() || CATATUMBO_INFO.nequiNumber,
+            showBbvaToClient: adminUi.draftShowBbva,
+            showNequiToClient: adminUi.draftShowNequi,
           });
 
           setPortalState(Object.assign({}, portalState, { settings: nextSettings }), false);
           postAndSync('savePaymentSettings', {
-            bbvaKey: nextBbva,
-            nequiNumber: nextNequi,
-            showBbvaToClient: Boolean(adminUi.draftShowBbva),
-            showNequiToClient: Boolean(adminUi.draftShowNequi),
+            bbvaKey: nextSettings.bbvaKey,
+            nequiNumber: nextSettings.nequiNumber,
+            showBbvaToClient: nextSettings.showBbvaToClient,
+            showNequiToClient: nextSettings.showNequiToClient,
           }, false).then((res) => {
             adminUi.busyAction = '';
-            adminUi.paymentSavedMsg = res.ok ? 'Medios de pago guardados y visibles para el cliente.' : `Guardado local · Pendiente nube: ${res.error}`;
+            adminUi.paymentSavedMsg = res.ok ? 'Guardado en Google Sheets.' : `Guardado local · Pendiente nube: ${res.error}`;
             renderApp();
           });
           return;
         }
 
-        if (fType === 'admin-save-pdf') {
-          const hasFile = Boolean(adminUi.draftPdfDataUrl);
-          const hasExistingCloudPdf = Boolean(portalState.settings.menuPdfFileId || portalState.settings.menuPdfName);
-          if (!hasFile && !hasExistingCloudPdf) {
-            adminUi.pdfSavedMsg = 'Selecciona un archivo PDF antes de guardar.';
+        if (formType === 'admin-save-plan-image') {
+          const planDataUrl = adminUi.draftPlanImageDataUrl || '';
+          if (!planDataUrl) {
+            adminUi.planImageSavedMsg = 'Selecciona primero una imagen del Plan.';
             return renderApp();
           }
-          if (!hasFile && hasExistingCloudPdf) {
-            adminUi.pdfSavedMsg = 'El PDF ya está guardado en Google Drive y listo para verse en HD.';
-            return renderApp();
-          }
+          adminUi.busyAction = 'save-plan-image';
+          adminUi.planImageSavedMsg = 'Subiendo imagen del Plan a Google Drive...';
+          renderApp();
 
+          postAndSync('savePlanImage', { planImageDataUrl: planDataUrl }, false).then((res) => {
+            adminUi.busyAction = '';
+            if (res.ok) {
+              adminUi.draftPlanImageDataUrl = '';
+              adminUi.draftPlanImageUrl = portalState.settings.planImageUrl || planDataUrl;
+              adminUi.planImageSavedMsg = 'Imagen del Plan guardada en Google Drive y visible en Menú de Hoy.';
+            } else {
+              adminUi.planImageSavedMsg = `Error al subir imagen: ${res.error}`;
+            }
+            renderApp();
+          });
+          return;
+        }
+
+        if (formType === 'admin-save-pdf') {
+          const pdfDataUrl = adminUi.draftPdfDataUrl || memoryPdfDataUrl || '';
+          const fileName = adminUi.draftPdfFileName || memoryPdfFileName || 'menu.pdf';
+          if (!pdfDataUrl) {
+            adminUi.pdfSavedMsg = 'Selecciona primero un archivo PDF desde tu computador.';
+            return renderApp();
+          }
           adminUi.busyAction = 'save-pdf';
           adminUi.pdfSavedMsg = 'Subiendo PDF a Google Drive...';
           renderApp();
 
-          const fileName = adminUi.draftPdfFileName || 'menu-catatumbo.pdf';
-          const pdfDataUrl = adminUi.draftPdfDataUrl;
           memoryPdfDataUrl = pdfDataUrl;
           memoryPdfFileName = fileName;
           preloadedPdfPages = null;
@@ -3562,41 +3557,12 @@
 
           postAndSync('saveMenuPdf', { fileName, pdfDataUrl }, false).then((res) => {
             adminUi.busyAction = '';
-            if (res.ok && res.data?.ok !== false) {
+            if (res.ok) {
               adminUi.draftPdfDataUrl = '';
-              adminUi.draftPdfFileName = res.data?.fileName || fileName;
-              adminUi.pdfSavedMsg = 'PDF subido a Google Drive y listo para verse en HD.';
+              adminUi.pdfSavedMsg = 'PDF guardado en Google Drive y listo para precargarse en HD.';
               prefetchMenuPdfInBackground();
             } else {
-              adminUi.pdfSavedMsg = `Error al subir PDF: ${res.error || res.data?.error || 'verifica el Apps Script'}`;
-            }
-            renderApp();
-          });
-          return;
-        }
-
-        if (fType === 'admin-save-plan-image') {
-          if (!adminUi.draftPlanImageDataUrl) {
-            adminUi.planImageSavedMsg = 'Selecciona una imagen del Plan antes de guardar.';
-            return renderApp();
-          }
-          adminUi.busyAction = 'save-plan-image';
-          adminUi.planImageSavedMsg = 'Subiendo imagen del Plan a Google Drive...';
-          renderApp();
-
-          postAndSync('savePlanImage', { planImageDataUrl: adminUi.draftPlanImageDataUrl }, false).then((res) => {
-            adminUi.busyAction = '';
-            if (res.ok && res.data?.ok !== false) {
-              const savedUrl = res.data?.planImageUrl || adminUi.draftPlanImageDataUrl;
-              const savedFileId = res.data?.planImageFileId || portalState.settings.planImageFileId;
-              setPortalState(Object.assign({}, portalState, {
-                settings: Object.assign({}, portalState.settings, { planImageUrl: savedUrl, planImageFileId: savedFileId }),
-              }), false);
-              adminUi.draftPlanImageDataUrl = '';
-              adminUi.draftPlanImageUrl = savedUrl;
-              adminUi.planImageSavedMsg = 'Imagen del Plan guardada y visible en Menú de Hoy.';
-            } else {
-              adminUi.planImageSavedMsg = `Error al subir imagen: ${res.error || res.data?.error || 'verifica el Apps Script'}`;
+              adminUi.pdfSavedMsg = `Error al subir PDF: ${res.error}`;
             }
             renderApp();
           });
@@ -3605,21 +3571,12 @@
 
       document.addEventListener('click', handleDocumentClick);
       document.addEventListener('input', handleDocumentInput);
-      document.addEventListener('change', handleDocumentChange);
+      document.addEventListener('change', handleDocumentInput);
       document.addEventListener('submit', handleDocumentSubmit);
 
-      renderApp();
       applyUrlQueryRouting();
-      syncRemoteBootstrap().then(() => {
-        if (planUi.searched && planUi.query.trim()) {
-          planUi.results = findClientsByQuery(portalState.clients, planUi.query.trim());
-          if (appUi.activeSection === 'plan') renderApp();
-        }
-        const inviteCode = String(new URLSearchParams(window.location.search).get('invite') || '').trim().toUpperCase();
-        if (inviteCode) {
-          validateInviteAvailability(inviteCode);
-        }
-      });
+      renderApp();
+      syncRemoteBootstrap();
     })();
     </script>
   </body>
