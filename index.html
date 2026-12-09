@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Kelié Lenses &amp; Beauty — Catálogo</title>
   <style>
     :root {
@@ -610,7 +613,6 @@
       </div>
 
       <div class="admin-panel active" id="tabTasa">
-        <!-- 2 Barras de Selección de Colores Base -->
         <div class="color-bars-card">
           <div class="color-bars-title">Colores Base de la Tienda (Marca y Fondo)</div>
           <div class="admin-grid-2">
@@ -769,7 +771,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbw2kfUPLi1j65bHrEaYu6PrCNsyWamUAk1i707sirPhROSWfFz-1BP7wQ9X4uick1_bRQ/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v2";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v3";
 
     const PAISES = [
       ["58", "+58 (VE)"], ["57", "+57 (CO)"], ["1", "+1 (US/CA)"],
@@ -994,19 +996,21 @@
 
     async function cargarCatalogo() {
       try {
-        const cached = sessionStorage.getItem(CACHE_KEY);
-        if (cached) {
-          aplicarDatosCatalogo(JSON.parse(cached));
-        }
-      } catch (_) {}
-
-      try {
-        const res = await fetch(`${API_URL}?action=catalog`);
+        const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, {
+          cache: "no-store"
+        });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Error al cargar catálogo");
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
         aplicarDatosCatalogo(data);
       } catch (err) {
+        try {
+          const cached = sessionStorage.getItem(CACHE_KEY);
+          if (cached) {
+            aplicarDatosCatalogo(JSON.parse(cached));
+            return;
+          }
+        } catch (_) {}
         if (!state.productos.length) {
           $("gridProductos").innerHTML = `<p style="color: var(--peligro);">No se pudo cargar el catálogo: ${escHtml(err.message)}</p>`;
         }
@@ -1438,7 +1442,9 @@
       const msg = $("msgPin");
 
       try {
-        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(pin)}`);
+        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, {
+          cache: "no-store"
+        });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "PIN incorrecto");
 
@@ -1453,7 +1459,9 @@
     }
 
     async function refrescarAdminData() {
-      const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(state.adminPin)}`);
+      const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(state.adminPin)}&_t=${Date.now()}`, {
+        cache: "no-store"
+      });
       const data = await res.json();
       if (data.ok) {
         state.adminData = data;
