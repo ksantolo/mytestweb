@@ -117,7 +117,6 @@
       background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
     }
-    /* Proporción 3:4 optimizada para fotos verticales 880x1200 sin recortar rostros/ojos */
     .card-img {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -211,7 +210,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--blanco); border-radius: 18px; width: 100%; max-width: 540px;
+      background: var(--blanco); border-radius: 18px; width: 100%; max-width: 560px;
       max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 18px 40px rgba(25, 18, 52, 0.25);
     }
     .modal-box.wide { width: 92vw; max-width: 92vw; }
@@ -219,7 +218,6 @@
       .modal-backdrop { padding: 10px 4vw; }
       .modal-box.wide { width: 92vw; max-width: 92vw; padding: 14px; }
     }
-    /* Lightbox optimizado para mostrar foto completa 880x1200 sin recortar */
     .lightbox-box { max-width: 560px; text-align: center; }
     .lightbox-img-wrap {
       width: 100%; background: #FAF8FC; border-radius: 14px; overflow: hidden;
@@ -264,19 +262,78 @@
     .color-swatch-btn:hover { border-color: var(--acento); }
     .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); display: inline-block; }
 
+    /* Checklists dinámicos + creación rápida en Admin */
     .options-checklist {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;
+    }
+    .opt-pill-wrap {
+      display: inline-flex; align-items: center;
+      background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 999px;
+      overflow: hidden; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-pill-wrap:has(input:checked) {
+      border-color: var(--acento); background: #FDF4F8;
     }
     .opt-pill-check {
       display: inline-flex; align-items: center; gap: 6px;
-      background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 999px;
-      padding: 6px 12px; font-size: 12.5px; font-weight: 700; color: var(--texto);
-      cursor: pointer; user-select: none; transition: border-color 0.15s ease, background 0.15s ease;
+      padding: 6px 11px; font-size: 12.5px; font-weight: 700; color: var(--texto);
+      cursor: pointer; user-select: none;
     }
     .opt-pill-check input[type="checkbox"] { width: auto; accent-color: var(--acento); cursor: pointer; }
-    .opt-pill-check:has(input:checked) {
-      border-color: var(--acento); background: #FDF4F8;
+    .opt-pill-del {
+      border: none; background: transparent; color: var(--peligro);
+      font-size: 12px; font-weight: 800; padding: 6px 9px 6px 2px; cursor: pointer;
     }
+    .opt-pill-del:hover { opacity: 0.75; }
+    .opt-add-row {
+      display: flex; gap: 6px; margin-top: 9px;
+    }
+    .opt-add-row input {
+      flex: 1; padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--borde);
+      font-size: 12.5px; background: #FFFFFF;
+    }
+
+    /* Sub-paneles en Checkout: Divisas vuelto, Pago Mixto y Términos de Entrega */
+    .checkout-subcard {
+      background: #FAF9FC; border: 1.5px solid var(--borde); border-radius: 12px;
+      padding: 12px; margin-bottom: 12px; font-size: 12.5px;
+    }
+    .checkout-subcard-title {
+      font-weight: 800; font-size: 13px; color: var(--texto); margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .vuelto-feedback {
+      margin-top: 6px; font-size: 12px; font-weight: 700; padding: 6px 9px;
+      border-radius: 8px; background: #E7F7EF; color: var(--exito);
+    }
+    .vuelto-feedback.warn { background: #FFF3CD; color: #6B4E00; }
+    .vuelto-feedback.err { background: #FDECEF; color: var(--peligro); }
+
+    .mixto-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 6px 0; border-bottom: 1px dashed var(--borde);
+    }
+    .mixto-row:last-of-type { border-bottom: none; }
+    .mixto-row label { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--texto); flex: 1; }
+    .mixto-row input {
+      width: 115px; padding: 6px 9px; border-radius: 8px; border: 1.5px solid var(--borde);
+      font-size: 13px; font-weight: 700; text-align: right; background: #FFFFFF;
+    }
+    .mixto-summary {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--borde);
+      font-size: 12px; font-weight: 700; line-height: 1.45;
+    }
+
+    .terms-box {
+      background: #FFF9ED; border: 1.5px solid #F2D388; border-radius: 12px;
+      padding: 12px; margin-bottom: 12px; font-size: 12.5px; color: #573E00; line-height: 1.45;
+    }
+    .terms-box-title { font-weight: 800; font-size: 13px; margin-bottom: 4px; color: #422E00; }
+    .terms-check-label {
+      display: flex; align-items: flex-start; gap: 8px; margin-top: 9px;
+      font-weight: 800; font-size: 12.5px; color: var(--texto); cursor: pointer;
+    }
+    .terms-check-label input { width: auto; margin-top: 2px; accent-color: var(--acento); cursor: pointer; }
 
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
@@ -509,6 +566,7 @@
     </div>
   </div>
 
+  <!-- MODAL CARRITO / CHECKOUT -->
   <div class="modal-backdrop" id="modalCarrito">
     <div class="modal-box">
       <div class="modal-head">
@@ -534,13 +592,49 @@
         <div class="admin-grid-2">
           <div class="field">
             <label>Modalidad de Entrega *</label>
-            <select id="cliEntrega" required></select>
+            <select id="cliEntrega" required onchange="actualizarPanelesCheckout()"></select>
           </div>
           <div class="field">
             <label>Método de Pago *</label>
             <select id="cliPago" required onchange="renderModalCarrito()"></select>
           </div>
         </div>
+
+        <!-- PANEL PAGO MIXTO (solo visible si elige "Pago Mixto") -->
+        <div class="checkout-subcard" id="boxPagoMixto" style="display: none;">
+          <div class="checkout-subcard-title">
+            <span>Desglose de Pago Mixto (USD)</span>
+            <span id="mixtoRestanteBadge" style="font-size: 11.5px; color: var(--acento);"></span>
+          </div>
+          <p style="color: var(--texto-suave); margin-bottom: 8px; font-size: 12px;">
+            Indica el monto en dólares ($) que cancelarás con cada método:
+          </p>
+          <div id="mixtoInputsContainer"></div>
+          <div class="mixto-summary" id="mixtoResumenText"></div>
+        </div>
+
+        <!-- PANEL DENOMINACIÓN DIVISAS / VUELTO (visible si paga en Divisas o usa Divisas en Pago Mixto) -->
+        <div class="checkout-subcard" id="boxDivisasVuelto" style="display: none;">
+          <div class="checkout-subcard-title">
+            <span>Detalle de Billetes / Vuelto en Divisas</span>
+          </div>
+          <div class="field" style="margin-bottom: 4px;">
+            <label>¿Con qué denominación o monto en efectivo pagarás? *</label>
+            <input type="text" id="cliDivisasDetalle" placeholder="Ej. Billete de $20, Billete de $50 o monto exacto" oninput="actualizarCalculoVuelto()" />
+          </div>
+          <div id="vueltoFeedbackBox"></div>
+        </div>
+
+        <!-- TÉRMINOS Y CONDICIONES DE ENTREGA (visible cuando NO es Retiro en La Hoyada) -->
+        <div class="terms-box" id="boxTerminosEntrega" style="display: none;">
+          <div class="terms-box-title" id="termsEntregaTitulo">Condiciones de Entrega</div>
+          <div id="termsEntregaTexto"></div>
+          <label class="terms-check-label">
+            <input type="checkbox" id="chkAceptaTerminosEntrega" />
+            <span>He leído y acepto los términos y condiciones de esta modalidad de entrega.</span>
+          </label>
+        </div>
+
         <button class="btn btn-primary" style="width: 100%; padding: 12px;" type="submit" id="btnConfirmarPedido">
           Confirmar y Reservar Pedido
         </button>
@@ -642,16 +736,33 @@
           </div>
         </div>
 
-        <!-- Opciones de Métodos de Pago y Lugares de Entrega -->
+        <!-- GESTIÓN DINÁMICA DE MÉTODOS DE PAGO Y LUGARES DE ENTREGA -->
         <div class="color-bars-card" style="margin-top: 6px;">
           <div class="admin-grid-2">
             <div class="field" style="margin-bottom: 4px;">
-              <label>Métodos de Pago Habilitados para Clientes</label>
+              <label>Métodos de Pago (Activar, Crear o Eliminar)</label>
               <div class="options-checklist" id="cfgPagosChecklist"></div>
+              <div style="margin-top: 8px;">
+                <label class="opt-pill-wrap" style="padding-right: 4px;">
+                  <span class="opt-pill-check">
+                    <input type="checkbox" id="chkPagoMixtoActivo" checked />
+                    <span>Habilitar opción "Pago Mixto" para clientes</span>
+                  </span>
+                </label>
+              </div>
+              <div class="opt-add-row">
+                <input type="text" id="nuevoMetodoPagoInput" placeholder="Nuevo método (ej. PayPal, Wally, Banesco Panamá...)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarOpcionConfig('pago');}" />
+                <button type="button" class="btn btn-soft btn-sm" onclick="agregarOpcionConfig('pago')">+ Agregar</button>
+              </div>
             </div>
+
             <div class="field" style="margin-bottom: 4px;">
-              <label>Lugares y Modalidades de Entrega Habilitados</label>
+              <label>Lugares y Modalidades de Entrega (Activar, Crear o Eliminar)</label>
               <div class="options-checklist" id="cfgEntregasChecklist"></div>
+              <div class="opt-add-row">
+                <input type="text" id="nuevoLugarEntregaInput" placeholder="Nueva entrega (ej. Tealca, Delivery Chacao...)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarOpcionConfig('entrega');}" />
+                <button type="button" class="btn btn-soft btn-sm" onclick="agregarOpcionConfig('entrega')">+ Agregar</button>
+              </div>
             </div>
           </div>
         </div>
@@ -776,18 +887,17 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbw2kfUPLi1j65bHrEaYu6PrCNsyWamUAk1i707sirPhROSWfFz-1BP7wQ9X4uick1_bRQ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxdrkNwgRfcjpvHbjIXx8eC7Uhn8et589-LYUeyogkeH0O1ck6vi584QCWV705RS64nBA/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v4";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v6";
 
-    // Redes sociales y WhatsApp configurados internamente en el código
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
       instagram: "kelie_beautyve",
       tiktok: "kelie_beautyve"
     };
 
-    const METODOS_PAGO_CATALOGO = [
+    const METODOS_PAGO_DEFAULT = [
       "Pago Móvil",
       "Zelle",
       "Zinli",
@@ -795,7 +905,7 @@
       "Divisas"
     ];
 
-    const LUGARES_ENTREGA_CATALOGO = [
+    const LUGARES_ENTREGA_DEFAULT = [
       "Retiros en La Hoyada",
       "ZOOM",
       "MRW",
@@ -839,8 +949,11 @@
         color_acento: "#B54779",
         logo_url: "",
         portada_url: "",
-        pagos_activos: METODOS_PAGO_CATALOGO.join(","),
-        entregas_activas: LUGARES_ENTREGA_CATALOGO.join(",")
+        pagos_catalogo: METODOS_PAGO_DEFAULT.join(","),
+        pagos_activos: METODOS_PAGO_DEFAULT.join(","),
+        pago_mixto_activo: "SI",
+        entregas_catalogo: LUGARES_ENTREGA_DEFAULT.join(","),
+        entregas_activas: LUGARES_ENTREGA_DEFAULT.join(",")
       },
       categorias: [],
       productos: [],
@@ -848,7 +961,9 @@
       categoriaActiva: "TODAS",
       carrito: [],
       adminPin: "",
-      adminData: null
+      adminData: null,
+      adminPagosCatalogo: [...METODOS_PAGO_DEFAULT],
+      adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT]
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1053,9 +1168,19 @@
       renderLogoHeader(url);
     }
 
+    function obtenerPagosDisponiblesPublicos() {
+      const base = parseListaConfig(state.config.pagos_activos, METODOS_PAGO_DEFAULT);
+      const mixtoHabilitado = String(state.config.pago_mixto_activo || "SI").toUpperCase() !== "NO";
+      const lista = [...base];
+      if (mixtoHabilitado && !lista.some(m => m.toLowerCase() === "pago mixto")) {
+        lista.push("Pago Mixto");
+      }
+      return lista;
+    }
+
     function poblarSelectoresCheckout() {
-      const pagos = parseListaConfig(state.config.pagos_activos, METODOS_PAGO_CATALOGO);
-      const entregas = parseListaConfig(state.config.entregas_activas, LUGARES_ENTREGA_CATALOGO);
+      const pagos = obtenerPagosDisponiblesPublicos();
+      const entregas = parseListaConfig(state.config.entregas_activas, LUGARES_ENTREGA_DEFAULT);
 
       const selPago = $("cliPago");
       if (selPago) {
@@ -1091,7 +1216,6 @@
       $("brandSub").textContent = c.subtitulo_tienda || "Lentes de Contacto & Maquillaje • Caracas, Venezuela";
       document.title = `${c.nombre_tienda || "Kelié Lenses & Beauty"} — Catálogo`;
 
-      // Redes fijas desde SOCIAL_CONFIG
       const ttUser = SOCIAL_CONFIG.tiktok;
       const ttUrl = `https://www.tiktok.com/@${encodeURIComponent(ttUser)}`;
       $("headerTikTok").href = ttUrl;
@@ -1329,6 +1453,176 @@
       $("modalCarrito").classList.add("open");
     }
 
+    /* ============================================================
+       LÓGICA DE PAGO MIXTO, VUELTO EN DIVISAS Y TÉRMINOS DE ENTREGA
+    ============================================================ */
+    function esMetodoMixto(metodo) {
+      return String(metodo || "").trim().toLowerCase() === "pago mixto";
+    }
+
+    function esMetodoDivisas(metodo) {
+      return /divisa|efectivo/i.test(String(metodo || ""));
+    }
+
+    function construirInputsPagoMixto() {
+      const container = $("mixtoInputsContainer");
+      if (!container) return;
+      const metodosIndiv = parseListaConfig(state.config.pagos_activos, METODOS_PAGO_DEFAULT)
+        .filter(m => !esMetodoMixto(m));
+
+      const prevVals = {};
+      container.querySelectorAll("input[data-mixto-metodo]").forEach(inp => {
+        prevVals[inp.dataset.mixtoMetodo] = inp.value;
+      });
+
+      container.innerHTML = metodosIndiv.map(m => {
+        const val = prevVals[m] !== undefined ? prevVals[m] : "";
+        return `
+          <div class="mixto-row">
+            <label>${escHtml(m)}</label>
+            <input type="number" step="0.01" min="0" placeholder="0.00" data-mixto-metodo="${escAttr(m)}" value="${escAttr(val)}" oninput="recalcularPagoMixto()" />
+          </div>
+        `;
+      }).join("");
+    }
+
+    function obtenerDesglosePagoMixto() {
+      const entradas = [];
+      let sumaUsd = 0;
+      let montoDivisasUsd = 0;
+      let montoPagoMovilUsd = 0;
+
+      document.querySelectorAll("#mixtoInputsContainer input[data-mixto-metodo]").forEach(inp => {
+        const metodo = inp.dataset.mixtoMetodo;
+        const monto = parseFloat(inp.value) || 0;
+        if (monto > 0) {
+          entradas.push({ metodo, monto: Number(monto.toFixed(2)) });
+          sumaUsd += monto;
+          if (esMetodoDivisas(metodo)) montoDivisasUsd += monto;
+          if (/m[oó]vil/i.test(metodo)) montoPagoMovilUsd += monto;
+        }
+      });
+
+      return {
+        entradas,
+        sumaUsd: Number(sumaUsd.toFixed(2)),
+        montoDivisasUsd: Number(montoDivisasUsd.toFixed(2)),
+        montoPagoMovilUsd: Number(montoPagoMovilUsd.toFixed(2))
+      };
+    }
+
+    function recalcularPagoMixto() {
+      const metodoPago = $("cliPago")?.value || "";
+      const { totalUsd } = calcularTotalesCarrito(metodoPago);
+      const tasa = parseFloat(state.config.tasa_bcv) || 937;
+      const { sumaUsd, montoDivisasUsd, montoPagoMovilUsd } = obtenerDesglosePagoMixto();
+      const diff = Number((totalUsd - sumaUsd).toFixed(2));
+
+      const badge = $("mixtoRestanteBadge");
+      const resumen = $("mixtoResumenText");
+
+      if (Math.abs(diff) <= 0.01 && totalUsd > 0) {
+        badge.textContent = "✓ Monto completo";
+        badge.style.color = "var(--exito)";
+      } else if (diff > 0) {
+        badge.textContent = `Faltan $${diff.toFixed(2)}`;
+        badge.style.color = "var(--peligro)";
+      } else {
+        badge.textContent = `Excede por $${Math.abs(diff).toFixed(2)}`;
+        badge.style.color = "#B26A00";
+      }
+
+      let htmlResumen = `Total a cubrir: <b>$${totalUsd.toFixed(2)} USD</b> • Asignado: <b>$${sumaUsd.toFixed(2)} USD</b>`;
+      if (montoPagoMovilUsd > 0) {
+        htmlResumen += `<br><span style="color: var(--acento);">Porción Pago Móvil ($${montoPagoMovilUsd.toFixed(2)}): Bs. ${fmtBs(montoPagoMovilUsd * tasa)} (Tasa BCV: Bs. ${fmtBs(tasa)})</span>`;
+      }
+      resumen.innerHTML = htmlResumen;
+
+      const boxDiv = $("boxDivisasVuelto");
+      if (boxDiv) {
+        boxDiv.style.display = montoDivisasUsd > 0 ? "block" : "none";
+        if (montoDivisasUsd > 0) actualizarCalculoVuelto();
+      }
+    }
+
+    function actualizarCalculoVuelto() {
+      const box = $("vueltoFeedbackBox");
+      if (!box) return;
+      const metodoPago = $("cliPago")?.value || "";
+      const { totalUsd } = calcularTotalesCarrito(metodoPago);
+      const montoAPagarEnDivisas = esMetodoMixto(metodoPago)
+        ? obtenerDesglosePagoMixto().montoDivisasUsd
+        : totalUsd;
+
+      const raw = String($("cliDivisasDetalle")?.value || "").trim();
+      if (!raw) {
+        box.innerHTML = `<div class="vuelto-feedback warn">Monto a cubrir en divisas: <b>$${montoAPagarEnDivisas.toFixed(2)}</b>. Indica tus billetes para preparar tu vuelto.</div>`;
+        return;
+      }
+
+      const nums = (raw.match(/\d+(?:[.,]\d+)?/g) || []).map(n => parseFloat(n.replace(",", "."))).filter(n => !isNaN(n));
+      if (!nums.length) {
+        box.innerHTML = `<div class="vuelto-feedback">Nota registrada para administración: <b>${escHtml(raw)}</b> (Monto divisas: $${montoAPagarEnDivisas.toFixed(2)}).</div>`;
+        return;
+      }
+
+      const entregado = nums.reduce((a, b) => a + b, 0);
+      const vuelto = Number((entregado - montoAPagarEnDivisas).toFixed(2));
+
+      if (vuelto > 0) {
+        box.innerHTML = `<div class="vuelto-feedback">Entrega $${entregado.toFixed(2)} para cubrir $${montoAPagarEnDivisas.toFixed(2)} → <b>Vuelto a preparar: $${vuelto.toFixed(2)} USD</b>.</div>`;
+      } else if (Math.abs(vuelto) <= 0.01) {
+        box.innerHTML = `<div class="vuelto-feedback">✓ <b>Pago exacto ($${entregado.toFixed(2)})</b> — No requiere vuelto.</div>`;
+      } else {
+        box.innerHTML = `<div class="vuelto-feedback err">El monto indicado ($${entregado.toFixed(2)}) es menor al total en divisas ($${montoAPagarEnDivisas.toFixed(2)}). Faltan $${Math.abs(vuelto).toFixed(2)}.</div>`;
+      }
+    }
+
+    function actualizarPanelesCheckout() {
+      const metodoPago = $("cliPago")?.value || "";
+      const entrega = $("cliEntrega")?.value || "";
+
+      const boxMixto = $("boxPagoMixto");
+      const boxDivisas = $("boxDivisasVuelto");
+      if (esMetodoMixto(metodoPago)) {
+        boxMixto.style.display = "block";
+        construirInputsPagoMixto();
+        recalcularPagoMixto();
+      } else {
+        boxMixto.style.display = "none";
+        if (esMetodoDivisas(metodoPago)) {
+          boxDivisas.style.display = "block";
+          actualizarCalculoVuelto();
+        } else {
+          boxDivisas.style.display = "none";
+        }
+      }
+
+      const boxTerms = $("boxTerminosEntrega");
+      const tituloTerms = $("termsEntregaTitulo");
+      const textoTerms = $("termsEntregaTexto");
+      const esRetiroHoyada = /hoyada/i.test(entrega);
+
+      if (!entrega || esRetiroHoyada) {
+        boxTerms.style.display = "none";
+      } else {
+        boxTerms.style.display = "block";
+        const esEncomienda = /zoom|mrw|lae|tealca|encomienda/i.test(entrega);
+        const esDomicilio = /domicilio|delivery/i.test(entrega);
+
+        if (esEncomienda) {
+          tituloTerms.textContent = `Términos y Condiciones de Envío Nacional (${entrega})`;
+          textoTerms.innerHTML = `Los envíos realizados a través de <b>${escHtml(entrega)}</b> se gestionan estrictamente bajo la modalidad <b>Cobro en Destino (Contra Entrega)</b>. El valor del flete es determinado por la empresa de encomiendas según peso y destino, y deberá ser cancelado directamente por el cliente al momento de retirar o recibir su paquete.`;
+        } else if (esDomicilio) {
+          tituloTerms.textContent = "Términos y Condiciones de Entrega a Domicilio";
+          textoTerms.innerHTML = `El servicio de <b>Domicilio de la tienda</b> posee un <b>costo adicional variable</b> calculado según la ubicación y distancia de entrega. Una vez reservado su pedido, nuestro equipo le notificará vía WhatsApp la cotización exacta del delivery para su aprobación antes de proceder con el despacho.`;
+        } else {
+          tituloTerms.textContent = `Términos y Condiciones de Entrega (${entrega})`;
+          textoTerms.innerHTML = `Esta modalidad de entrega está sujeta a disponibilidad logística y puede generar un <b>cargo adicional variable</b> según el destino acordado, el cual será confirmado previamente por WhatsApp antes del despacho.`;
+        }
+      }
+    }
+
     function renderModalCarrito() {
       const list = $("cartItemsList");
       const descBox = $("orderDescriptionBox");
@@ -1341,6 +1635,9 @@
         list.innerHTML = `<p style="color: var(--texto-suave); padding: 12px 0;">Tu carrito está vacío.</p>`;
         promoNote.textContent = "";
         descBox.innerHTML = "";
+        $("boxPagoMixto").style.display = "none";
+        $("boxDivisasVuelto").style.display = "none";
+        $("boxTerminosEntrega").style.display = "none";
         actualizarBadgeCarrito();
         return;
       }
@@ -1394,6 +1691,7 @@
       `;
 
       actualizarBadgeCarrito();
+      actualizarPanelesCheckout();
     }
 
     function construirTelefonoCompleto(codigoPais, numeroLocal) {
@@ -1421,16 +1719,77 @@
         return;
       }
 
+      const entrega = $("cliEntrega").value;
+      const esRetiroHoyada = /hoyada/i.test(entrega);
+      if (!esRetiroHoyada && !$("chkAceptaTerminosEntrega").checked) {
+        mostrarMsg(msg, "Por favor acepta los términos y condiciones de la modalidad de entrega seleccionada.", false);
+        return;
+      }
+
       const metodoPago = $("cliPago").value;
       const tasa = parseFloat(state.config.tasa_bcv) || 937;
       const { totalUsd } = calcularTotalesCarrito(metodoPago);
+      const infoExtraParts = [];
+
+      if (esMetodoMixto(metodoPago)) {
+        const { entradas, sumaUsd, montoDivisasUsd } = obtenerDesglosePagoMixto();
+        if (!entradas.length) {
+          mostrarMsg(msg, "Indica los montos en USD para cada método dentro del Pago Mixto.", false);
+          return;
+        }
+        if (Math.abs(sumaUsd - totalUsd) > 0.05) {
+          mostrarMsg(msg, `La suma del Pago Mixto ($${sumaUsd.toFixed(2)}) debe coincidir con el total del pedido ($${totalUsd.toFixed(2)}).`, false);
+          return;
+        }
+        const desgloseTexto = entradas.map(e => {
+          if (/m[oó]vil/i.test(e.metodo)) {
+            return `${e.metodo}: $${e.monto.toFixed(2)} [Bs. ${fmtBs(e.monto * tasa)}]`;
+          }
+          return `${e.metodo}: $${e.monto.toFixed(2)}`;
+        }).join(" + ");
+        infoExtraParts.push(desgloseTexto);
+
+        if (montoDivisasUsd > 0) {
+          const detDiv = String($("cliDivisasDetalle").value || "").trim();
+          if (!detDiv) {
+            mostrarMsg(msg, "Indica la denominación de billetes en divisas para calcular tu vuelto.", false);
+            return;
+          }
+          infoExtraParts.push(`Billetes divisas: ${detDiv}`);
+        }
+      } else if (esMetodoDivisas(metodoPago)) {
+        const detDiv = String($("cliDivisasDetalle").value || "").trim();
+        if (!detDiv) {
+          mostrarMsg(msg, "Indica con qué denominación de billetes en divisas pagarás para organizar tu vuelto.", false);
+          return;
+        }
+        const nums = (detDiv.match(/\d+(?:[.,]\d+)?/g) || []).map(n => parseFloat(n.replace(",", "."))).filter(n => !isNaN(n));
+        if (nums.length) {
+          const entregado = nums.reduce((a, b) => a + b, 0);
+          const vuelto = Number((entregado - totalUsd).toFixed(2));
+          if (vuelto < -0.01) {
+            mostrarMsg(msg, `El billete/monto indicado ($${entregado.toFixed(2)}) no cubre el total del pedido ($${totalUsd.toFixed(2)}).`, false);
+            return;
+          }
+          infoExtraParts.push(vuelto > 0
+            ? `Paga con: ${detDiv} | Vuelto: $${vuelto.toFixed(2)}`
+            : `Paga con: ${detDiv} (Exacto)`);
+        } else {
+          infoExtraParts.push(`Billetes: ${detDiv}`);
+        }
+      }
+
+      if (!esRetiroHoyada) {
+        infoExtraParts.push("Aceptó condiciones de envío");
+      }
 
       const payload = {
         action: "createOrder",
         cliente: $("cliNombre").value.trim(),
         telefono: `+${telefonoCompleto}`,
-        modalidad_entrega: $("cliEntrega").value,
+        modalidad_entrega: entrega,
         metodo_pago: metodoPago,
+        info_pago_extra: infoExtraParts.join(" • "),
         total_usd: Number(totalUsd.toFixed(2)),
         total_bs: Number((totalUsd * tasa).toFixed(2)),
         items: state.carrito.map(it => {
@@ -1663,7 +2022,7 @@
             <td>${escHtml(ped.fecha)}</td>
             <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${linkWaHtml}</td>
             <td>$${totalUsdNum.toFixed(2)}<br><small>Bs. ${Number(ped.total_bs || 0).toFixed(2)}</small></td>
-            <td><small>${escHtml(ped.detalle_items)}</small></td>
+            <td><small><b>Pago:</b> ${escHtml(metodoPagoStr)}<br><b>Entrega:</b> ${escHtml(ped.modalidad_entrega)}<br>${escHtml(ped.detalle_items)}</small></td>
             <td>
               <select onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}', this.value)">
                 ${["EN_PROCESO", "APROBADO", "COMPLETADO", "CANCELADO", "VENCIDO"].map(st =>
@@ -1774,7 +2133,6 @@
       const prods = Array.isArray(d.productos) ? d.productos : [];
       const prodNameMap = new Map(prods.map(p => [String(p.id), p.nombre]));
 
-      // Compras / Lotes ingresados (DEBE por alta o reposición, excluyendo reintegros de cancelación)
       const lotesCompra = movs.filter(m => {
         const tipo = String(m.tipo || "").toUpperCase();
         const ref = String(m.referencia || "").toUpperCase();
@@ -1786,12 +2144,10 @@
         return acc + ct;
       }, 0);
 
-      // Valor del inventario actual en bodega al costo
       const valorInventarioActualUsd = prods.reduce((acc, p) => {
         return acc + (Number(p.stock) || 0) * (Number(p.costo_unitario_usd) || 0);
       }, 0);
 
-      // Pedidos válidos (no cancelados/vencidos)
       const ventasValidas = pedidos.filter(p => {
         const st = String(p.estado || "").toUpperCase();
         return st !== "CANCELADO" && st !== "VENCIDO";
@@ -2030,23 +2386,91 @@
       }
     }
 
+    /* ============================================================
+       GESTIÓN DINÁMICA DE MÉTODOS DE PAGO Y ENTREGAS EN ADMIN
+    ============================================================ */
     function renderChecklistsConfigAdmin(cfg) {
-      const pagosActivos = new Set(parseListaConfig(cfg.pagos_activos, METODOS_PAGO_CATALOGO));
-      const entregasActivas = new Set(parseListaConfig(cfg.entregas_activas, LUGARES_ENTREGA_CATALOGO));
+      const pagosActivosSet = new Set(parseListaConfig(cfg.pagos_activos, METODOS_PAGO_DEFAULT));
+      const entregasActivasSet = new Set(parseListaConfig(cfg.entregas_activas, LUGARES_ENTREGA_DEFAULT));
 
-      $("cfgPagosChecklist").innerHTML = METODOS_PAGO_CATALOGO.map(metodo => `
-        <label class="opt-pill-check">
-          <input type="checkbox" name="chkPagoMetodo" value="${escAttr(metodo)}" ${pagosActivos.has(metodo) ? "checked" : ""} />
-          <span>${escHtml(metodo)}</span>
-        </label>
-      `).join("");
+      const pagosTodos = Array.from(new Set([
+        ...parseListaConfig(cfg.pagos_catalogo, METODOS_PAGO_DEFAULT),
+        ...pagosActivosSet
+      ]));
+      const entregasTodas = Array.from(new Set([
+        ...parseListaConfig(cfg.entregas_catalogo, LUGARES_ENTREGA_DEFAULT),
+        ...entregasActivasSet
+      ]));
 
-      $("cfgEntregasChecklist").innerHTML = LUGARES_ENTREGA_CATALOGO.map(lugar => `
-        <label class="opt-pill-check">
-          <input type="checkbox" name="chkEntregaLugar" value="${escAttr(lugar)}" ${entregasActivas.has(lugar) ? "checked" : ""} />
-          <span>${escHtml(lugar)}</span>
-        </label>
+      state.adminPagosCatalogo = pagosTodos;
+      state.adminEntregasCatalogo = entregasTodas;
+
+      if ($("chkPagoMixtoActivo")) {
+        $("chkPagoMixtoActivo").checked = String(cfg.pago_mixto_activo || "SI").toUpperCase() !== "NO";
+      }
+
+      pintarPillsOpcionesAdmin("pago", pagosTodos, pagosActivosSet);
+      pintarPillsOpcionesAdmin("entrega", entregasTodas, entregasActivasSet);
+    }
+
+    function pintarPillsOpcionesAdmin(tipo, listaCompleta, activosSet) {
+      const container = $(tipo === "pago" ? "cfgPagosChecklist" : "cfgEntregasChecklist");
+      const inputName = tipo === "pago" ? "chkPagoMetodo" : "chkEntregaLugar";
+      if (!container) return;
+
+      container.innerHTML = listaCompleta.map(item => `
+        <span class="opt-pill-wrap">
+          <label class="opt-pill-check">
+            <input type="checkbox" name="${inputName}" value="${escAttr(item)}" ${activosSet.has(item) ? "checked" : ""} />
+            <span>${escHtml(item)}</span>
+          </label>
+          <button type="button" class="opt-pill-del" title="Eliminar opción" onclick="eliminarOpcionConfig('${tipo}', '${escAttr(item)}')">✕</button>
+        </span>
       `).join("");
+    }
+
+    function agregarOpcionConfig(tipo) {
+      const input = $(tipo === "pago" ? "nuevoMetodoPagoInput" : "nuevoLugarEntregaInput");
+      const valor = String(input?.value || "").trim();
+      if (!valor) return;
+
+      const inputName = tipo === "pago" ? "chkPagoMetodo" : "chkEntregaLugar";
+      const actualesMarcados = new Set(
+        Array.from(document.querySelectorAll(`input[name="${inputName}"]:checked`)).map(el => el.value)
+      );
+
+      if (tipo === "pago") {
+        if (!state.adminPagosCatalogo.some(x => x.toLowerCase() === valor.toLowerCase())) {
+          state.adminPagosCatalogo.push(valor);
+        }
+        actualesMarcados.add(valor);
+        pintarPillsOpcionesAdmin("pago", state.adminPagosCatalogo, actualesMarcados);
+      } else {
+        if (!state.adminEntregasCatalogo.some(x => x.toLowerCase() === valor.toLowerCase())) {
+          state.adminEntregasCatalogo.push(valor);
+        }
+        actualesMarcados.add(valor);
+        pintarPillsOpcionesAdmin("entrega", state.adminEntregasCatalogo, actualesMarcados);
+      }
+      input.value = "";
+    }
+
+    function eliminarOpcionConfig(tipo, nombreItem) {
+      const inputName = tipo === "pago" ? "chkPagoMetodo" : "chkEntregaLugar";
+      const actualesMarcados = new Set(
+        Array.from(document.querySelectorAll(`input[name="${inputName}"]:checked`)).map(el => el.value)
+      );
+      actualesMarcados.delete(nombreItem);
+
+      if (tipo === "pago") {
+        if (state.adminPagosCatalogo.length <= 1) return;
+        state.adminPagosCatalogo = state.adminPagosCatalogo.filter(x => x !== nombreItem);
+        pintarPillsOpcionesAdmin("pago", state.adminPagosCatalogo, actualesMarcados);
+      } else {
+        if (state.adminEntregasCatalogo.length <= 1) return;
+        state.adminEntregasCatalogo = state.adminEntregasCatalogo.filter(x => x !== nombreItem);
+        pintarPillsOpcionesAdmin("entrega", state.adminEntregasCatalogo, actualesMarcados);
+      }
     }
 
     function poblarPanelAdmin() {
@@ -2109,6 +2533,7 @@
 
       const pagosSel = Array.from(document.querySelectorAll('input[name="chkPagoMetodo"]:checked')).map(el => el.value);
       const entregasSel = Array.from(document.querySelectorAll('input[name="chkEntregaLugar"]:checked')).map(el => el.value);
+      const pagoMixtoActivo = $("chkPagoMixtoActivo")?.checked ? "SI" : "NO";
 
       if (!pagosSel.length) {
         mostrarMsg(msg, "Selecciona al menos un método de pago.", false);
@@ -2129,7 +2554,10 @@
           color_primario: colorPrimario,
           color_fondo: colorFondo,
           color_acento: colorAcento,
+          pagos_catalogo: state.adminPagosCatalogo.join(","),
           pagos_activos: pagosSel.join(","),
+          pago_mixto_activo: pagoMixtoActivo,
+          entregas_catalogo: state.adminEntregasCatalogo.join(","),
           entregas_activas: entregasSel.join(",")
         }
       });
