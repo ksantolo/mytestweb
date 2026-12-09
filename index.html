@@ -132,7 +132,7 @@
       display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
     }
     .card-img.clickable { cursor: zoom-in; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center center; transition: transform 0.25s ease; }
+    .card-img img { width: 100%; height: 100%; object-fit: contain; object-position: center center; transition: transform 0.25s ease; }
     .card-img.clickable:hover img { transform: scale(1.03); }
     .card-badge {
       position: absolute; top: 10px; left: 10px; background: rgba(35, 30, 51, 0.72);
@@ -1225,7 +1225,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxHX6rISzi-D6hesEsN6TNnqVo9EBk7ASzwO5Z1pAAfBfrUjbC7UTU57ygKDJ3EbByjzw/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v15";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v16";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -3227,7 +3227,6 @@
           if (liCrop.bgColor === "AUTO" && $("liCropViewport")) {
             $("liCropViewport").style.backgroundColor = liCrop.detectedEdgeColor;
           }
-          // Si la imagen es cuadrada o horizontal, encajarla completa centrada por defecto
           if (liCrop.natW >= liCrop.natH * 0.92) {
             aplicarPresetEncuadre("fit");
           } else {
@@ -3574,7 +3573,7 @@
         if (data.ok && data.url) {
           $("prodImagenUrl").value = data.url;
           cargarImagenEnEditorLinkedIn(croppedDataUrl, false);
-          if (statusEl) statusEl.textContent = "✓ Encuadre guardado en Drive";
+          if (statusEl) statusEl.textContent = "✓ Encuadre guardado en Drive (pulsa Guardar Producto)";
         } else {
           if (statusEl) statusEl.textContent = "No se pudo guardar en Drive";
         }
@@ -3643,6 +3642,7 @@
       });
       if (data.ok) {
         mostrarMsg(msg, `Producto guardado (${data.id}).`, true);
+        try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
         limpiarFormProducto();
         await refrescarAdminData();
       } else {
