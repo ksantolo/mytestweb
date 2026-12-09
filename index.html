@@ -128,11 +128,10 @@
     }
     .card-img {
       width: 100%; aspect-ratio: 3 / 4;
-      background: linear-gradient(135deg, #F7F2FA, #EFE6F5);
+      background: #FFFFFF;
       display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
     }
     .card-img.clickable { cursor: zoom-in; }
-    /* Mismo encuadre exacto en PC y Móvil */
     .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center center; transition: transform 0.25s ease; }
     .card-img.clickable:hover img { transform: scale(1.03); }
     .card-badge {
@@ -150,13 +149,13 @@
     .stock-txt { font-size: 11.5px; margin-bottom: 8px; font-weight: 700; color: var(--texto-suave); }
     .stock-out { color: var(--peligro); }
 
-    /* EDITOR DE ENCUADRE TIPO LINKEDIN + VISTA PREVIA PC/MÓVIL */
+    /* ESTUDIO AMPLIO DE ENCUADRE Y RECORTE (PC Y MÓVIL) */
     .prod-editor-layout {
-      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 16px;
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(350px, 1.05fr); gap: 16px;
       margin-bottom: 14px; background: #FAF9FC; padding: 14px; border-radius: 14px; border: 1px solid var(--borde);
       align-items: start;
     }
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .prod-editor-layout { grid-template-columns: 1fr; }
     }
     .linkedin-crop-card {
@@ -175,46 +174,77 @@
     }
     .mode-pill-btn.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
 
-    /* Visor arrastrable tipo LinkedIn (3:4 idéntico en PC y Móvil) */
     .li-viewport-wrap {
       display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .li-viewport {
-      width: 100%; max-width: 260px; aspect-ratio: 3 / 4;
-      background: #1C1917; border-radius: 14px; position: relative; overflow: hidden;
+      width: 100%; max-width: 245px; aspect-ratio: 3 / 4;
+      background: #FFFFFF; border-radius: 14px; position: relative; overflow: hidden;
       border: 2px solid var(--acento); box-shadow: 0 8px 22px rgba(35, 30, 51, 0.14);
       cursor: grab; touch-action: none; user-select: none;
     }
     .li-viewport:active { cursor: grabbing; }
     .li-viewport img {
       position: absolute; top: 0; left: 0; max-width: none; max-height: none;
-      pointer-events: none; user-select: none; transform-origin: 0 0;
+      pointer-events: none; user-select: none; transform-origin: center center;
     }
     .li-grid-overlay {
       position: absolute; inset: 0; pointer-events: none; opacity: 0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.45) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.45) 1px, transparent 1px);
+        linear-gradient(to right, rgba(61,42,34,0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(61,42,34,0.28) 1px, transparent 1px);
       background-size: 33.333% 33.333%;
       transition: opacity 0.15s ease;
     }
+    .li-center-crosshair {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .li-center-crosshair::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: rgba(31, 138, 91, 0.75);
+    }
+    .li-center-crosshair::after {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+      background: rgba(31, 138, 91, 0.75);
+    }
     .li-viewport.dragging .li-grid-overlay,
-    .li-viewport:hover .li-grid-overlay { opacity: 1; }
+    .li-viewport:hover .li-grid-overlay,
+    .li-viewport.dragging .li-center-crosshair { opacity: 1; }
+
     .li-drag-hint {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      background: rgba(24, 19, 43, 0.76); color: #FFFFFF; font-size: 11px; font-weight: 700;
+      background: rgba(24, 19, 43, 0.78); color: #FFFFFF; font-size: 10.5px; font-weight: 700;
       padding: 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
     }
     .li-empty-state {
       width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 6px; color: #D6D3D1; text-align: center; padding: 16px;
+      justify-content: center; gap: 6px; color: var(--texto-suave); text-align: center; padding: 16px;
       font-size: 12px; font-weight: 700;
     }
 
-    /* Barra de Zoom estilo LinkedIn */
-    .li-zoom-bar {
+    /* Panel completo de herramientas de recorte */
+    .li-tools-panel {
       width: 100%; background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px;
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .li-tool-group-lbl {
+      font-size: 11px; font-weight: 800; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.4px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .li-presets-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
+    }
+    .li-preset-btn {
+      border: 1px solid var(--borde); background: #FFFFFF; color: var(--texto);
+      border-radius: 8px; padding: 6px 8px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all 0.12s ease;
+    }
+    .li-preset-btn:hover:not(:disabled) { border-color: var(--acento); background: #F6F1EE; }
+    .li-preset-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .li-align-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
     }
     .li-zoom-row {
       display: flex; align-items: center; gap: 8px;
@@ -224,13 +254,23 @@
       background: #FFFFFF; color: var(--texto); font-weight: 800; font-size: 15px;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .li-zoom-step-btn:hover { border-color: var(--acento); }
+    .li-zoom-step-btn:hover:not(:disabled) { border-color: var(--acento); }
     .li-zoom-row input[type="range"] {
       flex: 1; accent-color: var(--acento); cursor: pointer; height: 6px;
     }
     .li-zoom-pct {
-      min-width: 42px; text-align: right; font-size: 12px; font-weight: 800; color: var(--texto);
+      min-width: 44px; text-align: right; font-size: 12px; font-weight: 800; color: var(--texto);
     }
+
+    .li-bg-swatches {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .li-bg-btn {
+      border: 1.5px solid var(--borde); background: #FFFFFF; border-radius: 999px;
+      padding: 3px 9px; font-size: 11px; font-weight: 700; color: var(--texto);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .li-bg-btn.active { border-color: var(--acento); background: #F6F1EE; }
 
     /* Comparativa simultánea PC vs Móvil */
     .device-compare-grid {
@@ -249,10 +289,10 @@
     }
     .mini-card-img {
       width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #F7F2FA, #EFE6F5);
+      background: #FFFFFF;
     }
     .mini-card-img img {
-      position: absolute; top: 0; left: 0; max-width: none; max-height: none; transform-origin: 0 0;
+      position: absolute; top: 0; left: 0; max-width: none; max-height: none; transform-origin: center center;
     }
     .mini-card-body { padding: 8px; }
     .mini-card-title { font-size: 12px; font-weight: 800; color: var(--texto); line-height: 1.25; }
@@ -951,45 +991,100 @@
             </div>
           </div>
 
-          <!-- EDITOR DE ENCUADRE TIPO LINKEDIN + COMPARATIVA PC Y MÓVIL -->
-          <aside class="linkedin-crop-card" aria-label="Editor de encuadre de foto">
+          <!-- ESTUDIO AMPLIO DE ENCUADRE Y RECORTE (ESTILO PERFIL LINKEDIN + PC/MÓVIL) -->
+          <aside class="linkedin-crop-card" aria-label="Estudio de encuadre y recorte de foto">
             <div class="linkedin-crop-head">
-              <div class="linkedin-crop-title">Encuadre de Foto (PC y Móvil)</div>
+              <div class="linkedin-crop-title">Encuadre y Recorte (PC y Móvil)</div>
               <div class="linkedin-mode-pills">
                 <button type="button" class="mode-pill-btn active" id="btnModeCropper" onclick="cambiarModoPreview('cropper')">Ajustar Recorte</button>
                 <button type="button" class="mode-pill-btn" id="btnModeDevices" onclick="cambiarModoPreview('devices')">Ver PC / Móvil</button>
               </div>
             </div>
 
-            <!-- MODO 1: VISOR ARRASTRABLE + BARRA ZOOM ESTILO LINKEDIN -->
+            <!-- MODO 1: VISOR ARRASTRABLE + HERRAMIENTAS COMPLETAS -->
             <div class="li-viewport-wrap" id="panelLiCropper">
               <div class="li-viewport" id="liCropViewport">
                 <div class="li-empty-state" id="liEmptyPlaceholder">
                   <span style="font-size: 22px;">🖼️</span>
-                  <span>Sube una foto o edita un producto existente para ajustar su encuadre</span>
+                  <span>Sube una foto o pulsa "Editar / Foto" en cualquier producto para encuadrarlo</span>
                 </div>
                 <img id="liCropImg" src="" alt="Encuadre" style="display: none;" />
                 <div class="li-grid-overlay"></div>
-                <div class="li-drag-hint" id="liDragHint" style="display: none;">Arrastra para mover • Usa la barra para acercar</div>
+                <div class="li-center-crosshair"></div>
+                <div class="li-drag-hint" id="liDragHint" style="display: none;">Arrastra para mover • Guías de centrado activas</div>
               </div>
 
-              <div class="li-zoom-bar">
+              <div class="li-tools-panel">
                 <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--texto-suave);">
                   <span id="liImgInfoTxt">Sin imagen</span>
                   <span id="liUploadStatusTxt" style="font-weight:800; color:var(--acento);"></span>
                 </div>
 
-                <div class="li-zoom-row">
-                  <button type="button" class="li-zoom-step-btn" title="Alejar" onclick="stepZoomLinkedIn(-0.15)">−</button>
-                  <input type="range" id="liZoomSlider" min="1" max="3" step="0.01" value="1" oninput="setZoomLinkedIn(parseFloat(this.value))" disabled />
-                  <button type="button" class="li-zoom-step-btn" title="Acercar" onclick="stepZoomLinkedIn(0.15)">+</button>
-                  <span class="li-zoom-pct" id="liZoomPctLabel">100%</span>
+                <!-- 1. Control de Zoom (Reducción 30% hasta Ampliación 300%) -->
+                <div>
+                  <div class="li-tool-group-lbl">
+                    <span>Zoom (Reducir &lt;100% / Ampliar &gt;100%)</span>
+                    <span class="li-zoom-pct" id="liZoomPctLabel">100%</span>
+                  </div>
+                  <div class="li-zoom-row" style="margin-top:4px;">
+                    <button type="button" class="li-zoom-step-btn" id="btnLiZoomOut" title="Reducir" onclick="stepZoomLinkedIn(-0.08)" disabled>−</button>
+                    <input type="range" id="liZoomSlider" min="0.3" max="3" step="0.01" value="1" oninput="setZoomLinkedIn(parseFloat(this.value))" disabled />
+                    <button type="button" class="li-zoom-step-btn" id="btnLiZoomIn" title="Ampliar" onclick="stepZoomLinkedIn(0.08)" disabled>+</button>
+                  </div>
                 </div>
 
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnLiCentrar" onclick="centrarImagenLinkedIn()" disabled>Centrar</button>
-                  <button type="button" class="btn btn-primary btn-sm" style="flex:1.6;" id="btnLiGuardarRecorte" onclick="aplicarRecorteLinkedInYSubir()" disabled>Aplicar recorte y guardar</button>
+                <!-- 2. Catálogo de Presets de Encuadre -->
+                <div>
+                  <div class="li-tool-group-lbl"><span>Presets de Encuadre Rápido</span></div>
+                  <div class="li-presets-grid" style="margin-top:4px;">
+                    <button type="button" class="li-preset-btn" id="btnLiEncajar" onclick="aplicarPresetEncuadre('fit')" disabled>Encajar Completa</button>
+                    <button type="button" class="li-preset-btn" id="btnLiLlenar" onclick="aplicarPresetEncuadre('cover')" disabled>Llenar Marco (100%)</button>
+                    <button type="button" class="li-preset-btn" id="btnLiTop" onclick="aplicarPresetEncuadre('top')" disabled>Enfoque Superior</button>
+                    <button type="button" class="li-preset-btn" id="btnLiBottom" onclick="aplicarPresetEncuadre('bottom')" disabled>Enfoque Inferior</button>
+                  </div>
                 </div>
+
+                <!-- 3. Centrado de Precisión y Giro -->
+                <div>
+                  <div class="li-tool-group-lbl"><span>Centrado Exacto y Giro</span></div>
+                  <div class="li-align-row" style="margin-top:4px;">
+                    <button type="button" class="li-preset-btn" id="btnLiCentrarTodo" onclick="centrarImagenLinkedIn('both')" disabled>Centrar H/V</button>
+                    <button type="button" class="li-preset-btn" id="btnLiCentrarH" onclick="centrarImagenLinkedIn('h')" disabled>Centrar Horiz.</button>
+                    <button type="button" class="li-preset-btn" id="btnLiCentrarV" onclick="centrarImagenLinkedIn('v')" disabled>Centrar Vert.</button>
+                  </div>
+                  <div class="li-align-row" style="margin-top:5px;">
+                    <button type="button" class="li-preset-btn" id="btnLiRotLeft" onclick="rotarImagenLinkedIn(-90)" disabled>↺ -90°</button>
+                    <button type="button" class="li-preset-btn" id="btnLiRotRight" onclick="rotarImagenLinkedIn(90)" disabled>↻ +90°</button>
+                    <button type="button" class="li-preset-btn" id="btnLiFlipH" onclick="voltearImagenLinkedIn()" disabled>⇄ Espejo</button>
+                  </div>
+                </div>
+
+                <!-- 4. Color de Fondo para Reducciones (<100%) -->
+                <div>
+                  <div class="li-tool-group-lbl"><span>Fondo del Marco (si reduces &lt;100%)</span></div>
+                  <div class="li-bg-swatches" style="margin-top:4px;">
+                    <button type="button" class="li-bg-btn active" data-bg="#FFFFFF" onclick="cambiarFondoRecorte('#FFFFFF', this)"><span class="swatch-dot" style="background:#FFFFFF;"></span>Blanco</button>
+                    <button type="button" class="li-bg-btn" data-bg="#FAF7F9" onclick="cambiarFondoRecorte('#FAF7F9', this)"><span class="swatch-dot" style="background:#FAF7F9;"></span>Perla</button>
+                    <button type="button" class="li-bg-btn" data-bg="#F7F3F0" onclick="cambiarFondoRecorte('#F7F3F0', this)"><span class="swatch-dot" style="background:#F7F3F0;"></span>Arena</button>
+                    <button type="button" class="li-bg-btn" data-bg="AUTO" onclick="cambiarFondoRecorte('AUTO', this)"><span class="swatch-dot" style="background:linear-gradient(135deg,#E2D9D5,#FAF7F9);"></span>Auto borde</button>
+                  </div>
+                </div>
+
+                <!-- 5. Ajuste de Brillo -->
+                <div>
+                  <div class="li-tool-group-lbl">
+                    <span>Brillo / Luz</span>
+                    <span id="liBrightnessLabel">100%</span>
+                  </div>
+                  <div class="li-zoom-row" style="margin-top:3px;">
+                    <input type="range" id="liBrightnessSlider" min="80" max="130" step="1" value="100" oninput="setBrilloLinkedIn(parseInt(this.value, 10))" disabled />
+                    <button type="button" class="li-preset-btn" id="btnLiResetFilter" style="padding:3px 7px; font-size:10.5px;" onclick="setBrilloLinkedIn(100)" disabled>Reset</button>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-sm" style="width:100%; padding:8px;" id="btnLiGuardarRecorte" onclick="aplicarRecorteLinkedInYSubir()" disabled>
+                  Aplicar recorte centrado y guardar en Drive
+                </button>
               </div>
             </div>
 
@@ -1026,7 +1121,7 @@
                 </div>
               </div>
               <p style="font-size: 11px; color: var(--texto-suave); margin-top: 8px; text-align: center;">
-                Ambas pantallas usan la misma proporción exacta 3:4 para evitar cortes inesperados.
+                Ambas pantallas usan la misma proporción exacta 3:4 para que quede centrado en PC y teléfono.
               </p>
             </div>
           </aside>
@@ -1130,7 +1225,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxHX6rISzi-D6hesEsN6TNnqVo9EBk7ASzwO5Z1pAAfBfrUjbC7UTU57ygKDJ3EbByjzw/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v14";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v15";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -1203,7 +1298,6 @@
       adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT]
     };
 
-    // Estado interno del recortador tipo LinkedIn
     const liCrop = {
       loaded: false,
       natW: 0,
@@ -1211,6 +1305,11 @@
       zoom: 1,
       offsetX: 0,
       offsetY: 0,
+      rotation: 0,
+      flipH: false,
+      brightness: 100,
+      bgColor: "#FFFFFF",
+      detectedEdgeColor: "#FFFFFF",
       dragging: false,
       startX: 0,
       startY: 0,
@@ -2279,7 +2378,7 @@
 
       let accionTexto = "ha sido recibido y está en cola de preparación";
       if (st === "PROCESADO") accionTexto = "ya fue procesado y empacado";
-      else if (st === "ENVIADO") accionTexto = "ya fue enviado / despachado";
+      else if (st === "ENVIADO") accionTexto = "ya fue enviado / despacado";
       else if (st === "COMPLETADO") accionTexto = "ha sido completado con éxito";
 
       return [
@@ -2993,14 +3092,13 @@
     }
 
     /* ======================================================================
-       EDITOR DE ENCUADRE TIPO LINKEDIN (ARRASTRAR + BARRA ZOOM + PC/MÓVIL)
+       ESTUDIO AMPLIO DE ENCUADRE Y RECORTE (REDUCCIÓN <100% + CENTRADO + PC/MÓVIL)
     ====================================================================== */
     function convertirUrlParaCanvasCors(rawUrl) {
       const url = String(rawUrl || "").trim();
       if (!url) return "";
       if (url.startsWith("data:")) return url;
 
-      // Extraer File ID de enlaces de Google Drive para usar el endpoint lh3 con soporte CORS
       const m1 = url.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
       const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
       const fileId = (m1 && m1[1]) || (m2 && m2[1]);
@@ -3008,6 +3106,20 @@
         return `https://lh3.googleusercontent.com/d/${fileId}=s1600`;
       }
       return url;
+    }
+
+    function setBotonesEditorHabilitados(habilitado) {
+      const ids = [
+        "liZoomSlider", "btnLiZoomOut", "btnLiZoomIn",
+        "btnLiEncajar", "btnLiLlenar", "btnLiTop", "btnLiBottom",
+        "btnLiCentrarTodo", "btnLiCentrarH", "btnLiCentrarV",
+        "btnLiRotLeft", "btnLiRotRight", "btnLiFlipH",
+        "liBrightnessSlider", "btnLiResetFilter", "btnLiGuardarRecorte"
+      ];
+      ids.forEach(id => {
+        const el = $(id);
+        if (el) el.disabled = !habilitado;
+      });
     }
 
     function cambiarModoPreview(modo) {
@@ -3031,15 +3143,47 @@
       if ($("devPcBs")) $("devPcBs").textContent = `Bs. ${fmtBs(precioUsd * tasa)}`;
     }
 
+    function detectarColorBordeImagen(imgEl) {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 24;
+        c.height = 24;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, 24, 24);
+        const pts = [[1, 1], [22, 1], [1, 22], [22, 22]];
+        let r = 0, g = 0, b = 0;
+        for (const [x, y] of pts) {
+          const d = ctx.getImageData(x, y, 1, 1).data;
+          r += d[0]; g += d[1]; b += d[2];
+        }
+        r = Math.round(r / 4);
+        g = Math.round(g / 4);
+        b = Math.round(b / 4);
+        return `#${[r, g, b].map(n => n.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+      } catch (_) {
+        return "#FFFFFF";
+      }
+    }
+
+    function obtenerColorFondoActivo() {
+      return liCrop.bgColor === "AUTO" ? liCrop.detectedEdgeColor : liCrop.bgColor;
+    }
+
+    function cambiarFondoRecorte(colorVal, btnEl) {
+      liCrop.bgColor = colorVal;
+      document.querySelectorAll(".li-bg-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const bg = obtenerColorFondoActivo();
+      if ($("liCropViewport")) $("liCropViewport").style.backgroundColor = bg;
+      actualizarVistasPcYMovil();
+    }
+
     function cargarImagenEnEditorLinkedIn(rawUrl, esEntradaManualUrl = false) {
       const url = String(rawUrl || "").trim();
       const imgEl = $("liCropImg");
       const emptyEl = $("liEmptyPlaceholder");
       const hintEl = $("liDragHint");
       const infoEl = $("liImgInfoTxt");
-      const sliderEl = $("liZoomSlider");
-      const btnCentrar = $("btnLiCentrar");
-      const btnGuardar = $("btnLiGuardarRecorte");
 
       if (!url) {
         liCrop.loaded = false;
@@ -3048,9 +3192,7 @@
         emptyEl.style.display = "flex";
         hintEl.style.display = "none";
         infoEl.textContent = "Sin imagen";
-        sliderEl.disabled = true;
-        btnCentrar.disabled = true;
-        btnGuardar.disabled = true;
+        setBotonesEditorHabilitados(false);
         actualizarVistasPcYMovil();
         return;
       }
@@ -3067,42 +3209,45 @@
         testImg.crossOrigin = "anonymous";
       }
 
-      testImg.onload = () => {
+      const onReady = (srcFinal, useCors, natW, natH) => {
         liCrop.loaded = true;
-        liCrop.natW = testImg.naturalWidth || 800;
-        liCrop.natH = testImg.naturalHeight || 1000;
-        imgEl.crossOrigin = testImg.crossOrigin;
-        imgEl.src = corsUrl;
+        liCrop.natW = natW || 800;
+        liCrop.natH = natH || 1000;
+        liCrop.rotation = 0;
+        liCrop.flipH = false;
+        liCrop.brightness = 100;
+        if ($("liBrightnessSlider")) $("liBrightnessSlider").value = "100";
+        if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = "100%";
+
+        if (useCors) imgEl.crossOrigin = "anonymous";
+        else imgEl.removeAttribute("crossorigin");
+
+        imgEl.onload = () => {
+          liCrop.detectedEdgeColor = detectarColorBordeImagen(imgEl);
+          if (liCrop.bgColor === "AUTO" && $("liCropViewport")) {
+            $("liCropViewport").style.backgroundColor = liCrop.detectedEdgeColor;
+          }
+          // Si la imagen es cuadrada o horizontal, encajarla completa centrada por defecto
+          if (liCrop.natW >= liCrop.natH * 0.92) {
+            aplicarPresetEncuadre("fit");
+          } else {
+            centrarImagenLinkedIn("both");
+          }
+        };
+
+        imgEl.src = srcFinal;
         imgEl.style.display = "block";
         emptyEl.style.display = "none";
         hintEl.style.display = "block";
         infoEl.textContent = `${liCrop.natW} × ${liCrop.natH} px`;
-
-        sliderEl.disabled = false;
-        btnCentrar.disabled = false;
-        btnGuardar.disabled = false;
-        centrarImagenLinkedIn();
+        setBotonesEditorHabilitados(true);
       };
 
-      testImg.onerror = () => {
-        // Fallback sin crossOrigin si un servidor externo bloquea CORS
-        const fallbackImg = new Image();
-        fallbackImg.onload = () => {
-          liCrop.loaded = true;
-          liCrop.natW = fallbackImg.naturalWidth || 800;
-          liCrop.natH = fallbackImg.naturalHeight || 1000;
-          imgEl.removeAttribute("crossorigin");
-          imgEl.src = url;
-          imgEl.style.display = "block";
-          emptyEl.style.display = "none";
-          hintEl.style.display = "block";
-          infoEl.textContent = `${liCrop.natW} × ${liCrop.natH} px (vista previa)`;
+      testImg.onload = () => onReady(corsUrl, !corsUrl.startsWith("data:"), testImg.naturalWidth, testImg.naturalHeight);
 
-          sliderEl.disabled = false;
-          btnCentrar.disabled = false;
-          btnGuardar.disabled = false;
-          centrarImagenLinkedIn();
-        };
+      testImg.onerror = () => {
+        const fallbackImg = new Image();
+        fallbackImg.onload = () => onReady(url, false, fallbackImg.naturalWidth, fallbackImg.naturalHeight);
         fallbackImg.onerror = () => {
           liCrop.loaded = false;
           infoEl.textContent = "No se pudo cargar la imagen";
@@ -3115,38 +3260,60 @@
 
     function obtenerDimensionesBaseViewport() {
       const vp = $("liCropViewport");
-      const vpW = (vp && vp.clientWidth) ? vp.clientWidth : 260;
+      const vpW = (vp && vp.clientWidth) ? vp.clientWidth : 245;
       const vpH = (vp && vp.clientHeight) ? vp.clientHeight : Math.round(vpW * (4 / 3));
-      const scaleCover = Math.max(vpW / (liCrop.natW || 1), vpH / (liCrop.natH || 1));
+      const rot90 = Math.abs(liCrop.rotation % 180) === 90;
+      const effW = rot90 ? (liCrop.natH || 1) : (liCrop.natW || 1);
+      const effH = rot90 ? (liCrop.natW || 1) : (liCrop.natH || 1);
+      const scaleCover = Math.max(vpW / effW, vpH / effH);
       return {
         vpW,
         vpH,
+        effW,
+        effH,
         baseW: liCrop.natW * scaleCover,
-        baseH: liCrop.natH * scaleCover
+        baseH: liCrop.natH * scaleCover,
+        boxBaseW: effW * scaleCover,
+        boxBaseH: effH * scaleCover
       };
     }
 
     function limitarOffsetsLinkedIn() {
-      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
-      const dispW = baseW * liCrop.zoom;
-      const dispH = baseH * liCrop.zoom;
+      const { vpW, vpH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+      const dispW = boxBaseW * liCrop.zoom;
+      const dispH = boxBaseH * liCrop.zoom;
 
-      const minX = Math.min(0, vpW - dispW);
-      const minY = Math.min(0, vpH - dispH);
-      liCrop.offsetX = Math.max(minX, Math.min(0, liCrop.offsetX));
-      liCrop.offsetY = Math.max(minY, Math.min(0, liCrop.offsetY));
+      if (dispW >= vpW) {
+        liCrop.offsetX = Math.max(vpW - dispW, Math.min(0, liCrop.offsetX));
+      } else {
+        liCrop.offsetX = Math.max(0, Math.min(vpW - dispW, liCrop.offsetX));
+      }
+
+      if (dispH >= vpH) {
+        liCrop.offsetY = Math.max(vpH - dispH, Math.min(0, liCrop.offsetY));
+      } else {
+        liCrop.offsetY = Math.max(0, Math.min(vpH - dispH, liCrop.offsetY));
+      }
     }
 
     function renderTransformLinkedIn() {
       if (!liCrop.loaded) return;
-      const { baseW, baseH } = obtenerDimensionesBaseViewport();
-      const dispW = baseW * liCrop.zoom;
-      const dispH = baseH * liCrop.zoom;
-      const imgEl = $("liCropImg");
+      const { baseW, baseH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+      const rawW = baseW * liCrop.zoom;
+      const rawH = baseH * liCrop.zoom;
+      const boxW = boxBaseW * liCrop.zoom;
+      const boxH = boxBaseH * liCrop.zoom;
 
-      imgEl.style.width = `${dispW}px`;
-      imgEl.style.height = `${dispH}px`;
-      imgEl.style.transform = `translate(${liCrop.offsetX}px, ${liCrop.offsetY}px)`;
+      const centerX = liCrop.offsetX + boxW / 2;
+      const centerY = liCrop.offsetY + boxH / 2;
+      const leftPos = centerX - rawW / 2;
+      const topPos = centerY - rawH / 2;
+
+      const imgEl = $("liCropImg");
+      imgEl.style.width = `${rawW}px`;
+      imgEl.style.height = `${rawH}px`;
+      imgEl.style.transform = `translate(${leftPos}px, ${topPos}px) rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1})`;
+      imgEl.style.filter = `brightness(${liCrop.brightness}%)`;
 
       if ($("liZoomSlider")) $("liZoomSlider").value = String(liCrop.zoom);
       if ($("liZoomPctLabel")) $("liZoomPctLabel").textContent = `${Math.round(liCrop.zoom * 100)}%`;
@@ -3154,30 +3321,76 @@
       actualizarVistasPcYMovil();
     }
 
-    function centrarImagenLinkedIn() {
+    function centrarImagenLinkedIn(eje = "both") {
       if (!liCrop.loaded) return;
-      liCrop.zoom = 1;
-      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
-      liCrop.offsetX = (vpW - baseW) / 2;
-      liCrop.offsetY = (vpH - baseH) / 2;
+      const { vpW, vpH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+      const dispW = boxBaseW * liCrop.zoom;
+      const dispH = boxBaseH * liCrop.zoom;
+
+      if (eje === "both" || eje === "h") liCrop.offsetX = (vpW - dispW) / 2;
+      if (eje === "both" || eje === "v") liCrop.offsetY = (vpH - dispH) / 2;
       limitarOffsetsLinkedIn();
       renderTransformLinkedIn();
     }
 
+    function aplicarPresetEncuadre(preset) {
+      if (!liCrop.loaded) return;
+      const { vpW, vpH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+
+      if (preset === "fit") {
+        const zoomFit = Math.min(vpW / (boxBaseW || 1), vpH / (boxBaseH || 1));
+        liCrop.zoom = Math.max(0.3, Math.min(1, zoomFit));
+        centrarImagenLinkedIn("both");
+      } else if (preset === "cover") {
+        liCrop.zoom = 1;
+        centrarImagenLinkedIn("both");
+      } else if (preset === "top") {
+        liCrop.zoom = 1;
+        liCrop.offsetX = (vpW - boxBaseW) / 2;
+        liCrop.offsetY = 0;
+        limitarOffsetsLinkedIn();
+        renderTransformLinkedIn();
+      } else if (preset === "bottom") {
+        liCrop.zoom = 1;
+        liCrop.offsetX = (vpW - boxBaseW) / 2;
+        liCrop.offsetY = vpH - boxBaseH;
+        limitarOffsetsLinkedIn();
+        renderTransformLinkedIn();
+      }
+    }
+
+    function rotarImagenLinkedIn(deltaDeg) {
+      if (!liCrop.loaded) return;
+      liCrop.rotation = (liCrop.rotation + deltaDeg + 360) % 360;
+      centrarImagenLinkedIn("both");
+    }
+
+    function voltearImagenLinkedIn() {
+      if (!liCrop.loaded) return;
+      liCrop.flipH = !liCrop.flipH;
+      renderTransformLinkedIn();
+    }
+
+    function setBrilloLinkedIn(val) {
+      liCrop.brightness = Math.max(80, Math.min(130, Number(val) || 100));
+      if ($("liBrightnessSlider")) $("liBrightnessSlider").value = String(liCrop.brightness);
+      if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = `${liCrop.brightness}%`;
+      if (liCrop.loaded) renderTransformLinkedIn();
+    }
+
     function setZoomLinkedIn(nuevoZoom) {
       if (!liCrop.loaded) return;
-      const clampedZoom = Math.max(1, Math.min(3, Number(nuevoZoom) || 1));
-      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
+      const clampedZoom = Math.max(0.3, Math.min(3, Number(nuevoZoom) || 1));
+      const { vpW, vpH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
 
-      // Mantener el centro del visor fijo al hacer zoom (comportamiento LinkedIn)
-      const prevW = baseW * liCrop.zoom;
-      const prevH = baseH * liCrop.zoom;
+      const prevW = boxBaseW * liCrop.zoom;
+      const prevH = boxBaseH * liCrop.zoom;
       const centerRatioX = (vpW / 2 - liCrop.offsetX) / (prevW || 1);
       const centerRatioY = (vpH / 2 - liCrop.offsetY) / (prevH || 1);
 
       liCrop.zoom = clampedZoom;
-      const nextW = baseW * liCrop.zoom;
-      const nextH = baseH * liCrop.zoom;
+      const nextW = boxBaseW * liCrop.zoom;
+      const nextH = boxBaseH * liCrop.zoom;
       liCrop.offsetX = vpW / 2 - centerRatioX * nextW;
       liCrop.offsetY = vpH / 2 - centerRatioY * nextH;
 
@@ -3246,6 +3459,10 @@
       const mobBox = $("devMobImgBox");
       if (!pcBox || !mobBox) return;
 
+      const bg = obtenerColorFondoActivo();
+      pcBox.style.backgroundColor = bg;
+      mobBox.style.backgroundColor = bg;
+
       const imgSrc = $("liCropImg")?.src || "";
       if (!liCrop.loaded || !imgSrc) {
         pcBox.innerHTML = "";
@@ -3253,17 +3470,22 @@
         return;
       }
 
-      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
-      const dispW = baseW * liCrop.zoom;
-      const dispH = baseH * liCrop.zoom;
+      const { vpW, vpH, baseW, baseH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+      const rawW = baseW * liCrop.zoom;
+      const rawH = baseH * liCrop.zoom;
+      const boxW = boxBaseW * liCrop.zoom;
+      const boxH = boxBaseH * liCrop.zoom;
 
-      // Porcentajes relativos al contenedor 3:4 para escalar idéntico en PC y Móvil
-      const wPct = (dispW / vpW) * 100;
-      const hPct = (dispH / vpH) * 100;
-      const xPct = (liCrop.offsetX / vpW) * 100;
-      const yPct = (liCrop.offsetY / vpH) * 100;
+      const leftPos = liCrop.offsetX + boxW / 2 - rawW / 2;
+      const topPos = liCrop.offsetY + boxH / 2 - rawH / 2;
 
-      const innerImg = `<img src="${escAttr(imgSrc)}" style="width:${wPct.toFixed(2)}%; height:${hPct.toFixed(2)}%; left:${xPct.toFixed(2)}%; top:${yPct.toFixed(2)}%;" alt="Vista previa" />`;
+      const wPct = (rawW / vpW) * 100;
+      const hPct = (rawH / vpH) * 100;
+      const xPct = (leftPos / vpW) * 100;
+      const yPct = (topPos / vpH) * 100;
+
+      const styleStr = `width:${wPct.toFixed(2)}%; height:${hPct.toFixed(2)}%; left:${xPct.toFixed(2)}%; top:${yPct.toFixed(2)}%; transform:rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1}); filter:brightness(${liCrop.brightness}%);`;
+      const innerImg = `<img src="${escAttr(imgSrc)}" style="${styleStr}" alt="Vista previa" />`;
       pcBox.innerHTML = innerImg;
       mobBox.innerHTML = innerImg;
     }
@@ -3291,7 +3513,7 @@
       const url = await subirBase64Drive(file);
       if (url) {
         $("prodImagenUrl").value = url;
-        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "✓ Subida (puedes recortar)";
+        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "✓ Subida (lista para recortar)";
       } else {
         if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Error al subir";
       }
@@ -3303,29 +3525,42 @@
       const btn = $("btnLiGuardarRecorte");
       const statusEl = $("liUploadStatusTxt");
       btn.disabled = true;
-      if (statusEl) statusEl.textContent = "Recortando imagen...";
+      if (statusEl) statusEl.textContent = "Generando encuadre...";
 
       try {
-        const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
-        const dispW = baseW * liCrop.zoom;
-        const dispH = baseH * liCrop.zoom;
+        const { vpW, vpH, baseW, baseH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+        const rawW = baseW * liCrop.zoom;
+        const rawH = baseH * liCrop.zoom;
+        const boxW = boxBaseW * liCrop.zoom;
+        const boxH = boxBaseH * liCrop.zoom;
 
-        // Calcular coordenadas exactas en píxeles originales de la imagen
-        const ratioX = liCrop.natW / dispW;
-        const ratioY = liCrop.natH / dispH;
-
-        const sx = Math.max(0, -liCrop.offsetX * ratioX);
-        const sy = Math.max(0, -liCrop.offsetY * ratioY);
-        const sWidth = Math.min(liCrop.natW - sx, vpW * ratioX);
-        const sHeight = Math.min(liCrop.natH - sy, vpH * ratioY);
+        const outW = 900;
+        const outH = 1200;
+        const scaleOutX = outW / vpW;
+        const scaleOutY = outH / vpH;
 
         const canvas = document.createElement("canvas");
-        canvas.width = 900;
-        canvas.height = 1200;
+        canvas.width = outW;
+        canvas.height = outH;
         const ctx = canvas.getContext("2d");
-        ctx.drawImage(imgEl, sx, sy, sWidth, sHeight, 0, 0, 900, 1200);
 
-        const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        ctx.fillStyle = obtenerColorFondoActivo();
+        ctx.fillRect(0, 0, outW, outH);
+
+        const centerX = (liCrop.offsetX + boxW / 2) * scaleOutX;
+        const centerY = (liCrop.offsetY + boxH / 2) * scaleOutY;
+        const drawW = rawW * scaleOutX;
+        const drawH = rawH * scaleOutY;
+
+        ctx.save();
+        ctx.filter = `brightness(${liCrop.brightness}%)`;
+        ctx.translate(centerX, centerY);
+        ctx.rotate((liCrop.rotation * Math.PI) / 180);
+        if (liCrop.flipH) ctx.scale(-1, 1);
+        ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+
+        const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.93);
         const base64 = croppedDataUrl.split(",")[1] || "";
 
         if (statusEl) statusEl.textContent = "Guardando en Drive...";
@@ -3339,12 +3574,12 @@
         if (data.ok && data.url) {
           $("prodImagenUrl").value = data.url;
           cargarImagenEnEditorLinkedIn(croppedDataUrl, false);
-          if (statusEl) statusEl.textContent = "✓ Recorte guardado en Drive";
+          if (statusEl) statusEl.textContent = "✓ Encuadre guardado en Drive";
         } else {
           if (statusEl) statusEl.textContent = "No se pudo guardar en Drive";
         }
       } catch (_) {
-        if (statusEl) statusEl.textContent = "Usa una foto local para recortar";
+        if (statusEl) statusEl.textContent = "Error al procesar recorte";
       } finally {
         btn.disabled = false;
       }
