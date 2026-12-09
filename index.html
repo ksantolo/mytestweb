@@ -887,9 +887,9 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxdrkNwgRfcjpvHbjIXx8eC7Uhn8et589-LYUeyogkeH0O1ck6vi584QCWV705RS64nBA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyM6nxuTFb23Kl0UlRlqXubWIcLy8Ec9tLET9OBBYPI-EZ79AzTPu9MY0ys8JcxmbkHew/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v6";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v7";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -2131,18 +2131,38 @@
       const movs = Array.isArray(d.movimientos) ? d.movimientos : [];
       const pedidos = Array.isArray(d.pedidos) ? d.pedidos : [];
       const prods = Array.isArray(d.productos) ? d.productos : [];
-      const prodNameMap = new Map(prods.map(p => [String(p.id), p.nombre]));
+      const prodMapLocal = new Map(prods.map(p => [String(p.id), p]));
 
       const lotesCompra = movs.filter(m => {
-        const tipo = String(m.tipo || "").toUpperCase();
-        const ref = String(m.referencia || "").toUpperCase();
-        return tipo === "DEBE" && (ref.startsWith("ALTA") || ref.startsWith("REPOSICION"));
+        const tipo = String(m.tipo || "").trim().toUpperCase();
+        const ref = String(m.referencia || "").trim().toUpperCase();
+        const cant = Number(m.cantidad) || 0;
+        return tipo === "DEBE" && cant > 0 && !ref.startsWith("PED-");
       });
 
-      const inversionTotalUsd = lotesCompra.reduce((acc, m) => {
-        const ct = Number(m.costo_total_usd) || (Number(m.cantidad) || 0) * (Number(m.costo_unitario_usd) || 0);
-        return acc + ct;
-      }, 0);
+      const filasCompras = lotesCompra.map(m => {
+        const prod = prodMapLocal.get(String(m.producto_id)) || {};
+        const nombreP = prod.nombre || m.producto_id;
+        const cant = Number(m.cantidad) || 0;
+        const cUnitMov = Number(m.costo_unitario_usd) || 0;
+        const cUnitProd = Number(prod.costo_unitario_usd) || 0;
+        const cUnit = cUnitMov > 0 ? cUnitMov : cUnitProd;
+        const cTotMov = Number(m.costo_total_usd) || 0;
+        const cTot = cTotMov > 0 ? cTotMov : Number((cant * cUnit).toFixed(2));
+
+        return {
+          fecha: m.fecha,
+          referencia: m.referencia || "INGRESO",
+          producto_id: m.producto_id,
+          nombreP,
+          cant,
+          cUnit,
+          cTot,
+          motivo: m.motivo
+        };
+      });
+
+      const inversionTotalUsd = filasCompras.reduce((acc, item) => acc + item.cTot, 0);
 
       const valorInventarioActualUsd = prods.reduce((acc, p) => {
         return acc + (Number(p.stock) || 0) * (Number(p.costo_unitario_usd) || 0);
@@ -2161,7 +2181,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Inversión Total en Lotes</div>
           <div class="kpi-val">$${inversionTotalUsd.toFixed(2)}</div>
-          <div class="kpi-sub">${lotesCompra.length} ingresos de mercancía</div>
+          <div class="kpi-sub">${filasCompras.length} ingresos de mercancía</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Ventas Totales (Ingresos)</div>
@@ -2180,23 +2200,18 @@
         </div>
       `;
 
-      $("balanceComprasBody").innerHTML = lotesCompra.length
-        ? lotesCompra.map(m => {
-            const nombreP = prodNameMap.get(String(m.producto_id)) || m.producto_id;
-            const cUnit = Number(m.costo_unitario_usd) || 0;
-            const cTot = Number(m.costo_total_usd) || (Number(m.cantidad) || 0) * cUnit;
-            return `
-              <tr>
-                <td>${escHtml(m.fecha)}</td>
-                <td><span class="mov-badge mov-in">${escHtml(m.referencia)}</span></td>
-                <td><b>${escHtml(nombreP)}</b> <small>(${escHtml(m.producto_id)})</small></td>
-                <td>+${Number(m.cantidad || 0)} und.</td>
-                <td>$${cUnit.toFixed(2)}</td>
-                <td><b>$${cTot.toFixed(2)}</b></td>
-                <td><small>${escHtml(m.motivo)}</small></td>
-              </tr>
-            `;
-          }).join("")
+      $("balanceComprasBody").innerHTML = filasCompras.length
+        ? filasCompras.map(item => `
+            <tr>
+              <td>${escHtml(item.fecha)}</td>
+              <td><span class="mov-badge mov-in">${escHtml(item.referencia)}</span></td>
+              <td><b>${escHtml(item.nombreP)}</b> <small>(${escHtml(item.producto_id)})</small></td>
+              <td>+${item.cant} und.</td>
+              <td>$${item.cUnit.toFixed(2)}</td>
+              <td><b>$${item.cTot.toFixed(2)}</b></td>
+              <td><small>${escHtml(item.motivo)}</small></td>
+            </tr>
+          `).join("")
         : `<tr><td colspan="7" style="color: var(--texto-suave);">Aún no hay lotes de compra con costo registrado.</td></tr>`;
 
       $("balanceVentasBody").innerHTML = ventasValidas.length
