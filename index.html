@@ -148,7 +148,6 @@
     .card-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
     .card-var { font-size: 12px; color: var(--texto-suave); min-height: 16px; }
 
-    /* MINI-OPCIONES / COLORES EN TARJETA Y LIGHTBOX */
     .var-chips-wrap {
       display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px;
     }
@@ -244,7 +243,6 @@
       font-size: 12px; font-weight: 700;
     }
 
-    /* Panel completo de herramientas de recorte */
     .li-tools-panel {
       width: 100%; background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px;
       padding: 10px 12px; display: flex; flex-direction: column; gap: 9px;
@@ -293,7 +291,6 @@
     }
     .li-bg-btn.active { border-color: var(--acento); background: #F6F1EE; }
 
-    /* Comparativa simultánea PC vs Móvil */
     .device-compare-grid {
       width: 100%; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px;
       align-items: start;
@@ -380,6 +377,32 @@
     }
     .modal-head h3 { font-size: 17px; font-weight: 800; }
 
+    /* MINI VENTANA DE CONFIRMACIÓN DE PEDIDO */
+    .confirm-mini-box {
+      max-width: 420px;
+      text-align: center;
+      padding: 24px 20px;
+    }
+    .confirm-check-circle {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #E7F7EF; color: var(--exito);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 800; margin: 0 auto 12px;
+      border: 2px solid #B7E8CA;
+    }
+    .confirm-green-card {
+      background: #E7F7EF;
+      border: 1.5px solid #B7E8CA;
+      color: var(--exito);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 12px 0 16px;
+      word-break: break-word;
+    }
+
     .track-stepper {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0;
     }
@@ -462,6 +485,11 @@
     .checkout-subcard-title {
       font-weight: 800; font-size: 13px; color: var(--texto); margin-bottom: 6px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .encomienda-pago-aviso {
+      background: #EEF6FF; border: 1px solid #BCD8F8; color: #16487D;
+      border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 700;
+      margin-bottom: 10px; line-height: 1.4;
     }
     .vuelto-feedback {
       margin-top: 6px; font-size: 12px; font-weight: 700; padding: 6px 9px;
@@ -713,6 +741,19 @@
     <span id="cartTotalUsdBadge">$0.00</span>
   </button>
 
+  <!-- MINI VENTANA DE CONFIRMACIÓN DE PEDIDO -->
+  <div class="modal-backdrop" id="modalConfirmacionPedido">
+    <div class="modal-box confirm-mini-box">
+      <div class="confirm-check-circle">✓</div>
+      <h3 style="font-size: 18px; font-weight: 800; color: var(--texto);">¡Has confirmado tu pedido!</h3>
+      <div class="confirm-green-card" id="confirmMiniTexto"></div>
+      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn btn-soft" id="btnVerEstadoDesdeConfirm">Ver estado del pedido</button>
+        <button type="button" class="btn btn-primary" onclick="cerrarModal('modalConfirmacionPedido')">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL RASTREO DE PEDIDO PÚBLICO -->
   <div class="modal-backdrop" id="modalRastreo">
     <div class="modal-box" style="max-width: 540px;">
@@ -774,24 +815,28 @@
       <form id="formPedido" style="margin-top: 14px;" onsubmit="enviarPedido(event)">
         <div class="field">
           <label>Nombre y Apellido *</label>
-          <input type="text" id="cliNombre" required placeholder="Ej. Valentina Pérez" />
+          <input type="text" id="cliNombre" required placeholder="Ej. Valentina Pérez" oninput="sincronizarDestinatarioEncomienda()" />
         </div>
         <div class="field">
           <label>Código de País y Número de WhatsApp *</label>
           <div class="phone-split">
-            <select id="cliCodigoPais" aria-label="Código de país"></select>
-            <input type="tel" id="cliTelefono" required pattern="[0-9\s\-]{6,15}" placeholder="Ej. 4241913036" />
+            <select id="cliCodigoPais" aria-label="Código de país" onchange="sincronizarDestinatarioEncomienda()"></select>
+            <input type="tel" id="cliTelefono" required pattern="[0-9\s\-]{6,15}" placeholder="Ej. 4241913036" oninput="sincronizarDestinatarioEncomienda()" />
           </div>
         </div>
         <div class="admin-grid-2">
           <div class="field">
             <label>Modalidad de Entrega *</label>
-            <select id="cliEntrega" required onchange="actualizarPanelesCheckout()"></select>
+            <select id="cliEntrega" required onchange="alCambiarModalidadEntrega()"></select>
           </div>
           <div class="field">
             <label>Método de Pago *</label>
             <select id="cliPago" required onchange="renderModalCarrito()"></select>
           </div>
+        </div>
+
+        <div class="encomienda-pago-aviso" id="avisoPagoEncomienda" style="display: none;">
+          Para envíos por encomienda nacional el pago del pedido debe realizarse previamente por vía digital (<b>Pago Móvil, Zelle, Binance, Zinli</b>). El flete de la agencia viaja <b>Cobro en Destino</b>.
         </div>
 
         <!-- DATOS OBLIGATORIOS PARA DELIVERY -->
@@ -812,21 +857,29 @@
         <!-- DATOS OBLIGATORIOS PARA ENCOMIENDAS (ZOOM, MRW, LAE, TEALCA...) -->
         <div class="checkout-subcard" id="boxDatosEncomienda" style="display: none;">
           <div class="checkout-subcard-title">
-            <span>Datos Obligatorios para Envío Nacional</span>
+            <span>Datos Obligatorios de Agencia de Envío</span>
           </div>
           <div class="admin-grid-2" style="gap: 8px;">
+            <div class="field" style="margin-bottom: 4px;">
+              <label>Nombre y Apellido del Destinatario *</label>
+              <input type="text" id="cliNombreEnvio" placeholder="Ej. Valentina Pérez" />
+            </div>
             <div class="field" style="margin-bottom: 4px;">
               <label>Cédula de Identidad *</label>
               <input type="text" id="cliCedulaEnvio" placeholder="Ej. V-25123456" />
             </div>
             <div class="field" style="margin-bottom: 4px;">
-              <label>Estado / Ciudad de Destino *</label>
-              <input type="text" id="cliCiudadEnvio" placeholder="Ej. Valencia, Carabobo" />
+              <label>Teléfono del Destinatario *</label>
+              <input type="tel" id="cliTelefonoEnvio" placeholder="Ej. 0412-1234567" />
+            </div>
+            <div class="field" style="margin-bottom: 4px;">
+              <label>Estado de Destino *</label>
+              <input type="text" id="cliEstadoEnvio" placeholder="Ej. Carabobo / Zulia / Lara" />
             </div>
           </div>
           <div class="field" style="margin-bottom: 2px; margin-top: 4px;">
-            <label>Nombre o Dirección de la Agencia / Oficina *</label>
-            <input type="text" id="cliAgenciaEnvio" placeholder="Ej. Agencia ZOOM Av. Bolívar Norte" />
+            <label>Dirección / Oficina de la Agencia *</label>
+            <textarea id="cliDireccionAgenciaEnvio" rows="2" placeholder="Ej. Agencia ZOOM Av. Bolívar Norte, Valencia (o dirección exacta de la oficina)"></textarea>
           </div>
         </div>
 
@@ -1057,7 +1110,6 @@
             </div>
           </div>
 
-          <!-- ESTUDIO AMPLIO DE ENCUADRE Y RECORTE (ESTILO PERFIL LINKEDIN + PC/MÓVIL) -->
           <aside class="linkedin-crop-card" aria-label="Estudio de encuadre y recorte de foto">
             <div class="linkedin-crop-head">
               <div class="linkedin-crop-title">Encuadre y Recorte (PC y Móvil)</div>
@@ -1067,7 +1119,6 @@
               </div>
             </div>
 
-            <!-- MODO 1: VISOR ARRASTRABLE + HERRAMIENTAS COMPLETAS -->
             <div class="li-viewport-wrap" id="panelLiCropper">
               <div class="li-viewport" id="liCropViewport">
                 <div class="li-empty-state" id="liEmptyPlaceholder">
@@ -1086,7 +1137,6 @@
                   <span id="liUploadStatusTxt" style="font-weight:800; color:var(--acento);"></span>
                 </div>
 
-                <!-- 1. Control de Zoom (Reducción 30% hasta Ampliación 300%) -->
                 <div>
                   <div class="li-tool-group-lbl">
                     <span>Zoom (Reducir &lt;100% / Ampliar &gt;100%)</span>
@@ -1099,7 +1149,6 @@
                   </div>
                 </div>
 
-                <!-- 2. Catálogo de Presets de Encuadre -->
                 <div>
                   <div class="li-tool-group-lbl"><span>Presets de Encuadre Rápido</span></div>
                   <div class="li-presets-grid" style="margin-top:4px;">
@@ -1110,7 +1159,6 @@
                   </div>
                 </div>
 
-                <!-- 3. Centrado de Precisión y Giro -->
                 <div>
                   <div class="li-tool-group-lbl"><span>Centrado Exacto y Giro</span></div>
                   <div class="li-align-row" style="margin-top:4px;">
@@ -1125,7 +1173,6 @@
                   </div>
                 </div>
 
-                <!-- 4. Color de Fondo para Reducciones (<100%) -->
                 <div>
                   <div class="li-tool-group-lbl"><span>Fondo del Marco (si reduces &lt;100%)</span></div>
                   <div class="li-bg-swatches" style="margin-top:4px;">
@@ -1136,7 +1183,6 @@
                   </div>
                 </div>
 
-                <!-- 5. Ajuste de Brillo -->
                 <div>
                   <div class="li-tool-group-lbl">
                     <span>Brillo / Luz</span>
@@ -1154,7 +1200,6 @@
               </div>
             </div>
 
-            <!-- MODO 2: VISTA SIMULTÁNEA EN PC Y TELÉFONO -->
             <div id="panelLiDevices" style="display: none;">
               <div class="device-compare-grid">
                 <div class="device-preview-box">
@@ -1289,9 +1334,9 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzJGHZ5Ck6cZ14jQbp0MCfQuoRqwoos7a500D9XWrCCyq9wcZFxYyIIYtgaO80S6BlTIw/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxHX6rISzi-D6hesEsN6TNnqVo9EBk7ASzwO5Z1pAAfBfrUjbC7UTU57ygKDJ3EbByjzw/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v17";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v19";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -1388,7 +1433,18 @@
     const $ = (id) => document.getElementById(id);
     const fmtBs = (val) => (Number(val) || 0).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    /* Helpers para codificar/decodificar mini-opciones dentro de detalle_variante */
+    function esEntregaEncomienda(entrega) {
+      return /zoom|mrw|lae|tealca|encomienda/i.test(String(entrega || ""));
+    }
+
+    function esMetodoDivisas(metodo) {
+      return /divisa|efectivo/i.test(String(metodo || ""));
+    }
+
+    function esMetodoMixto(metodo) {
+      return String(metodo || "").trim().toLowerCase() === "pago mixto";
+    }
+
     function extraerDetalleYOpciones(rawDetalle) {
       const str = String(rawDetalle || "").trim();
       const match = str.match(/\[OPCIONES:\s*([^\]]+)\]/i);
@@ -1500,9 +1556,29 @@
       inicializarEventosArrastreLinkedIn();
       actualizarVistaPreviaTextos();
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") cerrarModal("modalLightbox");
+        if (e.key === "Escape") {
+          cerrarModal("modalLightbox");
+          cerrarModal("modalConfirmacionPedido");
+        }
       });
     });
+
+    function abrirMiniVentanaConfirmacion(pedidoId) {
+      const linkRastreo = obtenerUrlRastreo(pedidoId);
+      $("confirmMiniTexto").innerHTML = `
+        ¡Listo! Tu pedido <b>${escHtml(pedidoId)}</b> fue reservado con éxito.<br><br>
+        Consulta su estado aquí:<br>
+        <a href="${escAttr(linkRastreo)}" target="_blank" rel="noopener noreferrer" style="color: var(--exito); text-decoration: underline;">${escHtml(linkRastreo)}</a>
+      `;
+      const btnVer = $("btnVerEstadoDesdeConfirm");
+      if (btnVer) {
+        btnVer.onclick = () => {
+          cerrarModal("modalConfirmacionPedido");
+          abrirModalRastreo(pedidoId);
+        };
+      }
+      $("modalConfirmacionPedido").classList.add("open");
+    }
 
     function verificarParametroRastreoUrl() {
       const params = new URLSearchParams(window.location.search);
@@ -1587,7 +1663,7 @@
             <div class="order-desc-total">
               <div>Modalidad de entrega: <b>${escHtml(normalizarTextoEntrega(ped.modalidad_entrega))}</b></div>
               <div>Método de pago: <b>${escHtml(ped.metodo_pago)}</b></div>
-              <div style="margin-top:4px; color:var(--acento);">Total: $${Number(ped.total_usd || 0).toFixed(2)} USD (Bs. ${fmtBs(ped.total_bs)})</div>
+              <div style="margin-top:4px; color:var(--acento);">Total: Bs. ${fmtBs(ped.total_bs)} ($${Number(ped.total_usd || 0).toFixed(2)} USD)</div>
             </div>
           </div>
         `;
@@ -1680,7 +1756,6 @@
       state.productos = data.productos || [];
       state.prodMap = new Map(state.productos.map(p => [String(p.id), p]));
 
-      // Inicializar variante por defecto si un producto tiene mini-opciones
       for (const p of state.productos) {
         const { opciones } = extraerDetalleYOpciones(p.detalle_variante);
         if (opciones.length && !state.selectedVariants[String(p.id)]) {
@@ -1695,18 +1770,6 @@
       renderCategorias();
       renderCatalogo();
       actualizarBadgeCarrito();
-    }
-
-    function sincronizarCatalogoDesdeAdmin() {
-      if (!state.adminData) return;
-      const catsVisibles = (state.adminData.categorias || []).filter(c => String(c.oculta || "NO").toUpperCase() !== "SI");
-      const prodsActivos = (state.adminData.productos || []).filter(p => String(p.activo || "SI").toUpperCase() === "SI");
-      aplicarDatosCatalogo({
-        config: state.adminData.config || state.config,
-        categorias: catsVisibles,
-        productos: prodsActivos
-      });
-      try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
     }
 
     async function cargarCatalogo() {
@@ -1750,26 +1813,37 @@
       renderLogoHeader(url);
     }
 
-    function obtenerPagosDisponiblesPublicos() {
-      const base = parseListaConfig(state.config.pagos_activos, METODOS_PAGO_DEFAULT);
+    function obtenerPagosDisponiblesPublicos(entregaActual = "") {
+      let base = parseListaConfig(state.config.pagos_activos, METODOS_PAGO_DEFAULT);
+
+      // En encomiendas nacionales NO se permiten pagos en divisas en efectivo
+      if (esEntregaEncomienda(entregaActual)) {
+        base = base.filter(m => !esMetodoDivisas(m));
+      }
+
       const mixtoHabilitado = String(state.config.pago_mixto_activo || "SI").toUpperCase() !== "NO";
       const lista = [...base];
-      if (mixtoHabilitado && !lista.some(m => m.toLowerCase() === "pago mixto")) {
+      if (mixtoHabilitado && lista.length >= 2 && !lista.some(m => m.toLowerCase() === "pago mixto")) {
         lista.push("Pago Mixto");
       }
       return lista;
     }
 
-    function poblarSelectoresCheckout() {
-      const pagos = obtenerPagosDisponiblesPublicos();
-      const entregas = parseListaConfig(state.config.entregas_activas, LUGARES_ENTREGA_DEFAULT);
-
+    function poblarOpcionesPagoSegunEntrega(entregaActual) {
+      const pagos = obtenerPagosDisponiblesPublicos(entregaActual);
       const selPago = $("cliPago");
-      if (selPago) {
-        const prev = selPago.value;
-        selPago.innerHTML = pagos.map(p => `<option value="${escAttr(p)}">${escHtml(p)}</option>`).join("");
-        if (prev && pagos.includes(prev)) selPago.value = prev;
+      if (!selPago) return;
+      const prev = selPago.value;
+      selPago.innerHTML = pagos.map(p => `<option value="${escAttr(p)}">${escHtml(p)}</option>`).join("");
+      if (prev && pagos.includes(prev)) {
+        selPago.value = prev;
+      } else if (pagos.length) {
+        selPago.value = pagos[0];
       }
+    }
+
+    function poblarSelectoresCheckout() {
+      const entregas = parseListaConfig(state.config.entregas_activas, LUGARES_ENTREGA_DEFAULT);
 
       const selEntrega = $("cliEntrega");
       if (selEntrega) {
@@ -1778,9 +1852,38 @@
         if (prevE && entregas.includes(prevE)) selEntrega.value = prevE;
       }
 
+      const entregaElegida = selEntrega ? selEntrega.value : (entregas[0] || "");
+      poblarOpcionesPagoSegunEntrega(entregaElegida);
+
       if ($("entregasLineaPublica")) {
         $("entregasLineaPublica").textContent = entregas.join(" • ");
       }
+    }
+
+    function sincronizarDestinatarioEncomienda() {
+      const nomPrincipal = String($("cliNombre")?.value || "").trim();
+      const telLocal = String($("cliTelefono")?.value || "").trim();
+      const codPais = String($("cliCodigoPais")?.value || "58").trim();
+
+      const nomEnvioEl = $("cliNombreEnvio");
+      if (nomEnvioEl && !nomEnvioEl.dataset.edited) {
+        nomEnvioEl.value = nomPrincipal;
+      }
+
+      const telEnvioEl = $("cliTelefonoEnvio");
+      if (telEnvioEl && !telEnvioEl.dataset.edited && telLocal) {
+        const telFmt = codPais === "58" && !telLocal.startsWith("0") ? `0${telLocal}` : `+${codPais} ${telLocal}`;
+        telEnvioEl.value = telFmt;
+      }
+    }
+
+    function alCambiarModalidadEntrega() {
+      const entrega = $("cliEntrega")?.value || "";
+      poblarOpcionesPagoSegunEntrega(entrega);
+      if (esEntregaEncomienda(entrega)) {
+        sincronizarDestinatarioEncomienda();
+      }
+      renderModalCarrito();
     }
 
     function aplicarTemaYMarca() {
@@ -2005,23 +2108,23 @@
       if (ev.target && ev.target.id === "modalLightbox") cerrarModal("modalLightbox");
     }
 
-    function precioUnitarioSegunPago(item, metodoPago) {
+    function precioUnitarioSegunPago(item, metodoPago, entregaActual = "") {
       const base = Number(item.precio_usd) || 0;
       const promo = parseFloat(item.promo_divisas);
-      if (String(metodoPago || "").toLowerCase() === "divisas" && !isNaN(promo) && promo > 0) {
+      if (!esEntregaEncomienda(entregaActual) && esMetodoDivisas(metodoPago) && !isNaN(promo) && promo > 0) {
         return promo;
       }
       return base;
     }
 
-    function calcularTotalesCarrito(metodoPago) {
+    function calcularTotalesCarrito(metodoPago, entregaActual = "") {
       let totalUsd = 0;
       let totalUnidades = 0;
       let ahorroPromo = 0;
 
       for (const it of state.carrito) {
         const base = Number(it.precio_usd) || 0;
-        const unit = precioUnitarioSegunPago(it, metodoPago);
+        const unit = precioUnitarioSegunPago(it, metodoPago, entregaActual);
         totalUnidades += it.cantidad;
         totalUsd += it.cantidad * unit;
         if (unit < base) ahorroPromo += it.cantidad * (base - unit);
@@ -2041,7 +2144,6 @@
         : "";
       const cartKey = `${prod.id}::${varianteElegida}`;
 
-      // Validar stock acumulado de ese producto en todas sus variantes
       const totalEnCarritoProd = state.carrito
         .filter(x => String(x.id) === String(prodId))
         .reduce((acc, x) => acc + x.cantidad, 0);
@@ -2092,30 +2194,28 @@
 
     function actualizarBadgeCarrito() {
       const metodoActual = $("cliPago")?.value || "Pago Móvil";
-      const { totalUsd, totalUnidades } = calcularTotalesCarrito(metodoActual);
+      const entregaActual = $("cliEntrega")?.value || "";
+      const { totalUsd, totalUnidades } = calcularTotalesCarrito(metodoActual, entregaActual);
       $("cartCountBadge").textContent = `(${totalUnidades})`;
       $("cartTotalUsdBadge").textContent = `$${totalUsd.toFixed(2)}`;
     }
 
     function abrirCarrito() {
+      $("msgPedido").style.display = "none";
       poblarSelectoresCheckout();
       renderModalCarrito();
       $("modalCarrito").classList.add("open");
     }
 
-    function esMetodoMixto(metodo) {
-      return String(metodo || "").trim().toLowerCase() === "pago mixto";
-    }
-
-    function esMetodoDivisas(metodo) {
-      return /divisa|efectivo/i.test(String(metodo || ""));
-    }
-
     function construirInputsPagoMixto() {
       const container = $("mixtoInputsContainer");
       if (!container) return;
+      const entregaActual = $("cliEntrega")?.value || "";
+      const esEncomienda = esEntregaEncomienda(entregaActual);
+
       const metodosIndiv = parseListaConfig(state.config.pagos_activos, METODOS_PAGO_DEFAULT)
-        .filter(m => !esMetodoMixto(m));
+        .filter(m => !esMetodoMixto(m))
+        .filter(m => !esEncomienda || !esMetodoDivisas(m));
 
       const prevVals = {};
       container.querySelectorAll("input[data-mixto-metodo]").forEach(inp => {
@@ -2160,7 +2260,8 @@
 
     function recalcularPagoMixto() {
       const metodoPago = $("cliPago")?.value || "";
-      const { totalUsd } = calcularTotalesCarrito(metodoPago);
+      const entregaActual = $("cliEntrega")?.value || "";
+      const { totalUsd } = calcularTotalesCarrito(metodoPago, entregaActual);
       const tasa = parseFloat(state.config.tasa_bcv) || 937;
       const { sumaUsd, montoDivisasUsd, montoPagoMovilUsd } = obtenerDesglosePagoMixto();
       const diff = Number((totalUsd - sumaUsd).toFixed(2));
@@ -2179,7 +2280,7 @@
         badge.style.color = "#B26A00";
       }
 
-      let htmlResumen = `Total a cubrir: <b>$${totalUsd.toFixed(2)} USD</b> • Asignado: <b>$${sumaUsd.toFixed(2)} USD</b>`;
+      let htmlResumen = `Total a cubrir: <b>$${totalUsd.toFixed(2)} USD</b> (Bs. ${fmtBs(totalUsd * tasa)}) • Asignado: <b>$${sumaUsd.toFixed(2)} USD</b>`;
       if (montoPagoMovilUsd > 0) {
         htmlResumen += `<br><span style="color: var(--acento);">Porción Pago Móvil ($${montoPagoMovilUsd.toFixed(2)}): Bs. ${fmtBs(montoPagoMovilUsd * tasa)} (Tasa BCV: Bs. ${fmtBs(tasa)})</span>`;
       }
@@ -2187,8 +2288,9 @@
 
       const boxDiv = $("boxDivisasVuelto");
       if (boxDiv) {
-        boxDiv.style.display = montoDivisasUsd > 0 ? "block" : "none";
-        if (montoDivisasUsd > 0) actualizarCalculoVuelto();
+        const mostrarDivisas = montoDivisasUsd > 0 && !esEntregaEncomienda(entregaActual);
+        boxDiv.style.display = mostrarDivisas ? "block" : "none";
+        if (mostrarDivisas) actualizarCalculoVuelto();
       }
     }
 
@@ -2196,7 +2298,8 @@
       const box = $("vueltoFeedbackBox");
       if (!box) return;
       const metodoPago = $("cliPago")?.value || "";
-      const { totalUsd } = calcularTotalesCarrito(metodoPago);
+      const entregaActual = $("cliEntrega")?.value || "";
+      const { totalUsd } = calcularTotalesCarrito(metodoPago, entregaActual);
       const montoAPagarEnDivisas = esMetodoMixto(metodoPago)
         ? obtenerDesglosePagoMixto().montoDivisasUsd
         : totalUsd;
@@ -2229,6 +2332,13 @@
       const metodoPago = $("cliPago")?.value || "";
       const entrega = $("cliEntrega")?.value || "";
 
+      const esRetiroHoyada = /hoyada/i.test(entrega);
+      const esDelivery = /delivery|domicilio/i.test(entrega);
+      const esEncomienda = esEntregaEncomienda(entrega);
+
+      const avisoEnc = $("avisoPagoEncomienda");
+      if (avisoEnc) avisoEnc.style.display = esEncomienda ? "block" : "none";
+
       const boxMixto = $("boxPagoMixto");
       const boxDivisas = $("boxDivisasVuelto");
       if (esMetodoMixto(metodoPago)) {
@@ -2237,7 +2347,7 @@
         recalcularPagoMixto();
       } else {
         boxMixto.style.display = "none";
-        if (esMetodoDivisas(metodoPago)) {
+        if (esMetodoDivisas(metodoPago) && !esEncomienda) {
           boxDivisas.style.display = "block";
           actualizarCalculoVuelto();
         } else {
@@ -2251,12 +2361,11 @@
       const tituloTerms = $("termsEntregaTitulo");
       const textoTerms = $("termsEntregaTexto");
 
-      const esRetiroHoyada = /hoyada/i.test(entrega);
-      const esDelivery = /delivery|domicilio/i.test(entrega);
-      const esEncomienda = /zoom|mrw|lae|tealca|encomienda/i.test(entrega);
-
       if (boxDelivery) boxDelivery.style.display = esDelivery ? "block" : "none";
-      if (boxEncomienda) boxEncomienda.style.display = esEncomienda ? "block" : "none";
+      if (boxEncomienda) {
+        boxEncomienda.style.display = esEncomienda ? "block" : "none";
+        if (esEncomienda) sincronizarDestinatarioEncomienda();
+      }
 
       if (!entrega || esRetiroHoyada) {
         boxTerms.style.display = "none";
@@ -2265,7 +2374,7 @@
 
         if (esEncomienda) {
           tituloTerms.textContent = `Términos y Condiciones de Envío Nacional (${entrega})`;
-          textoTerms.innerHTML = `Los envíos realizados a través de <b>${escHtml(entrega)}</b> se gestionan estrictamente bajo la modalidad <b>Cobro en Destino (Contra Entrega)</b>. El valor del flete es determinado por la empresa de encomiendas según peso y destino, y deberá ser cancelado directamente por el cliente al momento de retirar o recibir su paquete.`;
+          textoTerms.innerHTML = `Los envíos realizados a través de <b>${escHtml(entrega)}</b> se gestionan estrictamente bajo la modalidad <b>Cobro en Destino (Contra Entrega)</b>. El valor del pedido debe estar previamente cancelado por vía digital (Pago Móvil, Zelle, Binance, etc.) y el costo del flete será pagado directamente por el cliente en la agencia al retirar su paquete.`;
         } else if (esDelivery) {
           tituloTerms.textContent = "Términos y Condiciones de Delivery";
           textoTerms.innerHTML = `El servicio de <b>Delivery</b> posee un <b>costo adicional variable</b> calculado según la ubicación y distancia de entrega. Una vez reservado su pedido, nuestro equipo le notificará vía WhatsApp la cotización exacta del delivery para su aprobación antes de proceder con el despacho.`;
@@ -2281,6 +2390,7 @@
       const descBox = $("orderDescriptionBox");
       const promoNote = $("cartPromoNote");
       const metodoPago = $("cliPago")?.value || "Pago Móvil";
+      const entregaActual = $("cliEntrega")?.value || "";
       const esPagoMovil = /m[oó]vil/i.test(metodoPago);
       const tasa = parseFloat(state.config.tasa_bcv) || 937;
 
@@ -2288,6 +2398,7 @@
         list.innerHTML = `<p style="color: var(--texto-suave); padding: 12px 0;">Tu carrito está vacío.</p>`;
         promoNote.textContent = "";
         descBox.innerHTML = "";
+        if ($("avisoPagoEncomienda")) $("avisoPagoEncomienda").style.display = "none";
         $("boxPagoMixto").style.display = "none";
         $("boxDivisasVuelto").style.display = "none";
         $("boxDatosDelivery").style.display = "none";
@@ -2298,7 +2409,7 @@
       }
 
       list.innerHTML = state.carrito.map(it => {
-        const unit = precioUnitarioSegunPago(it, metodoPago);
+        const unit = precioUnitarioSegunPago(it, metodoPago, entregaActual);
         const aplicaPromo = unit < (Number(it.precio_usd) || 0);
         const tituloConVar = it.variante ? `${it.nombre} (${it.variante})` : it.nombre;
         return `
@@ -2318,13 +2429,13 @@
         `;
       }).join("");
 
-      const { totalUsd, ahorroPromo } = calcularTotalesCarrito(metodoPago);
+      const { totalUsd, ahorroPromo } = calcularTotalesCarrito(metodoPago, entregaActual);
       promoNote.textContent = ahorroPromo > 0
         ? `¡Promoción en Divisas aplicada! Ahorras $${ahorroPromo.toFixed(2)} en este pedido.`
         : "";
 
       const detalleItemsHtml = state.carrito.map(it => {
-        const unit = precioUnitarioSegunPago(it, metodoPago);
+        const unit = precioUnitarioSegunPago(it, metodoPago, entregaActual);
         const subUsd = unit * it.cantidad;
         const tituloConVar = it.variante ? `${it.nombre} (${it.variante})` : it.nombre;
         return `<li>• ${it.cantidad}x ${escHtml(tituloConVar)} — $${unit.toFixed(2)} c/u (<b>$${subUsd.toFixed(2)}</b>)</li>`;
@@ -2334,7 +2445,7 @@
       const tasaFmt = fmtBs(tasa);
       const pagoMovilHtml = esPagoMovil
         ? `<div class="order-desc-bs">Son $${totalUsd.toFixed(2)} de tu carrito • Total en Bs.: Bs. ${totalBsFmt} (Tasa BCV: Bs. ${tasaFmt})</div>`
-        : "";
+        : `<div class="order-desc-bs">Equivalente BCV: Bs. ${totalBsFmt} (Tasa: Bs. ${tasaFmt})</div>`;
 
       descBox.innerHTML = `
         <div class="order-desc-box">
@@ -2379,11 +2490,16 @@
       const entrega = $("cliEntrega").value;
       const esRetiroHoyada = /hoyada/i.test(entrega);
       const esDelivery = /delivery|domicilio/i.test(entrega);
-      const esEncomienda = /zoom|mrw|lae|tealca|encomienda/i.test(entrega);
+      const esEncomienda = esEntregaEncomienda(entrega);
+
+      const metodoPago = $("cliPago").value;
+      if (esEncomienda && esMetodoDivisas(metodoPago)) {
+        mostrarMsg(msg, "Para envíos por encomienda no se acepta efectivo en divisas. Selecciona Pago Móvil, Zelle, Binance u otro método digital.", false);
+        return;
+      }
 
       const infoExtraParts = [];
 
-      // Validación obligatoria según modalidad de entrega
       if (esDelivery) {
         const dirDel = String($("cliDireccionDelivery")?.value || "").trim();
         const recDel = String($("cliRecibeDelivery")?.value || "").trim();
@@ -2393,14 +2509,17 @@
         }
         infoExtraParts.push(`Dirección Delivery: ${dirDel} | Recibe: ${recDel}`);
       } else if (esEncomienda) {
-        const ced = String($("cliCedulaEnvio")?.value || "").trim();
-        const ciu = String($("cliCiudadEnvio")?.value || "").trim();
-        const age = String($("cliAgenciaEnvio")?.value || "").trim();
-        if (!ced || !ciu || !age) {
-          mostrarMsg(msg, `Para envío por ${entrega} son obligatorios: Cédula, Ciudad/Estado y Agencia de destino.`, false);
+        const nomEnv = String($("cliNombreEnvio")?.value || "").trim();
+        const cedEnv = String($("cliCedulaEnvio")?.value || "").trim();
+        const telEnv = String($("cliTelefonoEnvio")?.value || "").trim();
+        const estEnv = String($("cliEstadoEnvio")?.value || "").trim();
+        const dirAge = String($("cliDireccionAgenciaEnvio")?.value || "").trim();
+
+        if (!nomEnv || !cedEnv || !telEnv || !estEnv || !dirAge) {
+          mostrarMsg(msg, `Para envío por ${entrega} son obligatorios: Nombre y Apellido, Cédula, Teléfono, Estado y Dirección de la Agencia.`, false);
           return;
         }
-        infoExtraParts.push(`Envío ${entrega} -> CI: ${ced} | Destino: ${ciu} | Agencia: ${age}`);
+        infoExtraParts.push(`Encomienda ${entrega} -> Destinatario: ${nomEnv} | CI: ${cedEnv} | Tel: ${telEnv} | Estado: ${estEnv} | Agencia: ${dirAge}`);
       }
 
       if (!esRetiroHoyada && !$("chkAceptaTerminosEntrega").checked) {
@@ -2408,14 +2527,17 @@
         return;
       }
 
-      const metodoPago = $("cliPago").value;
       const tasa = parseFloat(state.config.tasa_bcv) || 937;
-      const { totalUsd } = calcularTotalesCarrito(metodoPago);
+      const { totalUsd } = calcularTotalesCarrito(metodoPago, entrega);
 
       if (esMetodoMixto(metodoPago)) {
         const { entradas, sumaUsd, montoDivisasUsd } = obtenerDesglosePagoMixto();
         if (!entradas.length) {
           mostrarMsg(msg, "Indica los montos en USD para cada método dentro del Pago Mixto.", false);
+          return;
+        }
+        if (esEncomienda && montoDivisasUsd > 0) {
+          mostrarMsg(msg, "En envíos por encomienda no se permite efectivo en divisas dentro del Pago Mixto.", false);
           return;
         }
         if (Math.abs(sumaUsd - totalUsd) > 0.05) {
@@ -2430,7 +2552,7 @@
         }).join(" + ");
         infoExtraParts.push(desgloseTexto);
 
-        if (montoDivisasUsd > 0) {
+        if (montoDivisasUsd > 0 && !esEncomienda) {
           const detDiv = String($("cliDivisasDetalle").value || "").trim();
           if (!detDiv) {
             mostrarMsg(msg, "Indica la denominación de billetes en divisas para calcular tu vuelto.", false);
@@ -2472,7 +2594,7 @@
         total_usd: Number(totalUsd.toFixed(2)),
         total_bs: Number((totalUsd * tasa).toFixed(2)),
         items: state.carrito.map(it => {
-          const unit = precioUnitarioSegunPago(it, metodoPago);
+          const unit = precioUnitarioSegunPago(it, metodoPago, entrega);
           return {
             id: it.id,
             nombre: it.variante ? `${it.nombre} (${it.variante})` : it.nombre,
@@ -2493,14 +2615,16 @@
 
         state.carrito = [];
         actualizarBadgeCarrito();
-        renderModalCarrito();
         $("formPedido").reset();
+        if ($("cliNombreEnvio")) delete $("cliNombreEnvio").dataset.edited;
+        if ($("cliTelefonoEnvio")) delete $("cliTelefonoEnvio").dataset.edited;
         $("cliCodigoPais").value = "58";
         poblarSelectoresCheckout();
+        cerrarModal("modalCarrito");
+
         sessionStorage.removeItem(CACHE_KEY);
         await cargarCatalogo();
-        const linkRastreo = obtenerUrlRastreo(data.pedido_id);
-        mostrarMsg(msg, `¡Listo! Tu pedido ${data.pedido_id} fue reservado. Consulta su estado aquí: ${linkRastreo}`, true);
+        abrirMiniVentanaConfirmacion(data.pedido_id);
       } catch (err) {
         mostrarMsg(msg, err.message, false);
       } finally {
@@ -2508,6 +2632,11 @@
         btn.textContent = "Confirmar y Reservar Pedido";
       }
     }
+
+    document.addEventListener("input", (e) => {
+      if (e.target && e.target.id === "cliNombreEnvio") e.target.dataset.edited = "1";
+      if (e.target && e.target.id === "cliTelefonoEnvio") e.target.dataset.edited = "1";
+    });
 
     const normalizarWhatsAppAdmin = (tel) => String(tel || "").replace(/\D/g, "");
 
@@ -2590,7 +2719,7 @@
         `• Código de pedido: *${ped.pedido_id}*`,
         `• Estatus actual: Tu pedido ${accionTexto} (*${estadoLabel}*).`,
         `• Entrega: ${normalizarTextoEntrega(ped.modalidad_entrega)}`,
-        `• Total: $${Number(ped.total_usd || 0).toFixed(2)} USD`,
+        `• Total: Bs. ${fmtBs(ped.total_bs)} ($${Number(ped.total_usd || 0).toFixed(2)} USD)`,
         ``,
         `Detalle de tu orden:`,
         detalleItems,
@@ -2600,7 +2729,6 @@
       ].join("\n");
     }
 
-    /* IMPRESIÓN DE RECIBO CON UN CLIC */
     function imprimirReciboPedido(pedidoId) {
       const pedidos = state.adminData?.pedidos || [];
       const cfg = state.adminData?.config || state.config || {};
@@ -2615,13 +2743,16 @@
       const fechaFmt = formatearFechaLimpia(ped.fecha);
       const entregaFmt = normalizarTextoEntrega(ped.modalidad_entrega);
       const extraInfo = String(ped.info_pago_extra || ped.notas || ped.direccion || "").trim();
+      const tasaRef = parseFloat(cfg.tasa_bcv || state.config.tasa_bcv) || 937;
+      const totalUsdNum = Number(ped.total_usd || 0);
+      const totalBsNum = Number(ped.total_bs) > 0 ? Number(ped.total_bs) : (totalUsdNum * tasaRef);
 
       const itemsLines = String(ped.detalle_items || "")
         .split(/\s*\|\s*/)
         .map(s => limpiarCodigoInternoItem(s))
         .filter(Boolean);
 
-      const win = window.open("", "_blank", "width=460,height=680");
+      const win = window.open("", "_blank", "width=460,height=700");
       if (!win) {
         alert("Por favor permite las ventanas emergentes para imprimir el recibo.");
         return;
@@ -2644,8 +2775,9 @@
             .sec-title { font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #665E80; margin-bottom: 4px; }
             .items { list-style: none; font-size: 12.5px; line-height: 1.55; }
             .items li { padding: 3px 0; border-bottom: 1px dotted #eee; }
-            .totales { text-align: right; font-size: 14px; font-weight: 800; margin-top: 10px; color: #2B1D17; }
-            .totales small { display: block; font-size: 12px; color: #665E80; font-weight: 600; }
+            .totales { text-align: right; margin-top: 10px; background: #FAF7F5; padding: 10px; border-radius: 8px; border: 1px solid #E6DDD8; }
+            .totales .bs-main { font-size: 18px; font-weight: 800; color: #2B1D17; }
+            .totales .usd-ref { display: block; font-size: 12px; color: #665E80; font-weight: 700; margin-top: 2px; }
             .footer { text-align: center; font-size: 11px; color: #665E80; margin-top: 18px; }
             @media print {
               .no-print { display: none; }
@@ -2671,7 +2803,7 @@
             <div class="sec-title">Entrega y Pago</div>
             <div><b>Modalidad de Entrega:</b> ${escHtml(entregaFmt)}</div>
             <div><b>Método de Pago:</b> ${escHtml(ped.metodo_pago)}</div>
-            ${extraInfo ? `<div style="margin-top:4px; background:#FAF7F5; padding:6px 8px; border-radius:6px;"><b>Dirección / Detalles:</b> ${escHtml(extraInfo)}</div>` : ""}
+            ${extraInfo ? `<div style="margin-top:4px; background:#FAF7F5; padding:6px 8px; border-radius:6px;"><b>Datos de Envío / Pago:</b> ${escHtml(extraInfo)}</div>` : ""}
           </div>
 
           <div class="sec">
@@ -2680,8 +2812,8 @@
               ${itemsLines.map(line => `<li>• ${escHtml(line)}</li>`).join("")}
             </ul>
             <div class="totales">
-              Total USD: $${Number(ped.total_usd || 0).toFixed(2)}
-              <small>Total Bs.: Bs. ${fmtBs(ped.total_bs)}</small>
+              <div class="bs-main">Total: Bs. ${fmtBs(totalBsNum)}</div>
+              <span class="usd-ref">Ref. USD: $${totalUsdNum.toFixed(2)} (Tasa BCV: Bs. ${fmtBs(tasaRef)})</span>
             </div>
           </div>
 
@@ -2779,7 +2911,7 @@
               <b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">${btnClienteHtml}${btnReciboHtml}</div>
             </td>
-            <td><small><b>${escHtml(normalizarTextoEntrega(ped.modalidad_entrega))}</b><br>${escHtml(ped.metodo_pago)}<br><b>$${Number(ped.total_usd || 0).toFixed(2)}</b></small></td>
+            <td><small><b>${escHtml(normalizarTextoEntrega(ped.modalidad_entrega))}</b><br>${escHtml(ped.metodo_pago)}<br><b>Bs. ${fmtBs(ped.total_bs)}</b> ($${Number(ped.total_usd || 0).toFixed(2)})</small></td>
             <td><small>${escHtml(ped.detalle_items)}</small></td>
             <td>
               <select onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}', this.value)" style="margin-bottom:4px;">
@@ -2897,7 +3029,7 @@
               <b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">${linkWaClienteHtml}${btnReciboHtml}</div>
             </td>
-            <td>$${totalUsdNum.toFixed(2)}<br><small>Bs. ${Number(ped.total_bs || 0).toFixed(2)}</small></td>
+            <td><b>Bs. ${fmtBs(ped.total_bs)}</b><br><small>$${totalUsdNum.toFixed(2)} USD</small></td>
             <td><small><b>Pago:</b> ${escHtml(metodoPagoStr)}<br><b>Entrega:</b> ${escHtml(normalizarTextoEntrega(ped.modalidad_entrega))}<br>${escHtml(ped.detalle_items)}</small></td>
             <td>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -2906,7 +3038,7 @@
                     `<option value="${st.code}" ${ped.estado === st.code ? "selected" : ""}>${st.label}</option>`
                   ).join("")}
                 </select>
-                <button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido" onclick="eliminarPedidoAdmin('${escAttr(ped.pedido_id)}')">✕</button>
+                <button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido y restaurar inventario" onclick="eliminarPedidoAdmin('${escAttr(ped.pedido_id)}')">✕</button>
               </div>
               ${linkWaEstatusHtml}
             </td>
@@ -3108,7 +3240,7 @@
                 <td>$${costo.toFixed(2)}</td>
                 <td style="font-weight: 800; color: ${gan >= 0 ? "var(--exito)" : "var(--peligro)"};">$${gan.toFixed(2)}</td>
                 <td>${escHtml(etiquetaEstadoLegible(p.estado))}</td>
-                <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido" onclick="eliminarPedidoAdmin('${escAttr(p.pedido_id)}')">✕</button></td>
+                <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido y restaurar inventario" onclick="eliminarPedidoAdmin('${escAttr(p.pedido_id)}')">✕</button></td>
               </tr>
             `;
           }).join("")
@@ -3116,7 +3248,7 @@
     }
 
     async function eliminarPedidoAdmin(pedidoId) {
-      if (!confirm(`¿Seguro que deseas eliminar el pedido ${pedidoId}?`)) return;
+      if (!confirm(`¿Seguro que deseas eliminar el pedido ${pedidoId}? El inventario de sus productos se restaurará automáticamente.`)) return;
       const data = await postAdmin({ action: "deleteOrder", pedido_id: pedidoId });
       if (data.ok) await refrescarAdminData();
       else alert(data.error || "No se pudo eliminar el pedido.");
@@ -3411,9 +3543,6 @@
       if (data.ok) await refrescarAdminData();
     }
 
-    /* ======================================================================
-       ESTUDIO AMPLIO DE ENCUADRE Y RECORTE (REDUCCIÓN <100% + CENTRADO + PC/MÓVIL)
-    ====================================================================== */
     function convertirUrlParaCanvasCors(rawUrl) {
       const url = String(rawUrl || "").trim();
       if (!url) return "";
@@ -3678,9 +3807,9 @@
       }
     }
 
-    function rotarImagenLinkedIn(deltaDeg) {
+    function rotarImagenLinkedIn(grados) {
       if (!liCrop.loaded) return;
-      liCrop.rotation = (liCrop.rotation + deltaDeg + 360) % 360;
+      liCrop.rotation = (liCrop.rotation + grados + 360) % 360;
       centrarImagenLinkedIn("both");
     }
 
@@ -3691,42 +3820,42 @@
     }
 
     function setBrilloLinkedIn(val) {
+      if (!liCrop.loaded) return;
       liCrop.brightness = Math.max(80, Math.min(130, Number(val) || 100));
       if ($("liBrightnessSlider")) $("liBrightnessSlider").value = String(liCrop.brightness);
       if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = `${liCrop.brightness}%`;
-      if (liCrop.loaded) renderTransformLinkedIn();
+      renderTransformLinkedIn();
     }
 
     function setZoomLinkedIn(nuevoZoom) {
       if (!liCrop.loaded) return;
-      const clampedZoom = Math.max(0.3, Math.min(3, Number(nuevoZoom) || 1));
       const { vpW, vpH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+      const zoomClamped = Math.max(0.3, Math.min(3, nuevoZoom));
 
-      const prevW = boxBaseW * liCrop.zoom;
-      const prevH = boxBaseH * liCrop.zoom;
-      const centerRatioX = (vpW / 2 - liCrop.offsetX) / (prevW || 1);
-      const centerRatioY = (vpH / 2 - liCrop.offsetY) / (prevH || 1);
+      const oldW = boxBaseW * liCrop.zoom;
+      const oldH = boxBaseH * liCrop.zoom;
+      const centerRatioX = (vpW / 2 - liCrop.offsetX) / (oldW || 1);
+      const centerRatioY = (vpH / 2 - liCrop.offsetY) / (oldH || 1);
 
-      liCrop.zoom = clampedZoom;
-      const nextW = boxBaseW * liCrop.zoom;
-      const nextH = boxBaseH * liCrop.zoom;
-      liCrop.offsetX = vpW / 2 - centerRatioX * nextW;
-      liCrop.offsetY = vpH / 2 - centerRatioY * nextH;
+      liCrop.zoom = zoomClamped;
+      const newW = boxBaseW * liCrop.zoom;
+      const newH = boxBaseH * liCrop.zoom;
 
+      liCrop.offsetX = vpW / 2 - centerRatioX * newW;
+      liCrop.offsetY = vpH / 2 - centerRatioY * newH;
       limitarOffsetsLinkedIn();
       renderTransformLinkedIn();
     }
 
     function stepZoomLinkedIn(delta) {
-      if (!liCrop.loaded) return;
-      setZoomLinkedIn(liCrop.zoom + delta);
+      setZoomLinkedIn((liCrop.zoom || 1) + delta);
     }
 
     function inicializarEventosArrastreLinkedIn() {
       const vp = $("liCropViewport");
       if (!vp) return;
 
-      const onPointerDown = (clientX, clientY) => {
+      const onDown = (clientX, clientY) => {
         if (!liCrop.loaded) return;
         liCrop.dragging = true;
         liCrop.startX = clientX;
@@ -3736,8 +3865,8 @@
         vp.classList.add("dragging");
       };
 
-      const onPointerMove = (clientX, clientY) => {
-        if (!liCrop.dragging) return;
+      const onMove = (clientX, clientY) => {
+        if (!liCrop.dragging || !liCrop.loaded) return;
         const dx = clientX - liCrop.startX;
         const dy = clientY - liCrop.startY;
         liCrop.offsetX = liCrop.startOffX + dx;
@@ -3746,46 +3875,48 @@
         renderTransformLinkedIn();
       };
 
-      const onPointerUp = () => {
+      const onUp = () => {
         if (!liCrop.dragging) return;
         liCrop.dragging = false;
         vp.classList.remove("dragging");
       };
 
-      vp.addEventListener("mousedown", (e) => {
-        e.preventDefault();
-        onPointerDown(e.clientX, e.clientY);
-      });
-      window.addEventListener("mousemove", (e) => onPointerMove(e.clientX, e.clientY));
-      window.addEventListener("mouseup", onPointerUp);
+      vp.addEventListener("mousedown", (e) => { e.preventDefault(); onDown(e.clientX, e.clientY); });
+      window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onUp);
 
       vp.addEventListener("touchstart", (e) => {
         if (e.touches.length === 1) {
-          onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+          onDown(e.touches[0].clientX, e.touches[0].clientY);
         }
       }, { passive: true });
-      vp.addEventListener("touchmove", (e) => {
+      window.addEventListener("touchmove", (e) => {
         if (liCrop.dragging && e.touches.length === 1) {
-          e.preventDefault();
-          onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
         }
+      }, { passive: true });
+      window.addEventListener("touchend", onUp);
+
+      vp.addEventListener("wheel", (e) => {
+        if (!liCrop.loaded) return;
+        e.preventDefault();
+        const step = e.deltaY < 0 ? 0.08 : -0.08;
+        stepZoomLinkedIn(step);
       }, { passive: false });
-      vp.addEventListener("touchend", onPointerUp);
     }
 
     function actualizarVistasPcYMovil() {
-      const pcBox = $("devPcImgBox");
-      const mobBox = $("devMobImgBox");
-      if (!pcBox || !mobBox) return;
-
+      const boxes = [$("devPcImgBox"), $("devMobImgBox")];
+      const src = $("liCropImg")?.src || "";
       const bg = obtenerColorFondoActivo();
-      pcBox.style.backgroundColor = bg;
-      mobBox.style.backgroundColor = bg;
 
-      const imgSrc = $("liCropImg")?.src || "";
-      if (!liCrop.loaded || !imgSrc) {
-        pcBox.innerHTML = "";
-        mobBox.innerHTML = "";
+      if (!liCrop.loaded || !src) {
+        boxes.forEach(b => {
+          if (b) {
+            b.style.backgroundColor = bg;
+            b.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--texto-suave);font-size:11px;">Sin foto</div>`;
+          }
+        });
         return;
       }
 
@@ -3795,186 +3926,214 @@
       const boxW = boxBaseW * liCrop.zoom;
       const boxH = boxBaseH * liCrop.zoom;
 
-      const leftPos = liCrop.offsetX + boxW / 2 - rawW / 2;
-      const topPos = liCrop.offsetY + boxH / 2 - rawH / 2;
+      const centerX = liCrop.offsetX + boxW / 2;
+      const centerY = liCrop.offsetY + boxH / 2;
+      const leftPos = centerX - rawW / 2;
+      const topPos = centerY - rawH / 2;
 
-      const wPct = (rawW / vpW) * 100;
-      const hPct = (rawH / vpH) * 100;
-      const xPct = (leftPos / vpW) * 100;
-      const yPct = (topPos / vpH) * 100;
-
-      const styleStr = `width:${wPct.toFixed(2)}%; height:${hPct.toFixed(2)}%; left:${xPct.toFixed(2)}%; top:${yPct.toFixed(2)}%; transform:rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1}); filter:brightness(${liCrop.brightness}%);`;
-      const innerImg = `<img src="${escAttr(imgSrc)}" style="${styleStr}" alt="Vista previa" />`;
-      pcBox.innerHTML = innerImg;
-      mobBox.innerHTML = innerImg;
-    }
-
-    function leerArchivoComoDataUrl(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => resolve("");
-        reader.readAsDataURL(file);
+      boxes.forEach(b => {
+        if (!b) return;
+        b.style.backgroundColor = bg;
+        const bw = b.clientWidth || 135;
+        const bh = b.clientHeight || Math.round(bw * (4 / 3));
+        const rx = bw / (vpW || 245);
+        const ry = bh / (vpH || 326);
+        b.innerHTML = `<img src="${escAttr(src)}" alt="Preview" style="width:${rawW * rx}px; height:${rawH * ry}px; transform: translate(${leftPos * rx}px, ${topPos * ry}px) rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1}); filter: brightness(${liCrop.brightness}%);" />`;
       });
     }
 
-    async function subirFotoProducto(input) {
-      const file = input.files?.[0];
-      if (!file) return;
+    function renderizarRecorteEnCanvasDataUrl(imgEl, outW, outH) {
+      const { vpW, vpH, baseW, baseH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
+      const rawW = baseW * liCrop.zoom;
+      const rawH = baseH * liCrop.zoom;
+      const boxW = boxBaseW * liCrop.zoom;
+      const boxH = boxBaseH * liCrop.zoom;
 
-      liCrop.fileName = file.name || "producto.jpg";
-      const localDataUrl = await leerArchivoComoDataUrl(file);
-      if (localDataUrl) {
-        cargarImagenEnEditorLinkedIn(localDataUrl, false);
-      }
+      const centerX = liCrop.offsetX + boxW / 2;
+      const centerY = liCrop.offsetY + boxH / 2;
 
-      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Subiendo a Drive...";
-      const url = await subirBase64Drive(file);
-      if (url) {
-        $("prodImagenUrl").value = url;
-        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "✓ Subida (lista para recortar)";
-      } else {
-        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Error al subir";
-      }
+      const scaleOutX = outW / (vpW || 245);
+      const scaleOutY = outH / (vpH || 326);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = obtenerColorFondoActivo();
+      ctx.fillRect(0, 0, outW, outH);
+
+      ctx.save();
+      ctx.filter = `brightness(${liCrop.brightness}%)`;
+      ctx.translate(centerX * scaleOutX, centerY * scaleOutY);
+      ctx.rotate((liCrop.rotation * Math.PI) / 180);
+      if (liCrop.flipH) ctx.scale(-1, 1);
+
+      const drawW = rawW * scaleOutX;
+      const drawH = rawH * scaleOutY;
+      ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
+
+      return canvas.toDataURL("image/jpeg", 0.92);
     }
 
     async function aplicarRecorteLinkedInYSubir() {
-      if (!liCrop.loaded) return;
-      const imgEl = $("liCropImg");
+      const msg = $("msgAdminProd");
       const btn = $("btnLiGuardarRecorte");
-      const statusEl = $("liUploadStatusTxt");
+      const statusTxt = $("liUploadStatusTxt");
+      const imgEl = $("liCropImg");
+
+      if (!liCrop.loaded || !imgEl || !imgEl.src) {
+        mostrarMsg(msg, "Primero carga o selecciona una foto del producto.", false);
+        return;
+      }
+
       btn.disabled = true;
-      if (statusEl) statusEl.textContent = "Generando encuadre...";
+      btn.textContent = "Procesando y subiendo recorte...";
+      statusTxt.textContent = "Recortando 3:4...";
 
       try {
-        const { vpW, vpH, baseW, baseH, boxBaseW, boxBaseH } = obtenerDimensionesBaseViewport();
-        const rawW = baseW * liCrop.zoom;
-        const rawH = baseH * liCrop.zoom;
-        const boxW = boxBaseW * liCrop.zoom;
-        const boxH = boxBaseH * liCrop.zoom;
-
         const outW = 900;
         const outH = 1200;
-        const scaleOutX = outW / vpW;
-        const scaleOutY = outH / vpH;
+        let dataUrl;
 
-        const canvas = document.createElement("canvas");
-        canvas.width = outW;
-        canvas.height = outH;
-        const ctx = canvas.getContext("2d");
+        try {
+          dataUrl = renderizarRecorteEnCanvasDataUrl(imgEl, outW, outH);
+        } catch (secErr) {
+          const resp = await fetch(imgEl.src);
+          const blob = await resp.blob();
+          const localDataUrl = await new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.onerror = reject;
+            r.readAsDataURL(blob);
+          });
+          const cleanImg = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = reject;
+            im.src = localDataUrl;
+          });
+          dataUrl = renderizarRecorteEnCanvasDataUrl(cleanImg, outW, outH);
+        }
 
-        ctx.fillStyle = obtenerColorFondoActivo();
-        ctx.fillRect(0, 0, outW, outH);
+        const base64 = dataUrl.split(",")[1];
+        const safeName = (liCrop.fileName || "producto.jpg").replace(/\.[^.]+$/, "") + "_encuadre.jpg";
 
-        const centerX = (liCrop.offsetX + boxW / 2) * scaleOutX;
-        const centerY = (liCrop.offsetY + boxH / 2) * scaleOutY;
-        const drawW = rawW * scaleOutX;
-        const drawH = rawH * scaleOutY;
-
-        ctx.save();
-        ctx.filter = `brightness(${liCrop.brightness}%)`;
-        ctx.translate(centerX, centerY);
-        ctx.rotate((liCrop.rotation * Math.PI) / 180);
-        if (liCrop.flipH) ctx.scale(-1, 1);
-        ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
-        ctx.restore();
-
-        const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.93);
-        const base64 = croppedDataUrl.split(",")[1] || "";
-
-        if (statusEl) statusEl.textContent = "Guardando en Drive...";
         const data = await postAdmin({
           action: "uploadMedia",
-          fileName: `crop_${liCrop.fileName.replace(/\.[^.]+$/, "")}.jpg`,
+          fileName: safeName,
           mimeType: "image/jpeg",
           base64
         });
 
-        if (data.ok && data.url) {
-          $("prodImagenUrl").value = data.url;
-          cargarImagenEnEditorLinkedIn(croppedDataUrl, false);
-          if (statusEl) statusEl.textContent = "✓ Encuadre guardado en Drive (pulsa Guardar Producto)";
-        } else {
-          if (statusEl) statusEl.textContent = "No se pudo guardar en Drive";
+        if (!data.ok) {
+          throw new Error(data.error || "No se pudo subir el recorte a Google Drive.");
         }
-      } catch (_) {
-        if (statusEl) statusEl.textContent = "Error al procesar recorte";
+
+        $("prodImagenUrl").value = data.url;
+        statusTxt.textContent = "✓ Encuadre guardado";
+        cargarImagenEnEditorLinkedIn(data.url, false);
+        mostrarMsg(msg, "Foto recortada, centrada y guardada en Drive. Ahora pulsa 'Guardar Producto' para confirmar.", true);
+      } catch (err) {
+        statusTxt.textContent = "";
+        mostrarMsg(msg, "No se pudo recortar esta URL externa por seguridad del navegador. Sube la foto desde tu dispositivo con 'Seleccionar archivo'.", false);
       } finally {
         btn.disabled = false;
+        btn.textContent = "Aplicar recorte centrado y guardar en Drive";
       }
     }
 
-    function editarProductoPorId(prodId) {
-      const p = (state.adminData?.productos || []).find(x => String(x.id) === String(prodId));
-      if (!p) return;
-      if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
+    function subirFotoProducto(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
 
-      for (const [elId, prop, defVal] of PROD_FIELDS) {
-        $(elId).value = p[prop] ?? defVal;
-      }
+      liCrop.fileName = file.name || "producto.jpg";
+      const statusTxt = $("liUploadStatusTxt");
+      const msg = $("msgAdminProd");
+      statusTxt.textContent = "Subiendo foto original...";
 
-      // Separar descripción y mini-opciones al editar
-      const { descripcion, opciones } = extraerDetalleYOpciones(p.detalle_variante);
-      $("prodDetalle").value = descripcion;
-      if ($("prodOpciones")) $("prodOpciones").value = opciones.join(", ");
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const localDataUrl = reader.result;
+        cargarImagenEnEditorLinkedIn(localDataUrl, false);
 
-      if ($("prodCostoHint")) {
-        $("prodCostoHint").textContent = `Stock actual: ${p.stock} und. • Si subes el stock, ingresa el costo unitario del nuevo lote.`;
-      }
-      liCrop.fileName = `${p.id || "producto"}.jpg`;
-      actualizarVistaPreviaTextos();
-      cargarImagenEnEditorLinkedIn(p.imagen_url || "", false);
-      $("prodEditorSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const base64 = localDataUrl.split(",")[1];
+        const data = await postAdmin({
+          action: "uploadMedia",
+          fileName: file.name,
+          mimeType: file.type,
+          base64
+        });
+        if (data.ok) {
+          $("prodImagenUrl").value = data.url;
+          statusTxt.textContent = "✓ Foto en Drive (ajusta encuadre si deseas)";
+          mostrarMsg(msg, "Foto subida a Drive. Puedes arrastrar y hacer zoom en el cuadro de la derecha y pulsar 'Aplicar recorte centrado'.", true);
+        } else {
+          statusTxt.textContent = "";
+          mostrarMsg(msg, data.error || "Error al subir foto", false);
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
-    function limpiarFormProducto() {
-      if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
-      if ($("prodOpciones")) $("prodOpciones").value = "";
+    function subirArchivoConfig(inputEl, targetKey) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const msg = $("msgAdminCfg");
+      mostrarMsg(msg, "Subiendo imagen a Google Drive...", true);
 
-      for (const [elId, , defVal] of PROD_FIELDS) {
-        $(elId).value = defVal;
-      }
-      $("prodStock").value = "5";
-      if ($("prodCostoHint")) {
-        $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
-      }
-      liCrop.fileName = "producto_encuadre.jpg";
-      actualizarVistaPreviaTextos();
-      cargarImagenEnEditorLinkedIn("", false);
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64 = reader.result.split(",")[1];
+        const data = await postAdmin({
+          action: "uploadMedia",
+          fileName: file.name,
+          mimeType: file.type,
+          base64
+        });
+        if (data.ok) {
+          if (targetKey === "logo_url") {
+            $("cfgLogoUrl").value = data.url;
+            previsualizarLogoAdmin(data.url);
+          }
+          if (targetKey === "portada_url") $("cfgPortadaUrl").value = data.url;
+          mostrarMsg(msg, "Imagen subida con éxito. Pulsa 'Guardar Tasa, Colores y Configuración'.", true);
+        } else {
+          mostrarMsg(msg, data.error || "Error al subir imagen", false);
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
     async function guardarProductoAdmin() {
       const msg = $("msgAdminProd");
-      const idActual = $("prodId").value.trim();
-      const prodExistente = idActual
-        ? (state.adminData?.productos || []).find(x => String(x.id) === idActual)
-        : null;
+      const cats = state.adminData?.categorias || [];
+      const catSel = $("prodCategoria").value || (cats[0] ? cats[0].categoria : "Otros");
+      const rawCosto = $("prodCostoUsd").value.trim();
 
       const detalleCombinado = combinarDetalleYOpciones(
         $("prodDetalle").value,
-        $("prodOpciones")?.value || ""
+        $("prodOpciones").value
       );
 
       const data = await postAdmin({
         action: "saveProduct",
         product: {
-          id: idActual,
-          categoria: $("prodCategoria").value,
+          id: $("prodId").value.trim(),
+          categoria: catSel,
           nombre: $("prodNombre").value.trim(),
           detalle_variante: detalleCombinado,
           precio_bcv_usd: parseFloat($("prodPrecioUsd").value) || 0,
           precio_promo_divisas: $("prodPromoUsd").value.trim(),
-          costo_unitario_usd: parseFloat($("prodCostoUsd").value) || 0,
+          costo_unitario_usd: rawCosto === "" ? 0 : (parseFloat(rawCosto) || 0),
           stock: parseInt($("prodStock").value, 10) || 0,
           imagen_url: $("prodImagenUrl").value.trim(),
-          activo: prodExistente ? String(prodExistente.activo || "SI") : "SI"
+          activo: "SI"
         }
       });
       if (data.ok) {
         mostrarMsg(msg, `Producto guardado (${data.id}).`, true);
-        try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
         limpiarFormProducto();
         await refrescarAdminData();
       } else {
@@ -3982,99 +4141,77 @@
       }
     }
 
+    function editarProductoPorId(prodId) {
+      const p = (state.adminData?.productos || []).find(item => String(item.id) === String(prodId));
+      if (!p) return;
+
+      const cats = state.adminData?.categorias || [];
+      if (p.categoria && !cats.some(c => c.categoria === p.categoria)) {
+        cats.push({ categoria: p.categoria, orden: cats.length + 1, oculta: "NO" });
+      }
+      renderListaCategoriasAdmin(cats, p.categoria);
+
+      for (const [elId, prop, fallback] of PROD_FIELDS) {
+        const el = $(elId);
+        if (el) el.value = p[prop] ?? fallback;
+      }
+
+      const { descripcion, opciones } = extraerDetalleYOpciones(p.detalle_variante);
+      if ($("prodDetalle")) $("prodDetalle").value = descripcion;
+      if ($("prodOpciones")) $("prodOpciones").value = opciones.join(", ");
+
+      $("prodCostoHint").textContent = "Si ingresas más unidades en Stock, se registrará un nuevo lote DEBE con este costo unitario.";
+      $("liUploadStatusTxt").textContent = "";
+      cargarImagenEnEditorLinkedIn(p.imagen_url || "", false);
+      actualizarVistaPreviaTextos();
+
+      const editorEl = $("prodEditorSection");
+      if (editorEl) editorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function limpiarFormProducto() {
+      const cats = state.adminData?.categorias || [];
+      const firstCat = cats.length ? cats[0].categoria : "Otros";
+      for (const [elId, , fallback] of PROD_FIELDS) {
+        const el = $(elId);
+        if (el) el.value = elId === "prodCategoria" ? firstCat : fallback;
+      }
+      if ($("prodOpciones")) $("prodOpciones").value = "";
+      $("prodStock").value = 5;
+      $("prodFotoFile").value = "";
+      $("liUploadStatusTxt").textContent = "";
+      $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
+      cargarImagenEnEditorLinkedIn("", false);
+      actualizarVistaPreviaTextos();
+    }
+
     async function cambiarEstadoPedido(pedidoId, nuevoEstado) {
       const data = await postAdmin({ action: "updateOrderStatus", pedido_id: pedidoId, estado: nuevoEstado });
       if (data.ok) await refrescarAdminData();
     }
 
-    async function subirArchivoConfig(input, campoDestino) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const msg = $("msgAdminCfg");
-      const targetInput = $(campoDestino === "logo_url" ? "cfgLogoUrl" : "cfgPortadaUrl");
-      mostrarMsg(msg, campoDestino === "logo_url" ? "Subiendo logo a Google Drive..." : "Subiendo portada a Google Drive...", true);
-
-      const url = await subirBase64Drive(file);
-      if (!url) {
-        mostrarMsg(msg, "No se pudo subir la imagen a Google Drive.", false);
-        return;
-      }
-
-      targetInput.value = url;
-      if (campoDestino === "logo_url") {
-        state.config.logo_url = url;
-        renderLogoHeader(url);
-      } else {
-        state.config.portada_url = url;
-        $("portadaImg").src = url;
-        $("portadaBox").style.display = "block";
-      }
-
-      const patch = {};
-      patch[campoDestino] = url;
-      const saved = await postAdmin({ action: "updateConfig", patch });
-      if (saved.ok) {
-        if (state.adminData?.config) state.adminData.config[campoDestino] = url;
-        sessionStorage.removeItem(CACHE_KEY);
-        mostrarMsg(msg, campoDestino === "logo_url" ? "Logo subido y guardado correctamente." : "Portada subida y guardada correctamente.", true);
-      } else {
-        mostrarMsg(msg, saved.error || "Imagen subida, pero no se pudo guardar en Config.", false);
-      }
-    }
-
-    function subirBase64Drive(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = async () => {
-          const base64 = String(reader.result).split(",")[1] || "";
-          const data = await postAdmin({
-            action: "uploadMedia",
-            fileName: file.name,
-            mimeType: file.type || "image/jpeg",
-            base64
-          });
-          resolve(data.ok ? data.url : "");
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
     function cambiarTabAdmin(tabId, btnEl) {
       document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => b.className = "btn btn-soft");
       $(tabId).classList.add("active");
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => {
-        b.classList.remove("btn-primary");
-        b.classList.add("btn-soft");
-      });
-      if (btnEl) {
-        btnEl.classList.remove("btn-soft");
-        btnEl.classList.add("btn-primary");
-      }
-      if (tabId === "tabProductos") {
-        actualizarVistaPreviaTextos();
-        if (liCrop.loaded) renderTransformLinkedIn();
-      }
+      btnEl.className = "btn btn-primary";
     }
 
-    function cerrarModal(id) {
-      $(id).classList.remove("open");
-    }
+    function cerrarModal(id) { $(id).classList.remove("open"); }
 
-    function mostrarMsg(el, txt, ok) {
-      el.textContent = txt;
+    function mostrarMsg(el, texto, ok) {
+      el.textContent = texto;
       el.className = `status-msg ${ok ? "ok" : "err"}`;
       el.style.display = "block";
     }
 
-    function escHtml(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function escHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    const escAttr = (s) => escHtml(s).replace(/'/g, "&#39;");
+    function escAttr(str) {
+      return escHtml(str);
+    }
   </script>
 </body>
 </html>
