@@ -146,6 +146,73 @@
     .stock-txt { font-size: 11.5px; margin-bottom: 8px; font-weight: 700; color: var(--texto-suave); }
     .stock-out { color: var(--peligro); }
 
+    /* ESTUDIO DE VISTA PREVIA Y RECORTE DE PRODUCTO EN ADMIN */
+    .prod-editor-layout {
+      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 16px;
+      margin-bottom: 14px; background: #FAF9FC; padding: 14px; border-radius: 14px; border: 1px solid var(--borde);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .prod-editor-layout { grid-template-columns: 1fr; }
+    }
+    .preview-studio-card {
+      background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 14px;
+      padding: 13px; box-shadow: 0 6px 18px rgba(35, 30, 51, 0.06);
+    }
+    .preview-studio-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--borde); flex-wrap: wrap;
+    }
+    .preview-studio-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
+    .preview-scale-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+    .scale-tab-btn {
+      border: 1px solid var(--borde); background: #FAF9FC; color: var(--texto-suave);
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .scale-tab-btn.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
+
+    .preview-stage {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .preview-card-shell {
+      width: 100%; max-width: 245px; margin: 0 auto;
+    }
+    .preview-card-shell.scale-mobile { max-width: 185px; }
+    .preview-card-shell.scale-square .card-img { aspect-ratio: 1 / 1; }
+    .preview-card-shell.scale-full .card-img { aspect-ratio: auto; min-height: 190px; max-height: 290px; background: #FAF8FC; }
+    .preview-card-shell.scale-full .card-img img { object-fit: contain; }
+
+    .preview-multi-strip {
+      width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding-top: 8px; border-top: 1px dashed var(--borde);
+    }
+    .mini-scale-box {
+      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 10px;
+      padding: 6px; text-align: center; cursor: pointer; transition: border-color 0.15s ease;
+    }
+    .mini-scale-box.active { border-color: var(--acento); background: #F6F1EE; }
+    .mini-scale-thumb {
+      width: 100%; background: #EFE6F5; border-radius: 7px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+    }
+    .mini-scale-thumb.r-3-4 { aspect-ratio: 3 / 4; }
+    .mini-scale-thumb.r-1-1 { aspect-ratio: 1 / 1; }
+    .mini-scale-thumb.r-full { aspect-ratio: 3 / 4; background: #FFFFFF; }
+    .mini-scale-thumb img { width: 100%; height: 100%; display: block; }
+    .mini-scale-lbl { font-size: 10.5px; font-weight: 800; color: var(--texto-suave); }
+
+    .crop-controls-box {
+      width: 100%; background: #FAF9FC; border: 1px solid var(--borde); border-radius: 11px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .crop-slider-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--texto-suave);
+    }
+    .crop-slider-row input[type="range"] { flex: 1; accent-color: var(--acento); cursor: pointer; }
+    .crop-meta-info {
+      font-size: 11px; color: var(--texto-suave); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+
     .dev-watermark {
       position: fixed; bottom: 20px; left: 20px; z-index: 44;
       background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px);
@@ -340,7 +407,7 @@
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
-    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .admin-filter-row {
       display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: stretch;
     }
@@ -809,31 +876,115 @@
           <div class="status-msg" id="msgAdminCat"></div>
         </div>
 
-        <div class="admin-grid-2" style="margin-bottom: 14px; background: #FAF9FC; padding: 12px; border-radius: 12px; border: 1px solid var(--borde);">
-          <div class="field"><label>ID (vacío para crear nuevo)</label><input type="text" id="prodId" placeholder="Ej. lentes1 o vacío" /></div>
-          <div class="field"><label>Categoría</label><select id="prodCategoria"></select></div>
-          <div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" /></div>
-          <div class="field"><label>Detalle / Variante</label><input type="text" id="prodDetalle" /></div>
-          <div class="field"><label>Precio Venta BCV (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" /></div>
-          <div class="field"><label>Precio Promo Divisas (opcional)</label><input type="number" step="0.01" id="prodPromoUsd" /></div>
-          <div class="field">
-            <label>Costo Unitario de Compra (USD — Solo Admin) *</label>
-            <input type="number" step="0.01" min="0" id="prodCostoUsd" placeholder="Ej. 4.50 (costo de este lote)" />
-            <small style="color: var(--texto-suave);" id="prodCostoHint">Privado: se usa para calcular inversión y ganancia neta.</small>
+        <div class="prod-editor-layout">
+          <div>
+            <div class="admin-grid-2">
+              <div class="field"><label>ID (vacío para crear nuevo)</label><input type="text" id="prodId" placeholder="Ej. lentes1 o vacío" /></div>
+              <div class="field"><label>Categoría</label><select id="prodCategoria" onchange="actualizarVistaPreviaProducto()"></select></div>
+              <div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" oninput="actualizarVistaPreviaProducto()" placeholder="Ej. Lentes Hidrocor Miel" /></div>
+              <div class="field"><label>Detalle / Variante</label><input type="text" id="prodDetalle" oninput="actualizarVistaPreviaProducto()" placeholder="Ej. Duración anual + estuche" /></div>
+              <div class="field"><label>Precio Venta BCV (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" oninput="actualizarVistaPreviaProducto()" placeholder="0.00" /></div>
+              <div class="field"><label>Precio Promo Divisas (opcional)</label><input type="number" step="0.01" id="prodPromoUsd" oninput="actualizarVistaPreviaProducto()" placeholder="0.00" /></div>
+              <div class="field">
+                <label>Costo Unitario de Compra (USD — Solo Admin) *</label>
+                <input type="number" step="0.01" min="0" id="prodCostoUsd" placeholder="Ej. 4.50 (costo de este lote)" />
+                <small style="color: var(--texto-suave);" id="prodCostoHint">Privado: se usa para calcular inversión y ganancia neta.</small>
+              </div>
+              <div class="field">
+                <label>Stock Total (al aumentar suma un nuevo lote)</label>
+                <input type="number" step="1" id="prodStock" value="5" oninput="actualizarVistaPreviaProducto()" />
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label>Foto del Producto (Subir archivo o pegar URL)</label>
+                <input type="file" id="prodFotoFile" accept="image/*" onchange="subirFotoProducto(this)" />
+                <input type="text" id="prodImagenUrl" placeholder="URL de imagen" style="margin-top: 6px;" oninput="onInputUrlProducto(this.value)" />
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+              <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Guardar Producto</button>
+              <button class="btn btn-soft" type="button" onclick="limpiarFormProducto()">Limpiar</button>
+            </div>
           </div>
-          <div class="field">
-            <label>Stock Total (al aumentar suma un nuevo lote)</label>
-            <input type="number" step="1" id="prodStock" value="5" />
-          </div>
-          <div class="field">
-            <label>Foto del Producto (Drive)</label>
-            <input type="file" accept="image/*" onchange="subirFotoProducto(this)" />
-            <input type="text" id="prodImagenUrl" placeholder="URL de imagen" style="margin-top: 6px;" />
-          </div>
-          <div style="display: flex; align-items: flex-end; gap: 8px; margin-bottom: 12px;">
-            <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Guardar Producto</button>
-            <button class="btn btn-soft" type="button" onclick="limpiarFormProducto()">Limpiar</button>
-          </div>
+
+          <!-- ESTUDIO DE VISTA PREVIA MULTI-ESCALA Y RECORTE -->
+          <aside class="preview-studio-card" aria-label="Vista previa en el catálogo">
+            <div class="preview-studio-head">
+              <div class="preview-studio-title">Vista Previa en Catálogo</div>
+              <div class="preview-scale-tabs">
+                <button type="button" class="scale-tab-btn active" data-scale="catalog" onclick="seleccionarEscalaPreview('catalog', this)">Catálogo 3:4</button>
+                <button type="button" class="scale-tab-btn" data-scale="mobile" onclick="seleccionarEscalaPreview('mobile', this)">Móvil</button>
+                <button type="button" class="scale-tab-btn" data-scale="square" onclick="seleccionarEscalaPreview('square', this)">1:1</button>
+                <button type="button" class="scale-tab-btn" data-scale="full" onclick="seleccionarEscalaPreview('full', this)">Completa</button>
+              </div>
+            </div>
+
+            <div class="preview-stage">
+              <div class="preview-card-shell" id="previewCardShell">
+                <article class="card">
+                  <div class="card-img" id="previewCardImgBox">
+                    <span style="font-size: 26px; font-weight: 800; color: var(--acento); opacity: 0.45;" id="previewFallbackText">PR</span>
+                    <span class="card-badge" id="previewBadgeCat">Categoría</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="card-title" id="previewTitle">Nombre del producto</div>
+                    <div class="card-var" id="previewVar">Detalle o variante</div>
+                    <div class="price-box">
+                      <div class="price-usd" id="previewPriceUsd">$0.00</div>
+                      <div class="price-bs" id="previewPriceBs">Bs. 0,00</div>
+                      <div class="price-promo" id="previewPricePromo" style="display:none;"></div>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stock-txt" id="previewStockTxt">Disponible: 5 und.</div>
+                    <button class="btn btn-primary" style="width: 100%; pointer-events: none;" type="button" id="previewBtnCta">Agregar al carrito</button>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Miniaturas comparativas en 3 escalas simultáneas -->
+              <div class="preview-multi-strip">
+                <div class="mini-scale-box active" id="miniScaleCatalog" onclick="seleccionarEscalaPreview('catalog')">
+                  <div class="mini-scale-thumb r-3-4" id="miniThumbCatalog"></div>
+                  <div class="mini-scale-lbl">Tarjeta 3:4</div>
+                </div>
+                <div class="mini-scale-box" id="miniScaleSquare" onclick="seleccionarEscalaPreview('square')">
+                  <div class="mini-scale-thumb r-1-1" id="miniThumbSquare"></div>
+                  <div class="mini-scale-lbl">Mini 1:1</div>
+                </div>
+                <div class="mini-scale-box" id="miniScaleFull" onclick="seleccionarEscalaPreview('full')">
+                  <div class="mini-scale-thumb r-full" id="miniThumbFull"></div>
+                  <div class="mini-scale-lbl">Sin recorte</div>
+                </div>
+              </div>
+
+              <!-- Controles de Encuadre / Zoom y Recorte Real -->
+              <div class="crop-controls-box" id="previewCropControls">
+                <div class="crop-meta-info">
+                  <span id="previewImgResInfo">Sin imagen cargada</span>
+                  <span id="previewUploadStatus" style="font-weight:700; color:var(--acento);"></span>
+                </div>
+                <div class="crop-slider-row">
+                  <span style="min-width: 56px;">Zoom:</span>
+                  <input type="range" id="cropZoomRange" min="100" max="180" value="100" oninput="actualizarTransformPreview()" />
+                  <span id="cropZoomVal" style="min-width: 36px; text-align:right;">100%</span>
+                </div>
+                <div class="crop-slider-row">
+                  <span style="min-width: 56px;">Vertical:</span>
+                  <input type="range" id="cropPosYRange" min="0" max="100" value="20" oninput="actualizarTransformPreview()" />
+                  <span id="cropPosYVal" style="min-width: 36px; text-align:right;">20%</span>
+                </div>
+                <div class="crop-slider-row">
+                  <span style="min-width: 56px;">Horiz.:</span>
+                  <input type="range" id="cropPosXRange" min="0" max="100" value="50" oninput="actualizarTransformPreview()" />
+                  <span id="cropPosXVal" style="min-width: 36px; text-align:right;">50%</span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;">
+                  <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="resetearEncuadrePreview()">Centrar</button>
+                  <button type="button" class="btn btn-primary btn-sm" style="flex:1.4;" id="btnAplicarRecorte" onclick="aplicarRecorteYSubir()" disabled>Recortar y subir 3:4</button>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
         <div class="status-msg" id="msgAdminProd"></div>
 
@@ -934,7 +1085,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxHX6rISzi-D6hesEsN6TNnqVo9EBk7ASzwO5Z1pAAfBfrUjbC7UTU57ygKDJ3EbByjzw/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v12";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v13";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -1004,7 +1155,10 @@
       adminPin: "",
       adminData: null,
       adminPagosCatalogo: [...METODOS_PAGO_DEFAULT],
-      adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT]
+      adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT],
+      previewLocalDataUrl: "",
+      previewLocalFileName: "producto_recortado.jpg",
+      previewScaleMode: "catalog"
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1094,6 +1248,7 @@
       aplicarTemaYMarca();
       cargarCatalogo();
       verificarParametroRastreoUrl();
+      actualizarVistaPreviaProducto();
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") cerrarModal("modalLightbox");
       });
@@ -1268,7 +1423,6 @@
 
     function aplicarDatosCatalogo(data) {
       const incomingCfg = Object.assign({}, data.config || {});
-      // Si el backend aún tiene el rosado antiguo (#D96B9B) sin personalizar, aplicamos marrón de fábrica
       if (!incomingCfg.color_primario || incomingCfg.color_primario.toUpperCase() === "#D96B9B") {
         incomingCfg.color_primario = "#3D2A22";
         incomingCfg.color_acento = "#2B1D17";
@@ -2523,6 +2677,7 @@
         mostrarMsg(msg, `Categoría "${data.categoria}" creada.`, true);
         await refrescarAdminData();
         if ($("prodCategoria")) $("prodCategoria").value = data.categoria;
+        actualizarVistaPreviaProducto();
       } catch (err) {
         mostrarMsg(msg, err.message || "Error al crear categoría.", false);
       } finally {
@@ -2707,6 +2862,7 @@
       renderColaOrdenesAdmin();
       renderTablaPedidosAdmin(d.pedidos || [], cfg);
       renderBalanceAdmin(d);
+      actualizarVistaPreviaProducto();
 
       $("adminMovsBody").innerHTML = (d.movimientos || []).map(m => `
         <tr>
@@ -2781,18 +2937,280 @@
       if (data.ok) await refrescarAdminData();
     }
 
+    /* ======================================================================
+       ESTUDIO DE VISTA PREVIA MULTI-ESCALA Y RECORTE DE PRODUCTO
+    ====================================================================== */
+    function seleccionarEscalaPreview(mode, btnEl) {
+      state.previewScaleMode = mode || "catalog";
+      const shell = $("previewCardShell");
+      if (shell) {
+        shell.classList.remove("scale-mobile", "scale-square", "scale-full");
+        if (mode === "mobile") shell.classList.add("scale-mobile");
+        else if (mode === "square") shell.classList.add("scale-square");
+        else if (mode === "full") shell.classList.add("scale-full");
+      }
+
+      document.querySelectorAll(".scale-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.scale === mode);
+      });
+      if (btnEl) btnEl.classList.add("active");
+
+      const mapMini = { catalog: "miniScaleCatalog", mobile: "miniScaleCatalog", square: "miniScaleSquare", full: "miniScaleFull" };
+      ["miniScaleCatalog", "miniScaleSquare", "miniScaleFull"].forEach(id => {
+        $(id)?.classList.toggle("active", id === mapMini[mode]);
+      });
+    }
+
+    function resetearEncuadrePreview() {
+      if ($("cropZoomRange")) $("cropZoomRange").value = "100";
+      if ($("cropPosYRange")) $("cropPosYRange").value = "20";
+      if ($("cropPosXRange")) $("cropPosXRange").value = "50";
+      actualizarTransformPreview();
+    }
+
+    function actualizarTransformPreview() {
+      const zoom = Number($("cropZoomRange")?.value || 100);
+      const posY = Number($("cropPosYRange")?.value || 20);
+      const posX = Number($("cropPosXRange")?.value || 50);
+
+      if ($("cropZoomVal")) $("cropZoomVal").textContent = `${zoom}%`;
+      if ($("cropPosYVal")) $("cropPosYVal").textContent = `${posY}%`;
+      if ($("cropPosXVal")) $("cropPosXVal").textContent = `${posX}%`;
+
+      const imgs = document.querySelectorAll("#previewCardImgBox img, #miniThumbCatalog img, #miniThumbSquare img");
+      imgs.forEach(img => {
+        img.style.objectPosition = `${posX}% ${posY}%`;
+        img.style.transform = zoom > 100 ? `scale(${(zoom / 100).toFixed(2)})` : "none";
+        img.style.transformOrigin = `${posX}% ${posY}%`;
+      });
+    }
+
+    function onInputUrlProducto(val) {
+      if (String(val || "").trim()) {
+        state.previewLocalDataUrl = "";
+        if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = true;
+      }
+      actualizarVistaPreviaProducto();
+    }
+
+    function actualizarVistaPreviaProducto() {
+      const cat = $("prodCategoria")?.value || "Categoría";
+      const nombre = ($("prodNombre")?.value || "").trim() || "Nombre del producto";
+      const detalle = ($("prodDetalle")?.value || "").trim();
+      const precioUsd = parseFloat($("prodPrecioUsd")?.value) || 0;
+      const promoUsd = parseFloat($("prodPromoUsd")?.value);
+      const stock = parseInt($("prodStock")?.value, 10);
+      const stockNum = isNaN(stock) ? 0 : stock;
+      const tasa = parseFloat(state.config.tasa_bcv) || 937;
+      const imgUrl = state.previewLocalDataUrl || ($("prodImagenUrl")?.value || "").trim();
+
+      if ($("previewBadgeCat")) $("previewBadgeCat").textContent = cat;
+      if ($("previewTitle")) $("previewTitle").textContent = nombre;
+      if ($("previewVar")) $("previewVar").textContent = detalle;
+      if ($("previewPriceUsd")) $("previewPriceUsd").textContent = `$${precioUsd.toFixed(2)}`;
+      if ($("previewPriceBs")) $("previewPriceBs").textContent = `Bs. ${fmtBs(precioUsd * tasa)}`;
+
+      const promoEl = $("previewPricePromo");
+      if (promoEl) {
+        if (!isNaN(promoUsd) && promoUsd > 0) {
+          promoEl.style.display = "block";
+          promoEl.textContent = `Promo divisas: $${promoUsd.toFixed(2)}`;
+        } else {
+          promoEl.style.display = "none";
+        }
+      }
+
+      const stockEl = $("previewStockTxt");
+      const btnCta = $("previewBtnCta");
+      if (stockEl && btnCta) {
+        if (stockNum <= 0) {
+          stockEl.textContent = "Agotado por ahora";
+          stockEl.classList.add("stock-out");
+          btnCta.textContent = "Sin stock";
+          btnCta.disabled = true;
+        } else {
+          stockEl.textContent = `Disponible: ${stockNum} und.`;
+          stockEl.classList.remove("stock-out");
+          btnCta.textContent = "Agregar al carrito";
+          btnCta.disabled = false;
+        }
+      }
+
+      const imgBox = $("previewCardImgBox");
+      const mini34 = $("miniThumbCatalog");
+      const mini11 = $("miniThumbSquare");
+      const miniFull = $("miniThumbFull");
+      const resInfo = $("previewImgResInfo");
+
+      if (!imgBox) return;
+
+      if (imgUrl) {
+        imgBox.innerHTML = `
+          <img id="previewMainImgEl" src="${escAttr(imgUrl)}" alt="${escAttr(nombre)}" />
+          <span class="card-badge">${escHtml(cat)}</span>
+        `;
+        if (mini34) mini34.innerHTML = `<img src="${escAttr(imgUrl)}" style="object-fit:cover;" alt="3:4" />`;
+        if (mini11) mini11.innerHTML = `<img src="${escAttr(imgUrl)}" style="object-fit:cover;" alt="1:1" />`;
+        if (miniFull) miniFull.innerHTML = `<img src="${escAttr(imgUrl)}" style="object-fit:contain;" alt="Full" />`;
+
+        const mainImg = $("previewMainImgEl");
+        if (mainImg && resInfo) {
+          mainImg.onload = () => {
+            const w = mainImg.naturalWidth || 0;
+            const h = mainImg.naturalHeight || 0;
+            resInfo.textContent = w && h ? `Resolución: ${w} × ${h} px` : "Imagen lista";
+          };
+          mainImg.onerror = () => {
+            resInfo.textContent = "No se pudo cargar la vista previa de esta URL";
+          };
+        }
+        actualizarTransformPreview();
+      } else {
+        const iniciales = escHtml((cat || "PR").slice(0, 2).toUpperCase());
+        imgBox.innerHTML = `
+          <span style="font-size: 26px; font-weight: 800; color: var(--acento); opacity: 0.45;">${iniciales}</span>
+          <span class="card-badge">${escHtml(cat)}</span>
+        `;
+        const placeholderMini = `<span style="font-size:12px; font-weight:800; color:var(--acento); opacity:0.45;">${iniciales}</span>`;
+        if (mini34) mini34.innerHTML = placeholderMini;
+        if (mini11) mini11.innerHTML = placeholderMini;
+        if (miniFull) miniFull.innerHTML = placeholderMini;
+        if (resInfo) resInfo.textContent = "Sin imagen cargada";
+      }
+    }
+
+    function leerArchivoComoDataUrl(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function subirFotoProducto(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      // 1. Vista previa instantánea local antes de terminar la subida a Drive
+      const localDataUrl = await leerArchivoComoDataUrl(file);
+      if (localDataUrl) {
+        state.previewLocalDataUrl = localDataUrl;
+        state.previewLocalFileName = file.name || "producto.jpg";
+        resetearEncuadrePreview();
+        actualizarVistaPreviaProducto();
+        if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = false;
+      }
+
+      if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "Subiendo a Drive...";
+      const url = await subirBase64Drive(file);
+      if (url) {
+        $("prodImagenUrl").value = url;
+        if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "✓ Guardada en Drive";
+      } else {
+        if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "Error al subir";
+      }
+    }
+
+    async function aplicarRecorteYSubir() {
+      if (!state.previewLocalDataUrl) return;
+      const btn = $("btnAplicarRecorte");
+      const statusEl = $("previewUploadStatus");
+      btn.disabled = true;
+      if (statusEl) statusEl.textContent = "Recortando 3:4...";
+
+      try {
+        const img = new Image();
+        img.src = state.previewLocalDataUrl;
+        await new Promise((res, rej) => {
+          img.onload = res;
+          img.onerror = rej;
+        });
+
+        const zoom = (Number($("cropZoomRange")?.value || 100)) / 100;
+        const posX = (Number($("cropPosXRange")?.value || 50)) / 100;
+        const posY = (Number($("cropPosYRange")?.value || 20)) / 100;
+
+        // Lienzo 3:4 de alta calidad (900 x 1200 px)
+        const targetW = 900;
+        const targetH = 1200;
+        const targetRatio = targetW / targetH;
+        const srcW = img.naturalWidth;
+        const srcH = img.naturalHeight;
+        const srcRatio = srcW / srcH;
+
+        let baseCropW, baseCropH;
+        if (srcRatio > targetRatio) {
+          baseCropH = srcH;
+          baseCropW = srcH * targetRatio;
+        } else {
+          baseCropW = srcW;
+          baseCropH = srcW / targetRatio;
+        }
+
+        const cropW = baseCropW / zoom;
+        const cropH = baseCropH / zoom;
+        const sx = Math.max(0, Math.min(srcW - cropW, (srcW - cropW) * posX));
+        const sy = Math.max(0, Math.min(srcH - cropH, (srcH - cropH) * posY));
+
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
+
+        const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.9);
+        const base64 = croppedDataUrl.split(",")[1] || "";
+
+        if (statusEl) statusEl.textContent = "Subiendo recorte...";
+        const data = await postAdmin({
+          action: "uploadMedia",
+          fileName: `crop_${state.previewLocalFileName.replace(/\.[^.]+$/, "")}.jpg`,
+          mimeType: "image/jpeg",
+          base64
+        });
+
+        if (data.ok && data.url) {
+          state.previewLocalDataUrl = croppedDataUrl;
+          $("prodImagenUrl").value = data.url;
+          resetearEncuadrePreview();
+          actualizarVistaPreviaProducto();
+          if (statusEl) statusEl.textContent = "✓ Recorte 3:4 guardado";
+        } else {
+          if (statusEl) statusEl.textContent = "No se pudo subir el recorte";
+        }
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "Error al recortar";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function editarProductoPorId(prodId) {
       const p = (state.adminData?.productos || []).find(x => String(x.id) === String(prodId));
       if (!p) return;
+      state.previewLocalDataUrl = "";
+      if ($("prodFotoFile")) $("prodFotoFile").value = "";
+      if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = true;
+      if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "";
+
       for (const [elId, prop, defVal] of PROD_FIELDS) {
         $(elId).value = p[prop] ?? defVal;
       }
       if ($("prodCostoHint")) {
         $("prodCostoHint").textContent = `Stock actual: ${p.stock} und. • Si subes el stock, ingresa el costo unitario del nuevo lote.`;
       }
+      resetearEncuadrePreview();
+      actualizarVistaPreviaProducto();
+      $("previewCardShell")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function limpiarFormProducto() {
+      state.previewLocalDataUrl = "";
+      if ($("prodFotoFile")) $("prodFotoFile").value = "";
+      if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = true;
+      if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "";
+
       for (const [elId, , defVal] of PROD_FIELDS) {
         $(elId).value = defVal;
       }
@@ -2800,6 +3218,8 @@
       if ($("prodCostoHint")) {
         $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
       }
+      resetearEncuadrePreview();
+      actualizarVistaPreviaProducto();
     }
 
     async function guardarProductoAdmin() {
@@ -2873,13 +3293,6 @@
       }
     }
 
-    async function subirFotoProducto(input) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const url = await subirBase64Drive(file);
-      if (url) $("prodImagenUrl").value = url;
-    }
-
     function subirBase64Drive(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -2908,6 +3321,7 @@
         btnEl.classList.remove("btn-soft");
         btnEl.classList.add("btn-primary");
       }
+      if (tabId === "tabProductos") actualizarVistaPreviaProducto();
     }
 
     function cerrarModal(id) {
