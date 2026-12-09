@@ -47,10 +47,10 @@
       background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
       border: 1px solid rgba(255,255,255,0.45); color: var(--blanco);
       padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease;
     }
-    a.top-pill:hover { background: rgba(255,255,255,0.34); transform: scale(1.03); }
+    .top-pill:hover { background: rgba(255,255,255,0.34); transform: scale(1.03); }
 
     .btn {
       border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
@@ -118,18 +118,12 @@
       display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
     }
     .card-img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
+      width: 100%; aspect-ratio: 3 / 4;
       background: linear-gradient(135deg, #F7F2FA, #EFE6F5);
       display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
     }
     .card-img.clickable { cursor: zoom-in; }
-    .card-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      transition: transform 0.25s ease;
-    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform 0.25s ease; }
     .card-img.clickable:hover img { transform: scale(1.03); }
     .card-badge {
       position: absolute; top: 10px; left: 10px; background: rgba(35, 30, 51, 0.72);
@@ -147,28 +141,11 @@
     .stock-out { color: var(--peligro); }
 
     .dev-watermark {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 44;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--borde);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 11.5px;
-      color: var(--texto-suave);
-      box-shadow: 0 4px 14px rgba(35, 30, 51, 0.08);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-    .dev-watermark:hover {
-      background: rgba(255, 255, 255, 0.98);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(35, 30, 51, 0.14);
+      position: fixed; bottom: 20px; left: 20px; z-index: 44;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px);
+      border: 1px solid var(--borde); border-radius: 999px; padding: 7px 13px;
+      font-size: 11.5px; color: var(--texto-suave); box-shadow: 0 4px 14px rgba(35, 30, 51, 0.08);
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .dev-watermark .type-text { display: inline-flex; align-items: center; white-space: nowrap; }
     .dev-watermark .type-cursor {
@@ -177,26 +154,19 @@
     }
     @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .dev-watermark a { color: var(--acento); font-weight: 800; text-decoration: none; }
-    .dev-watermark a:hover { text-decoration: underline; }
     @media (max-width: 560px) {
-      .dev-watermark {
-        left: 12px; bottom: 24px; padding: 6px 10px; font-size: 10.5px;
-        max-width: calc(100vw - 190px); overflow: hidden; text-overflow: ellipsis;
-      }
+      .dev-watermark { left: 12px; bottom: 24px; padding: 6px 10px; font-size: 10.5px; max-width: calc(100vw - 190px); overflow: hidden; text-overflow: ellipsis; }
     }
 
     .fab-social {
       position: fixed; right: 20px; width: 54px; height: 54px; border-radius: 50%;
       color: #FFFFFF; display: flex; align-items: center; justify-content: center;
-      text-decoration: none; z-index: 45; transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+      text-decoration: none; z-index: 45; transition: transform 0.15s ease;
     }
     .fab-social:hover { transform: scale(1.05); }
     .fab-tt { bottom: 210px; background: #111111; box-shadow: 0 8px 20px rgba(17, 17, 17, 0.32); }
-    .fab-tt:hover { filter: brightness(1.12); }
     .fab-ig { bottom: 146px; background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); box-shadow: 0 8px 20px rgba(129, 52, 175, 0.35); }
-    .fab-ig:hover { filter: brightness(1.06); }
     .fab-wa { bottom: 82px; background-color: #25D366; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35); }
-    .fab-wa:hover { background-color: #1ebe5d; }
     .fab-cart {
       position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, var(--primario), var(--acento));
       color: var(--blanco); border: none; border-radius: 999px; padding: 14px 20px;
@@ -230,6 +200,30 @@
     }
     .modal-head h3 { font-size: 17px; font-weight: 800; }
 
+    /* Stepper de Rastreo Público */
+    .track-stepper {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0;
+    }
+    .track-step {
+      background: #FAF9FC; border: 1.5px solid var(--borde); border-radius: 12px;
+      padding: 10px 6px; text-align: center; opacity: 0.6;
+    }
+    .track-step.done {
+      opacity: 1; border-color: var(--exito); background: #E7F7EF; color: var(--exito);
+    }
+    .track-step.current {
+      opacity: 1; border-color: var(--acento); background: #FDF4F8; color: var(--acento);
+      box-shadow: 0 4px 12px rgba(181, 71, 121, 0.16);
+    }
+    .track-step-num {
+      width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; background: var(--borde); color: var(--texto);
+    }
+    .track-step.done .track-step-num { background: var(--exito); color: #FFFFFF; }
+    .track-step.current .track-step-num { background: var(--acento); color: #FFFFFF; }
+    .track-step-lbl { font-size: 11px; font-weight: 800; line-height: 1.25; }
+
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--texto-suave); }
     .field input, .field select, .field textarea {
@@ -259,41 +253,29 @@
       padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--texto);
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
-    .color-swatch-btn:hover { border-color: var(--acento); }
     .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); display: inline-block; }
 
-    /* Checklists dinámicos + creación rápida en Admin */
-    .options-checklist {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;
-    }
+    .options-checklist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .opt-pill-wrap {
       display: inline-flex; align-items: center;
-      background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 999px;
-      overflow: hidden; transition: border-color 0.15s ease, background 0.15s ease;
+      background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 999px; overflow: hidden;
     }
-    .opt-pill-wrap:has(input:checked) {
-      border-color: var(--acento); background: #FDF4F8;
-    }
+    .opt-pill-wrap:has(input:checked) { border-color: var(--acento); background: #FDF4F8; }
     .opt-pill-check {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 11px; font-size: 12.5px; font-weight: 700; color: var(--texto);
-      cursor: pointer; user-select: none;
+      padding: 6px 11px; font-size: 12.5px; font-weight: 700; color: var(--texto); cursor: pointer;
     }
     .opt-pill-check input[type="checkbox"] { width: auto; accent-color: var(--acento); cursor: pointer; }
     .opt-pill-del {
       border: none; background: transparent; color: var(--peligro);
       font-size: 12px; font-weight: 800; padding: 6px 9px 6px 2px; cursor: pointer;
     }
-    .opt-pill-del:hover { opacity: 0.75; }
-    .opt-add-row {
-      display: flex; gap: 6px; margin-top: 9px;
-    }
+    .opt-add-row { display: flex; gap: 6px; margin-top: 9px; }
     .opt-add-row input {
       flex: 1; padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--borde);
       font-size: 12.5px; background: #FFFFFF;
     }
 
-    /* Sub-paneles en Checkout: Divisas vuelto, Pago Mixto y Términos de Entrega */
     .checkout-subcard {
       background: #FAF9FC; border: 1.5px solid var(--borde); border-radius: 12px;
       padding: 12px; margin-bottom: 12px; font-size: 12.5px;
@@ -353,23 +335,26 @@
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .admin-filter-row {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: stretch;
+    }
     .admin-quick-search {
-      display: flex; align-items: center; gap: 8px;
-      background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 12px;
-      padding: 8px 12px; margin-bottom: 14px;
+      flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
+      background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 12px; padding: 8px 12px;
     }
     .admin-quick-search:focus-within { border-color: var(--acento); }
     .admin-quick-search input {
-      flex: 1; border: none; outline: none; background: transparent;
-      font-size: 13.5px; color: var(--texto);
+      flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; color: var(--texto);
+    }
+    .admin-location-select {
+      min-width: 210px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--borde);
+      font-size: 13px; font-weight: 700; color: var(--texto); background: var(--blanco); cursor: pointer;
     }
     .cat-manager-box {
-      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px;
-      padding: 12px; margin-bottom: 14px;
+      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px; padding: 12px; margin-bottom: 14px;
     }
     .cat-manager-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
     }
     .cat-manager-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
     .cat-create-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -378,13 +363,11 @@
       border: 1.5px solid var(--borde); font-size: 13px; color: var(--texto); background: var(--blanco);
     }
     .cat-order-list {
-      display: flex; flex-direction: column; gap: 6px; margin-top: 10px;
-      max-height: 220px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 220px; overflow-y: auto;
     }
     .cat-order-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 9px;
-      padding: 6px 10px; font-size: 12.5px;
+      background: var(--blanco); border: 1px solid var(--borde); border-radius: 9px; padding: 6px 10px; font-size: 12.5px;
     }
     .cat-order-item.is-hidden { opacity: 0.72; background: #F8F7FC; }
     .cat-order-name { font-weight: 700; color: var(--texto); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
@@ -403,9 +386,16 @@
     .mov-in { color: var(--exito); background: #E7F7EF; }
     .mov-out { color: var(--peligro); background: #FDECEF; }
 
+    .queue-badge {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    }
+    .queue-EN_PROCESO { background: #FFF3CD; color: #6B4E00; }
+    .queue-PROCESADO { background: #E3F2FD; color: #0D47A1; }
+    .queue-ENVIADO { background: #E8F5E9; color: #1B5E20; }
+    .queue-COMPLETADO { background: #E7F7EF; color: var(--exito); }
+
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;
     }
     .kpi-card {
       background: #FAF9FC; border: 1px solid var(--borde); border-radius: 14px;
@@ -467,6 +457,9 @@
       </div>
 
       <div class="top-actions">
+        <button type="button" class="top-pill" onclick="abrirModalRastreo('')" title="Consulta el estado de tu pedido">
+          <span>Rastrear Pedido</span>
+        </button>
         <a id="headerTikTok" class="top-pill" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de Kelié Lenses & Beauty" title="Síguenos en TikTok">
           <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
           <span id="headerTtText">@kelie_beautyve</span>
@@ -541,6 +534,24 @@
     <span id="cartTotalUsdBadge">$0.00</span>
   </button>
 
+  <!-- MODAL RASTREO DE PEDIDO PÚBLICO -->
+  <div class="modal-backdrop" id="modalRastreo">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <h3>Estado de tu Pedido</h3>
+        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalRastreo')">✕</button>
+      </div>
+
+      <form onsubmit="buscarPedidoPublico(event)" style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <input type="text" id="trackPedidoInput" class="search-input" placeholder="Ingresa tu código (ej. PED-123456)" required />
+        <button type="submit" class="btn btn-primary" id="btnBuscarTrack">Consultar</button>
+      </form>
+
+      <div id="trackResultadoBox"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX PRODUCTO -->
   <div class="modal-backdrop" id="modalLightbox" onclick="cerrarLightboxBackdrop(event)">
     <div class="modal-box lightbox-box">
       <div class="modal-head">
@@ -600,7 +611,6 @@
           </div>
         </div>
 
-        <!-- PANEL PAGO MIXTO (solo visible si elige "Pago Mixto") -->
         <div class="checkout-subcard" id="boxPagoMixto" style="display: none;">
           <div class="checkout-subcard-title">
             <span>Desglose de Pago Mixto (USD)</span>
@@ -613,7 +623,6 @@
           <div class="mixto-summary" id="mixtoResumenText"></div>
         </div>
 
-        <!-- PANEL DENOMINACIÓN DIVISAS / VUELTO (visible si paga en Divisas o usa Divisas en Pago Mixto) -->
         <div class="checkout-subcard" id="boxDivisasVuelto" style="display: none;">
           <div class="checkout-subcard-title">
             <span>Detalle de Billetes / Vuelto en Divisas</span>
@@ -625,7 +634,6 @@
           <div id="vueltoFeedbackBox"></div>
         </div>
 
-        <!-- TÉRMINOS Y CONDICIONES DE ENTREGA (visible cuando NO es Retiro en La Hoyada) -->
         <div class="terms-box" id="boxTerminosEntrega" style="display: none;">
           <div class="terms-box-title" id="termsEntregaTitulo">Condiciones de Entrega</div>
           <div id="termsEntregaTexto"></div>
@@ -659,6 +667,7 @@
     </div>
   </div>
 
+  <!-- MODAL ADMIN -->
   <div class="modal-backdrop" id="modalAdmin">
     <div class="modal-box wide">
       <div class="modal-head">
@@ -672,12 +681,13 @@
       <div class="admin-tabs">
         <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Tasa BCV y Ajustes</button>
         <button class="btn btn-soft" type="button" id="btnTabProductos" onclick="cambiarTabAdmin('tabProductos', this)">Productos</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
+        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabCola', this)">Órdenes en Cola (<span id="colaCountBadge">0</span>)</button>
+        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Todos los Pedidos</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
       </div>
 
-      <!-- TAB 1: TASA BCV, COLORES, BRANDING, MÉTODOS DE PAGO Y ENTREGAS -->
+      <!-- TAB 1: TASA BCV Y AJUSTES -->
       <div class="admin-panel active" id="tabTasa">
         <div class="color-bars-card">
           <div class="color-bars-title">Colores Base de la Tienda (Marca y Fondo)</div>
@@ -736,7 +746,6 @@
           </div>
         </div>
 
-        <!-- GESTIÓN DINÁMICA DE MÉTODOS DE PAGO Y LUGARES DE ENTREGA -->
         <div class="color-bars-card" style="margin-top: 6px;">
           <div class="admin-grid-2">
             <div class="field" style="margin-bottom: 4px;">
@@ -773,10 +782,12 @@
 
       <!-- TAB 2: PRODUCTOS Y CATEGORÍAS -->
       <div class="admin-panel" id="tabProductos">
-        <div class="admin-quick-search">
-          <svg width="18" height="18" style="color: var(--acento); flex-shrink: 0;" aria-hidden="true"><use href="#ico-search"></use></svg>
-          <input type="search" id="adminSearchInput" placeholder="Buscar rápido categoría o producto (nombre, ID, variante)..." oninput="filtrarAdminCatalogo()" />
-          <button class="btn btn-soft btn-sm" type="button" id="btnLimpiarAdminSearch" onclick="limpiarBusquedaAdmin()" style="display: none;">Limpiar</button>
+        <div class="admin-filter-row">
+          <div class="admin-quick-search">
+            <svg width="18" height="18" style="color: var(--acento); flex-shrink: 0;" aria-hidden="true"><use href="#ico-search"></use></svg>
+            <input type="search" id="adminSearchInput" placeholder="Buscar rápido categoría o producto (nombre, ID, variante)..." oninput="filtrarAdminCatalogo()" />
+            <button class="btn btn-soft btn-sm" type="button" id="btnLimpiarAdminSearch" onclick="limpiarBusquedaAdmin()" style="display: none;">Limpiar</button>
+          </div>
         </div>
 
         <div class="cat-manager-box">
@@ -829,37 +840,64 @@
         </div>
       </div>
 
-      <!-- TAB 3: PEDIDOS -->
-      <div class="admin-panel" id="tabPedidos">
-        <div class="admin-quick-search">
-          <svg width="18" height="18" style="color: var(--acento); flex-shrink: 0;" aria-hidden="true"><use href="#ico-search"></use></svg>
-          <input type="search" id="pedidosSearchInput" placeholder="Buscar pedido por ID, cliente, teléfono, producto, estado..." oninput="filtrarPedidosAdmin()" />
-          <button class="btn btn-soft btn-sm" type="button" id="btnLimpiarPedidosSearch" onclick="limpiarBusquedaPedidos()" style="display: none;">Limpiar</button>
+      <!-- TAB 3: ÓRDENES EN COLA -->
+      <div class="admin-panel" id="tabCola">
+        <div class="admin-filter-row">
+          <div class="admin-quick-search">
+            <svg width="18" height="18" style="color: var(--acento); flex-shrink: 0;" aria-hidden="true"><use href="#ico-search"></use></svg>
+            <input type="search" id="colaSearchInput" placeholder="Buscar orden en cola por ID, cliente, teléfono..." oninput="renderColaOrdenesAdmin()" />
+          </div>
+          <select id="colaUbicacionFilter" class="admin-location-select" onchange="renderColaOrdenesAdmin()">
+            <option value="">Todas las ubicaciones / entregas</option>
+          </select>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp</th><th>Total USD / Bs</th><th>Detalle</th><th>Estado</th></tr>
+              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp</th><th>Entrega y Pago</th><th>Detalle</th><th>Estatus y Notificar</th></tr>
+            </thead>
+            <tbody id="adminColaBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: TODOS LOS PEDIDOS -->
+      <div class="admin-panel" id="tabPedidos">
+        <div class="admin-filter-row">
+          <div class="admin-quick-search">
+            <svg width="18" height="18" style="color: var(--acento); flex-shrink: 0;" aria-hidden="true"><use href="#ico-search"></use></svg>
+            <input type="search" id="pedidosSearchInput" placeholder="Buscar pedido por ID, cliente, teléfono, producto, estado..." oninput="filtrarPedidosAdmin()" />
+            <button class="btn btn-soft btn-sm" type="button" id="btnLimpiarPedidosSearch" onclick="limpiarBusquedaPedidos()" style="display: none;">Limpiar</button>
+          </div>
+          <select id="pedidosUbicacionFilter" class="admin-location-select" onchange="filtrarPedidosAdmin()">
+            <option value="">Todas las ubicaciones / entregas</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp</th><th>Total USD / Bs</th><th>Detalle</th><th>Estado / Eliminar</th></tr>
             </thead>
             <tbody id="adminPedidosBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 4: MOVIMIENTOS DEBE/HABER -->
+      <!-- TAB 5: MOVIMIENTOS DEBE/HABER -->
       <div class="admin-panel" id="tabMovs">
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Costo Lote</th><th>Stock Ant. → Nuevo</th><th>Motivo</th></tr>
+              <tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Costo Lote</th><th>Stock Ant. → Nuevo</th><th>Motivo</th><th>Eliminar</th></tr>
             </thead>
             <tbody id="adminMovsBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 5: BALANCE Y GANANCIAS -->
+      <!-- TAB 6: BALANCE Y GANANCIAS -->
       <div class="admin-panel" id="tabBalance">
         <div class="kpi-grid" id="balanceKpiGrid"></div>
 
@@ -867,7 +905,7 @@
         <div class="table-wrap" style="margin-bottom: 18px;">
           <table>
             <thead>
-              <tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Unidades</th><th>Costo Unit. USD</th><th>Inversión Total USD</th><th>Detalle del Lote</th></tr>
+              <tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Unidades</th><th>Costo Unit. USD</th><th>Inversión Total USD</th><th>Detalle del Lote</th><th>Eliminar</th></tr>
             </thead>
             <tbody id="balanceComprasBody"></tbody>
           </table>
@@ -877,7 +915,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Método Pago</th><th>Ingreso Venta</th><th>Costo Mercancía</th><th>Ganancia Neta</th><th>Estado</th></tr>
+              <tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Método Pago</th><th>Ingreso Venta</th><th>Costo Mercancía</th><th>Ganancia Neta</th><th>Estado</th><th>Eliminar</th></tr>
             </thead>
             <tbody id="balanceVentasBody"></tbody>
           </table>
@@ -889,7 +927,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyM6nxuTFb23Kl0UlRlqXubWIcLy8Ec9tLET9OBBYPI-EZ79AzTPu9MY0ys8JcxmbkHew/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v7";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v9";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -897,20 +935,16 @@
       tiktok: "kelie_beautyve"
     };
 
-    const METODOS_PAGO_DEFAULT = [
-      "Pago Móvil",
-      "Zelle",
-      "Zinli",
-      "Binance",
-      "Divisas"
-    ];
+    const METODOS_PAGO_DEFAULT = ["Pago Móvil", "Zelle", "Zinli", "Binance", "Divisas"];
+    const LUGARES_ENTREGA_DEFAULT = ["Retiros en La Hoyada", "ZOOM", "MRW", "LAE", "Domicilio de la tienda"];
 
-    const LUGARES_ENTREGA_DEFAULT = [
-      "Retiros en La Hoyada",
-      "ZOOM",
-      "MRW",
-      "LAE",
-      "Domicilio de la tienda"
+    const ESTADOS_PEDIDO = [
+      { code: "EN_PROCESO", label: "Orden Recibida" },
+      { code: "PROCESADO", label: "Pedido Procesado" },
+      { code: "ENVIADO", label: "Enviado / En Ruta" },
+      { code: "COMPLETADO", label: "Pedido Completado" },
+      { code: "CANCELADO", label: "Cancelado" },
+      { code: "VENCIDO", label: "Vencido" }
     ];
 
     const PAISES = [
@@ -969,6 +1003,37 @@
     const $ = (id) => document.getElementById(id);
     const fmtBs = (val) => (Number(val) || 0).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+    function formatearFechaLimpia(raw) {
+      if (!raw) return "";
+      const str = String(raw).trim();
+      if (/GMT|UTC|\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i.test(str)) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleString("es-VE", {
+            timeZone: "America/Caracas",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+          });
+        }
+      }
+      return str;
+    }
+
+    function obtenerUrlRastreo(pedidoId) {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?pedido=${encodeURIComponent(pedidoId)}`;
+    }
+
+    function etiquetaEstadoLegible(code) {
+      const st = String(code || "EN_PROCESO").toUpperCase();
+      const found = ESTADOS_PEDIDO.find(e => e.code === st);
+      return found ? found.label : st;
+    }
+
     function parseListaConfig(raw, fallbackList) {
       const str = String(raw || "").trim();
       if (!str) return [...fallbackList];
@@ -1002,9 +1067,7 @@
     }
 
     function sincronizarColorPrimarioHex(raw) {
-      if (/^#?[0-9a-fA-F]{6}$/.test(String(raw || "").trim())) {
-        sincronizarColorPrimario(raw);
-      }
+      if (/^#?[0-9a-fA-F]{6}$/.test(String(raw || "").trim())) sincronizarColorPrimario(raw);
     }
 
     function sincronizarColorFondo(hexVal) {
@@ -1015,9 +1078,7 @@
     }
 
     function sincronizarColorFondoHex(raw) {
-      if (/^#?[0-9a-fA-F]{6}$/.test(String(raw || "").trim())) {
-        sincronizarColorFondo(raw);
-      }
+      if (/^#?[0-9a-fA-F]{6}$/.test(String(raw || "").trim())) sincronizarColorFondo(raw);
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1025,10 +1086,107 @@
       poblarPaises();
       aplicarTemaYMarca();
       cargarCatalogo();
+      verificarParametroRastreoUrl();
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") cerrarModal("modalLightbox");
       });
     });
+
+    function verificarParametroRastreoUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const pid = String(params.get("pedido") || params.get("code") || "").trim();
+      if (pid) {
+        abrirModalRastreo(pid);
+      }
+    }
+
+    function abrirModalRastreo(pedidoIdPrefill) {
+      $("modalRastreo").classList.add("open");
+      if (pedidoIdPrefill) {
+        $("trackPedidoInput").value = pedidoIdPrefill;
+        consultarEstadoPedidoPublico(pedidoIdPrefill);
+      } else {
+        $("trackResultadoBox").innerHTML = `<p style="color: var(--texto-suave); font-size: 13px;">Escribe el código de tu pedido (por ejemplo <b>PED-123456</b>) para ver el detalle y el estado de entrega.</p>`;
+      }
+    }
+
+    function buscarPedidoPublico(ev) {
+      ev.preventDefault();
+      const pid = $("trackPedidoInput").value.trim();
+      if (pid) consultarEstadoPedidoPublico(pid);
+    }
+
+    async function consultarEstadoPedidoPublico(pedidoId) {
+      const box = $("trackResultadoBox");
+      const btn = $("btnBuscarTrack");
+      btn.disabled = true;
+      box.innerHTML = `<p style="color: var(--texto-suave); font-size: 13px;">Consultando estado del pedido <b>${escHtml(pedidoId)}</b>...</p>`;
+
+      try {
+        const res = await fetch(`${API_URL}?action=trackOrder&pedido_id=${encodeURIComponent(pedidoId)}&_t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "No se encontró el pedido.");
+
+        const ped = data.pedido;
+        const st = String(ped.estado || "EN_PROCESO").toUpperCase();
+        const pasos = [
+          { code: "EN_PROCESO", label: "Orden Recibida" },
+          { code: "PROCESADO", label: "Procesado" },
+          { code: "ENVIADO", label: "Enviado" },
+          { code: "COMPLETADO", label: "Pedido Completado" }
+        ];
+        const idxActual = pasos.findIndex(p => p.code === st);
+        const esCancelado = st === "CANCELADO" || st === "VENCIDO";
+
+        const stepperHtml = esCancelado
+          ? `<div class="status-msg err" style="display:block; margin: 12px 0;">Este pedido figura como <b>${escHtml(etiquetaEstadoLegible(st))}</b>. Escríbenos por WhatsApp si deseas reactivarlo.</div>`
+          : `<div class="track-stepper">
+              ${pasos.map((paso, i) => {
+                const cls = i === idxActual ? "current" : (i < idxActual ? "done" : "");
+                return `
+                  <div class="track-step ${cls}">
+                    <div class="track-step-num">${i < idxActual ? "✓" : i + 1}</div>
+                    <div class="track-step-lbl">${escHtml(paso.label)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>`;
+
+        const itemsList = String(ped.detalle_items || "")
+          .split(/\s*\|\s*/)
+          .map(s => limpiarCodigoInternoItem(s))
+          .filter(Boolean)
+          .map(s => `<li>• ${escHtml(s)}</li>`)
+          .join("");
+
+        box.innerHTML = `
+          <div class="order-desc-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <div>
+                <div style="font-size:15px; font-weight:800; color:var(--acento);">${escHtml(ped.pedido_id)}</div>
+                <small style="color:var(--texto-suave);">Cliente: <b>${escHtml(ped.cliente)}</b> • ${escHtml(formatearFechaLimpia(ped.fecha))}</small>
+              </div>
+              <span class="queue-badge queue-${escAttr(st)}">${escHtml(etiquetaEstadoLegible(st))}</span>
+            </div>
+
+            ${stepperHtml}
+
+            <div class="order-desc-title" style="margin-top: 10px;">Detalle de lo que pediste</div>
+            <ul class="order-desc-list">${itemsList}</ul>
+
+            <div class="order-desc-total">
+              <div>Modalidad de entrega: <b>${escHtml(ped.modalidad_entrega)}</b></div>
+              <div>Método de pago: <b>${escHtml(ped.metodo_pago)}</b></div>
+              <div style="margin-top:4px; color:var(--acento);">Total: $${Number(ped.total_usd || 0).toFixed(2)} USD (Bs. ${fmtBs(ped.total_bs)})</div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `<div class="status-msg err" style="display:block;">${escHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
 
     function iniciarSecuenciaMarcaAgua() {
       const box = $("devWatermarkType");
@@ -1453,9 +1611,6 @@
       $("modalCarrito").classList.add("open");
     }
 
-    /* ============================================================
-       LÓGICA DE PAGO MIXTO, VUELTO EN DIVISAS Y TÉRMINOS DE ENTREGA
-    ============================================================ */
     function esMetodoMixto(metodo) {
       return String(metodo || "").trim().toLowerCase() === "pago mixto";
     }
@@ -1820,7 +1975,8 @@
         poblarSelectoresCheckout();
         sessionStorage.removeItem(CACHE_KEY);
         await cargarCatalogo();
-        mostrarMsg(msg, `¡Listo! Tu pedido ${data.pedido_id} fue reservado con éxito. Lo revisaremos desde el panel.`, true);
+        const linkRastreo = obtenerUrlRastreo(data.pedido_id);
+        mostrarMsg(msg, `¡Listo! Tu pedido ${data.pedido_id} fue reservado. Consulta su estado aquí: ${linkRastreo}`, true);
       } catch (err) {
         mostrarMsg(msg, err.message, false);
       } finally {
@@ -1881,8 +2037,115 @@
         .split(/\s*(?:\||;|\n)\s*/)
         .map(s => limpiarCodigoInternoItem(s))
         .filter(Boolean)
-        .map(s => `- ${s}`)
+        .map(s => `• ${s}`)
         .join("\n");
+    }
+
+    function construirMensajeWhatsAppSeguimiento(ped, cfg) {
+      const tiendaStr = String(cfg?.nombre_tienda || "Kelié Lenses & Beauty").trim();
+      const nombreCliente = String(ped.cliente || "").trim();
+      const st = String(ped.estado || "EN_PROCESO").toUpperCase();
+      const estadoLabel = etiquetaEstadoLegible(st);
+      const urlRastreo = obtenerUrlRastreo(ped.pedido_id);
+      const detalleItems = formatearDetalleParaWhatsApp(ped.detalle_items);
+
+      let accionTexto = "ha sido recibido y está en cola de preparación";
+      if (st === "PROCESADO") accionTexto = "ya fue procesado y empacado";
+      else if (st === "ENVIADO") accionTexto = "ya fue enviado / despachado";
+      else if (st === "COMPLETADO") accionTexto = "ha sido completado con éxito";
+
+      return [
+        `¡Hola ${nombreCliente}! 👋 Te compartimos el estado actual de tu pedido en *${tiendaStr}*.`,
+        ``,
+        `• Código de pedido: *${ped.pedido_id}*`,
+        `• Estatus actual: Tu pedido ${accionTexto} (*${estadoLabel}*).`,
+        `• Entrega: ${ped.modalidad_entrega}`,
+        `• Total: $${Number(ped.total_usd || 0).toFixed(2)} USD`,
+        ``,
+        `Detalle de tu orden:`,
+        detalleItems,
+        ``,
+        `Consulta el estado y detalle de tu pedido con un clic aquí:`,
+        urlRastreo
+      ].join("\n");
+    }
+
+    function poblarFiltrosUbicacionAdmin(pedidos, cfg) {
+      const ubicacionesSet = new Set(parseListaConfig(cfg?.entregas_catalogo, LUGARES_ENTREGA_DEFAULT));
+      (pedidos || []).forEach(p => {
+        const u = String(p.modalidad_entrega || "").trim();
+        if (u) ubicacionesSet.add(u);
+      });
+
+      const opciones = [`<option value="">Todas las ubicaciones / entregas</option>`]
+        .concat(Array.from(ubicacionesSet).map(u => `<option value="${escAttr(u)}">${escHtml(u)}</option>`))
+        .join("");
+
+      const selPedidos = $("pedidosUbicacionFilter");
+      if (selPedidos) {
+        const prev = selPedidos.value;
+        selPedidos.innerHTML = opciones;
+        if (prev) selPedidos.value = prev;
+      }
+
+      const selCola = $("colaUbicacionFilter");
+      if (selCola) {
+        const prevC = selCola.value;
+        selCola.innerHTML = opciones;
+        if (prevC) selCola.value = prevC;
+      }
+    }
+
+    function renderColaOrdenesAdmin() {
+      if (!state.adminData) return;
+      const todos = Array.isArray(state.adminData.pedidos) ? state.adminData.pedidos : [];
+      const cfg = state.adminData.config || {};
+      const enCola = todos.filter(p => ["EN_PROCESO", "PROCESADO", "ENVIADO"].includes(String(p.estado || "EN_PROCESO").toUpperCase()));
+
+      if ($("colaCountBadge")) $("colaCountBadge").textContent = String(enCola.length);
+
+      const q = String($("colaSearchInput")?.value || "").trim().toLowerCase();
+      const ubicFilter = String($("colaUbicacionFilter")?.value || "").trim().toLowerCase();
+
+      const filtrados = enCola.filter(ped => {
+        const matchUbic = !ubicFilter || String(ped.modalidad_entrega || "").trim().toLowerCase() === ubicFilter;
+        const matchQ = !q || [ped.pedido_id, ped.cliente, ped.telefono, ped.detalle_items, ped.estado].join(" ").toLowerCase().includes(q);
+        return matchUbic && matchQ;
+      });
+
+      const tbody = $("adminColaBody");
+      if (!tbody) return;
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color: var(--texto-suave);">No hay órdenes pendientes en cola con este filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(ped => {
+        const waCliente = normalizarWhatsAppAdmin(ped.telefono);
+        const msgWa = construirMensajeWhatsAppSeguimiento(ped, cfg);
+        const urlRastreo = obtenerUrlRastreo(ped.pedido_id);
+
+        return `
+          <tr>
+            <td>
+              <b>${escHtml(ped.pedido_id)}</b><br>
+              <a href="${escAttr(urlRastreo)}" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--acento); font-weight:700;">Ver enlace público ↗</a>
+            </td>
+            <td>${escHtml(formatearFechaLimpia(ped.fecha))}</td>
+            <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small></td>
+            <td><small><b>${escHtml(ped.modalidad_entrega)}</b><br>${escHtml(ped.metodo_pago)}<br><b>$${Number(ped.total_usd || 0).toFixed(2)}</b></small></td>
+            <td><small>${escHtml(ped.detalle_items)}</small></td>
+            <td>
+              <select onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}', this.value)" style="margin-bottom:6px;">
+                ${ESTADOS_PEDIDO.map(st =>
+                  `<option value="${st.code}" ${ped.estado === st.code ? "selected" : ""}>${st.label}</option>`
+                ).join("")}
+              </select>
+              ${waCliente ? `<br><a class="btn-wa-mini" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgWa)}" target="_blank" rel="noopener noreferrer">Notificar Estatus WA</a>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function obtenerFiltroAdmin() {
@@ -1898,9 +2161,7 @@
 
     function filtrarAdminCatalogo() {
       const q = obtenerFiltroAdmin();
-      if ($("btnLimpiarAdminSearch")) {
-        $("btnLimpiarAdminSearch").style.display = q ? "inline-flex" : "none";
-      }
+      if ($("btnLimpiarAdminSearch")) $("btnLimpiarAdminSearch").style.display = q ? "inline-flex" : "none";
       if (!state.adminData) return;
       renderListaCategoriasAdmin(state.adminData.categorias || []);
       renderTablaProductosAdmin(state.adminData.productos || []);
@@ -1917,118 +2178,79 @@
 
     function filtrarPedidosAdmin() {
       const q = obtenerFiltroPedidos();
-      if ($("btnLimpiarPedidosSearch")) {
-        $("btnLimpiarPedidosSearch").style.display = q ? "inline-flex" : "none";
-      }
+      if ($("btnLimpiarPedidosSearch")) $("btnLimpiarPedidosSearch").style.display = q ? "inline-flex" : "none";
       if (!state.adminData) return;
       renderTablaPedidosAdmin(state.adminData.pedidos || [], state.adminData.config || {});
     }
 
     function limpiarBusquedaPedidos() {
       if ($("pedidosSearchInput")) $("pedidosSearchInput").value = "";
+      if ($("pedidosUbicacionFilter")) $("pedidosUbicacionFilter").value = "";
       filtrarPedidosAdmin();
     }
 
     function renderMovimientoBadge(m) {
       const tipoStr = String(m.tipo || "").trim().toUpperCase();
-      const refStr = String(m.referencia || "").trim().toUpperCase();
-      const motivoStr = String(m.motivo || "").trim().toLowerCase();
       const stockAnt = Number(m.stock_anterior);
       const stockNuevo = Number(m.stock_nuevo);
+      let esAumento = tipoStr === "DEBE" ? true : (tipoStr === "HABER" ? false : stockNuevo > stockAnt);
 
-      let esAumento = null;
-      if (tipoStr === "DEBE") esAumento = true;
-      else if (tipoStr === "HABER") esAumento = false;
-      else if (!isNaN(stockAnt) && !isNaN(stockNuevo) && stockAnt !== stockNuevo) {
-        esAumento = stockNuevo > stockAnt;
-      } else if (refStr.startsWith("PED-") || motivoStr.includes("venta") || motivoStr.includes("reserva")) {
-        esAumento = false;
-      } else if (refStr.startsWith("ALTA") || motivoStr.includes("aumento") || motivoStr.includes("inventario inicial")) {
-        esAumento = true;
-      }
-
-      if (esAumento === true) {
+      if (esAumento) {
         return `<span class="mov-badge mov-in"><span aria-hidden="true">←</span><span>${escHtml(m.tipo || "DEBE")}</span></span>`;
       }
-      if (esAumento === false) {
-        return `<span class="mov-badge mov-out"><span>${escHtml(m.tipo || "HABER")}</span><span aria-hidden="true">→</span></span>`;
-      }
-      return `<b>${escHtml(m.tipo || "")}</b>`;
+      return `<span class="mov-badge mov-out"><span>${escHtml(m.tipo || "HABER")}</span><span aria-hidden="true">→</span></span>`;
     }
 
     function renderTablaPedidosAdmin(pedidos, cfg) {
       const todos = Array.isArray(pedidos) ? pedidos : [];
       const q = obtenerFiltroPedidos();
-      const filtrados = q
-        ? todos.filter(ped => {
-            const texto = [
-              ped.pedido_id, ped.fecha, ped.cliente, ped.telefono,
-              ped.modalidad_entrega, ped.metodo_pago, ped.total_usd,
-              ped.total_bs, ped.detalle_items, ped.estado
-            ].join(" ").toLowerCase();
-            return texto.includes(q);
-          })
-        : todos;
+      const ubicFilter = String($("pedidosUbicacionFilter")?.value || "").trim().toLowerCase();
+
+      const filtrados = todos.filter(ped => {
+        const matchUbic = !ubicFilter || String(ped.modalidad_entrega || "").trim().toLowerCase() === ubicFilter;
+        const texto = [
+          ped.pedido_id, ped.fecha, ped.cliente, ped.telefono,
+          ped.modalidad_entrega, ped.metodo_pago, ped.total_usd,
+          ped.total_bs, ped.detalle_items, ped.estado
+        ].join(" ").toLowerCase();
+        return matchUbic && (!q || texto.includes(q));
+      });
 
       if (!filtrados.length) {
-        $("adminPedidosBody").innerHTML = `<tr><td colspan="6" style="color: var(--texto-suave);">${q ? "No se encontraron pedidos con ese filtro." : "No hay pedidos registrados."}</td></tr>`;
+        $("adminPedidosBody").innerHTML = `<tr><td colspan="6" style="color: var(--texto-suave);">No se encontraron pedidos con ese filtro.</td></tr>`;
         return;
       }
-
-      const tasaActual = parseFloat(cfg?.tasa_bcv) || 937;
-      const tasaFmt = fmtBs(tasaActual);
 
       $("adminPedidosBody").innerHTML = filtrados.map(ped => {
         const waCliente = normalizarWhatsAppAdmin(ped.telefono);
         const totalUsdNum = Number(ped.total_usd || 0);
-        const montoHoyBsFmt = fmtBs(totalUsdNum * tasaActual);
         const metodoPagoStr = String(ped.metodo_pago || "").trim();
-        const esPagoMovil = /m[oó]vil/i.test(metodoPagoStr);
-        const nombreCliente = String(ped.cliente || "").trim();
-        const tiendaStr = String(cfg?.nombre_tienda || "Kelié Lenses & Beauty").trim();
-        const detalleLineas = formatearDetalleParaWhatsApp(ped.detalle_items);
-
-        const cabecera = [
-          nombreCliente ? `Hola ${nombreCliente}, te escribimos de ${tiendaStr}` : `Te escribimos de ${tiendaStr}`,
-          ped.pedido_id ? `respecto a tu orden ${ped.pedido_id}.` : ".",
-          `Total: $${totalUsdNum.toFixed(2)}`,
-          metodoPagoStr ? `Método de pago: ${metodoPagoStr}.` : "",
-          ped.modalidad_entrega ? `Entrega: ${ped.modalidad_entrega}.` : ""
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .replace(" .", ".");
-
-        const cuerpo = [
-          cabecera,
-          "",
-          "detalle de la orden",
-          detalleLineas,
-          esPagoMovil
-            ? `\nEl monto al día de hoy para Pago Móvil es Bs. ${montoHoyBsFmt} (Tasa BCV: Bs. ${tasaFmt}).`
-            : ""
-        ]
-          .filter(line => line !== undefined)
-          .join("\n")
-          .trim();
+        const msgSeguimiento = construirMensajeWhatsAppSeguimiento(ped, cfg);
+        const urlRastreo = obtenerUrlRastreo(ped.pedido_id);
 
         const linkWaHtml = waCliente
-          ? `<br><a class="btn-wa-mini" href="https://wa.me/${waCliente}?text=${encodeURIComponent(cuerpo)}" target="_blank" rel="noopener noreferrer">WhatsApp (+${waCliente})</a>`
+          ? `<br><a class="btn-wa-mini" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgSeguimiento)}" target="_blank" rel="noopener noreferrer">WhatsApp Estatus (+${waCliente})</a>`
           : "";
 
         return `
           <tr>
-            <td><b>${escHtml(ped.pedido_id)}</b></td>
-            <td>${escHtml(ped.fecha)}</td>
+            <td>
+              <b>${escHtml(ped.pedido_id)}</b><br>
+              <a href="${escAttr(urlRastreo)}" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--acento); font-weight:700;">Ver enlace ↗</a>
+            </td>
+            <td>${escHtml(formatearFechaLimpia(ped.fecha))}</td>
             <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${linkWaHtml}</td>
             <td>$${totalUsdNum.toFixed(2)}<br><small>Bs. ${Number(ped.total_bs || 0).toFixed(2)}</small></td>
             <td><small><b>Pago:</b> ${escHtml(metodoPagoStr)}<br><b>Entrega:</b> ${escHtml(ped.modalidad_entrega)}<br>${escHtml(ped.detalle_items)}</small></td>
             <td>
-              <select onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}', this.value)">
-                ${["EN_PROCESO", "APROBADO", "COMPLETADO", "CANCELADO", "VENCIDO"].map(st =>
-                  `<option value="${st}" ${ped.estado === st ? "selected" : ""}>${st}</option>`
-                ).join("")}
-              </select>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <select onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}', this.value)">
+                  ${ESTADOS_PEDIDO.map(st =>
+                    `<option value="${st.code}" ${ped.estado === st.code ? "selected" : ""}>${st.label}</option>`
+                  ).join("")}
+                </select>
+                <button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido" onclick="eliminarPedidoAdmin('${escAttr(ped.pedido_id)}')">✕</button>
+              </div>
             </td>
           </tr>
         `;
@@ -2043,9 +2265,7 @@
         selectEl.innerHTML = todasCats
           .map(c => `<option value="${escAttr(c.categoria)}">${escHtml(c.categoria)}</option>`)
           .join("");
-        if (prevVal && todasCats.some(c => c.categoria === prevVal)) {
-          selectEl.value = prevVal;
-        }
+        if (prevVal && todasCats.some(c => c.categoria === prevVal)) selectEl.value = prevVal;
       }
 
       const listEl = $("adminCatOrderList");
@@ -2057,7 +2277,7 @@
         : todasCats;
 
       if (!visiblesEnLista.length) {
-        listEl.innerHTML = `<p style="color: var(--texto-suave); font-size: 12.5px;">${q ? "No hay categorías que coincidan con la búsqueda." : "No hay categorías registradas aún."}</p>`;
+        listEl.innerHTML = `<p style="color: var(--texto-suave); font-size: 12.5px;">No hay categorías registradas.</p>`;
         return;
       }
 
@@ -2068,16 +2288,15 @@
         const estaOculta = String(c.oculta || "NO").toUpperCase() === "SI";
         const badgeOculta = estaOculta ? `<span class="cat-badge-hidden">OCULTA</span>` : "";
         const eyeIcon = estaOculta ? "#ico-eye" : "#ico-eye-off";
-        const eyeTitle = estaOculta ? "Mostrar categoría en catálogo" : "Ocultar categoría en catálogo";
 
         return `
           <div class="cat-order-item ${estaOculta ? "is-hidden" : ""}">
             <span class="cat-order-name">${idx + 1}. ${escHtml(c.categoria)} ${badgeOculta}</span>
             <div class="cat-order-actions">
-              <button class="btn btn-soft btn-sm" type="button" title="Ascender categoría" ${esPrimero ? "disabled" : ""} onclick="moverCategoriaAdmin('${escAttr(c.categoria)}', 'up')">↑</button>
-              <button class="btn btn-soft btn-sm" type="button" title="Descender categoría" ${esUltimo ? "disabled" : ""} onclick="moverCategoriaAdmin('${escAttr(c.categoria)}', 'down')">↓</button>
-              <button class="btn btn-soft btn-sm" type="button" title="${eyeTitle}" aria-label="${eyeTitle}" onclick="toggleOcultarCategoriaAdmin('${escAttr(c.categoria)}', ${!estaOculta})"><svg width="14" height="14" aria-hidden="true"><use href="${eyeIcon}"></use></svg></button>
-              <button class="btn btn-danger btn-sm" type="button" title="Eliminar categoría" aria-label="Eliminar categoría" onclick="eliminarCategoriaAdmin('${escAttr(c.categoria)}')">✕</button>
+              <button class="btn btn-soft btn-sm" type="button" ${esPrimero ? "disabled" : ""} onclick="moverCategoriaAdmin('${escAttr(c.categoria)}', 'up')">↑</button>
+              <button class="btn btn-soft btn-sm" type="button" ${esUltimo ? "disabled" : ""} onclick="moverCategoriaAdmin('${escAttr(c.categoria)}', 'down')">↓</button>
+              <button class="btn btn-soft btn-sm" type="button" onclick="toggleOcultarCategoriaAdmin('${escAttr(c.categoria)}', ${!estaOculta})"><svg width="14" height="14" aria-hidden="true"><use href="${eyeIcon}"></use></svg></button>
+              <button class="btn btn-danger btn-sm" type="button" onclick="eliminarCategoriaAdmin('${escAttr(c.categoria)}')">✕</button>
             </div>
           </div>
         `;
@@ -2102,7 +2321,6 @@
         const costoUnit = Number(p.costo_unitario_usd) || 0;
         const badgeOculto = estaOculto ? ` <span class="cat-badge-hidden">OCULTO</span>` : "";
         const eyeIcon = estaOculto ? "#ico-eye" : "#ico-eye-off";
-        const eyeTitle = estaOculto ? "Mostrar producto en catálogo" : "Ocultar producto en catálogo";
 
         return `
           <tr class="${estaOculto ? "prod-row-hidden" : ""}">
@@ -2116,10 +2334,10 @@
             <td>
               <div class="prod-actions-cell">
                 <button class="btn btn-soft btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar / Reponer</button>
-                <button class="btn btn-soft btn-sm" type="button" title="Ascender producto" ${esPrimero ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'up')">↑</button>
-                <button class="btn btn-soft btn-sm" type="button" title="Descender producto" ${esUltimo ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'down')">↓</button>
-                <button class="btn btn-soft btn-sm" type="button" title="${eyeTitle}" aria-label="${eyeTitle}" onclick="toggleOcultarProductoAdmin('${escAttr(p.id)}', ${!estaOculto})"><svg width="14" height="14" aria-hidden="true"><use href="${eyeIcon}"></use></svg></button>
-                <button class="btn btn-danger btn-sm" type="button" title="Eliminar producto" aria-label="Eliminar producto" onclick="eliminarProductoAdmin('${escAttr(p.id)}', '${escAttr(p.nombre)}')">✕</button>
+                <button class="btn btn-soft btn-sm" type="button" ${esPrimero ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'up')">↑</button>
+                <button class="btn btn-soft btn-sm" type="button" ${esUltimo ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'down')">↓</button>
+                <button class="btn btn-soft btn-sm" type="button" onclick="toggleOcultarProductoAdmin('${escAttr(p.id)}', ${!estaOculto})"><svg width="14" height="14" aria-hidden="true"><use href="${eyeIcon}"></use></svg></button>
+                <button class="btn btn-danger btn-sm" type="button" onclick="eliminarProductoAdmin('${escAttr(p.id)}', '${escAttr(p.nombre)}')">✕</button>
               </div>
             </td>
           </tr>
@@ -2151,7 +2369,8 @@
         const cTot = cTotMov > 0 ? cTotMov : Number((cant * cUnit).toFixed(2));
 
         return {
-          fecha: m.fecha,
+          _row: m._row,
+          fecha: formatearFechaLimpia(m.fecha),
           referencia: m.referencia || "INGRESO",
           producto_id: m.producto_id,
           nombreP,
@@ -2163,10 +2382,7 @@
       });
 
       const inversionTotalUsd = filasCompras.reduce((acc, item) => acc + item.cTot, 0);
-
-      const valorInventarioActualUsd = prods.reduce((acc, p) => {
-        return acc + (Number(p.stock) || 0) * (Number(p.costo_unitario_usd) || 0);
-      }, 0);
+      const valorInventarioActualUsd = prods.reduce((acc, p) => acc + (Number(p.stock) || 0) * (Number(p.costo_unitario_usd) || 0), 0);
 
       const ventasValidas = pedidos.filter(p => {
         const st = String(p.estado || "").toUpperCase();
@@ -2210,9 +2426,10 @@
               <td>$${item.cUnit.toFixed(2)}</td>
               <td><b>$${item.cTot.toFixed(2)}</b></td>
               <td><small>${escHtml(item.motivo)}</small></td>
+              <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar registro" onclick="eliminarMovimientoAdmin(${item._row})">✕</button></td>
             </tr>
           `).join("")
-        : `<tr><td colspan="7" style="color: var(--texto-suave);">Aún no hay lotes de compra con costo registrado.</td></tr>`;
+        : `<tr><td colspan="8" style="color: var(--texto-suave);">Aún no hay lotes de compra registrados.</td></tr>`;
 
       $("balanceVentasBody").innerHTML = ventasValidas.length
         ? ventasValidas.map(p => {
@@ -2222,17 +2439,32 @@
             return `
               <tr>
                 <td><b>${escHtml(p.pedido_id)}</b></td>
-                <td>${escHtml(p.fecha)}</td>
+                <td>${escHtml(formatearFechaLimpia(p.fecha))}</td>
                 <td>${escHtml(p.cliente)}</td>
                 <td>${escHtml(p.metodo_pago)}</td>
                 <td>$${ingreso.toFixed(2)}</td>
                 <td>$${costo.toFixed(2)}</td>
                 <td style="font-weight: 800; color: ${gan >= 0 ? "var(--exito)" : "var(--peligro)"};">$${gan.toFixed(2)}</td>
-                <td>${escHtml(p.estado)}</td>
+                <td>${escHtml(etiquetaEstadoLegible(p.estado))}</td>
+                <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido" onclick="eliminarPedidoAdmin('${escAttr(p.pedido_id)}')">✕</button></td>
               </tr>
             `;
           }).join("")
-        : `<tr><td colspan="8" style="color: var(--texto-suave);">No hay pedidos activos o completados aún.</td></tr>`;
+        : `<tr><td colspan="9" style="color: var(--texto-suave);">No hay pedidos activos o completados aún.</td></tr>`;
+    }
+
+    async function eliminarPedidoAdmin(pedidoId) {
+      if (!confirm(`¿Seguro que deseas eliminar el pedido ${pedidoId}?`)) return;
+      const data = await postAdmin({ action: "deleteOrder", pedido_id: pedidoId });
+      if (data.ok) await refrescarAdminData();
+      else alert(data.error || "No se pudo eliminar el pedido.");
+    }
+
+    async function eliminarMovimientoAdmin(rowIndex) {
+      if (!confirm("¿Eliminar este registro del historial de movimientos/balance?")) return;
+      const data = await postAdmin({ action: "deleteMovimiento", row_index: rowIndex });
+      if (data.ok) await refrescarAdminData();
+      else alert(data.error || "No se pudo eliminar el movimiento.");
     }
 
     async function crearCategoriaAdmin() {
@@ -2269,18 +2501,9 @@
       try {
         const data = await postAdmin({ action: "reorderCategory", categoria, direction });
         if (!data || !data.ok) {
-          mostrarMsg(msg, (data && data.error) || "No se pudo cambiar el orden de la categoría.", false);
+          mostrarMsg(msg, (data && data.error) || "No se pudo cambiar el orden.", false);
           return;
         }
-        mostrarMsg(
-          msg,
-          data.moved === false
-            ? `"${categoria}" ya está en el límite del orden.`
-            : direction === "up"
-              ? `"${categoria}" ascendió en el orden.`
-              : `"${categoria}" descendió en el orden.`,
-          true
-        );
         await refrescarAdminData();
       } catch (err) {
         mostrarMsg(msg, err.message || "Error al reordenar categoría.", false);
@@ -2290,49 +2513,27 @@
     async function toggleOcultarCategoriaAdmin(categoria, ocultar) {
       const msg = $("msgAdminCat");
       const nuevoEstado = ocultar ? "SI" : "NO";
-
-      if (state.adminData?.categorias) {
-        state.adminData.categorias = state.adminData.categorias.map(c =>
-          String(c.categoria || "").trim().toLowerCase() === String(categoria || "").trim().toLowerCase()
-            ? Object.assign({}, c, { oculta: nuevoEstado })
-            : c
-        );
-        renderListaCategoriasAdmin(state.adminData.categorias);
-        sincronizarCatalogoDesdeAdmin();
-      }
-
       try {
         const data = await postAdmin({ action: "toggleCategoryHidden", categoria, oculta: nuevoEstado });
         if (!data || !data.ok) {
-          mostrarMsg(msg, (data && data.error) || "No se pudo cambiar la visibilidad de la categoría.", false);
-          await refrescarAdminData();
+          mostrarMsg(msg, (data && data.error) || "No se pudo cambiar visibilidad.", false);
           return;
         }
-        mostrarMsg(
-          msg,
-          ocultar
-            ? `Categoría "${categoria}" oculta en el catálogo público.`
-            : `Categoría "${categoria}" visible nuevamente en el catálogo público.`,
-          true
-        );
         await refrescarAdminData();
       } catch (err) {
         mostrarMsg(msg, err.message || "Error al actualizar visibilidad.", false);
-        await refrescarAdminData();
       }
     }
 
     async function eliminarCategoriaAdmin(categoria) {
       const msg = $("msgAdminCat");
       if (!confirm(`¿Eliminar la categoría "${categoria}"?`)) return;
-
       try {
         const data = await postAdmin({ action: "deleteCategory", categoria });
         if (!data || !data.ok) {
-          mostrarMsg(msg, (data && data.error) || "No se pudo eliminar la categoría.", false);
+          mostrarMsg(msg, (data && data.error) || "No se pudo eliminar.", false);
           return;
         }
-        mostrarMsg(msg, `Categoría "${categoria}" eliminada.`, true);
         await refrescarAdminData();
       } catch (err) {
         mostrarMsg(msg, err.message || "Error al eliminar categoría.", false);
@@ -2340,82 +2541,34 @@
     }
 
     async function moverProductoAdmin(prodId, direction) {
-      const msg = $("msgAdminProd");
       try {
         const data = await postAdmin({ action: "reorderProduct", id: prodId, direction });
-        if (!data || !data.ok) {
-          mostrarMsg(msg, (data && data.error) || "No se pudo cambiar el orden del producto.", false);
-          return;
-        }
-        mostrarMsg(
-          msg,
-          data.moved === false
-            ? `El producto "${prodId}" ya está en el límite del orden.`
-            : direction === "up"
-              ? `Producto "${prodId}" ascendió en el orden.`
-              : `Producto "${prodId}" descendió en el orden.`,
-          true
-        );
-        await refrescarAdminData();
-      } catch (err) {
-        mostrarMsg(msg, err.message || "Error al reordenar producto.", false);
-      }
+        if (data && data.ok) await refrescarAdminData();
+      } catch (_) {}
     }
 
     async function toggleOcultarProductoAdmin(prodId, ocultar) {
-      const msg = $("msgAdminProd");
       const nuevoActivo = ocultar ? "NO" : "SI";
       try {
-        const data = await postAdmin({ action: "toggleProductHidden", id: prodId, activo: nuevoActivo, oculta: ocultar ? "SI" : "NO" });
-        if (!data || !data.ok) {
-          mostrarMsg(msg, (data && data.error) || "No se pudo cambiar la visibilidad del producto.", false);
-          return;
-        }
-        mostrarMsg(
-          msg,
-          ocultar
-            ? `Producto "${prodId}" oculto del catálogo público.`
-            : `Producto "${prodId}" visible nuevamente en el catálogo público.`,
-          true
-        );
-        await refrescarAdminData();
-      } catch (err) {
-        mostrarMsg(msg, err.message || "Error al cambiar visibilidad del producto.", false);
-      }
+        const data = await postAdmin({ action: "toggleProductHidden", id: prodId, activo: nuevoActivo });
+        if (data && data.ok) await refrescarAdminData();
+      } catch (_) {}
     }
 
     async function eliminarProductoAdmin(prodId, nombreProd) {
-      const msg = $("msgAdminProd");
       if (!confirm(`¿Eliminar el producto "${nombreProd || prodId}" (${prodId})?`)) return;
-
       try {
         const data = await postAdmin({ action: "deleteProduct", id: prodId });
-        if (!data || !data.ok) {
-          mostrarMsg(msg, (data && data.error) || "No se pudo eliminar el producto.", false);
-          return;
-        }
-        mostrarMsg(msg, `Producto "${prodId}" eliminado.`, true);
-        await refrescarAdminData();
-      } catch (err) {
-        mostrarMsg(msg, err.message || "Error al eliminar producto.", false);
-      }
+        if (data && data.ok) await refrescarAdminData();
+      } catch (_) {}
     }
 
-    /* ============================================================
-       GESTIÓN DINÁMICA DE MÉTODOS DE PAGO Y ENTREGAS EN ADMIN
-    ============================================================ */
     function renderChecklistsConfigAdmin(cfg) {
       const pagosActivosSet = new Set(parseListaConfig(cfg.pagos_activos, METODOS_PAGO_DEFAULT));
       const entregasActivasSet = new Set(parseListaConfig(cfg.entregas_activas, LUGARES_ENTREGA_DEFAULT));
 
-      const pagosTodos = Array.from(new Set([
-        ...parseListaConfig(cfg.pagos_catalogo, METODOS_PAGO_DEFAULT),
-        ...pagosActivosSet
-      ]));
-      const entregasTodas = Array.from(new Set([
-        ...parseListaConfig(cfg.entregas_catalogo, LUGARES_ENTREGA_DEFAULT),
-        ...entregasActivasSet
-      ]));
+      const pagosTodos = Array.from(new Set([...parseListaConfig(cfg.pagos_catalogo, METODOS_PAGO_DEFAULT), ...pagosActivosSet]));
+      const entregasTodas = Array.from(new Set([...parseListaConfig(cfg.entregas_catalogo, LUGARES_ENTREGA_DEFAULT), ...entregasActivasSet]));
 
       state.adminPagosCatalogo = pagosTodos;
       state.adminEntregasCatalogo = entregasTodas;
@@ -2493,13 +2646,14 @@
       const cfg = d.config || {};
       $("cfgTasaBcv").value = cfg.tasa_bcv || "937";
       $("cfgUltimaAct").textContent = cfg.bcv_ultima_actualizacion
-        ? `Última actualización: ${cfg.bcv_ultima_actualizacion}`
+        ? `Última actualización: ${formatearFechaLimpia(cfg.bcv_ultima_actualizacion)}`
         : "Sin fecha registrada aún";
       $("cfgNombreTienda").value = cfg.nombre_tienda || "Kelié Lenses & Beauty";
       $("cfgLogoUrl").value = cfg.logo_url || "";
       $("cfgPortadaUrl").value = cfg.portada_url || "";
 
       renderChecklistsConfigAdmin(cfg);
+      poblarFiltrosUbicacionAdmin(d.pedidos || [], cfg);
 
       const primario = normalizarHex(cfg.color_primario, "#D96B9B");
       const fondo = normalizarHex(cfg.color_fondo, "#FFFFFF");
@@ -2515,12 +2669,13 @@
 
       renderListaCategoriasAdmin(d.categorias || []);
       renderTablaProductosAdmin(d.productos || []);
+      renderColaOrdenesAdmin();
       renderTablaPedidosAdmin(d.pedidos || [], cfg);
       renderBalanceAdmin(d);
 
       $("adminMovsBody").innerHTML = (d.movimientos || []).map(m => `
         <tr>
-          <td>${escHtml(m.fecha)}</td>
+          <td>${escHtml(formatearFechaLimpia(m.fecha))}</td>
           <td>${escHtml(m.referencia)}</td>
           <td><b>${escHtml(m.producto_id)}</b></td>
           <td>${renderMovimientoBadge(m)}</td>
@@ -2528,6 +2683,7 @@
           <td>$${Number(m.costo_total_usd || 0).toFixed(2)}</td>
           <td>${escHtml(m.stock_anterior)} → ${escHtml(m.stock_nuevo)}</td>
           <td>${escHtml(m.motivo)}</td>
+          <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar movimiento" onclick="eliminarMovimientoAdmin(${m._row})">✕</button></td>
         </tr>
       `).join("");
     }
