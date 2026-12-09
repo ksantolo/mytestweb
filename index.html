@@ -9,9 +9,9 @@
   <title>Kelié Lenses &amp; Beauty — Catálogo</title>
   <style>
     :root {
-      --primario: #D96B9B;
+      --primario: #3D2A22;
       --fondo: #FFFFFF;
-      --acento: #B54779;
+      --acento: #2B1D17;
       --texto: #231E33;
       --texto-suave: #665E80;
       --blanco: #FFFFFF;
@@ -218,8 +218,8 @@
       opacity: 1; border-color: var(--exito); background: #E7F7EF; color: var(--exito);
     }
     .track-step.current {
-      opacity: 1; border-color: var(--acento); background: #FDF4F8; color: var(--acento);
-      box-shadow: 0 4px 12px rgba(181, 71, 121, 0.16);
+      opacity: 1; border-color: var(--acento); background: #F6F1EE; color: var(--acento);
+      box-shadow: 0 4px 12px rgba(61, 42, 34, 0.16);
     }
     .track-step-num {
       width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 5px;
@@ -266,7 +266,7 @@
       display: inline-flex; align-items: center;
       background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 999px; overflow: hidden;
     }
-    .opt-pill-wrap:has(input:checked) { border-color: var(--acento); background: #FDF4F8; }
+    .opt-pill-wrap:has(input:checked) { border-color: var(--acento); background: #F6F1EE; }
     .opt-pill-check {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 11px; font-size: 12.5px; font-weight: 700; color: var(--texto); cursor: pointer;
@@ -701,10 +701,11 @@
             <div class="field" style="margin-bottom: 4px;">
               <label>Barra 1: Color Principal de Marca</label>
               <div class="color-bar-row">
-                <input type="color" id="cfgColorPrimarioPicker" value="#D96B9B" oninput="sincronizarColorPrimario(this.value)" />
-                <input type="text" id="cfgColorPrimario" value="#D96B9B" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" />
+                <input type="color" id="cfgColorPrimarioPicker" value="#3D2A22" oninput="sincronizarColorPrimario(this.value)" />
+                <input type="text" id="cfgColorPrimario" value="#3D2A22" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" />
               </div>
               <div class="color-presets">
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#3D2A22')"><span class="swatch-dot" style="background:#3D2A22;"></span>Marrón</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#D96B9B')"><span class="swatch-dot" style="background:#D96B9B;"></span>Rosa</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#A99BE8')"><span class="swatch-dot" style="background:#A99BE8;"></span>Morado</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#D4846A')"><span class="swatch-dot" style="background:#D4846A;"></span>Nude</button>
@@ -722,12 +723,12 @@
               <div class="color-presets">
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FFFFFF')"><span class="swatch-dot" style="background:#FFFFFF;"></span>Blanco Puro</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FAF7F9')"><span class="swatch-dot" style="background:#FAF7F9;"></span>Blanco Perla</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FDF2F7')"><span class="swatch-dot" style="background:#FDF2F7;"></span>Rosa Suave</button>
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#F7F3F0')"><span class="swatch-dot" style="background:#F7F3F0;"></span>Arena Suave</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#F4F2FC')"><span class="swatch-dot" style="background:#F4F2FC;"></span>Lila Suave</button>
               </div>
             </div>
           </div>
-          <input type="hidden" id="cfgColorAcento" value="#B54779" />
+          <input type="hidden" id="cfgColorAcento" value="#2B1D17" />
         </div>
 
         <div class="admin-grid-2">
@@ -933,7 +934,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxHX6rISzi-D6hesEsN6TNnqVo9EBk7ASzwO5Z1pAAfBfrUjbC7UTU57ygKDJ3EbByjzw/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v11";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v12";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -984,9 +985,9 @@
         bcv_ultima_actualizacion: "",
         nombre_tienda: "Kelié Lenses & Beauty",
         subtitulo_tienda: "Lentes de Contacto & Maquillaje • Caracas, Venezuela",
-        color_primario: "#D96B9B",
+        color_primario: "#3D2A22",
         color_fondo: "#FFFFFF",
-        color_acento: "#B54779",
+        color_acento: "#2B1D17",
         logo_url: "",
         portada_url: "",
         pagos_catalogo: METODOS_PAGO_DEFAULT.join(","),
@@ -1047,9 +1048,9 @@
       return arr.length ? arr : [...fallbackList];
     }
 
-    function oscurecerHex(hex, factor = 0.8) {
+    function oscurecerHex(hex, factor = 0.72) {
       const clean = String(hex || "").replace("#", "").trim();
-      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "#B54779";
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "#2B1D17";
       const r = Math.max(0, Math.min(255, Math.round(parseInt(clean.slice(0, 2), 16) * factor)));
       const g = Math.max(0, Math.min(255, Math.round(parseInt(clean.slice(2, 4), 16) * factor)));
       const b = Math.max(0, Math.min(255, Math.round(parseInt(clean.slice(4, 6), 16) * factor)));
@@ -1063,8 +1064,8 @@
     }
 
     function sincronizarColorPrimario(hexVal) {
-      const hex = normalizarHex(hexVal, "#D96B9B");
-      const acento = oscurecerHex(hex, 0.78);
+      const hex = normalizarHex(hexVal, "#3D2A22");
+      const acento = oscurecerHex(hex, 0.72);
       if ($("cfgColorPrimarioPicker")) $("cfgColorPrimarioPicker").value = hex;
       if ($("cfgColorPrimario")) $("cfgColorPrimario").value = hex;
       if ($("cfgColorAcento")) $("cfgColorAcento").value = acento;
@@ -1266,7 +1267,13 @@
     }
 
     function aplicarDatosCatalogo(data) {
-      Object.assign(state.config, data.config || {});
+      const incomingCfg = Object.assign({}, data.config || {});
+      // Si el backend aún tiene el rosado antiguo (#D96B9B) sin personalizar, aplicamos marrón de fábrica
+      if (!incomingCfg.color_primario || incomingCfg.color_primario.toUpperCase() === "#D96B9B") {
+        incomingCfg.color_primario = "#3D2A22";
+        incomingCfg.color_acento = "#2B1D17";
+      }
+      Object.assign(state.config, incomingCfg);
       state.categorias = (data.categorias || []).filter(c => String(c.oculta || "NO").toUpperCase() !== "SI");
       state.productos = data.productos || [];
       state.prodMap = new Map(state.productos.map(p => [String(p.id), p]));
@@ -1368,9 +1375,9 @@
     function aplicarTemaYMarca() {
       const c = state.config;
       const root = document.documentElement.style;
-      const primario = normalizarHex(c.color_primario, "#D96B9B");
+      const primario = normalizarHex(c.color_primario, "#3D2A22");
       const fondo = normalizarHex(c.color_fondo, "#FFFFFF");
-      const acento = normalizarHex(c.color_acento, oscurecerHex(primario, 0.78));
+      const acento = normalizarHex(c.color_acento, oscurecerHex(primario, 0.72));
 
       root.setProperty("--primario", primario);
       root.setProperty("--fondo", fondo);
@@ -2682,9 +2689,10 @@
       renderChecklistsConfigAdmin(cfg);
       poblarFiltrosUbicacionAdmin(d.pedidos || [], cfg);
 
-      const primario = normalizarHex(cfg.color_primario, "#D96B9B");
+      const rawPrimario = (!cfg.color_primario || cfg.color_primario.toUpperCase() === "#D96B9B") ? "#3D2A22" : cfg.color_primario;
+      const primario = normalizarHex(rawPrimario, "#3D2A22");
       const fondo = normalizarHex(cfg.color_fondo, "#FFFFFF");
-      const acento = normalizarHex(cfg.color_acento, oscurecerHex(primario, 0.78));
+      const acento = oscurecerHex(primario, 0.72);
       $("cfgColorPrimarioPicker").value = primario;
       $("cfgColorPrimario").value = primario;
       $("cfgColorFondoPicker").value = fondo;
@@ -2725,9 +2733,9 @@
 
     async function guardarConfigAdmin() {
       const msg = $("msgAdminCfg");
-      const colorPrimario = normalizarHex($("cfgColorPrimario").value, "#D96B9B");
+      const colorPrimario = normalizarHex($("cfgColorPrimario").value, "#3D2A22");
       const colorFondo = normalizarHex($("cfgColorFondo").value, "#FFFFFF");
-      const colorAcento = oscurecerHex(colorPrimario, 0.78);
+      const colorAcento = oscurecerHex(colorPrimario, 0.72);
 
       const pagosSel = Array.from(document.querySelectorAll('input[name="chkPagoMetodo"]:checked')).map(el => el.value);
       const entregasSel = Array.from(document.querySelectorAll('input[name="chkEntregaLugar"]:checked')).map(el => el.value);
