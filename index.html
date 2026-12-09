@@ -70,6 +70,12 @@
       font-weight: 700; text-decoration: none;
     }
     .btn-wa-mini:hover { background: #1ebe5d; }
+    .btn-wa-status {
+      background: #E8F8EE; color: #128C43; border: 1px solid #B7E8CA;
+      padding: 5px 10px; font-size: 11.5px; border-radius: 8px; margin-top: 5px;
+      display: inline-flex; align-items: center; gap: 4px; font-weight: 700; text-decoration: none;
+    }
+    .btn-wa-status:hover { background: #D4F3DF; }
 
     .container { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
     .banner-pausa {
@@ -878,7 +884,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp</th><th>Total USD / Bs</th><th>Detalle</th><th>Estado / Eliminar</th></tr>
+              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp</th><th>Total USD / Bs</th><th>Detalle</th><th>Estado / Notificar / Eliminar</th></tr>
             </thead>
             <tbody id="adminPedidosBody"></tbody>
           </table>
@@ -927,7 +933,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxHX6rISzi-D6hesEsN6TNnqVo9EBk7ASzwO5Z1pAAfBfrUjbC7UTU57ygKDJ3EbByjzw/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v10";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v11";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -2041,6 +2047,12 @@
         .join("\n");
     }
 
+    function construirMensajeWhatsAppClienteDirecto(ped, cfg) {
+      const tiendaStr = String(cfg?.nombre_tienda || "Kelié Lenses & Beauty").trim();
+      const nombreCliente = String(ped.cliente || "").trim();
+      return `¡Hola ${nombreCliente}! 👋 Te escribimos de *${tiendaStr}* respecto a tu pedido *${ped.pedido_id}*.`;
+    }
+
     function construirMensajeWhatsAppSeguimiento(ped, cfg) {
       const tiendaStr = String(cfg?.nombre_tienda || "Kelié Lenses & Beauty").trim();
       const nombreCliente = String(ped.cliente || "").trim();
@@ -2122,8 +2134,17 @@
 
       tbody.innerHTML = filtrados.map(ped => {
         const waCliente = normalizarWhatsAppAdmin(ped.telefono);
-        const msgWa = construirMensajeWhatsAppSeguimiento(ped, cfg);
+        const msgDirecto = construirMensajeWhatsAppClienteDirecto(ped, cfg);
+        const msgEstatus = construirMensajeWhatsAppSeguimiento(ped, cfg);
         const urlRastreo = obtenerUrlRastreo(ped.pedido_id);
+
+        const btnClienteHtml = waCliente
+          ? `<br><a class="btn-wa-mini" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgDirecto)}" target="_blank" rel="noopener noreferrer">WhatsApp (+${waCliente})</a>`
+          : "";
+
+        const btnEstatusHtml = waCliente
+          ? `<br><a class="btn-wa-status" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgEstatus)}" target="_blank" rel="noopener noreferrer">Notificar Estatus WA</a>`
+          : "";
 
         return `
           <tr>
@@ -2132,16 +2153,16 @@
               <a href="${escAttr(urlRastreo)}" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--acento); font-weight:700;">Ver enlace público ↗</a>
             </td>
             <td>${escHtml(formatearFechaLimpia(ped.fecha))}</td>
-            <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small></td>
+            <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${btnClienteHtml}</td>
             <td><small><b>${escHtml(ped.modalidad_entrega)}</b><br>${escHtml(ped.metodo_pago)}<br><b>$${Number(ped.total_usd || 0).toFixed(2)}</b></small></td>
             <td><small>${escHtml(ped.detalle_items)}</small></td>
             <td>
-              <select onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}', this.value)" style="margin-bottom:6px;">
+              <select onchange="cambiarEstadoPedido('${escAttr(ped.pedido_id)}', this.value)" style="margin-bottom:4px;">
                 ${ESTADOS_PEDIDO.map(st =>
                   `<option value="${st.code}" ${ped.estado === st.code ? "selected" : ""}>${st.label}</option>`
                 ).join("")}
               </select>
-              ${waCliente ? `<br><a class="btn-wa-mini" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgWa)}" target="_blank" rel="noopener noreferrer">Notificar Estatus WA</a>` : ""}
+              ${btnEstatusHtml}
             </td>
           </tr>
         `;
@@ -2225,11 +2246,16 @@
         const waCliente = normalizarWhatsAppAdmin(ped.telefono);
         const totalUsdNum = Number(ped.total_usd || 0);
         const metodoPagoStr = String(ped.metodo_pago || "").trim();
+        const msgDirecto = construirMensajeWhatsAppClienteDirecto(ped, cfg);
         const msgSeguimiento = construirMensajeWhatsAppSeguimiento(ped, cfg);
         const urlRastreo = obtenerUrlRastreo(ped.pedido_id);
 
-        const linkWaHtml = waCliente
-          ? `<br><a class="btn-wa-mini" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgSeguimiento)}" target="_blank" rel="noopener noreferrer">WhatsApp Estatus (+${waCliente})</a>`
+        const linkWaClienteHtml = waCliente
+          ? `<br><a class="btn-wa-mini" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgDirecto)}" target="_blank" rel="noopener noreferrer">WhatsApp (+${waCliente})</a>`
+          : "";
+
+        const linkWaEstatusHtml = waCliente
+          ? `<br><a class="btn-wa-status" href="https://wa.me/${waCliente}?text=${encodeURIComponent(msgSeguimiento)}" target="_blank" rel="noopener noreferrer">Notificar Estatus WA</a>`
           : "";
 
         return `
@@ -2239,7 +2265,7 @@
               <a href="${escAttr(urlRastreo)}" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--acento); font-weight:700;">Ver enlace ↗</a>
             </td>
             <td>${escHtml(formatearFechaLimpia(ped.fecha))}</td>
-            <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${linkWaHtml}</td>
+            <td><b>${escHtml(ped.cliente)}</b><br><small>${escHtml(ped.telefono)}</small>${linkWaClienteHtml}</td>
             <td>$${totalUsdNum.toFixed(2)}<br><small>Bs. ${Number(ped.total_bs || 0).toFixed(2)}</small></td>
             <td><small><b>Pago:</b> ${escHtml(metodoPagoStr)}<br><b>Entrega:</b> ${escHtml(ped.modalidad_entrega)}<br>${escHtml(ped.detalle_items)}</small></td>
             <td>
@@ -2251,6 +2277,7 @@
                 </select>
                 <button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido" onclick="eliminarPedidoAdmin('${escAttr(ped.pedido_id)}')">✕</button>
               </div>
+              ${linkWaEstatusHtml}
             </td>
           </tr>
         `;
