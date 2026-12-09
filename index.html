@@ -119,6 +119,9 @@
     .cat-chip.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
 
     .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    @media (max-width: 520px) {
+      .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
     .card {
       background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
@@ -129,7 +132,8 @@
       display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
     }
     .card-img.clickable { cursor: zoom-in; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform 0.25s ease; }
+    /* Mismo encuadre exacto en PC y Móvil */
+    .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center center; transition: transform 0.25s ease; }
     .card-img.clickable:hover img { transform: scale(1.03); }
     .card-badge {
       position: absolute; top: 10px; left: 10px; background: rgba(35, 30, 51, 0.72);
@@ -146,72 +150,114 @@
     .stock-txt { font-size: 11.5px; margin-bottom: 8px; font-weight: 700; color: var(--texto-suave); }
     .stock-out { color: var(--peligro); }
 
-    /* ESTUDIO DE VISTA PREVIA Y RECORTE DE PRODUCTO EN ADMIN */
+    /* EDITOR DE ENCUADRE TIPO LINKEDIN + VISTA PREVIA PC/MÓVIL */
     .prod-editor-layout {
-      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 16px;
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 16px;
       margin-bottom: 14px; background: #FAF9FC; padding: 14px; border-radius: 14px; border: 1px solid var(--borde);
       align-items: start;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .prod-editor-layout { grid-template-columns: 1fr; }
     }
-    .preview-studio-card {
+    .linkedin-crop-card {
       background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 14px;
-      padding: 13px; box-shadow: 0 6px 18px rgba(35, 30, 51, 0.06);
+      padding: 14px; box-shadow: 0 6px 18px rgba(35, 30, 51, 0.06);
     }
-    .preview-studio-head {
+    .linkedin-crop-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--borde); flex-wrap: wrap;
     }
-    .preview-studio-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
-    .preview-scale-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
-    .scale-tab-btn {
+    .linkedin-crop-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
+    .linkedin-mode-pills { display: flex; gap: 5px; }
+    .mode-pill-btn {
       border: 1px solid var(--borde); background: #FAF9FC; color: var(--texto-suave);
-      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
-    .scale-tab-btn.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
+    .mode-pill-btn.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
 
-    .preview-stage {
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    /* Visor arrastrable tipo LinkedIn (3:4 idéntico en PC y Móvil) */
+    .li-viewport-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
-    .preview-card-shell {
-      width: 100%; max-width: 245px; margin: 0 auto;
+    .li-viewport {
+      width: 100%; max-width: 260px; aspect-ratio: 3 / 4;
+      background: #1C1917; border-radius: 14px; position: relative; overflow: hidden;
+      border: 2px solid var(--acento); box-shadow: 0 8px 22px rgba(35, 30, 51, 0.14);
+      cursor: grab; touch-action: none; user-select: none;
     }
-    .preview-card-shell.scale-mobile { max-width: 185px; }
-    .preview-card-shell.scale-square .card-img { aspect-ratio: 1 / 1; }
-    .preview-card-shell.scale-full .card-img { aspect-ratio: auto; min-height: 190px; max-height: 290px; background: #FAF8FC; }
-    .preview-card-shell.scale-full .card-img img { object-fit: contain; }
+    .li-viewport:active { cursor: grabbing; }
+    .li-viewport img {
+      position: absolute; top: 0; left: 0; max-width: none; max-height: none;
+      pointer-events: none; user-select: none; transform-origin: 0 0;
+    }
+    .li-grid-overlay {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.45) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+      transition: opacity 0.15s ease;
+    }
+    .li-viewport.dragging .li-grid-overlay,
+    .li-viewport:hover .li-grid-overlay { opacity: 1; }
+    .li-drag-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      background: rgba(24, 19, 43, 0.76); color: #FFFFFF; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    }
+    .li-empty-state {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 6px; color: #D6D3D1; text-align: center; padding: 16px;
+      font-size: 12px; font-weight: 700;
+    }
 
-    .preview-multi-strip {
-      width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding-top: 8px; border-top: 1px dashed var(--borde);
+    /* Barra de Zoom estilo LinkedIn */
+    .li-zoom-bar {
+      width: 100%; background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
     }
-    .mini-scale-box {
-      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 10px;
-      padding: 6px; text-align: center; cursor: pointer; transition: border-color 0.15s ease;
+    .li-zoom-row {
+      display: flex; align-items: center; gap: 8px;
     }
-    .mini-scale-box.active { border-color: var(--acento); background: #F6F1EE; }
-    .mini-scale-thumb {
-      width: 100%; background: #EFE6F5; border-radius: 7px; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+    .li-zoom-step-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--borde);
+      background: #FFFFFF; color: var(--texto); font-weight: 800; font-size: 15px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .mini-scale-thumb.r-3-4 { aspect-ratio: 3 / 4; }
-    .mini-scale-thumb.r-1-1 { aspect-ratio: 1 / 1; }
-    .mini-scale-thumb.r-full { aspect-ratio: 3 / 4; background: #FFFFFF; }
-    .mini-scale-thumb img { width: 100%; height: 100%; display: block; }
-    .mini-scale-lbl { font-size: 10.5px; font-weight: 800; color: var(--texto-suave); }
+    .li-zoom-step-btn:hover { border-color: var(--acento); }
+    .li-zoom-row input[type="range"] {
+      flex: 1; accent-color: var(--acento); cursor: pointer; height: 6px;
+    }
+    .li-zoom-pct {
+      min-width: 42px; text-align: right; font-size: 12px; font-weight: 800; color: var(--texto);
+    }
 
-    .crop-controls-box {
-      width: 100%; background: #FAF9FC; border: 1px solid var(--borde); border-radius: 11px;
-      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    /* Comparativa simultánea PC vs Móvil */
+    .device-compare-grid {
+      width: 100%; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px;
+      align-items: start;
     }
-    .crop-slider-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--texto-suave);
+    .device-preview-box {
+      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px; padding: 8px;
     }
-    .crop-slider-row input[type="range"] { flex: 1; accent-color: var(--acento); cursor: pointer; }
-    .crop-meta-info {
-      font-size: 11px; color: var(--texto-suave); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    .device-preview-lbl {
+      font-size: 11px; font-weight: 800; color: var(--texto-suave); margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between;
     }
+    .mini-card-preview {
+      background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden;
+    }
+    .mini-card-img {
+      width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #F7F2FA, #EFE6F5);
+    }
+    .mini-card-img img {
+      position: absolute; top: 0; left: 0; max-width: none; max-height: none; transform-origin: 0 0;
+    }
+    .mini-card-body { padding: 8px; }
+    .mini-card-title { font-size: 12px; font-weight: 800; color: var(--texto); line-height: 1.25; }
+    .mini-card-price { font-size: 13px; font-weight: 800; color: var(--acento); margin-top: 3px; }
+    .mini-card-bs { font-size: 10.5px; color: var(--texto-suave); font-weight: 600; }
 
     .dev-watermark {
       position: fixed; bottom: 20px; left: 20px; z-index: 44;
@@ -273,7 +319,6 @@
     }
     .modal-head h3 { font-size: 17px; font-weight: 800; }
 
-    /* Stepper de Rastreo Público */
     .track-stepper {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0;
     }
@@ -407,7 +452,7 @@
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
-    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .admin-filter-row {
       display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: stretch;
     }
@@ -876,15 +921,15 @@
           <div class="status-msg" id="msgAdminCat"></div>
         </div>
 
-        <div class="prod-editor-layout">
+        <div class="prod-editor-layout" id="prodEditorSection">
           <div>
             <div class="admin-grid-2">
               <div class="field"><label>ID (vacío para crear nuevo)</label><input type="text" id="prodId" placeholder="Ej. lentes1 o vacío" /></div>
-              <div class="field"><label>Categoría</label><select id="prodCategoria" onchange="actualizarVistaPreviaProducto()"></select></div>
-              <div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" oninput="actualizarVistaPreviaProducto()" placeholder="Ej. Lentes Hidrocor Miel" /></div>
-              <div class="field"><label>Detalle / Variante</label><input type="text" id="prodDetalle" oninput="actualizarVistaPreviaProducto()" placeholder="Ej. Duración anual + estuche" /></div>
-              <div class="field"><label>Precio Venta BCV (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" oninput="actualizarVistaPreviaProducto()" placeholder="0.00" /></div>
-              <div class="field"><label>Precio Promo Divisas (opcional)</label><input type="number" step="0.01" id="prodPromoUsd" oninput="actualizarVistaPreviaProducto()" placeholder="0.00" /></div>
+              <div class="field"><label>Categoría</label><select id="prodCategoria" onchange="actualizarVistaPreviaTextos()"></select></div>
+              <div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" oninput="actualizarVistaPreviaTextos()" placeholder="Ej. Lentes Hidrocor Miel" /></div>
+              <div class="field"><label>Detalle / Variante</label><input type="text" id="prodDetalle" oninput="actualizarVistaPreviaTextos()" placeholder="Ej. Duración anual + estuche" /></div>
+              <div class="field"><label>Precio Venta BCV (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" oninput="actualizarVistaPreviaTextos()" placeholder="0.00" /></div>
+              <div class="field"><label>Precio Promo Divisas (opcional)</label><input type="number" step="0.01" id="prodPromoUsd" oninput="actualizarVistaPreviaTextos()" placeholder="0.00" /></div>
               <div class="field">
                 <label>Costo Unitario de Compra (USD — Solo Admin) *</label>
                 <input type="number" step="0.01" min="0" id="prodCostoUsd" placeholder="Ej. 4.50 (costo de este lote)" />
@@ -892,12 +937,12 @@
               </div>
               <div class="field">
                 <label>Stock Total (al aumentar suma un nuevo lote)</label>
-                <input type="number" step="1" id="prodStock" value="5" oninput="actualizarVistaPreviaProducto()" />
+                <input type="number" step="1" id="prodStock" value="5" oninput="actualizarVistaPreviaTextos()" />
               </div>
               <div class="field" style="grid-column: 1 / -1;">
-                <label>Foto del Producto (Subir archivo o pegar URL)</label>
+                <label>Foto del Producto (Subir nueva o pegar URL existente)</label>
                 <input type="file" id="prodFotoFile" accept="image/*" onchange="subirFotoProducto(this)" />
-                <input type="text" id="prodImagenUrl" placeholder="URL de imagen" style="margin-top: 6px;" oninput="onInputUrlProducto(this.value)" />
+                <input type="text" id="prodImagenUrl" placeholder="URL de imagen" style="margin-top: 6px;" oninput="cargarImagenEnEditorLinkedIn(this.value, true)" />
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
@@ -906,83 +951,83 @@
             </div>
           </div>
 
-          <!-- ESTUDIO DE VISTA PREVIA MULTI-ESCALA Y RECORTE -->
-          <aside class="preview-studio-card" aria-label="Vista previa en el catálogo">
-            <div class="preview-studio-head">
-              <div class="preview-studio-title">Vista Previa en Catálogo</div>
-              <div class="preview-scale-tabs">
-                <button type="button" class="scale-tab-btn active" data-scale="catalog" onclick="seleccionarEscalaPreview('catalog', this)">Catálogo 3:4</button>
-                <button type="button" class="scale-tab-btn" data-scale="mobile" onclick="seleccionarEscalaPreview('mobile', this)">Móvil</button>
-                <button type="button" class="scale-tab-btn" data-scale="square" onclick="seleccionarEscalaPreview('square', this)">1:1</button>
-                <button type="button" class="scale-tab-btn" data-scale="full" onclick="seleccionarEscalaPreview('full', this)">Completa</button>
+          <!-- EDITOR DE ENCUADRE TIPO LINKEDIN + COMPARATIVA PC Y MÓVIL -->
+          <aside class="linkedin-crop-card" aria-label="Editor de encuadre de foto">
+            <div class="linkedin-crop-head">
+              <div class="linkedin-crop-title">Encuadre de Foto (PC y Móvil)</div>
+              <div class="linkedin-mode-pills">
+                <button type="button" class="mode-pill-btn active" id="btnModeCropper" onclick="cambiarModoPreview('cropper')">Ajustar Recorte</button>
+                <button type="button" class="mode-pill-btn" id="btnModeDevices" onclick="cambiarModoPreview('devices')">Ver PC / Móvil</button>
               </div>
             </div>
 
-            <div class="preview-stage">
-              <div class="preview-card-shell" id="previewCardShell">
-                <article class="card">
-                  <div class="card-img" id="previewCardImgBox">
-                    <span style="font-size: 26px; font-weight: 800; color: var(--acento); opacity: 0.45;" id="previewFallbackText">PR</span>
-                    <span class="card-badge" id="previewBadgeCat">Categoría</span>
+            <!-- MODO 1: VISOR ARRASTRABLE + BARRA ZOOM ESTILO LINKEDIN -->
+            <div class="li-viewport-wrap" id="panelLiCropper">
+              <div class="li-viewport" id="liCropViewport">
+                <div class="li-empty-state" id="liEmptyPlaceholder">
+                  <span style="font-size: 22px;">🖼️</span>
+                  <span>Sube una foto o edita un producto existente para ajustar su encuadre</span>
+                </div>
+                <img id="liCropImg" src="" alt="Encuadre" style="display: none;" />
+                <div class="li-grid-overlay"></div>
+                <div class="li-drag-hint" id="liDragHint" style="display: none;">Arrastra para mover • Usa la barra para acercar</div>
+              </div>
+
+              <div class="li-zoom-bar">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--texto-suave);">
+                  <span id="liImgInfoTxt">Sin imagen</span>
+                  <span id="liUploadStatusTxt" style="font-weight:800; color:var(--acento);"></span>
+                </div>
+
+                <div class="li-zoom-row">
+                  <button type="button" class="li-zoom-step-btn" title="Alejar" onclick="stepZoomLinkedIn(-0.15)">−</button>
+                  <input type="range" id="liZoomSlider" min="1" max="3" step="0.01" value="1" oninput="setZoomLinkedIn(parseFloat(this.value))" disabled />
+                  <button type="button" class="li-zoom-step-btn" title="Acercar" onclick="stepZoomLinkedIn(0.15)">+</button>
+                  <span class="li-zoom-pct" id="liZoomPctLabel">100%</span>
+                </div>
+
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnLiCentrar" onclick="centrarImagenLinkedIn()" disabled>Centrar</button>
+                  <button type="button" class="btn btn-primary btn-sm" style="flex:1.6;" id="btnLiGuardarRecorte" onclick="aplicarRecorteLinkedInYSubir()" disabled>Aplicar recorte y guardar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODO 2: VISTA SIMULTÁNEA EN PC Y TELÉFONO -->
+            <div id="panelLiDevices" style="display: none;">
+              <div class="device-compare-grid">
+                <div class="device-preview-box">
+                  <div class="device-preview-lbl">
+                    <span>Computadora (PC)</span>
+                    <span>3:4</span>
                   </div>
-                  <div class="card-body">
-                    <div class="card-title" id="previewTitle">Nombre del producto</div>
-                    <div class="card-var" id="previewVar">Detalle o variante</div>
-                    <div class="price-box">
-                      <div class="price-usd" id="previewPriceUsd">$0.00</div>
-                      <div class="price-bs" id="previewPriceBs">Bs. 0,00</div>
-                      <div class="price-promo" id="previewPricePromo" style="display:none;"></div>
+                  <div class="mini-card-preview">
+                    <div class="mini-card-img" id="devPcImgBox"></div>
+                    <div class="mini-card-body">
+                      <div class="mini-card-title" id="devPcTitle">Nombre del producto</div>
+                      <div class="mini-card-price" id="devPcPrice">$0.00</div>
+                      <div class="mini-card-bs" id="devPcBs">Bs. 0,00</div>
                     </div>
                   </div>
-                  <div class="card-footer">
-                    <div class="stock-txt" id="previewStockTxt">Disponible: 5 und.</div>
-                    <button class="btn btn-primary" style="width: 100%; pointer-events: none;" type="button" id="previewBtnCta">Agregar al carrito</button>
+                </div>
+
+                <div class="device-preview-box">
+                  <div class="device-preview-lbl">
+                    <span>Móvil</span>
+                    <span>3:4</span>
                   </div>
-                </article>
-              </div>
-
-              <!-- Miniaturas comparativas en 3 escalas simultáneas -->
-              <div class="preview-multi-strip">
-                <div class="mini-scale-box active" id="miniScaleCatalog" onclick="seleccionarEscalaPreview('catalog')">
-                  <div class="mini-scale-thumb r-3-4" id="miniThumbCatalog"></div>
-                  <div class="mini-scale-lbl">Tarjeta 3:4</div>
-                </div>
-                <div class="mini-scale-box" id="miniScaleSquare" onclick="seleccionarEscalaPreview('square')">
-                  <div class="mini-scale-thumb r-1-1" id="miniThumbSquare"></div>
-                  <div class="mini-scale-lbl">Mini 1:1</div>
-                </div>
-                <div class="mini-scale-box" id="miniScaleFull" onclick="seleccionarEscalaPreview('full')">
-                  <div class="mini-scale-thumb r-full" id="miniThumbFull"></div>
-                  <div class="mini-scale-lbl">Sin recorte</div>
+                  <div class="mini-card-preview">
+                    <div class="mini-card-img" id="devMobImgBox"></div>
+                    <div class="mini-card-body">
+                      <div class="mini-card-title" id="devMobTitle" style="font-size:11px;">Nombre</div>
+                      <div class="mini-card-price" id="devMobPrice" style="font-size:12px;">$0.00</div>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <!-- Controles de Encuadre / Zoom y Recorte Real -->
-              <div class="crop-controls-box" id="previewCropControls">
-                <div class="crop-meta-info">
-                  <span id="previewImgResInfo">Sin imagen cargada</span>
-                  <span id="previewUploadStatus" style="font-weight:700; color:var(--acento);"></span>
-                </div>
-                <div class="crop-slider-row">
-                  <span style="min-width: 56px;">Zoom:</span>
-                  <input type="range" id="cropZoomRange" min="100" max="180" value="100" oninput="actualizarTransformPreview()" />
-                  <span id="cropZoomVal" style="min-width: 36px; text-align:right;">100%</span>
-                </div>
-                <div class="crop-slider-row">
-                  <span style="min-width: 56px;">Vertical:</span>
-                  <input type="range" id="cropPosYRange" min="0" max="100" value="20" oninput="actualizarTransformPreview()" />
-                  <span id="cropPosYVal" style="min-width: 36px; text-align:right;">20%</span>
-                </div>
-                <div class="crop-slider-row">
-                  <span style="min-width: 56px;">Horiz.:</span>
-                  <input type="range" id="cropPosXRange" min="0" max="100" value="50" oninput="actualizarTransformPreview()" />
-                  <span id="cropPosXVal" style="min-width: 36px; text-align:right;">50%</span>
-                </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;">
-                  <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="resetearEncuadrePreview()">Centrar</button>
-                  <button type="button" class="btn btn-primary btn-sm" style="flex:1.4;" id="btnAplicarRecorte" onclick="aplicarRecorteYSubir()" disabled>Recortar y subir 3:4</button>
-                </div>
-              </div>
+              <p style="font-size: 11px; color: var(--texto-suave); margin-top: 8px; text-align: center;">
+                Ambas pantallas usan la misma proporción exacta 3:4 para evitar cortes inesperados.
+              </p>
             </div>
           </aside>
         </div>
@@ -1085,7 +1130,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxHX6rISzi-D6hesEsN6TNnqVo9EBk7ASzwO5Z1pAAfBfrUjbC7UTU57ygKDJ3EbByjzw/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v13";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v14";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -1155,10 +1200,23 @@
       adminPin: "",
       adminData: null,
       adminPagosCatalogo: [...METODOS_PAGO_DEFAULT],
-      adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT],
-      previewLocalDataUrl: "",
-      previewLocalFileName: "producto_recortado.jpg",
-      previewScaleMode: "catalog"
+      adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT]
+    };
+
+    // Estado interno del recortador tipo LinkedIn
+    const liCrop = {
+      loaded: false,
+      natW: 0,
+      natH: 0,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0,
+      startOffX: 0,
+      startOffY: 0,
+      fileName: "producto_encuadre.jpg"
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1248,7 +1306,8 @@
       aplicarTemaYMarca();
       cargarCatalogo();
       verificarParametroRastreoUrl();
-      actualizarVistaPreviaProducto();
+      inicializarEventosArrastreLinkedIn();
+      actualizarVistaPreviaTextos();
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") cerrarModal("modalLightbox");
       });
@@ -1257,9 +1316,7 @@
     function verificarParametroRastreoUrl() {
       const params = new URLSearchParams(window.location.search);
       const pid = String(params.get("pedido") || params.get("code") || "").trim();
-      if (pid) {
-        abrirModalRastreo(pid);
-      }
+      if (pid) abrirModalRastreo(pid);
     }
 
     function abrirModalRastreo(pedidoIdPrefill) {
@@ -2101,9 +2158,7 @@
         }
       }
 
-      if (!esRetiroHoyada) {
-        infoExtraParts.push("Aceptó condiciones de envío");
-      }
+      if (!esRetiroHoyada) infoExtraParts.push("Aceptó condiciones de envío");
 
       const payload = {
         action: "createOrder",
@@ -2521,7 +2576,7 @@
             <td>${Number(p.stock || 0)}</td>
             <td>
               <div class="prod-actions-cell">
-                <button class="btn btn-soft btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar / Reponer</button>
+                <button class="btn btn-soft btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar / Foto</button>
                 <button class="btn btn-soft btn-sm" type="button" ${esPrimero ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'up')">↑</button>
                 <button class="btn btn-soft btn-sm" type="button" ${esUltimo ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'down')">↓</button>
                 <button class="btn btn-soft btn-sm" type="button" onclick="toggleOcultarProductoAdmin('${escAttr(p.id)}', ${!estaOculto})"><svg width="14" height="14" aria-hidden="true"><use href="${eyeIcon}"></use></svg></button>
@@ -2677,7 +2732,7 @@
         mostrarMsg(msg, `Categoría "${data.categoria}" creada.`, true);
         await refrescarAdminData();
         if ($("prodCategoria")) $("prodCategoria").value = data.categoria;
-        actualizarVistaPreviaProducto();
+        actualizarVistaPreviaTextos();
       } catch (err) {
         mostrarMsg(msg, err.message || "Error al crear categoría.", false);
       } finally {
@@ -2862,7 +2917,7 @@
       renderColaOrdenesAdmin();
       renderTablaPedidosAdmin(d.pedidos || [], cfg);
       renderBalanceAdmin(d);
-      actualizarVistaPreviaProducto();
+      actualizarVistaPreviaTextos();
 
       $("adminMovsBody").innerHTML = (d.movimientos || []).map(m => `
         <tr>
@@ -2938,145 +2993,279 @@
     }
 
     /* ======================================================================
-       ESTUDIO DE VISTA PREVIA MULTI-ESCALA Y RECORTE DE PRODUCTO
+       EDITOR DE ENCUADRE TIPO LINKEDIN (ARRASTRAR + BARRA ZOOM + PC/MÓVIL)
     ====================================================================== */
-    function seleccionarEscalaPreview(mode, btnEl) {
-      state.previewScaleMode = mode || "catalog";
-      const shell = $("previewCardShell");
-      if (shell) {
-        shell.classList.remove("scale-mobile", "scale-square", "scale-full");
-        if (mode === "mobile") shell.classList.add("scale-mobile");
-        else if (mode === "square") shell.classList.add("scale-square");
-        else if (mode === "full") shell.classList.add("scale-full");
+    function convertirUrlParaCanvasCors(rawUrl) {
+      const url = String(rawUrl || "").trim();
+      if (!url) return "";
+      if (url.startsWith("data:")) return url;
+
+      // Extraer File ID de enlaces de Google Drive para usar el endpoint lh3 con soporte CORS
+      const m1 = url.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+      const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      const fileId = (m1 && m1[1]) || (m2 && m2[1]);
+      if (fileId) {
+        return `https://lh3.googleusercontent.com/d/${fileId}=s1600`;
       }
-
-      document.querySelectorAll(".scale-tab-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.scale === mode);
-      });
-      if (btnEl) btnEl.classList.add("active");
-
-      const mapMini = { catalog: "miniScaleCatalog", mobile: "miniScaleCatalog", square: "miniScaleSquare", full: "miniScaleFull" };
-      ["miniScaleCatalog", "miniScaleSquare", "miniScaleFull"].forEach(id => {
-        $(id)?.classList.toggle("active", id === mapMini[mode]);
-      });
+      return url;
     }
 
-    function resetearEncuadrePreview() {
-      if ($("cropZoomRange")) $("cropZoomRange").value = "100";
-      if ($("cropPosYRange")) $("cropPosYRange").value = "20";
-      if ($("cropPosXRange")) $("cropPosXRange").value = "50";
-      actualizarTransformPreview();
+    function cambiarModoPreview(modo) {
+      const esCropper = modo === "cropper";
+      $("panelLiCropper").style.display = esCropper ? "flex" : "none";
+      $("panelLiDevices").style.display = esCropper ? "none" : "block";
+      $("btnModeCropper").classList.toggle("active", esCropper);
+      $("btnModeDevices").classList.toggle("active", !esCropper);
+      if (!esCropper) actualizarVistasPcYMovil();
     }
 
-    function actualizarTransformPreview() {
-      const zoom = Number($("cropZoomRange")?.value || 100);
-      const posY = Number($("cropPosYRange")?.value || 20);
-      const posX = Number($("cropPosXRange")?.value || 50);
-
-      if ($("cropZoomVal")) $("cropZoomVal").textContent = `${zoom}%`;
-      if ($("cropPosYVal")) $("cropPosYVal").textContent = `${posY}%`;
-      if ($("cropPosXVal")) $("cropPosXVal").textContent = `${posX}%`;
-
-      const imgs = document.querySelectorAll("#previewCardImgBox img, #miniThumbCatalog img, #miniThumbSquare img");
-      imgs.forEach(img => {
-        img.style.objectPosition = `${posX}% ${posY}%`;
-        img.style.transform = zoom > 100 ? `scale(${(zoom / 100).toFixed(2)})` : "none";
-        img.style.transformOrigin = `${posX}% ${posY}%`;
-      });
-    }
-
-    function onInputUrlProducto(val) {
-      if (String(val || "").trim()) {
-        state.previewLocalDataUrl = "";
-        if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = true;
-      }
-      actualizarVistaPreviaProducto();
-    }
-
-    function actualizarVistaPreviaProducto() {
-      const cat = $("prodCategoria")?.value || "Categoría";
+    function actualizarVistaPreviaTextos() {
       const nombre = ($("prodNombre")?.value || "").trim() || "Nombre del producto";
-      const detalle = ($("prodDetalle")?.value || "").trim();
       const precioUsd = parseFloat($("prodPrecioUsd")?.value) || 0;
-      const promoUsd = parseFloat($("prodPromoUsd")?.value);
-      const stock = parseInt($("prodStock")?.value, 10);
-      const stockNum = isNaN(stock) ? 0 : stock;
       const tasa = parseFloat(state.config.tasa_bcv) || 937;
-      const imgUrl = state.previewLocalDataUrl || ($("prodImagenUrl")?.value || "").trim();
 
-      if ($("previewBadgeCat")) $("previewBadgeCat").textContent = cat;
-      if ($("previewTitle")) $("previewTitle").textContent = nombre;
-      if ($("previewVar")) $("previewVar").textContent = detalle;
-      if ($("previewPriceUsd")) $("previewPriceUsd").textContent = `$${precioUsd.toFixed(2)}`;
-      if ($("previewPriceBs")) $("previewPriceBs").textContent = `Bs. ${fmtBs(precioUsd * tasa)}`;
+      if ($("devPcTitle")) $("devPcTitle").textContent = nombre;
+      if ($("devMobTitle")) $("devMobTitle").textContent = nombre;
+      if ($("devPcPrice")) $("devPcPrice").textContent = `$${precioUsd.toFixed(2)}`;
+      if ($("devMobPrice")) $("devMobPrice").textContent = `$${precioUsd.toFixed(2)}`;
+      if ($("devPcBs")) $("devPcBs").textContent = `Bs. ${fmtBs(precioUsd * tasa)}`;
+    }
 
-      const promoEl = $("previewPricePromo");
-      if (promoEl) {
-        if (!isNaN(promoUsd) && promoUsd > 0) {
-          promoEl.style.display = "block";
-          promoEl.textContent = `Promo divisas: $${promoUsd.toFixed(2)}`;
-        } else {
-          promoEl.style.display = "none";
-        }
+    function cargarImagenEnEditorLinkedIn(rawUrl, esEntradaManualUrl = false) {
+      const url = String(rawUrl || "").trim();
+      const imgEl = $("liCropImg");
+      const emptyEl = $("liEmptyPlaceholder");
+      const hintEl = $("liDragHint");
+      const infoEl = $("liImgInfoTxt");
+      const sliderEl = $("liZoomSlider");
+      const btnCentrar = $("btnLiCentrar");
+      const btnGuardar = $("btnLiGuardarRecorte");
+
+      if (!url) {
+        liCrop.loaded = false;
+        imgEl.style.display = "none";
+        imgEl.src = "";
+        emptyEl.style.display = "flex";
+        hintEl.style.display = "none";
+        infoEl.textContent = "Sin imagen";
+        sliderEl.disabled = true;
+        btnCentrar.disabled = true;
+        btnGuardar.disabled = true;
+        actualizarVistasPcYMovil();
+        return;
       }
 
-      const stockEl = $("previewStockTxt");
-      const btnCta = $("previewBtnCta");
-      if (stockEl && btnCta) {
-        if (stockNum <= 0) {
-          stockEl.textContent = "Agotado por ahora";
-          stockEl.classList.add("stock-out");
-          btnCta.textContent = "Sin stock";
-          btnCta.disabled = true;
-        } else {
-          stockEl.textContent = `Disponible: ${stockNum} und.`;
-          stockEl.classList.remove("stock-out");
-          btnCta.textContent = "Agregar al carrito";
-          btnCta.disabled = false;
-        }
+      if (esEntradaManualUrl && $("liUploadStatusTxt")) {
+        $("liUploadStatusTxt").textContent = "";
       }
 
-      const imgBox = $("previewCardImgBox");
-      const mini34 = $("miniThumbCatalog");
-      const mini11 = $("miniThumbSquare");
-      const miniFull = $("miniThumbFull");
-      const resInfo = $("previewImgResInfo");
+      const corsUrl = convertirUrlParaCanvasCors(url);
+      infoEl.textContent = "Cargando vista previa...";
 
-      if (!imgBox) return;
-
-      if (imgUrl) {
-        imgBox.innerHTML = `
-          <img id="previewMainImgEl" src="${escAttr(imgUrl)}" alt="${escAttr(nombre)}" />
-          <span class="card-badge">${escHtml(cat)}</span>
-        `;
-        if (mini34) mini34.innerHTML = `<img src="${escAttr(imgUrl)}" style="object-fit:cover;" alt="3:4" />`;
-        if (mini11) mini11.innerHTML = `<img src="${escAttr(imgUrl)}" style="object-fit:cover;" alt="1:1" />`;
-        if (miniFull) miniFull.innerHTML = `<img src="${escAttr(imgUrl)}" style="object-fit:contain;" alt="Full" />`;
-
-        const mainImg = $("previewMainImgEl");
-        if (mainImg && resInfo) {
-          mainImg.onload = () => {
-            const w = mainImg.naturalWidth || 0;
-            const h = mainImg.naturalHeight || 0;
-            resInfo.textContent = w && h ? `Resolución: ${w} × ${h} px` : "Imagen lista";
-          };
-          mainImg.onerror = () => {
-            resInfo.textContent = "No se pudo cargar la vista previa de esta URL";
-          };
-        }
-        actualizarTransformPreview();
-      } else {
-        const iniciales = escHtml((cat || "PR").slice(0, 2).toUpperCase());
-        imgBox.innerHTML = `
-          <span style="font-size: 26px; font-weight: 800; color: var(--acento); opacity: 0.45;">${iniciales}</span>
-          <span class="card-badge">${escHtml(cat)}</span>
-        `;
-        const placeholderMini = `<span style="font-size:12px; font-weight:800; color:var(--acento); opacity:0.45;">${iniciales}</span>`;
-        if (mini34) mini34.innerHTML = placeholderMini;
-        if (mini11) mini11.innerHTML = placeholderMini;
-        if (miniFull) miniFull.innerHTML = placeholderMini;
-        if (resInfo) resInfo.textContent = "Sin imagen cargada";
+      const testImg = new Image();
+      if (!corsUrl.startsWith("data:")) {
+        testImg.crossOrigin = "anonymous";
       }
+
+      testImg.onload = () => {
+        liCrop.loaded = true;
+        liCrop.natW = testImg.naturalWidth || 800;
+        liCrop.natH = testImg.naturalHeight || 1000;
+        imgEl.crossOrigin = testImg.crossOrigin;
+        imgEl.src = corsUrl;
+        imgEl.style.display = "block";
+        emptyEl.style.display = "none";
+        hintEl.style.display = "block";
+        infoEl.textContent = `${liCrop.natW} × ${liCrop.natH} px`;
+
+        sliderEl.disabled = false;
+        btnCentrar.disabled = false;
+        btnGuardar.disabled = false;
+        centrarImagenLinkedIn();
+      };
+
+      testImg.onerror = () => {
+        // Fallback sin crossOrigin si un servidor externo bloquea CORS
+        const fallbackImg = new Image();
+        fallbackImg.onload = () => {
+          liCrop.loaded = true;
+          liCrop.natW = fallbackImg.naturalWidth || 800;
+          liCrop.natH = fallbackImg.naturalHeight || 1000;
+          imgEl.removeAttribute("crossorigin");
+          imgEl.src = url;
+          imgEl.style.display = "block";
+          emptyEl.style.display = "none";
+          hintEl.style.display = "block";
+          infoEl.textContent = `${liCrop.natW} × ${liCrop.natH} px (vista previa)`;
+
+          sliderEl.disabled = false;
+          btnCentrar.disabled = false;
+          btnGuardar.disabled = false;
+          centrarImagenLinkedIn();
+        };
+        fallbackImg.onerror = () => {
+          liCrop.loaded = false;
+          infoEl.textContent = "No se pudo cargar la imagen";
+        };
+        fallbackImg.src = url;
+      };
+
+      testImg.src = corsUrl;
+    }
+
+    function obtenerDimensionesBaseViewport() {
+      const vp = $("liCropViewport");
+      const vpW = (vp && vp.clientWidth) ? vp.clientWidth : 260;
+      const vpH = (vp && vp.clientHeight) ? vp.clientHeight : Math.round(vpW * (4 / 3));
+      const scaleCover = Math.max(vpW / (liCrop.natW || 1), vpH / (liCrop.natH || 1));
+      return {
+        vpW,
+        vpH,
+        baseW: liCrop.natW * scaleCover,
+        baseH: liCrop.natH * scaleCover
+      };
+    }
+
+    function limitarOffsetsLinkedIn() {
+      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
+      const dispW = baseW * liCrop.zoom;
+      const dispH = baseH * liCrop.zoom;
+
+      const minX = Math.min(0, vpW - dispW);
+      const minY = Math.min(0, vpH - dispH);
+      liCrop.offsetX = Math.max(minX, Math.min(0, liCrop.offsetX));
+      liCrop.offsetY = Math.max(minY, Math.min(0, liCrop.offsetY));
+    }
+
+    function renderTransformLinkedIn() {
+      if (!liCrop.loaded) return;
+      const { baseW, baseH } = obtenerDimensionesBaseViewport();
+      const dispW = baseW * liCrop.zoom;
+      const dispH = baseH * liCrop.zoom;
+      const imgEl = $("liCropImg");
+
+      imgEl.style.width = `${dispW}px`;
+      imgEl.style.height = `${dispH}px`;
+      imgEl.style.transform = `translate(${liCrop.offsetX}px, ${liCrop.offsetY}px)`;
+
+      if ($("liZoomSlider")) $("liZoomSlider").value = String(liCrop.zoom);
+      if ($("liZoomPctLabel")) $("liZoomPctLabel").textContent = `${Math.round(liCrop.zoom * 100)}%`;
+
+      actualizarVistasPcYMovil();
+    }
+
+    function centrarImagenLinkedIn() {
+      if (!liCrop.loaded) return;
+      liCrop.zoom = 1;
+      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
+      liCrop.offsetX = (vpW - baseW) / 2;
+      liCrop.offsetY = (vpH - baseH) / 2;
+      limitarOffsetsLinkedIn();
+      renderTransformLinkedIn();
+    }
+
+    function setZoomLinkedIn(nuevoZoom) {
+      if (!liCrop.loaded) return;
+      const clampedZoom = Math.max(1, Math.min(3, Number(nuevoZoom) || 1));
+      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
+
+      // Mantener el centro del visor fijo al hacer zoom (comportamiento LinkedIn)
+      const prevW = baseW * liCrop.zoom;
+      const prevH = baseH * liCrop.zoom;
+      const centerRatioX = (vpW / 2 - liCrop.offsetX) / (prevW || 1);
+      const centerRatioY = (vpH / 2 - liCrop.offsetY) / (prevH || 1);
+
+      liCrop.zoom = clampedZoom;
+      const nextW = baseW * liCrop.zoom;
+      const nextH = baseH * liCrop.zoom;
+      liCrop.offsetX = vpW / 2 - centerRatioX * nextW;
+      liCrop.offsetY = vpH / 2 - centerRatioY * nextH;
+
+      limitarOffsetsLinkedIn();
+      renderTransformLinkedIn();
+    }
+
+    function stepZoomLinkedIn(delta) {
+      if (!liCrop.loaded) return;
+      setZoomLinkedIn(liCrop.zoom + delta);
+    }
+
+    function inicializarEventosArrastreLinkedIn() {
+      const vp = $("liCropViewport");
+      if (!vp) return;
+
+      const onPointerDown = (clientX, clientY) => {
+        if (!liCrop.loaded) return;
+        liCrop.dragging = true;
+        liCrop.startX = clientX;
+        liCrop.startY = clientY;
+        liCrop.startOffX = liCrop.offsetX;
+        liCrop.startOffY = liCrop.offsetY;
+        vp.classList.add("dragging");
+      };
+
+      const onPointerMove = (clientX, clientY) => {
+        if (!liCrop.dragging) return;
+        const dx = clientX - liCrop.startX;
+        const dy = clientY - liCrop.startY;
+        liCrop.offsetX = liCrop.startOffX + dx;
+        liCrop.offsetY = liCrop.startOffY + dy;
+        limitarOffsetsLinkedIn();
+        renderTransformLinkedIn();
+      };
+
+      const onPointerUp = () => {
+        if (!liCrop.dragging) return;
+        liCrop.dragging = false;
+        vp.classList.remove("dragging");
+      };
+
+      vp.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        onPointerDown(e.clientX, e.clientY);
+      });
+      window.addEventListener("mousemove", (e) => onPointerMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onPointerUp);
+
+      vp.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      vp.addEventListener("touchmove", (e) => {
+        if (liCrop.dragging && e.touches.length === 1) {
+          e.preventDefault();
+          onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      vp.addEventListener("touchend", onPointerUp);
+    }
+
+    function actualizarVistasPcYMovil() {
+      const pcBox = $("devPcImgBox");
+      const mobBox = $("devMobImgBox");
+      if (!pcBox || !mobBox) return;
+
+      const imgSrc = $("liCropImg")?.src || "";
+      if (!liCrop.loaded || !imgSrc) {
+        pcBox.innerHTML = "";
+        mobBox.innerHTML = "";
+        return;
+      }
+
+      const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
+      const dispW = baseW * liCrop.zoom;
+      const dispH = baseH * liCrop.zoom;
+
+      // Porcentajes relativos al contenedor 3:4 para escalar idéntico en PC y Móvil
+      const wPct = (dispW / vpW) * 100;
+      const hPct = (dispH / vpH) * 100;
+      const xPct = (liCrop.offsetX / vpW) * 100;
+      const yPct = (liCrop.offsetY / vpH) * 100;
+
+      const innerImg = `<img src="${escAttr(imgSrc)}" style="width:${wPct.toFixed(2)}%; height:${hPct.toFixed(2)}%; left:${xPct.toFixed(2)}%; top:${yPct.toFixed(2)}%;" alt="Vista previa" />`;
+      pcBox.innerHTML = innerImg;
+      mobBox.innerHTML = innerImg;
     }
 
     function leerArchivoComoDataUrl(file) {
@@ -3092,95 +3281,70 @@
       const file = input.files?.[0];
       if (!file) return;
 
-      // 1. Vista previa instantánea local antes de terminar la subida a Drive
+      liCrop.fileName = file.name || "producto.jpg";
       const localDataUrl = await leerArchivoComoDataUrl(file);
       if (localDataUrl) {
-        state.previewLocalDataUrl = localDataUrl;
-        state.previewLocalFileName = file.name || "producto.jpg";
-        resetearEncuadrePreview();
-        actualizarVistaPreviaProducto();
-        if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = false;
+        cargarImagenEnEditorLinkedIn(localDataUrl, false);
       }
 
-      if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "Subiendo a Drive...";
+      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Subiendo a Drive...";
       const url = await subirBase64Drive(file);
       if (url) {
         $("prodImagenUrl").value = url;
-        if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "✓ Guardada en Drive";
+        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "✓ Subida (puedes recortar)";
       } else {
-        if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "Error al subir";
+        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Error al subir";
       }
     }
 
-    async function aplicarRecorteYSubir() {
-      if (!state.previewLocalDataUrl) return;
-      const btn = $("btnAplicarRecorte");
-      const statusEl = $("previewUploadStatus");
+    async function aplicarRecorteLinkedInYSubir() {
+      if (!liCrop.loaded) return;
+      const imgEl = $("liCropImg");
+      const btn = $("btnLiGuardarRecorte");
+      const statusEl = $("liUploadStatusTxt");
       btn.disabled = true;
-      if (statusEl) statusEl.textContent = "Recortando 3:4...";
+      if (statusEl) statusEl.textContent = "Recortando imagen...";
 
       try {
-        const img = new Image();
-        img.src = state.previewLocalDataUrl;
-        await new Promise((res, rej) => {
-          img.onload = res;
-          img.onerror = rej;
-        });
+        const { vpW, vpH, baseW, baseH } = obtenerDimensionesBaseViewport();
+        const dispW = baseW * liCrop.zoom;
+        const dispH = baseH * liCrop.zoom;
 
-        const zoom = (Number($("cropZoomRange")?.value || 100)) / 100;
-        const posX = (Number($("cropPosXRange")?.value || 50)) / 100;
-        const posY = (Number($("cropPosYRange")?.value || 20)) / 100;
+        // Calcular coordenadas exactas en píxeles originales de la imagen
+        const ratioX = liCrop.natW / dispW;
+        const ratioY = liCrop.natH / dispH;
 
-        // Lienzo 3:4 de alta calidad (900 x 1200 px)
-        const targetW = 900;
-        const targetH = 1200;
-        const targetRatio = targetW / targetH;
-        const srcW = img.naturalWidth;
-        const srcH = img.naturalHeight;
-        const srcRatio = srcW / srcH;
-
-        let baseCropW, baseCropH;
-        if (srcRatio > targetRatio) {
-          baseCropH = srcH;
-          baseCropW = srcH * targetRatio;
-        } else {
-          baseCropW = srcW;
-          baseCropH = srcW / targetRatio;
-        }
-
-        const cropW = baseCropW / zoom;
-        const cropH = baseCropH / zoom;
-        const sx = Math.max(0, Math.min(srcW - cropW, (srcW - cropW) * posX));
-        const sy = Math.max(0, Math.min(srcH - cropH, (srcH - cropH) * posY));
+        const sx = Math.max(0, -liCrop.offsetX * ratioX);
+        const sy = Math.max(0, -liCrop.offsetY * ratioY);
+        const sWidth = Math.min(liCrop.natW - sx, vpW * ratioX);
+        const sHeight = Math.min(liCrop.natH - sy, vpH * ratioY);
 
         const canvas = document.createElement("canvas");
-        canvas.width = targetW;
-        canvas.height = targetH;
+        canvas.width = 900;
+        canvas.height = 1200;
         const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
+        ctx.drawImage(imgEl, sx, sy, sWidth, sHeight, 0, 0, 900, 1200);
 
-        const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.9);
+        const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.92);
         const base64 = croppedDataUrl.split(",")[1] || "";
 
-        if (statusEl) statusEl.textContent = "Subiendo recorte...";
+        if (statusEl) statusEl.textContent = "Guardando en Drive...";
         const data = await postAdmin({
           action: "uploadMedia",
-          fileName: `crop_${state.previewLocalFileName.replace(/\.[^.]+$/, "")}.jpg`,
+          fileName: `crop_${liCrop.fileName.replace(/\.[^.]+$/, "")}.jpg`,
           mimeType: "image/jpeg",
           base64
         });
 
         if (data.ok && data.url) {
-          state.previewLocalDataUrl = croppedDataUrl;
           $("prodImagenUrl").value = data.url;
-          resetearEncuadrePreview();
-          actualizarVistaPreviaProducto();
-          if (statusEl) statusEl.textContent = "✓ Recorte 3:4 guardado";
+          cargarImagenEnEditorLinkedIn(croppedDataUrl, false);
+          if (statusEl) statusEl.textContent = "✓ Recorte guardado en Drive";
         } else {
-          if (statusEl) statusEl.textContent = "No se pudo subir el recorte";
+          if (statusEl) statusEl.textContent = "No se pudo guardar en Drive";
         }
       } catch (_) {
-        if (statusEl) statusEl.textContent = "Error al recortar";
+        if (statusEl) statusEl.textContent = "Usa una foto local para recortar";
       } finally {
         btn.disabled = false;
       }
@@ -3189,10 +3353,8 @@
     function editarProductoPorId(prodId) {
       const p = (state.adminData?.productos || []).find(x => String(x.id) === String(prodId));
       if (!p) return;
-      state.previewLocalDataUrl = "";
       if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = true;
-      if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "";
+      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
 
       for (const [elId, prop, defVal] of PROD_FIELDS) {
         $(elId).value = p[prop] ?? defVal;
@@ -3200,16 +3362,15 @@
       if ($("prodCostoHint")) {
         $("prodCostoHint").textContent = `Stock actual: ${p.stock} und. • Si subes el stock, ingresa el costo unitario del nuevo lote.`;
       }
-      resetearEncuadrePreview();
-      actualizarVistaPreviaProducto();
-      $("previewCardShell")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      liCrop.fileName = `${p.id || "producto"}.jpg`;
+      actualizarVistaPreviaTextos();
+      cargarImagenEnEditorLinkedIn(p.imagen_url || "", false);
+      $("prodEditorSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function limpiarFormProducto() {
-      state.previewLocalDataUrl = "";
       if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      if ($("btnAplicarRecorte")) $("btnAplicarRecorte").disabled = true;
-      if ($("previewUploadStatus")) $("previewUploadStatus").textContent = "";
+      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
 
       for (const [elId, , defVal] of PROD_FIELDS) {
         $(elId).value = defVal;
@@ -3218,8 +3379,9 @@
       if ($("prodCostoHint")) {
         $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
       }
-      resetearEncuadrePreview();
-      actualizarVistaPreviaProducto();
+      liCrop.fileName = "producto_encuadre.jpg";
+      actualizarVistaPreviaTextos();
+      cargarImagenEnEditorLinkedIn("", false);
     }
 
     async function guardarProductoAdmin() {
@@ -3321,7 +3483,10 @@
         btnEl.classList.remove("btn-soft");
         btnEl.classList.add("btn-primary");
       }
-      if (tabId === "tabProductos") actualizarVistaPreviaProducto();
+      if (tabId === "tabProductos") {
+        actualizarVistaPreviaTextos();
+        if (liCrop.loaded) renderTransformLinkedIn();
+      }
     }
 
     function cerrarModal(id) {
