@@ -1511,7 +1511,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwalfV1Z1xQDcueeEmKE8bpGcSoCAs3IDIoi4kjiEjkSrVEBzL4Hh83aqwTw3YaMLhuqg/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v18";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v19";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -1871,7 +1871,7 @@
 
     function aplicarDatosCatalogo(data) {
       const incomingCfg = Object.assign({}, data.config || {});
-      if (!incomingCfg.color_primario || incomingCfg.color_primario.toUpperCase() === "#D96B9B") {
+      if (!incomingCfg.color_primario) {
         incomingCfg.color_primario = "#3D2A22";
         incomingCfg.color_acento = "#2B1D17";
       }
@@ -3756,175 +3756,193 @@
       });
     }
 
-    function renderBalanceAdmin(d) {
-      const productos = d.productos || [];
-      const pedidos = d.pedidos || [];
-      const movs = d.movimientos || [];
-      const prodById = new Map(productos.map(p => [String(p.id), p]));
+    function renderBalanceAdmin(productos, pedidos, movimientos) {
+      const prodById = new Map((productos || []).map(p => [String(p.id), p]));
 
-      const comprasDebe = movs.filter(m => String(m.tipo || "").toUpperCase() === "DEBE" && String(m.referencia || "").startsWith("ALTA-PROD") || String(m.referencia || "").startsWith("REPOSICION-LOTE"));
-      let inversionTotalCompras = 0;
-      let totalUnidadesCompradas = 0;
+      let valorInventarioCosto = 0;
+      let valorInventarioVenta = 0;
+      let totalUnidadesStock = 0;
 
+      for (const p of (productos || [])) {
+        const st = Math.max(0, Number(p.stock) || 0);
+        const cu = Math.max(0, Number(p.costo_unitario_usd) || 0);
+        const pv = Math.max(0, Number(p.precio_bcv_usd) || 0);
+        totalUnidadesStock += st;
+        valorInventarioCosto += st * cu;
+        valorInventarioVenta += st * pv;
+      }
+
+      const comprasDebe = (movimientos || []).filter(m => String(m.tipo || "").toUpperCase() === "DEBE");
+      let inversionHistorica = 0;
       for (const m of comprasDebe) {
         const cant = Number(m.cantidad) || 0;
-        const pObj = prodById.get(String(m.producto_id));
-        const unitCost = (Number(m.costo_unitario_usd) > 0) ? Number(m.costo_unitario_usd) : (Number(pObj?.costo_unitario_usd) || 0);
-        const subCost = (Number(m.costo_total_usd) > 0) ? Number(m.costo_total_usd) : (cant * unitCost);
-        inversionTotalCompras += subCost;
-        totalUnidadesCompradas += cant;
+        const cTotal = Number(m.costo_total_usd) || 0;
+        const cUnit = Number(m.costo_unitario_usd) || (prodById.get(String(m.producto_id))?.costo_unitario_usd || 0);
+        inversionHistorica += cTotal > 0 ? cTotal : (cant * cUnit);
       }
 
-      let valorInventarioActual = 0;
-      let unidadesEnStock = 0;
-      for (const p of productos) {
-        const st = Number(p.stock) || 0;
-        const cu = Number(p.costo_unitario_usd) || 0;
-        unidadesEnStock += st;
-        valorInventarioActual += st * cu;
+      const pedidosValidos = (pedidos || []).filter(p => !["CANCELADO", "VENCIDO"].includes(String(p.estado || "").toUpperCase()));
+      let ingresosVentas = 0;
+      let costoVendido = 0;
+      for (const ped of pedidosValidos) {
+        ingresosVentas += Number(ped.total_usd) || 0;
+        costoVendido += Number(ped.costo_total_usd) || 0;
       }
-
-      const ventasValidas = pedidos.filter(ped => !["CANCELADO", "VENCIDO"].includes(String(ped.estado || "").toUpperCase()));
-      let ingresosTotales = 0;
-      let costoMercanciaVendida = 0;
-
-      const ventasFilas = ventasValidas.map(ped => {
-        const ventaUsd = Number(ped.total_usd) || 0;
-        let costoPed = Number(ped.costo_total_usd) || 0;
-
-        if (costoPed <= 0 && ped.detalle_items) {
-          const partes = String(ped.detalle_items).split(/\s*\|\s*/);
-          for (const parte of partes) {
-            const match = parte.match(/^\[([^\]]+)\]\s*(\d+)x\s+/);
-            if (match) {
-              const pid = match[1].split("::")[0];
-              const pObj = prodById.get(pid);
-              const cant = parseInt(match[2], 10) || 0;
-              if (pObj) costoPed += cant * (Number(pObj.costo_unitario_usd) || 0);
-            }
-          }
-        }
-
-        const gananciaPed = ventaUsd - costoPed;
-        ingresosTotales += ventaUsd;
-        costoMercanciaVendida += costoPed;
-
-        return { ...ped, ventaUsd, costoPed, gananciaPed };
-      });
-
-      const gananciaNeta = ingresosTotales - costoMercanciaVendida;
+      const gananciaNeta = ingresosVentas - costoVendido;
 
       $("balanceKpiGrid").innerHTML = `
         <div class="kpi-card">
+          <div class="kpi-label">Capital en Inventario (Costo)</div>
+          <div class="kpi-val">$${valorInventarioCosto.toFixed(2)}</div>
+          <div class="kpi-sub">${totalUnidadesStock} und. físicas • Venta est.: $${valorInventarioVenta.toFixed(2)}</div>
+        </div>
+        <div class="kpi-card">
           <div class="kpi-label">Inversión Total en Lotes (DEBE)</div>
-          <div class="kpi-val">$${inversionTotalCompras.toFixed(2)}</div>
-          <div class="kpi-sub">${totalUnidadesCompradas} unidades adquiridas en total</div>
+          <div class="kpi-val">$${inversionHistorica.toFixed(2)}</div>
+          <div class="kpi-sub">${comprasDebe.length} ingresos de mercancía registrados</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Capital en Inventario Actual</div>
-          <div class="kpi-val">$${valorInventarioActual.toFixed(2)}</div>
-          <div class="kpi-sub">${unidadesEnStock} unidades disponibles en stock</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Ingresos por Ventas</div>
-          <div class="kpi-val">$${ingresosTotales.toFixed(2)}</div>
-          <div class="kpi-sub">Costo mercancía vendida: $${costoMercanciaVendida.toFixed(2)}</div>
+          <div class="kpi-label">Ventas Brutas Activas</div>
+          <div class="kpi-val">$${ingresosVentas.toFixed(2)}</div>
+          <div class="kpi-sub">${pedidosValidos.length} pedidos válidos • Costo: $${costoVendido.toFixed(2)}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Ganancia Neta Real</div>
           <div class="kpi-val ${gananciaNeta >= 0 ? "green" : "red"}">$${gananciaNeta.toFixed(2)}</div>
-          <div class="kpi-sub">Ventas menos costo real de cada lote</div>
+          <div class="kpi-sub">Ventas menos costo de mercancía vendida</div>
         </div>
       `;
 
       $("balanceComprasBody").innerHTML = comprasDebe.length
         ? comprasDebe.map(m => {
-            const cant = Number(m.cantidad) || 0;
             const pObj = prodById.get(String(m.producto_id));
             const nombreProd = pObj ? `${pObj.nombre} (${m.producto_id})` : m.producto_id;
-            const unitCost = (Number(m.costo_unitario_usd) > 0) ? Number(m.costo_unitario_usd) : (Number(pObj?.costo_unitario_usd) || 0);
-            const subCost = (Number(m.costo_total_usd) > 0) ? Number(m.costo_total_usd) : (cant * unitCost);
+            const cant = Number(m.cantidad) || 0;
+            const cUnit = Number(m.costo_unitario_usd) || (pObj ? Number(pObj.costo_unitario_usd) || 0 : 0);
+            const cTotal = Number(m.costo_total_usd) || (cant * cUnit);
             return `
               <tr>
                 <td>${escHtml(formatearFechaLimpia(m.fecha))}</td>
-                <td><b>${escHtml(m.referencia)}</b></td>
-                <td>${escHtml(nombreProd)}</td>
-                <td><b>+${cant} und.</b></td>
-                <td>$${unitCost.toFixed(2)}</td>
-                <td><b>$${subCost.toFixed(2)}</b></td>
+                <td>${renderMovimientoBadge(m)}</td>
+                <td><b>${escHtml(nombreProd)}</b></td>
+                <td>+${cant} und.</td>
+                <td>$${cUnit.toFixed(2)}</td>
+                <td style="font-weight:800; color:var(--acento);">$${cTotal.toFixed(2)}</td>
                 <td><small>${escHtml(m.motivo)}</small></td>
-                <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar registro" onclick="eliminarMovimientoAdmin(${Number(m._row) || 0})">✕</button></td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarMovimientoAdmin(${m._row})" title="Eliminar registro">✕</button></td>
               </tr>
             `;
           }).join("")
-        : `<tr><td colspan="8" style="color: var(--texto-suave);">Aún no hay lotes de compra registrados.</td></tr>`;
+        : `<tr><td colspan="8" style="color:var(--texto-suave);">Aún no hay lotes DEBE registrados.</td></tr>`;
 
-      $("balanceVentasBody").innerHTML = ventasFilas.length
-        ? ventasFilas.map(v => `
-            <tr>
-              <td><b>${escHtml(v.pedido_id)}</b></td>
-              <td>${escHtml(formatearFechaLimpia(v.fecha))}</td>
-              <td>${escHtml(v.cliente)}</td>
-              <td><small>${escHtml(v.metodo_pago)}</small></td>
-              <td>$${v.ventaUsd.toFixed(2)}</td>
-              <td>$${v.costoPed.toFixed(2)}</td>
-              <td style="font-weight: 800; color: ${v.gananciaPed >= 0 ? "var(--exito)" : "var(--peligro)"};">$${v.gananciaPed.toFixed(2)}</td>
-              <td>${escHtml(etiquetaEstadoLegible(v.estado))}</td>
-              <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar pedido" onclick="eliminarPedidoAdmin('${escAttr(v.pedido_id)}')">✕</button></td>
-            </tr>
-          `).join("")
-        : `<tr><td colspan="9" style="color: var(--texto-suave);">Aún no hay ventas registradas.</td></tr>`;
+      $("balanceVentasBody").innerHTML = pedidosValidos.length
+        ? pedidosValidos.map(ped => {
+            const venta = Number(ped.total_usd) || 0;
+            const costo = Number(ped.costo_total_usd) || 0;
+            const gan = venta - costo;
+            return `
+              <tr>
+                <td><b>${escHtml(ped.pedido_id)}</b></td>
+                <td>${escHtml(formatearFechaLimpia(ped.fecha))}</td>
+                <td>${escHtml(ped.cliente)}</td>
+                <td><small>${escHtml(ped.metodo_pago)}</small></td>
+                <td>$${venta.toFixed(2)}</td>
+                <td>$${costo.toFixed(2)}</td>
+                <td style="font-weight:800; color:${gan >= 0 ? "var(--exito)" : "var(--peligro)"};">$${gan.toFixed(2)}</td>
+                <td>${escHtml(etiquetaEstadoLegible(ped.estado))}</td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarPedidoAdmin('${escAttr(ped.pedido_id)}')" title="Eliminar orden">✕</button></td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="9" style="color:var(--texto-suave);">No hay ventas registradas todavía.</td></tr>`;
     }
 
     function poblarPanelAdmin() {
       const d = state.adminData;
-      if (!d) return;
+      const cfg = d.config;
+      const activo = String(cfg.estado_servicio).toUpperCase() === "ACTIVO";
 
-      const cfg = d.config || {};
-      const colorPrim = normalizarHex(cfg.color_primario, "#3D2A22");
-      const colorFondo = normalizarHex(cfg.color_fondo, "#FFFFFF");
+      const primario = normalizarHex(cfg.color_primario, "#3D2A22");
+      const fondo = normalizarHex(cfg.color_fondo, "#FFFFFF");
+      const acento = normalizarHex(cfg.color_acento, oscurecerHex(primario, 0.72));
 
+      $("btnEstadoTienda").textContent = `Estado: ${activo ? "ACTIVO" : "EN PAUSA"}`;
       $("cfgTasaBcv").value = cfg.tasa_bcv || 937;
-      $("cfgUltimaAct").textContent = cfg.bcv_ultima_actualizacion ? `Última actualización: ${formatearFechaLimpia(cfg.bcv_ultima_actualizacion)}` : "";
+      const fechaBcvLimpia = formatearFechaLimpia(cfg.bcv_ultima_actualizacion);
+      $("cfgUltimaAct").textContent = fechaBcvLimpia ? `Última actualización: ${fechaBcvLimpia}` : "";
       $("cfgNombreTienda").value = cfg.nombre_tienda || "Kelié Lenses & Beauty";
       $("cfgLogoUrl").value = cfg.logo_url || "";
       $("cfgPortadaUrl").value = cfg.portada_url || "";
 
-      sincronizarColorPrimario(colorPrim);
-      sincronizarColorFondo(colorFondo);
-      renderLogoHeader(cfg.logo_url || "");
-      renderOpcionesConfigAdmin(cfg);
+      if ($("cfgColorPrimarioPicker")) $("cfgColorPrimarioPicker").value = primario;
+      if ($("cfgColorPrimario")) $("cfgColorPrimario").value = primario;
+      if ($("cfgColorFondoPicker")) $("cfgColorFondoPicker").value = fondo;
+      if ($("cfgColorFondo")) $("cfgColorFondo").value = fondo;
+      if ($("cfgColorAcento")) $("cfgColorAcento").value = acento;
 
-      const estado = String(cfg.estado_servicio || "ACTIVO").toUpperCase();
-      $("btnEstadoTienda").textContent = `Estado: ${estado}`;
+      renderOpcionesConfigAdmin(cfg);
 
       renderListaCategoriasAdmin(d.categorias || []);
       renderTablaProductosAdmin(d.productos || []);
       renderVariantesAdmin();
-      poblarFormularioOrdenManual();
+
       poblarFiltrosUbicacionAdmin(d.pedidos || [], cfg);
+      poblarFormularioOrdenManual();
       renderColaOrdenesAdmin();
       renderTablaPedidosAdmin(d.pedidos || [], cfg);
-      renderBalanceAdmin(d);
+
+      const prodById = new Map((d.productos || []).map(p => [String(p.id), p]));
 
       $("adminMovsBody").innerHTML = (d.movimientos || []).map(m => {
-        const cTotal = Number(m.costo_total_usd) || 0;
         const cUnit = Number(m.costo_unitario_usd) || 0;
-        const costoCol = cTotal > 0 ? `$${cTotal.toFixed(2)} <small>($${cUnit.toFixed(2)} c/u)</small>` : "-";
+        const cTotal = Number(m.costo_total_usd) || 0;
+        const pObj = prodById.get(String(m.producto_id).split("::")[0]);
+        const prodLabel = pObj ? `${pObj.nombre} (${m.producto_id})` : m.producto_id;
         return `
           <tr>
             <td>${escHtml(formatearFechaLimpia(m.fecha))}</td>
-            <td><b>${escHtml(m.referencia)}</b></td>
-            <td>${escHtml(m.producto_id)}</td>
+            <td>${escHtml(m.referencia)}</td>
+            <td><b>${escHtml(prodLabel)}</b></td>
             <td>${renderMovimientoBadge(m)}</td>
             <td>${m.cantidad}</td>
-            <td>${costoCol}</td>
+            <td>${cTotal > 0 ? `$${cTotal.toFixed(2)} ($${cUnit.toFixed(2)} c/u)` : "-"}</td>
             <td>${m.stock_anterior} → <b>${m.stock_nuevo}</b></td>
-            <td>${escHtml(m.motivo)}</td>
-            <td><button class="btn btn-danger btn-sm" type="button" title="Eliminar movimiento" onclick="eliminarMovimientoAdmin(${Number(m._row) || 0})">✕</button></td>
+            <td><small>${escHtml(m.motivo)}</small></td>
+            <td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarMovimientoAdmin(${m._row})" title="Eliminar movimiento">✕</button></td>
           </tr>
         `;
       }).join("");
+
+      renderBalanceAdmin(d.productos || [], d.pedidos || [], d.movimientos || []);
+    }
+
+    async function eliminarPedidoAdmin(pedidoId) {
+      if (!confirm(`¿Eliminar por completo la orden ${pedidoId}?\n\nSi la orden aún estaba pendiente (no completada ni cancelada), su inventario se reintegrará automáticamente.`)) return;
+      try {
+        const data = await postAdmin({ action: "deleteOrder", pedido_id: pedidoId });
+        if (!data.ok) throw new Error(data.error || "No se pudo eliminar la orden.");
+        await refrescarAdminData();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function eliminarMovimientoAdmin(rowIndex) {
+      if (!confirm("¿Eliminar este registro del historial de movimientos/lotes?")) return;
+      try {
+        const data = await postAdmin({ action: "deleteMovimiento", row_index: rowIndex });
+        if (!data.ok) throw new Error(data.error || "No se pudo eliminar el movimiento.");
+        await refrescarAdminData();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function cambiarTabAdmin(tabId, btn) {
+      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => b.className = "btn btn-soft");
+      $(tabId).classList.add("active");
+      btn.className = "btn btn-primary";
     }
 
     async function postAdmin(payload) {
@@ -3935,34 +3953,61 @@
       return res.json();
     }
 
-    async function eliminarPedidoAdmin(pedidoId) {
-      if (!confirm(`¿Seguro que deseas eliminar el pedido "${pedidoId}"? Si aún no estaba completado ni cancelado, su stock se reintegrará automáticamente al inventario.`)) return;
-      const data = await postAdmin({ action: "deleteOrder", pedido_id: pedidoId });
-      if (!data.ok) {
-        alert(data.error || "No se pudo eliminar el pedido.");
-        return;
-      }
-      await refrescarAdminData();
+    async function toggleEstadoTiendaAdmin() {
+      const actual = String(state.adminData?.config?.estado_servicio || "ACTIVO").toUpperCase();
+      const nuevo = actual === "ACTIVO" ? "PAUSADO" : "ACTIVO";
+      const data = await postAdmin({ action: "toggleService", estado: nuevo });
+      if (data.ok) await refrescarAdminData();
     }
 
-    async function eliminarMovimientoAdmin(rowIndex) {
-      if (!rowIndex) return;
-      if (!confirm("¿Seguro que deseas eliminar este registro del historial de movimientos/lotes?")) return;
-      const data = await postAdmin({ action: "deleteMovimiento", row_index: rowIndex });
-      if (!data.ok) {
-        alert(data.error || "No se pudo eliminar el movimiento.");
+    async function guardarConfigAdmin() {
+      const msg = $("msgAdminCfg");
+      const primario = normalizarHex($("cfgColorPrimario").value, "#3D2A22");
+      const fondo = normalizarHex($("cfgColorFondo").value, "#FFFFFF");
+      const acento = oscurecerHex(primario, 0.72);
+
+      const pagosActivosArr = Array.from($("cfgPagosChecklist").querySelectorAll("input:checked")).map(el => el.value);
+      const entregasActivasArr = Array.from($("cfgEntregasChecklist").querySelectorAll("input:checked")).map(el => el.value);
+
+      if (!pagosActivosArr.length) {
+        mostrarMsg(msg, "Activa al menos un método de pago.", false);
         return;
       }
-      await refrescarAdminData();
+      if (!entregasActivasArr.length) {
+        mostrarMsg(msg, "Activa al menos una modalidad de entrega.", false);
+        return;
+      }
+
+      const patch = {
+        tasa_bcv: $("cfgTasaBcv").value,
+        nombre_tienda: $("cfgNombreTienda").value,
+        color_primario: primario,
+        color_fondo: fondo,
+        color_acento: acento,
+        logo_url: $("cfgLogoUrl").value,
+        portada_url: $("cfgPortadaUrl").value,
+        pagos_catalogo: state.adminPagosCatalogo.join(","),
+        pagos_activos: pagosActivosArr.join(","),
+        pago_mixto_activo: $("chkPagoMixtoActivo")?.checked ? "SI" : "NO",
+        entregas_catalogo: state.adminEntregasCatalogo.join(","),
+        entregas_activas: entregasActivasArr.join(",")
+      };
+      const data = await postAdmin({ action: "updateConfig", patch });
+      if (data.ok) {
+        mostrarMsg(msg, "Configuración guardada correctamente.", true);
+        await refrescarAdminData();
+      } else {
+        mostrarMsg(msg, data.error || "Error al guardar", false);
+      }
     }
 
     async function crearCategoriaAdmin() {
       const input = $("nuevaCategoriaInput");
-      const msg = $("msgAdminCat");
       const btn = $("btnCrearCategoria");
-      const nombre = String(input?.value || "").trim();
-      msg.style.display = "none";
+      const msg = $("msgAdminCat");
+      const nombre = (input.value || "").trim();
 
+      msg.style.display = "none";
       if (!nombre) {
         mostrarMsg(msg, "Escribe el nombre de la nueva categoría.", false);
         return;
@@ -3974,10 +4019,11 @@
       try {
         const data = await postAdmin({ action: "addCategory", categoria: nombre });
         if (!data.ok) throw new Error(data.error || "No se pudo crear la categoría");
+
         input.value = "";
+        mostrarMsg(msg, `Categoría "${data.categoria}" creada.`, true);
         await refrescarAdminData();
-        $("prodCategoria").value = data.categoria || nombre;
-        mostrarMsg(msg, `Categoría "${data.categoria || nombre}" creada.`, true);
+        $("prodCategoria").value = data.categoria;
       } catch (err) {
         mostrarMsg(msg, err.message, false);
       } finally {
@@ -3989,482 +4035,185 @@
     async function moverCategoriaAdmin(categoria, direction) {
       const msg = $("msgAdminCat");
       msg.style.display = "none";
-      const data = await postAdmin({ action: "reorderCategory", categoria, direction });
-      if (!data.ok) {
-        mostrarMsg(msg, data.error || "No se pudo reordenar la categoría", false);
-        return;
+      try {
+        const data = await postAdmin({ action: "reorderCategory", categoria, direction });
+        if (!data.ok) throw new Error(data.error || "No se pudo reordenar la categoría");
+        await refrescarAdminData();
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
       }
-      await refrescarAdminData();
     }
 
     async function toggleOcultarCategoriaAdmin(categoria, ocultar) {
       const msg = $("msgAdminCat");
       msg.style.display = "none";
-      const data = await postAdmin({ action: "toggleCategoryHidden", categoria, oculta: ocultar ? "SI" : "NO" });
-      if (!data.ok) {
-        mostrarMsg(msg, data.error || "No se pudo actualizar la visibilidad de la categoría", false);
-        return;
+      try {
+        const data = await postAdmin({ action: "toggleCategoryHidden", categoria, oculta: ocultar ? "SI" : "NO" });
+        if (!data.ok) throw new Error(data.error || "No se pudo cambiar la visibilidad");
+        mostrarMsg(msg, ocultar ? `Categoría "${categoria}" oculta.` : `Categoría "${categoria}" visible.`, true);
+        await refrescarAdminData();
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
       }
-      await refrescarAdminData();
-      mostrarMsg(msg, ocultar ? `Categoría "${categoria}" ocultada del catálogo.` : `Categoría "${categoria}" visible nuevamente.`, true);
     }
 
     async function eliminarCategoriaAdmin(categoria) {
+      if (!confirm(`¿Eliminar la categoría "${categoria}"?`)) return;
       const msg = $("msgAdminCat");
       msg.style.display = "none";
-      if (!confirm(`¿Seguro que deseas eliminar la categoría "${categoria}"?`)) return;
-      const data = await postAdmin({ action: "deleteCategory", categoria });
-      if (!data.ok) {
-        mostrarMsg(msg, data.error || "No se pudo eliminar la categoría", false);
-        return;
+      try {
+        const data = await postAdmin({ action: "deleteCategory", categoria });
+        if (!data.ok) throw new Error(data.error || "No se pudo eliminar la categoría");
+        mostrarMsg(msg, `Categoría "${categoria}" eliminada.`, true);
+        await refrescarAdminData();
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
       }
-      await refrescarAdminData();
-      mostrarMsg(msg, `Categoría "${categoria}" eliminada.`, true);
-    }
-
-    async function toggleEstadoTiendaAdmin() {
-      const actual = String(state.adminData?.config?.estado_servicio || "ACTIVO").toUpperCase();
-      const nuevo = actual === "ACTIVO" ? "PAUSADO" : "ACTIVO";
-      await postAdmin({ action: "toggleService", estado: nuevo });
-      await refrescarAdminData();
-    }
-
-    async function guardarConfigAdmin() {
-      const msg = $("msgAdminCfg");
-      const colorPrim = normalizarHex($("cfgColorPrimario").value, "#3D2A22");
-      const colorFondo = normalizarHex($("cfgColorFondo").value, "#FFFFFF");
-      const colorAcento = oscurecerHex(colorPrim, 0.72);
-
-      const pagosChecked = Array.from($("cfgPagosChecklist").querySelectorAll("input:checked")).map(el => el.value);
-      const entregasChecked = Array.from($("cfgEntregasChecklist").querySelectorAll("input:checked")).map(el => el.value);
-      const mixtoActivo = $("chkPagoMixtoActivo")?.checked ? "SI" : "NO";
-
-      if (!pagosChecked.length) {
-        mostrarMsg(msg, "Debes dejar al menos un método de pago activo.", false);
-        return;
-      }
-      if (!entregasChecked.length) {
-        mostrarMsg(msg, "Debes dejar al menos un lugar o modalidad de entrega activo.", false);
-        return;
-      }
-
-      const patch = {
-        tasa_bcv: $("cfgTasaBcv").value.trim(),
-        nombre_tienda: $("cfgNombreTienda").value.trim(),
-        color_primario: colorPrim,
-        color_fondo: colorFondo,
-        color_acento: colorAcento,
-        logo_url: $("cfgLogoUrl").value.trim(),
-        portada_url: $("cfgPortadaUrl").value.trim(),
-        pagos_catalogo: state.adminPagosCatalogo.join(","),
-        pagos_activos: pagosChecked.join(","),
-        pago_mixto_activo: mixtoActivo,
-        entregas_catalogo: state.adminEntregasCatalogo.join(","),
-        entregas_activas: entregasChecked.join(",")
-      };
-      const data = await postAdmin({ action: "updateConfig", patch });
-      mostrarMsg(msg, data.ok ? "Configuración guardada y aplicada." : data.error, data.ok);
-      if (data.ok) await refrescarAdminData();
     }
 
     function editarProductoPorId(prodId) {
       const prod = (state.adminData?.productos || []).find(p => String(p.id) === String(prodId));
       if (!prod) return;
+      editarProducto(prod);
+      $("prodEditorSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 
+    function editarProducto(p) {
       for (const [elId, key, defVal] of PROD_FIELDS) {
-        $(elId).value = prod[key] ?? defVal;
+        if ($(elId)) $(elId).value = p[key] ?? defVal;
       }
-
-      state.adminVariantes = Array.isArray(prod.variantes)
-        ? prod.variantes.map(v => ({ ...v }))
+      state.adminVariantes = Array.isArray(p.variantes)
+        ? p.variantes.map(v => ({
+            id: String(v.id || `var_${Date.now()}`),
+            nombre: String(v.nombre || ""),
+            stock: Number(v.stock) || 0,
+            imagen_url: String(v.imagen_url || "")
+          }))
         : [];
       renderVariantesAdmin();
 
-      const costoActual = Number(prod.costo_unitario_usd) || 0;
-      $("prodCostoHint").textContent = costoActual > 0
-        ? `Costo promedio actual: $${costoActual.toFixed(2)}. Si agregas más unidades, escribe el costo de este nuevo lote.`
-        : "Privado: se usa para calcular inversión y ganancia neta.";
-
-      cargarImagenEnEditorLinkedIn(prod.imagen_url || "", true);
+      if ($("prodCostoHint")) {
+        const cu = Number(p.costo_unitario_usd) || 0;
+        $("prodCostoHint").textContent = cu > 0
+          ? `Costo promedio actual: $${cu.toFixed(2)}. Si aumentas el stock, ingresa el costo unitario del nuevo lote.`
+          : "Privado: se usa para calcular inversión y ganancia neta.";
+      }
+      if ($("prodFotoFile")) $("prodFotoFile").value = "";
+      cargarImagenEnEditorLinkedIn(p.imagen_url || "", false);
       actualizarVistaPreviaTextos();
-      $("prodEditorSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function limpiarFormProducto() {
       for (const [elId, , defVal] of PROD_FIELDS) {
-        $(elId).value = defVal;
+        if ($(elId)) $(elId).value = elId === "prodStock" ? 5 : defVal;
       }
       state.adminVariantes = [];
       renderVariantesAdmin();
-      $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
+
+      if ($("prodCostoHint")) {
+        $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
+      }
       if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      cargarImagenEnEditorLinkedIn("", true);
+      cargarImagenEnEditorLinkedIn("", false);
       actualizarVistaPreviaTextos();
+    }
+
+    async function moverProductoAdmin(id, direction) {
+      const msg = $("msgAdminProd");
+      msg.style.display = "none";
+      try {
+        const data = await postAdmin({ action: "reorderProduct", id, direction });
+        if (!data.ok) throw new Error(data.error || "No se pudo reordenar el producto");
+        await refrescarAdminData();
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
+      }
+    }
+
+    async function toggleOcultarProductoAdmin(id, activar) {
+      const msg = $("msgAdminProd");
+      msg.style.display = "none";
+      try {
+        const data = await postAdmin({ action: "toggleProductHidden", id, activo: activar ? "SI" : "NO" });
+        if (!data.ok) throw new Error(data.error || "No se pudo cambiar la visibilidad");
+        mostrarMsg(msg, activar ? "Producto visible." : "Producto oculto.", true);
+        await refrescarAdminData();
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
+      }
+    }
+
+    async function eliminarProductoAdmin(id) {
+      if (!confirm(`¿Eliminar el producto "${id}"?`)) return;
+      const msg = $("msgAdminProd");
+      msg.style.display = "none";
+      try {
+        const data = await postAdmin({ action: "deleteProduct", id });
+        if (!data.ok) throw new Error(data.error || "No se pudo eliminar el producto");
+        if ($("prodId").value.trim() === String(id).trim()) limpiarFormProducto();
+        mostrarMsg(msg, `Producto "${id}" eliminado.`, true);
+        await refrescarAdminData();
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
+      }
     }
 
     async function guardarProductoAdmin() {
       const msg = $("msgAdminProd");
-      const idActual = $("prodId").value.trim();
-      const existente = idActual ? (state.adminData?.productos || []).find(p => String(p.id) === idActual) : null;
-      const activoActual = existente ? existente.activo : "SI";
-
-      const variantesValidadas = state.adminVariantes
-        .map(v => ({
-          id: v.id,
+      const variantesLimpias = state.adminVariantes
+        .filter(v => String(v.nombre || "").trim() !== "")
+        .map((v, i) => ({
+          id: String(v.id || `var_${i + 1}`).trim(),
           nombre: String(v.nombre || "").trim(),
           stock: Math.max(0, parseInt(v.stock, 10) || 0),
           imagen_url: String(v.imagen_url || "").trim()
-        }))
-        .filter(v => v.nombre !== "");
+        }));
 
-      const stockFinal = variantesValidadas.length
-        ? variantesValidadas.reduce((acc, v) => acc + v.stock, 0)
+      const stockTotalCalculado = variantesLimpias.length
+        ? variantesLimpias.reduce((acc, v) => acc + v.stock, 0)
         : (parseInt($("prodStock").value, 10) || 0);
 
       const product = {
-        id: idActual,
+        id: $("prodId").value.trim(),
         categoria: $("prodCategoria").value,
         nombre: $("prodNombre").value.trim(),
         detalle_variante: $("prodDetalle").value.trim(),
         precio_bcv_usd: parseFloat($("prodPrecioUsd").value) || 0,
         precio_promo_divisas: $("prodPromoUsd").value.trim(),
         costo_unitario_usd: parseFloat($("prodCostoUsd").value) || 0,
-        stock: stockFinal,
+        stock: stockTotalCalculado,
         imagen_url: $("prodImagenUrl").value.trim(),
-        variantes: variantesValidadas,
-        activo: activoActual
+        variantes: variantesLimpias,
+        activo: "SI"
       };
+      if (!product.nombre) {
+        mostrarMsg(msg, "El nombre del producto es obligatorio.", false);
+        return;
+      }
       const data = await postAdmin({ action: "saveProduct", product });
-      mostrarMsg(msg, data.ok ? `Producto guardado (${data.id}).` : data.error, data.ok);
       if (data.ok) {
+        mostrarMsg(msg, `Producto guardado (${data.id}).`, true);
         limpiarFormProducto();
         await refrescarAdminData();
+      } else {
+        mostrarMsg(msg, data.error || "Error al guardar producto", false);
       }
-    }
-
-    async function moverProductoAdmin(id, direction) {
-      const msg = $("msgAdminProd");
-      msg.style.display = "none";
-      const data = await postAdmin({ action: "reorderProduct", id, direction });
-      if (!data.ok) {
-        mostrarMsg(msg, data.error || "No se pudo mover el producto", false);
-        return;
-      }
-      await refrescarAdminData();
-    }
-
-    async function toggleOcultarProductoAdmin(id, ocultar) {
-      const msg = $("msgAdminProd");
-      msg.style.display = "none";
-      const data = await postAdmin({ action: "toggleProductHidden", id, activo: ocultar ? "NO" : "SI" });
-      if (!data.ok) {
-        mostrarMsg(msg, data.error || "No se pudo actualizar la visibilidad del producto", false);
-        return;
-      }
-      await refrescarAdminData();
-      mostrarMsg(msg, ocultar ? "Producto ocultado del catálogo público." : "Producto visible nuevamente en el catálogo.", true);
-    }
-
-    async function eliminarProductoAdmin(id) {
-      const msg = $("msgAdminProd");
-      msg.style.display = "none";
-      if (!confirm(`¿Seguro que deseas eliminar el producto "${id}"?`)) return;
-      const data = await postAdmin({ action: "deleteProduct", id });
-      if (!data.ok) {
-        mostrarMsg(msg, data.error || "No se pudo eliminar el producto", false);
-        return;
-      }
-      await refrescarAdminData();
-      mostrarMsg(msg, "Producto eliminado.", true);
     }
 
     async function cambiarEstadoPedido(pedidoId, estado) {
-      await postAdmin({ action: "updateOrderStatus", pedido_id: pedidoId, estado });
-      await refrescarAdminData();
+      const data = await postAdmin({ action: "updateOrderStatus", pedido_id: pedidoId, estado });
+      if (data.ok) await refrescarAdminData();
+      else alert(data.error || "No se pudo actualizar");
     }
 
-    function cambiarModoPreview(modo) {
-      const esCropper = modo === "cropper";
-      $("panelLiCropper").style.display = esCropper ? "flex" : "none";
-      $("panelLiDevices").style.display = esCropper ? "none" : "block";
-      $("btnModeCropper").classList.toggle("active", esCropper);
-      $("btnModeDevices").classList.toggle("active", !esCropper);
-      if (!esCropper) sincronizarDispositivosPreview();
-    }
-
-    function actualizarVistaPreviaTextos() {
-      const titulo = ($("prodNombre")?.value || "").trim() || "Nombre del producto";
-      const precio = parseFloat($("prodPrecioUsd")?.value) || 0;
-      const tasa = parseFloat(state.adminData?.config?.tasa_bcv || state.config.tasa_bcv) || 937;
-
-      if ($("devPcTitle")) $("devPcTitle").textContent = titulo;
-      if ($("devMobTitle")) $("devMobTitle").textContent = titulo;
-      if ($("devPcPrice")) $("devPcPrice").textContent = `$${precio.toFixed(2)}`;
-      if ($("devMobPrice")) $("devMobPrice").textContent = `$${precio.toFixed(2)}`;
-      if ($("devPcBs")) $("devPcBs").textContent = `Bs. ${fmtBs(precio * tasa)}`;
-    }
-
-    function habilitarControlesRecorte(habilitar) {
-      const ids = [
-        "liZoomSlider", "btnLiZoomOut", "btnLiZoomIn",
-        "btnLiEncajar", "btnLiLlenar", "btnLiTop", "btnLiBottom",
-        "btnLiCentrarTodo", "btnLiCentrarH", "btnLiCentrarV",
-        "btnLiRotLeft", "btnLiRotRight", "btnLiFlipH",
-        "liBrightnessSlider", "btnLiResetFilter", "btnLiGuardarRecorte"
-      ];
-      for (const id of ids) {
-        if ($(id)) $(id).disabled = !habilitar;
-      }
-      if ($("liDragHint")) $("liDragHint").style.display = habilitar ? "block" : "none";
-    }
-
-    function obtenerDimensionesRotadas() {
-      const rot = ((liCrop.rotation % 360) + 360) % 360;
-      const swap = rot === 90 || rot === 270;
-      return {
-        w: swap ? liCrop.natH : liCrop.natW,
-        h: swap ? liCrop.natW : liCrop.natH
-      };
-    }
-
-    function detectarColorBordeImagen(imgEl) {
-      try {
-        const c = document.createElement("canvas");
-        c.width = 24;
-        c.height = 24;
-        const ctx = c.getContext("2d");
-        ctx.drawImage(imgEl, 0, 0, 24, 24);
-        const pts = [[1,1], [22,1], [1,22], [22,22], [12,1], [12,22]];
-        let r = 0, g = 0, b = 0;
-        for (const [px, py] of pts) {
-          const d = ctx.getImageData(px, py, 1, 1).data;
-          r += d[0]; g += d[1]; b += d[2];
-        }
-        r = Math.round(r / pts.length);
-        g = Math.round(g / pts.length);
-        b = Math.round(b / pts.length);
-        return `#${[r, g, b].map(n => n.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
-      } catch (_) {
-        return "#FFFFFF";
-      }
-    }
-
-    function obtenerColorFondoActivo() {
-      return liCrop.bgColor === "AUTO" ? liCrop.detectedEdgeColor : liCrop.bgColor;
-    }
-
-    function cambiarFondoRecorte(bgVal, btnEl) {
-      liCrop.bgColor = bgVal;
-      document.querySelectorAll(".li-bg-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      aplicarTransformacionLinkedIn();
-    }
-
-    function setBrilloLinkedIn(val) {
-      liCrop.brightness = Math.max(80, Math.min(130, val || 100));
-      if ($("liBrightnessSlider")) $("liBrightnessSlider").value = String(liCrop.brightness);
-      if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = `${liCrop.brightness}%`;
-      aplicarTransformacionLinkedIn();
-    }
-
-    function cargarImagenEnEditorLinkedIn(srcUrl, resetTransform = true) {
-      const url = String(srcUrl || "").trim();
-      const img = $("liCropImg");
-      const empty = $("liEmptyPlaceholder");
-      const infoTxt = $("liImgInfoTxt");
-      const statusTxt = $("liUploadStatusTxt");
-      if (statusTxt) statusTxt.textContent = "";
-
-      if (!url) {
-        liCrop.loaded = false;
-        img.style.display = "none";
-        img.removeAttribute("src");
-        empty.style.display = "flex";
-        infoTxt.textContent = "Sin imagen";
-        habilitarControlesRecorte(false);
-        sincronizarDispositivosPreview();
-        return;
-      }
-
-      const tempImg = new Image();
-      if (/^https?:\/\//i.test(url)) tempImg.crossOrigin = "anonymous";
-
-      tempImg.onload = () => {
-        liCrop.loaded = true;
-        liCrop.natW = tempImg.naturalWidth || 800;
-        liCrop.natH = tempImg.naturalHeight || 1067;
-        liCrop.detectedEdgeColor = detectarColorBordeImagen(tempImg);
-
-        if (resetTransform) {
-          liCrop.rotation = 0;
-          liCrop.flipH = false;
-          liCrop.brightness = 100;
-          if ($("liBrightnessSlider")) $("liBrightnessSlider").value = "100";
-          if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = "100%";
-        }
-
-        img.src = url;
-        img.style.display = "block";
-        empty.style.display = "none";
-        infoTxt.textContent = `${liCrop.natW} × ${liCrop.natH} px`;
-
-        habilitarControlesRecorte(true);
-        if (resetTransform) {
-          aplicarPresetEncuadre("fit");
-        } else {
-          aplicarTransformacionLinkedIn();
-        }
-      };
-
-      tempImg.onerror = () => {
-        liCrop.loaded = false;
-        img.style.display = "none";
-        empty.style.display = "flex";
-        infoTxt.textContent = "No se pudo previsualizar la URL";
-        habilitarControlesRecorte(false);
-      };
-
-      tempImg.src = url;
-    }
-
-    function calcularBaseCoverScale(vpW, vpH) {
-      const dim = obtenerDimensionesRotadas();
-      return Math.max(vpW / dim.w, vpH / dim.h);
-    }
-
-    function calcularEscalaFitCompleta(vpW, vpH) {
-      const dim = obtenerDimensionesRotadas();
-      const baseCover = calcularBaseCoverScale(vpW, vpH);
-      const fitScale = Math.min(vpW / dim.w, vpH / dim.h);
-      return Math.max(0.3, Math.min(3, fitScale / baseCover));
-    }
-
-    function aplicarPresetEncuadre(preset) {
-      if (!liCrop.loaded) return;
-      const vp = $("liCropViewport");
-      const vpW = vp.clientWidth || 245;
-      const vpH = vp.clientHeight || Math.round(vpW * 4 / 3);
-      const dim = obtenerDimensionesRotadas();
-      const baseCover = calcularBaseCoverScale(vpW, vpH);
-
-      liCrop.offsetX = 0;
-      liCrop.offsetY = 0;
-
-      if (preset === "fit") {
-        liCrop.zoom = calcularEscalaFitCompleta(vpW, vpH);
-      } else if (preset === "cover") {
-        liCrop.zoom = 1;
-      } else if (preset === "top") {
-        liCrop.zoom = Math.max(1.15, liCrop.zoom);
-        const drawH = dim.h * baseCover * liCrop.zoom;
-        liCrop.offsetY = Math.max(0, (drawH - vpH) / 2);
-      } else if (preset === "bottom") {
-        liCrop.zoom = Math.max(1.15, liCrop.zoom);
-        const drawH = dim.h * baseCover * liCrop.zoom;
-        liCrop.offsetY = -Math.max(0, (drawH - vpH) / 2);
-      }
-
-      $("liZoomSlider").value = liCrop.zoom.toFixed(2);
-      $("liZoomPctLabel").textContent = `${Math.round(liCrop.zoom * 100)}%`;
-      aplicarTransformacionLinkedIn();
-    }
-
-    function aplicarTransformacionLinkedIn() {
-      if (!liCrop.loaded) return;
-      const vp = $("liCropViewport");
-      const img = $("liCropImg");
-      const vpW = vp.clientWidth || 245;
-      const vpH = vp.clientHeight || Math.round(vpW * 4 / 3);
-
-      vp.style.backgroundColor = obtenerColorFondoActivo();
-
-      const baseScale = calcularBaseCoverScale(vpW, vpH);
-      const scale = baseScale * liCrop.zoom;
-      const drawW = liCrop.natW * scale;
-      const drawH = liCrop.natH * scale;
-
-      const x = (vpW - drawW) / 2 + liCrop.offsetX;
-      const y = (vpH - drawH) / 2 + liCrop.offsetY;
-
-      img.style.width = `${drawW}px`;
-      img.style.height = `${drawH}px`;
-      img.style.left = `${x}px`;
-      img.style.top = `${y}px`;
-      img.style.filter = `brightness(${liCrop.brightness}%)`;
-      img.style.transform = `rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1})`;
-
-      sincronizarDispositivosPreview();
-    }
-
-    function sincronizarDispositivosPreview() {
-      const pcBox = $("devPcImgBox");
-      const mobBox = $("devMobImgBox");
-      if (!pcBox || !mobBox) return;
-
-      if (!liCrop.loaded) {
-        const emptyMini = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px;">Sin foto</div>`;
-        pcBox.innerHTML = emptyMini;
-        mobBox.innerHTML = emptyMini;
-        return;
-      }
-
-      const bg = obtenerColorFondoActivo();
-      const src = $("liCropImg").src;
-      const renderEnContenedor = (box) => {
-        box.style.backgroundColor = bg;
-        const w = box.clientWidth || 130;
-        const h = box.clientHeight || Math.round(w * 4 / 3);
-        const baseScale = calcularBaseCoverScale(w, h);
-        const scale = baseScale * liCrop.zoom;
-        const drawW = liCrop.natW * scale;
-        const drawH = liCrop.natH * scale;
-        const vpW = $("liCropViewport")?.clientWidth || 245;
-        const ratio = w / vpW;
-        const x = (w - drawW) / 2 + liCrop.offsetX * ratio;
-        const y = (h - drawH) / 2 + liCrop.offsetY * ratio;
-        box.innerHTML = `<img src="${escAttr(src)}" style="width:${drawW}px;height:${drawH}px;left:${x}px;top:${y}px;filter:brightness(${liCrop.brightness}%);transform:rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1});" alt="Vista previa" />`;
-      };
-
-      renderEnContenedor(pcBox);
-      renderEnContenedor(mobBox);
-    }
-
-    function setZoomLinkedIn(newZoom) {
-      if (!liCrop.loaded) return;
-      liCrop.zoom = Math.max(0.3, Math.min(3, newZoom || 1));
-      $("liZoomSlider").value = liCrop.zoom.toFixed(2);
-      $("liZoomPctLabel").textContent = `${Math.round(liCrop.zoom * 100)}%`;
-      aplicarTransformacionLinkedIn();
-    }
-
-    function stepZoomLinkedIn(delta) {
-      setZoomLinkedIn(liCrop.zoom + delta);
-    }
-
-    function centrarImagenLinkedIn(eje = "both") {
-      if (!liCrop.loaded) return;
-      if (eje === "h" || eje === "both") liCrop.offsetX = 0;
-      if (eje === "v" || eje === "both") liCrop.offsetY = 0;
-      aplicarTransformacionLinkedIn();
-    }
-
-    function rotarImagenLinkedIn(deg) {
-      if (!liCrop.loaded) return;
-      liCrop.rotation = (liCrop.rotation + deg + 360) % 360;
-      aplicarTransformacionLinkedIn();
-    }
-
-    function voltearImagenLinkedIn() {
-      if (!liCrop.loaded) return;
-      liCrop.flipH = !liCrop.flipH;
-      aplicarTransformacionLinkedIn();
-    }
-
+    /* ======================================================================
+       ESTUDIO DE ENCUADRE Y RECORTE DE FOTOS (PC Y MÓVIL)
+    ====================================================================== */
     function inicializarEventosArrastreLinkedIn() {
       const vp = $("liCropViewport");
       if (!vp) return;
 
-      const onStart = (clientX, clientY) => {
+      const onDown = (clientX, clientY) => {
         if (!liCrop.loaded) return;
         liCrop.dragging = true;
         liCrop.startX = clientX;
@@ -4476,155 +4225,434 @@
 
       const onMove = (clientX, clientY) => {
         if (!liCrop.dragging || !liCrop.loaded) return;
-        let dx = clientX - liCrop.startX;
-        let dy = clientY - liCrop.startY;
-        if (Math.abs(liCrop.startOffX + dx) < 6) dx = -liCrop.startOffX;
-        if (Math.abs(liCrop.startOffY + dy) < 6) dy = -liCrop.startOffY;
-        liCrop.offsetX = liCrop.startOffX + dx;
-        liCrop.offsetY = liCrop.startOffY + dy;
-        aplicarTransformacionLinkedIn();
+        liCrop.offsetX = liCrop.startOffX + (clientX - liCrop.startX);
+        liCrop.offsetY = liCrop.startOffY + (clientY - liCrop.startY);
+        aplicarTransformLinkedIn();
       };
 
-      const onEnd = () => {
+      const onUp = () => {
         if (!liCrop.dragging) return;
         liCrop.dragging = false;
         vp.classList.remove("dragging");
       };
 
-      vp.addEventListener("mousedown", (e) => { e.preventDefault(); onStart(e.clientX, e.clientY); });
+      vp.addEventListener("mousedown", (e) => { e.preventDefault(); onDown(e.clientX, e.clientY); });
       window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
-      window.addEventListener("mouseup", onEnd);
+      window.addEventListener("mouseup", onUp);
 
       vp.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+        if (!liCrop.loaded || !e.touches.length) return;
+        onDown(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
-      window.addEventListener("touchmove", (e) => {
-        if (liCrop.dragging && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-      window.addEventListener("touchend", onEnd);
 
-      vp.addEventListener("wheel", (e) => {
-        if (!liCrop.loaded) return;
-        e.preventDefault();
-        stepZoomLinkedIn(e.deltaY < 0 ? 0.06 : -0.06);
-      }, { passive: false });
+      window.addEventListener("touchmove", (e) => {
+        if (!liCrop.dragging || !e.touches.length) return;
+        onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      window.addEventListener("touchend", onUp);
     }
 
-    function subirFotoProducto(input) {
+    function cambiarModoPreview(modo) {
+      const esCropper = modo === "cropper";
+      $("panelLiCropper").style.display = esCropper ? "flex" : "none";
+      $("panelLiDevices").style.display = esCropper ? "none" : "block";
+      $("btnModeCropper").classList.toggle("active", esCropper);
+      $("btnModeDevices").classList.toggle("active", !esCropper);
+      if (!esCropper) sincronizarComparativaDispositivos();
+    }
+
+    function actualizarControlesEditorLinkedIn(habilitado) {
+      const ids = [
+        "liZoomSlider", "btnLiZoomOut", "btnLiZoomIn",
+        "btnLiEncajar", "btnLiLlenar", "btnLiTop", "btnLiBottom",
+        "btnLiCentrarTodo", "btnLiCentrarH", "btnLiCentrarV",
+        "btnLiRotLeft", "btnLiRotRight", "btnLiFlipH",
+        "liBrightnessSlider", "btnLiResetFilter", "btnLiGuardarRecorte"
+      ];
+      for (const id of ids) {
+        if ($(id)) $(id).disabled = !habilitado;
+      }
+    }
+
+    function detectarColorBordeImagen(imgEl) {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 24;
+        c.height = 24;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, 24, 24);
+        const pts = [[1, 1], [22, 1], [1, 22], [22, 22]];
+        let r = 0, g = 0, b = 0;
+        for (const [x, y] of pts) {
+          const d = ctx.getImageData(x, y, 1, 1).data;
+          r += d[0]; g += d[1]; b += d[2];
+        }
+        r = Math.round(r / 4);
+        g = Math.round(g / 4);
+        b = Math.round(b / 4);
+        liCrop.detectedEdgeColor = `#${[r, g, b].map(n => n.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+      } catch (_) {
+        liCrop.detectedEdgeColor = "#FFFFFF";
+      }
+    }
+
+    function obtenerColorFondoActual() {
+      return liCrop.bgColor === "AUTO" ? liCrop.detectedEdgeColor : liCrop.bgColor;
+    }
+
+    function cambiarFondoRecorte(colorVal, btnEl) {
+      liCrop.bgColor = colorVal;
+      document.querySelectorAll(".li-bg-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      aplicarTransformLinkedIn();
+    }
+
+    function cargarImagenEnEditorLinkedIn(srcUrl, mantenerArchivoNombre) {
+      const cleanUrl = String(srcUrl || "").trim();
+      const img = $("liCropImg");
+      const empty = $("liEmptyPlaceholder");
+      const hint = $("liDragHint");
+      const infoTxt = $("liImgInfoTxt");
+
+      if (!cleanUrl) {
+        liCrop.loaded = false;
+        img.style.display = "none";
+        img.src = "";
+        empty.style.display = "flex";
+        hint.style.display = "none";
+        infoTxt.textContent = "Sin imagen";
+        $("liUploadStatusTxt").textContent = "";
+        actualizarControlesEditorLinkedIn(false);
+        sincronizarComparativaDispositivos();
+        return;
+      }
+
+      if (!mantenerArchivoNombre) liCrop.fileName = `encuadre_${Date.now()}.jpg`;
+      infoTxt.textContent = "Cargando vista previa...";
+
+      const loader = new Image();
+      if (!cleanUrl.startsWith("data:")) loader.crossOrigin = "anonymous";
+
+      loader.onload = () => {
+        liCrop.loaded = true;
+        liCrop.natW = loader.naturalWidth || 900;
+        liCrop.natH = loader.naturalHeight || 1200;
+        liCrop.zoom = 1;
+        liCrop.offsetX = 0;
+        liCrop.offsetY = 0;
+        liCrop.rotation = 0;
+        liCrop.flipH = false;
+        liCrop.brightness = 100;
+
+        detectarColorBordeImagen(loader);
+
+        if ($("liZoomSlider")) $("liZoomSlider").value = "1";
+        if ($("liBrightnessSlider")) $("liBrightnessSlider").value = "100";
+        if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = "100%";
+
+        img.src = cleanUrl;
+        img.style.display = "block";
+        empty.style.display = "none";
+        hint.style.display = "block";
+        infoTxt.textContent = `${liCrop.natW}×${liCrop.natH}px`;
+        actualizarControlesEditorLinkedIn(true);
+        aplicarTransformLinkedIn();
+      };
+
+      loader.onerror = () => {
+        liCrop.loaded = false;
+        img.style.display = "none";
+        empty.style.display = "flex";
+        hint.style.display = "none";
+        infoTxt.textContent = "No se pudo cargar imagen";
+        actualizarControlesEditorLinkedIn(false);
+      };
+
+      loader.src = cleanUrl;
+    }
+
+    function obtenerDimensionesRotadas() {
+      const rot = ((liCrop.rotation % 360) + 360) % 360;
+      const swap = rot === 90 || rot === 270;
+      return {
+        w: swap ? liCrop.natH : liCrop.natW,
+        h: swap ? liCrop.natW : liCrop.natH
+      };
+    }
+
+    function calcularMetricasEncuadre(vpW, vpH) {
+      const { w: effW, h: effH } = obtenerDimensionesRotadas();
+      const coverScale = Math.max(vpW / effW, vpH / effH);
+      const fitScale = Math.min(vpW / effW, vpH / effH);
+      const actualScale = coverScale * liCrop.zoom;
+      return {
+        coverScale,
+        fitScale,
+        actualScale,
+        baseImgW: liCrop.natW * actualScale,
+        baseImgH: liCrop.natH * actualScale,
+        effImgW: effW * actualScale,
+        effImgH: effH * actualScale
+      };
+    }
+
+    function aplicarTransformLinkedIn() {
+      const vp = $("liCropViewport");
+      const img = $("liCropImg");
+      if (!vp || !img || !liCrop.loaded) return;
+
+      const vpW = vp.clientWidth || 245;
+      const vpH = vp.clientHeight || Math.round(vpW * (4 / 3));
+      const { baseImgW, baseImgH } = calcularMetricasEncuadre(vpW, vpH);
+
+      vp.style.backgroundColor = obtenerColorFondoActual();
+
+      const left = (vpW - baseImgW) / 2 + liCrop.offsetX;
+      const top = (vpH - baseImgH) / 2 + liCrop.offsetY;
+      const scaleX = liCrop.flipH ? -1 : 1;
+
+      img.style.width = `${baseImgW}px`;
+      img.style.height = `${baseImgH}px`;
+      img.style.left = `${left}px`;
+      img.style.top = `${top}px`;
+      img.style.transform = `rotate(${liCrop.rotation}deg) scaleX(${scaleX})`;
+      img.style.filter = `brightness(${liCrop.brightness}%)`;
+
+      $("liZoomPctLabel").textContent = `${Math.round(liCrop.zoom * 100)}%`;
+      sincronizarComparativaDispositivos();
+    }
+
+    function setZoomLinkedIn(val) {
+      if (!liCrop.loaded) return;
+      liCrop.zoom = Math.max(0.3, Math.min(3, val));
+      if ($("liZoomSlider")) $("liZoomSlider").value = String(liCrop.zoom.toFixed(2));
+      aplicarTransformLinkedIn();
+    }
+
+    function stepZoomLinkedIn(delta) {
+      if (!liCrop.loaded) return;
+      setZoomLinkedIn(liCrop.zoom + delta);
+    }
+
+    function centrarImagenLinkedIn(eje) {
+      if (!liCrop.loaded) return;
+      if (eje === "both" || eje === "h") liCrop.offsetX = 0;
+      if (eje === "both" || eje === "v") liCrop.offsetY = 0;
+      aplicarTransformLinkedIn();
+    }
+
+    function aplicarPresetEncuadre(tipo) {
+      if (!liCrop.loaded) return;
+      const vp = $("liCropViewport");
+      const vpW = vp.clientWidth || 245;
+      const vpH = vp.clientHeight || Math.round(vpW * (4 / 3));
+      const { coverScale, fitScale } = calcularMetricasEncuadre(vpW, vpH);
+
+      if (tipo === "fit") {
+        liCrop.zoom = Math.max(0.3, Math.min(3, fitScale / coverScale));
+        liCrop.offsetX = 0;
+        liCrop.offsetY = 0;
+      } else if (tipo === "cover") {
+        liCrop.zoom = 1;
+        liCrop.offsetX = 0;
+        liCrop.offsetY = 0;
+      } else if (tipo === "top") {
+        if (liCrop.zoom < 1.15) liCrop.zoom = 1.25;
+        const m = calcularMetricasEncuadre(vpW, vpH);
+        liCrop.offsetX = 0;
+        liCrop.offsetY = Math.max(0, (m.effImgH - vpH) / 2);
+      } else if (tipo === "bottom") {
+        if (liCrop.zoom < 1.15) liCrop.zoom = 1.25;
+        const m = calcularMetricasEncuadre(vpW, vpH);
+        liCrop.offsetX = 0;
+        liCrop.offsetY = -Math.max(0, (m.effImgH - vpH) / 2);
+      }
+
+      if ($("liZoomSlider")) $("liZoomSlider").value = String(liCrop.zoom.toFixed(2));
+      aplicarTransformLinkedIn();
+    }
+
+    function rotarImagenLinkedIn(grados) {
+      if (!liCrop.loaded) return;
+      liCrop.rotation = (liCrop.rotation + grados) % 360;
+      aplicarTransformLinkedIn();
+    }
+
+    function voltearImagenLinkedIn() {
+      if (!liCrop.loaded) return;
+      liCrop.flipH = !liCrop.flipH;
+      aplicarTransformLinkedIn();
+    }
+
+    function setBrilloLinkedIn(val) {
+      if (!liCrop.loaded) return;
+      liCrop.brightness = Math.max(80, Math.min(130, val));
+      if ($("liBrightnessSlider")) $("liBrightnessSlider").value = String(liCrop.brightness);
+      if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = `${liCrop.brightness}%`;
+      aplicarTransformLinkedIn();
+    }
+
+    function sincronizarComparativaDispositivos() {
+      const pcBox = $("devPcImgBox");
+      const mobBox = $("devMobImgBox");
+      if (!pcBox || !mobBox) return;
+
+      if (!liCrop.loaded) {
+        pcBox.innerHTML = "";
+        mobBox.innerHTML = "";
+        return;
+      }
+
+      const vp = $("liCropViewport");
+      const vpW = vp.clientWidth || 245;
+      const vpH = vp.clientHeight || Math.round(vpW * (4 / 3));
+      const { baseImgW, baseImgH } = calcularMetricasEncuadre(vpW, vpH);
+
+      const leftPct = (((vpW - baseImgW) / 2 + liCrop.offsetX) / vpW) * 100;
+      const topPct = (((vpH - baseImgH) / 2 + liCrop.offsetY) / vpH) * 100;
+      const wPct = (baseImgW / vpW) * 100;
+      const hPct = (baseImgH / vpH) * 100;
+      const scaleX = liCrop.flipH ? -1 : 1;
+      const bgHex = obtenerColorFondoActual();
+
+      const imgTag = `<img src="${escAttr($("liCropImg").src)}" style="left:${leftPct}%;top:${topPct}%;width:${wPct}%;height:${hPct}%;transform:rotate(${liCrop.rotation}deg) scaleX(${scaleX});filter:brightness(${liCrop.brightness}%);" alt="Vista" />`;
+      pcBox.style.backgroundColor = bgHex;
+      mobBox.style.backgroundColor = bgHex;
+      pcBox.innerHTML = imgTag;
+      mobBox.innerHTML = imgTag;
+    }
+
+    function actualizarVistaPreviaTextos() {
+      const nombre = ($("prodNombre")?.value || "").trim() || "Nombre del producto";
+      const precioUsd = parseFloat($("prodPrecioUsd")?.value) || 0;
+      const tasa = parseFloat(state.adminData?.config?.tasa_bcv || state.config.tasa_bcv) || 937;
+
+      if ($("devPcTitle")) $("devPcTitle").textContent = nombre;
+      if ($("devMobTitle")) $("devMobTitle").textContent = nombre;
+      if ($("devPcPrice")) $("devPcPrice").textContent = `$${precioUsd.toFixed(2)}`;
+      if ($("devMobPrice")) $("devMobPrice").textContent = `$${precioUsd.toFixed(2)}`;
+      if ($("devPcBs")) $("devPcBs").textContent = `Bs. ${fmtBs(precioUsd * tasa)}`;
+    }
+
+    async function subirFotoProducto(input) {
       const file = input.files?.[0];
       if (!file) return;
 
-      liCrop.fileName = file.name.replace(/\.[^.]+$/, "") + "_encuadre.jpg";
-      const statusTxt = $("liUploadStatusTxt");
-      const msg = $("msgAdminProd");
-      if (statusTxt) statusTxt.textContent = "Cargando foto...";
-      mostrarMsg(msg, "Foto cargada. Ajusta el zoom/encuadre o pulsa 'Aplicar recorte centrado y guardar en Drive'.", true);
+      liCrop.fileName = file.name || `prod_${Date.now()}.jpg`;
+      $("liUploadStatusTxt").textContent = "Cargando foto...";
 
       const reader = new FileReader();
-      reader.onload = () => cargarImagenEnEditorLinkedIn(reader.result, true);
+      reader.onload = async (ev) => {
+        const dataUrl = ev.target.result;
+        cargarImagenEnEditorLinkedIn(dataUrl, true);
+        $("liUploadStatusTxt").textContent = "Subiendo a Drive...";
+
+        const url = await subirBase64Drive(file);
+        if (url) {
+          $("prodImagenUrl").value = url;
+          $("liUploadStatusTxt").textContent = "✓ Lista para ajustar";
+          mostrarMsg($("msgAdminProd"), "Foto subida. Arrastra o usa Zoom/Centrar y pulsa 'Aplicar recorte centrado y guardar en Drive'.", true);
+        } else {
+          $("liUploadStatusTxt").textContent = "Error al subir";
+        }
+      };
       reader.readAsDataURL(file);
     }
 
     async function aplicarRecorteLinkedInYSubir() {
-      if (!liCrop.loaded) return;
-      const btn = $("btnLiGuardarRecorte");
-      const statusTxt = $("liUploadStatusTxt");
-      const msg = $("msgAdminProd");
+      const img = $("liCropImg");
       const vp = $("liCropViewport");
+      const msg = $("msgAdminProd");
+      const btn = $("btnLiGuardarRecorte");
+
+      if (!liCrop.loaded || !img.src) return;
 
       btn.disabled = true;
-      btn.textContent = "Generando y subiendo...";
-      if (statusTxt) statusTxt.textContent = "Subiendo a Drive...";
+      btn.textContent = "Procesando recorte...";
+      $("liUploadStatusTxt").textContent = "Guardando encuadre...";
 
       try {
         const outW = 900;
         const outH = 1200;
+        const vpW = vp.clientWidth || 245;
+        const vpH = vp.clientHeight || Math.round(vpW * (4 / 3));
+        const ratio = outW / vpW;
+
+        const { baseImgW, baseImgH } = calcularMetricasEncuadre(vpW, vpH);
+        const drawW = baseImgW * ratio;
+        const drawH = baseImgH * ratio;
+        const centerX = outW / 2 + liCrop.offsetX * ratio;
+        const centerY = outH / 2 + liCrop.offsetY * ratio;
+
         const canvas = document.createElement("canvas");
         canvas.width = outW;
         canvas.height = outH;
         const ctx = canvas.getContext("2d");
 
-        ctx.fillStyle = obtenerColorFondoActivo();
+        ctx.fillStyle = obtenerColorFondoActual();
         ctx.fillRect(0, 0, outW, outH);
-
-        const imgEl = $("liCropImg");
-        const vpW = vp.clientWidth || 245;
-        const ratio = outW / vpW;
-        const baseScale = calcularBaseCoverScale(outW, outH);
-        const scale = baseScale * liCrop.zoom;
-        const drawW = liCrop.natW * scale;
-        const drawH = liCrop.natH * scale;
-        const centerX = outW / 2 + liCrop.offsetX * ratio;
-        const centerY = outH / 2 + liCrop.offsetY * ratio;
 
         ctx.save();
         ctx.translate(centerX, centerY);
         ctx.rotate((liCrop.rotation * Math.PI) / 180);
-        ctx.scale(liCrop.flipH ? -1 : 1, 1);
+        if (liCrop.flipH) ctx.scale(-1, 1);
         ctx.filter = `brightness(${liCrop.brightness}%)`;
-        ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
         ctx.restore();
 
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-        const base64 = dataUrl.split(",")[1];
-        const res = await postAdmin({
+        const base64 = canvas.toDataURL("image/jpeg", 0.90).split(",")[1];
+        const cleanName = liCrop.fileName.replace(/\.[^.]+$/, "") + "_encuadre.jpg";
+
+        const data = await postAdmin({
           action: "uploadMedia",
-          fileName: liCrop.fileName || `prod_${Date.now()}.jpg`,
+          fileName: cleanName,
           mimeType: "image/jpeg",
           base64
         });
 
-        if (!res.ok) throw new Error(res.error || "No se pudo subir el recorte a Drive");
+        if (!data.ok) throw new Error(data.error || "No se pudo guardar el recorte.");
 
-        $("prodImagenUrl").value = res.url;
-        cargarImagenEnEditorLinkedIn(res.url, true);
-        if (statusTxt) statusTxt.textContent = "✓ Guardada";
-        mostrarMsg(msg, "Recorte encuadrado y guardado en Google Drive.", true);
+        $("prodImagenUrl").value = data.url;
+        cargarImagenEnEditorLinkedIn(data.url, true);
+        $("liUploadStatusTxt").textContent = "✓ Encuadre guardado";
+        mostrarMsg(msg, "Recorte centrado guardado en Google Drive. Ahora pulsa 'Guardar Producto'.", true);
       } catch (err) {
-        if (statusTxt) statusTxt.textContent = "Error";
-        mostrarMsg(msg, err.message.includes("Tainted")
-          ? "Por seguridad del navegador, selecciona la foto desde tu dispositivo en 'Subir foto' para recortarla."
-          : err.message, false);
+        $("liUploadStatusTxt").textContent = "Error al recortar";
+        mostrarMsg(msg, "No se pudo exportar por restricciones de origen de la URL externa. Sube la foto desde tu dispositivo para recortarla.", false);
       } finally {
         btn.disabled = false;
         btn.textContent = "Aplicar recorte centrado y guardar en Drive";
       }
     }
 
-    function subirArchivoConfig(input, fieldKey) {
+    async function subirArchivoConfig(input, fieldKey) {
       const file = input.files?.[0];
       if (!file) return;
-      const msg = $("msgAdminCfg");
-      mostrarMsg(msg, "Subiendo imagen a Google Drive...", true);
-
-      subirBase64Drive(file).then(url => {
-        if (url) {
-          if (fieldKey === "logo_url") {
-            $("cfgLogoUrl").value = url;
-            renderLogoHeader(url);
-          }
-          if (fieldKey === "portada_url") $("cfgPortadaUrl").value = url;
-          mostrarMsg(msg, "Imagen subida correctamente. Recuerda pulsar Guardar.", true);
-        } else {
-          mostrarMsg(msg, "No se pudo subir la imagen.", false);
+      const url = await subirBase64Drive(file);
+      if (url) {
+        if (fieldKey === "logo_url") {
+          $("cfgLogoUrl").value = url;
+          renderLogoHeader(url);
         }
-      });
+        if (fieldKey === "portada_url") $("cfgPortadaUrl").value = url;
+      }
     }
 
     function subirBase64Drive(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
-        reader.onload = async () => {
-          try {
-            const base64 = String(reader.result).split(",")[1];
-            const data = await postAdmin({
-              action: "uploadMedia",
-              fileName: file.name,
-              mimeType: file.type || "image/jpeg",
-              base64
-            });
-            resolve(data.ok ? data.url : null);
-          } catch (_) {
+        reader.onload = async (ev) => {
+          const base64 = ev.target.result.split(",")[1];
+          const data = await postAdmin({
+            action: "uploadMedia",
+            fileName: file.name,
+            mimeType: file.type,
+            base64
+          });
+          if (data.ok) resolve(data.url);
+          else {
+            alert(data.error || "Error subiendo imagen");
             resolve(null);
           }
         };
@@ -4632,31 +4660,16 @@
       });
     }
 
-    function cambiarTabAdmin(tabId, btn) {
-      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => {
-        b.classList.remove("btn-primary");
-        b.classList.add("btn-soft");
-      });
-      $(tabId).classList.add("active");
-      btn.classList.remove("btn-soft");
-      btn.classList.add("btn-primary");
-    }
-
     function cerrarModal(id) { $(id).classList.remove("open"); }
-
     function mostrarMsg(el, text, ok) {
       el.textContent = text;
       el.className = `status-msg ${ok ? "ok" : "err"}`;
       el.style.display = "block";
     }
-
-    function escHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+    function escHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
-    function escAttr(str) { return escHtml(str); }
+    function escAttr(s) { return escHtml(s); }
   </script>
 </body>
 </html>
