@@ -501,7 +501,7 @@
         <div class="brand-logo" id="brandLogo">KL</div>
         <div>
           <div class="brand-title" id="brandTitle" role="button" tabindex="0" onclick="abrirModalPin()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalPin();}">Kelié Lenses Beauty</div>
-          <div class="brand-sub" id="brandSub">Lentes de Contacto Maquillaje • Caracas, Venezuela</div>
+          <div class="brand-sub" id="brandSub">Lentes de Contacto &amp; Maquillaje · Caracas, Venezuela</div>
         </div>
       </div>
 
@@ -758,8 +758,7 @@
       <div class="admin-tabs">
         <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Tasa BCV y Ajustes</button>
         <button class="btn btn-soft" type="button" id="btnTabProductos" onclick="cambiarTabAdmin('tabProductos', this)">Productos</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabCola', this)">Órdenes en Cola (<span id="colaCountBadge">0</span>)</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Todos los Pedidos</button>
+        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
       </div>
@@ -1052,28 +1051,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: ÓRDENES EN COLA -->
-      <div class="admin-panel" id="tabCola">
-        <div class="admin-filter-row">
-          <div class="admin-quick-search">
-            <svg width="18" height="18" style="color: var(--acento); flex-shrink: 0;" aria-hidden="true"><use href="#ico-search"></use></svg>
-            <input type="search" id="colaSearchInput" placeholder="Buscar orden en cola por ID, cliente, teléfono..." oninput="renderColaOrdenesAdmin()" />
-          </div>
-          <select id="colaUbicacionFilter" class="admin-location-select" onchange="renderColaOrdenesAdmin()">
-            <option value="">Todas las ubicaciones / entregas</option>
-          </select>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / WhatsApp / Recibo</th><th>Entrega y Pago</th><th>Detalle</th><th>Estatus y Notificar</th></tr>
-            </thead>
-            <tbody id="adminColaBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB 4: TODOS LOS PEDIDOS -->
+      <!-- TAB 3: PEDIDOS -->
       <div class="admin-panel" id="tabPedidos">
         <div class="admin-filter-row">
           <div class="admin-quick-search">
@@ -1095,7 +1073,7 @@
         </div>
       </div>
 
-      <!-- TAB 5: MOVIMIENTOS DEBE/HABER -->
+      <!-- TAB 4: MOVIMIENTOS DEBE/HABER -->
       <div class="admin-panel" id="tabMovs">
         <div class="table-wrap">
           <table>
@@ -1107,7 +1085,7 @@
         </div>
       </div>
 
-      <!-- TAB 6: BALANCE Y GANANCIAS -->
+      <!-- TAB 5: BALANCE Y GANANCIAS -->
       <div class="admin-panel" id="tabBalance">
         <div class="kpi-grid" id="balanceKpiGrid"></div>
         <h4 style="font-size: 14px; font-weight: 800; margin: 14px 0 8px;">Historial de Compras / Lotes Ingresados (DEBE)</h4>
@@ -1132,7 +1110,7 @@
     </div>
   </div>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwm3SfDstC8VEPKtTr4bFPRqKAq2DytN1Q8Ebpo-89odiC-D83Qs4Ex3fK86OGMh6qofA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxhFDp2umsrqACpTRIqEh8aqMybrhcND3iMaf61mPpIzh31VxN7ENVM8UN9g414M_VA8A/exec";
 
     const DEFAULT_WHATSAPP = "584123868391";
     const DEFAULT_INSTAGRAM = "https://www.instagram.com/kelie_beautyve/";
@@ -1173,16 +1151,11 @@
       "CANCELADO": "Cancelada"
     };
 
-    const ESTADOS_DELIVERY_PERMITIDOS = new Set([
-      "EN PROCESO", "PROCESADO", "ENVIADO", "COMPLETADO",
-      "PENDIENTE", "NUEVO"
-    ]);
-
     let state = {
       config: {
         tasa_bcv: 937,
         nombre_tienda: "Kelié Lenses Beauty",
-        subtitulo_tienda: "Lentes de Contacto Maquillaje • Caracas, Venezuela",
+        subtitulo_tienda: "Lentes de Contacto & Maquillaje · Caracas, Venezuela",
         logo_url: "",
         portada_url: "",
         whatsapp_numero: DEFAULT_WHATSAPP,
@@ -1270,9 +1243,13 @@
       const dd = String(d.getDate()).padStart(2, "0");
       const mm = String(d.getMonth() + 1).padStart(2, "0");
       const yyyy = d.getFullYear();
-      const hh = String(d.getHours()).padStart(2, "0");
+      let h = d.getHours();
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12;
+      if (h === 0) h = 12;
+      const hh = String(h).padStart(2, "0");
       const min = String(d.getMinutes()).padStart(2, "0");
-      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+      return `${dd}/${mm}/${yyyy} ${hh}:${min} ${ampm}`;
     }
 
     function validarHexColor(hex) {
@@ -1399,11 +1376,6 @@
       return ETIQUETAS_ESTADO[norm] || norm;
     }
 
-    function esEstadoPermitidoDelivery(raw) {
-      const u = String(raw || "").trim().toUpperCase();
-      return ESTADOS_DELIVERY_PERMITIDOS.has(u);
-    }
-
     function formatearBadgeEstado(estadoRaw) {
       const est = obtenerEstadoPedidoNormalizado(estadoRaw);
       const label = obtenerEtiquetaEstado(est);
@@ -1436,7 +1408,7 @@
       const totBs = formatearBs(pedido.total_bs);
       const tipoEnvio = obtenerTipoEnvioBase(pedido.modalidad_entrega);
 
-      return `Tipo de envío: ${tipoEnvio}\n\nHola ${nom}, te escribimos de ${tienda}. El estatus de tu pedido ${cod} es: ${estLabel}. Detalle: ${det}. Total: ${totUsd} (${totBs}).`;
+      return `Hola ${nom}, te escribimos de ${tienda}. El estatus de tu pedido ${cod} es: ${estLabel}. Detalle: ${det}. Total: ${totUsd} (${totBs}). Tipo de envío: ${tipoEnvio}.`;
     }
 
     function parsearDatosGuia(modalidadRaw) {
@@ -1482,11 +1454,11 @@
     function abrirReciboPedido(pedido) {
       if (!pedido) return;
       const tienda = limpiarSimboloAmpersand(state.config.nombre_tienda || "Kelié Lenses Beauty");
-      const subtitulo = limpiarSimboloAmpersand(state.config.subtitulo_tienda || "Lentes de Contacto & Maquillaje • Caracas, Venezuela");
+      const subtitulo = String(state.config.subtitulo_tienda || "Lentes de Contacto & Maquillaje · Caracas, Venezuela").trim();
       const fechaFmt = formatearFechaHora(pedido.fecha);
       const guia = parsearDatosGuia(pedido.modalidad_entrega);
-      const itemsHtml = limpiarSimboloAmpersand(pedido.detalle_items || "")
-        .split(/\s*,\s*/)
+      const itemsHtml = String(pedido.detalle_items || "")
+        .split(/\s*\|\s*/)
         .filter(Boolean)
         .map(it => `<div class="item-linea">• ${escapeHtml(it)}</div>`)
         .join("");
@@ -1543,9 +1515,8 @@
     .sec-title { font-size: 11.5px; font-weight: 800; color: #665E80; letter-spacing: 0.6px; margin: 16px 0 8px; text-transform: uppercase; }
     .dato { font-size: 13.5px; margin-bottom: 5px; }
     .sep { border: none; border-top: 1px solid #EAE4F2; margin: 14px 0; }
-    .item-linea { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; line-height: 1.4; }
-    .totales-recibo { margin-top: 12px; padding: 10px 12px; background: #FAF8FC; border: 1px solid #EAE4F2; border-radius: 10px; font-size: 13.5px; }
-    .totales-recibo div { display: flex; justify-content: space-between; margin: 3px 0; }
+    .item-linea { font-size: 13.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.45; }
+    .total-bs-linea { font-size: 13.5px; font-weight: 800; color: #1F1B1D; margin-top: 10px; }
     .gracias { text-align: center; font-size: 12.5px; color: #665E80; margin: 14px 0 8px; }
     .corte-linea { text-align: center; border-top: 2px dashed #3D2A22; margin: 22px 0 18px; position: relative; }
     .corte-linea span { position: relative; top: -10px; background: #FFFFFF; padding: 0 10px; font-size: 11px; font-weight: 800; color: #2B1D17; letter-spacing: 0.5px; }
@@ -1576,11 +1547,9 @@
 
     <div class="sec-title">DESCRIPCIÓN Y CANTIDAD</div>
     ${itemsHtml}
+    <div class="total-bs-linea"><b>Total en Bolívares:</b> ${escapeHtml(formatearBs(pedido.total_bs))}</div>
 
-    <div class="totales-recibo">
-      <div><span><b>Total USD:</b></span><span><b>${escapeHtml(formatearUsd(pedido.total_usd))}</b></span></div>
-      <div><span><b>Total en Bolívares:</b></span><span><b>${escapeHtml(formatearBs(pedido.total_bs))}</b></span></div>
-    </div>
+    <hr class="sep" />
 
     <div class="gracias">¡Gracias por tu compra en ${escapeHtml(tienda)}!</div>
 
@@ -2416,7 +2385,7 @@
             ...state.config,
             ...cfgServer,
             nombre_tienda: "Kelié Lenses Beauty",
-            subtitulo_tienda: limpiarSimboloAmpersand(cfgServer.subtitulo_tienda || state.config.subtitulo_tienda),
+            subtitulo_tienda: String(cfgServer.subtitulo_tienda || state.config.subtitulo_tienda).trim(),
             entregas_linea: limpiarSimboloAmpersand(cfgServer.entregas_linea || DEFAULT_ENTREGAS_LINEA),
             tasa_bcv: Number(cfgServer.tasa_bcv) || 937,
             whatsapp_numero: (cfgServer.whatsapp_numero || DEFAULT_WHATSAPP).replace(/\D/g, "") || DEFAULT_WHATSAPP,
@@ -2447,7 +2416,7 @@
 
     function renderHeaderYConfig() {
       const tiendaNombre = "Kelié Lenses Beauty";
-      const subtitulo = limpiarSimboloAmpersand(state.config.subtitulo_tienda || "Lentes de Contacto Maquillaje • Caracas, Venezuela");
+      const subtitulo = String(state.config.subtitulo_tienda || "Lentes de Contacto & Maquillaje · Caracas, Venezuela").trim();
       const entregasLinea = limpiarSimboloAmpersand(state.config.entregas_linea || DEFAULT_ENTREGAS_LINEA);
 
       document.title = `${tiendaNombre} — Catálogo`;
@@ -2698,6 +2667,7 @@
           key,
           id: p.id,
           nombre: limpiarSimboloAmpersand(p.nombre),
+          detalle: limpiarSimboloAmpersand(p.detalle || ""),
           variante,
           precio_usd: Number(p.precio_usd) || 0,
           promo_divisas_usd: Number(p.promo_divisas_usd) || 0,
@@ -2942,7 +2912,7 @@
           cliente_telefono: telValid.digits,
           modalidad_entrega: detCheck.entregaFinal,
           metodo_pago: detCheck.metodoPagoFinal,
-          detalle_items: data.detalle_items || state.carrito.map(i => `${i.nombre}${i.variante ? " (" + i.variante + ")" : ""} x${i.cantidad}`).join(", "),
+          detalle_items: data.detalle_items || state.carrito.map(i => `${i.cantidad}x ${i.nombre}${i.variante ? " (" + i.variante + ")" : ""}${i.detalle ? " — " + i.detalle : ""}`).join(" | "),
           total_usd: data.total_usd !== undefined ? data.total_usd : totales.totalUsd,
           total_bs: data.total_bs !== undefined ? data.total_bs : totales.totalBs
         };
@@ -3128,7 +3098,7 @@
           ...state.config,
           ...cfgServer,
           nombre_tienda: "Kelié Lenses Beauty",
-          subtitulo_tienda: limpiarSimboloAmpersand(cfgServer.subtitulo_tienda || state.config.subtitulo_tienda),
+          subtitulo_tienda: String(cfgServer.subtitulo_tienda || state.config.subtitulo_tienda).trim(),
           entregas_linea: limpiarSimboloAmpersand(cfgServer.entregas_linea || DEFAULT_ENTREGAS_LINEA),
           color_primario: validarHexColor(cfgServer.color_primario) || state.config.color_primario || "#3D2A22",
           color_fondo: validarHexColor(cfgServer.color_fondo) || state.config.color_fondo || "#FFFFFF",
@@ -3167,7 +3137,6 @@
       renderColoresConstructor();
       filtrarAdminCatalogo();
       poblarFiltrosUbicacionAdmin();
-      renderColaOrdenesAdmin();
       filtrarPedidosAdmin();
       renderMovimientosAdmin();
       renderBalanceAdmin();
@@ -3309,7 +3278,7 @@
           ...state.config,
           tasa_bcv: tasa,
           nombre_tienda: "Kelié Lenses Beauty",
-          subtitulo_tienda: limpiarSimboloAmpersand(state.config.subtitulo_tienda),
+          subtitulo_tienda: String(state.config.subtitulo_tienda || "").trim(),
           entregas_linea: limpiarSimboloAmpersand(state.config.entregas_linea),
           logo_url: document.getElementById("cfgLogoUrl").value.trim(),
           portada_url: document.getElementById("cfgPortadaUrl").value.trim(),
@@ -4180,13 +4149,7 @@
       const optsHtml = `<option value="">Todas las ubicaciones / entregas</option>` +
         locs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join("");
 
-      const selCola = document.getElementById("colaUbicacionFilter");
       const selPed = document.getElementById("pedidosUbicacionFilter");
-      if (selCola) {
-        const prev = selCola.value;
-        selCola.innerHTML = optsHtml;
-        if (prev && locs.includes(prev)) selCola.value = prev;
-      }
       if (selPed) {
         const prev = selPed.value;
         selPed.innerHTML = optsHtml;
@@ -4216,54 +4179,6 @@
             ? `<a class="btn-wa-status" href="${escapeHtml(waStatusHref)}" target="_blank" rel="noopener noreferrer">Notificar WhatsApp</a>`
             : ""}
         </div>`;
-    }
-
-    function renderColaOrdenesAdmin() {
-      const enCola = state.pedidos.filter(p => esEstadoPermitidoDelivery(p.estado));
-      document.getElementById("colaCountBadge").textContent = String(enCola.length);
-
-      const q = normalizarTexto((document.getElementById("colaSearchInput") || {}).value || "");
-      const locFiltro = (document.getElementById("colaUbicacionFilter") || {}).value || "";
-
-      const filtradas = enCola.filter(p => {
-        if (!coincideUbicacionPedido(p, locFiltro)) return false;
-        if (!q) return true;
-        const txt = normalizarTexto(`${p.id_pedido || ""} ${p.cliente_nombre || ""} ${p.cliente_telefono || ""} ${p.modalidad_entrega || ""} ${p.detalle_items || ""}`);
-        return txt.includes(q);
-      });
-
-      const tbody = document.getElementById("adminColaBody");
-      if (!filtradas.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--texto-suave); padding:16px;">No hay órdenes en cola con este filtro.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtradas.map(p => {
-        const estNorm = obtenerEstadoPedidoNormalizado(p.estado);
-        const idSafe = escapeHtml(p.id_pedido || "");
-        const optionsHtml = ESTADOS_PEDIDO_ORDEN.map(st =>
-          `<option value="${st}" ${estNorm === st ? "selected" : ""}>${escapeHtml(obtenerEtiquetaEstado(st))}</option>`
-        ).join("");
-
-        return `
-          <tr>
-            <td><b>${idSafe}</b></td>
-            <td>${escapeHtml(formatearFechaHora(p.fecha))}</td>
-            <td>${construirCeldaClienteAcciones(p)}</td>
-            <td>
-              <div><b>Entrega:</b> ${escapeHtml(limpiarSimboloAmpersand(p.modalidad_entrega || ""))}</div>
-              <div style="margin-top:2px;"><b>Pago:</b> ${escapeHtml(limpiarSimboloAmpersand(p.metodo_pago || ""))}</div>
-              <div style="margin-top:4px; font-weight:800; color:var(--acento);">${formatearUsd(p.total_usd)} • ${escapeHtml(formatearBs(p.total_bs))}</div>
-            </td>
-            <td>${escapeHtml(limpiarSimboloAmpersand(p.detalle_items || ""))}</td>
-            <td>
-              <div style="margin-bottom:5px;">${formatearBadgeEstado(estNorm)}</div>
-              <select class="admin-location-select" style="min-width:140px; padding:5px 8px; font-size:12px;" onchange="cambiarEstadoPedidoAdmin('${idSafe}', this.value)">
-                ${optionsHtml}
-              </select>
-            </td>
-          </tr>`;
-      }).join("");
     }
 
     async function cambiarEstadoPedidoAdmin(idPedido, nuevoEstado) {
