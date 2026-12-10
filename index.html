@@ -39,15 +39,25 @@
     .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer; }
     .brand-sub { font-size: 12px; opacity: 0.92; }
 
-    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
     .top-pill {
       background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
       border: 1px solid rgba(255,255,255,0.45); color: var(--blanco);
       padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; white-space: nowrap;
       transition: transform 0.12s ease, background 0.15s ease;
     }
     .top-pill:hover { background: rgba(255,255,255,0.34); transform: scale(1.03); }
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 10px; }
+      .top-actions { width: 100%; gap: 5px; justify-content: space-between; }
+      .top-pill {
+        flex: 1 1 0; min-width: 0;
+        padding: 6px 6px; font-size: 10.5px; gap: 4px;
+      }
+      .top-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
+    }
 
     .btn {
       border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
@@ -103,17 +113,20 @@
       padding: 18px; margin-top: 18px; text-align: center;
       box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
     }
-    .footer-contact-title { font-size: 14.5px; font-weight: 800; color: var(--texto); margin-bottom: 12px; }
+    .footer-contact-title {
+      display: inline-block; background: var(--acento); color: var(--blanco);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.8px;
+      padding: 6px 14px; border-radius: 6px; margin-bottom: 14px;
+    }
     .footer-pills-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
     .footer-pill {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      text-decoration: none; color: #FFFFFF; transition: transform 0.12s ease, filter 0.15s ease;
+      text-decoration: none; color: #FFFFFF;
+      background: linear-gradient(135deg, var(--primario), var(--acento));
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
-    .footer-pill:hover { transform: scale(1.04); filter: brightness(1.06); }
-    .footer-pill.ig { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); }
-    .footer-pill.tt { background: #111111; }
-    .footer-pill.wa { background: #25D366; }
+    .footer-pill:hover { transform: scale(1.04); filter: brightness(1.1); }
 
     .controls-bar { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .search-input {
@@ -567,27 +580,23 @@
     </section>
 
     <footer class="footer-contact-card" aria-label="Redes y contacto">
-      <div class="footer-contact-title">¿En dónde escribirnos? Contáctanos @</div>
+      <div><span class="footer-contact-title">¿En dónde escribirnos? Contáctanos @</span></div>
       <div class="footer-pills-row">
-        <a class="footer-pill ig" href="https://www.instagram.com/kelie_lenses?knvt=MXMyeml5bm81bHVm" target="_blank" rel="noopener noreferrer">
+        <a class="footer-pill" href="https://www.instagram.com/kelie_lenses?knvt=MXMyeml5bm81bHVm" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg>
           <span>@kelie_lenses</span>
         </a>
-        <a class="footer-pill ig" href="https://www.instagram.com/kelie_beautyve?bqrl=djBvMDZxYjBtb2tv" target="_blank" rel="noopener noreferrer">
+        <a class="footer-pill" href="https://www.instagram.com/kelie_beautyve?bqrl=djBvMDZxYjBtb2tv" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg>
           <span>@kelie_beautyve</span>
         </a>
-        <a class="footer-pill tt" href="https://www.tiktok.com/@kelie_lenses?_r=1&_t=ZS-9C7EMKKK4Yf" target="_blank" rel="noopener noreferrer">
+        <a class="footer-pill" href="https://www.tiktok.com/@kelie_lenses?_r=1&_t=ZS-9C7EMKKK4Yf" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
           <span>@kelie_lenses</span>
         </a>
-        <a class="footer-pill tt" href="https://www.tiktok.com/@kelie_beautyve?_r=1&_t=ZS-9C7ILoKMgOC" target="_blank" rel="noopener noreferrer">
+        <a class="footer-pill" href="https://www.tiktok.com/@kelie_beautyve?_r=1&_t=ZS-9C7ILoKMgOC" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
           <span>@kelie_beautyve</span>
-        </a>
-        <a id="footerWhatsApp" class="footer-pill wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-wa"></use></svg>
-          <span id="footerWaText">+58 412-3868391</span>
         </a>
       </div>
     </footer>
@@ -2533,14 +2542,10 @@
       const fabWa = document.getElementById("fabWhatsApp");
       const hdrWa = document.getElementById("headerWhatsApp");
       const hdrWaTxt = document.getElementById("headerWaText");
-      const ftrWa = document.getElementById("footerWhatsApp");
-      const ftrWaTxt = document.getElementById("footerWaText");
 
       if (fabWa) fabWa.href = waHref;
       if (hdrWa) hdrWa.href = waHref;
       if (hdrWaTxt) hdrWaTxt.textContent = waMostrar;
-      if (ftrWa) ftrWa.href = waHref;
-      if (ftrWaTxt) ftrWaTxt.textContent = waMostrar;
 
       const pausada = String(state.config.estado_tienda).toUpperCase() === "PAUSADO";
       document.getElementById("bannerPausa").style.display = pausada ? "block" : "none";
