@@ -154,45 +154,11 @@
     .var-chip-btn {
       border: 1.5px solid var(--borde); background: #FAF9FC; color: var(--texto);
       border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700;
-      cursor: pointer; transition: all 0.12s ease; display: inline-flex; align-items: center; gap: 5px;
+      cursor: pointer; transition: all 0.12s ease;
     }
     .var-chip-btn:hover { border-color: var(--primario); }
     .var-chip-btn.active {
       background: var(--primario); color: var(--blanco); border-color: var(--primario);
-    }
-    .var-chip-dot {
-      width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0;
-    }
-
-    /* Constructor de colores con imagen en el Admin */
-    .color-builder-box {
-      background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 12px;
-      padding: 11px; margin-top: 4px;
-    }
-    .color-builder-row {
-      display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center;
-    }
-    @media (max-width: 640px) {
-      .color-builder-row { grid-template-columns: 1fr; }
-    }
-    .color-builder-list {
-      display: flex; flex-direction: column; gap: 7px; margin-top: 10px;
-    }
-    .color-builder-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 10px;
-      padding: 7px 10px; font-size: 12.5px; flex-wrap: wrap;
-    }
-    .color-builder-left {
-      display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;
-    }
-    .color-builder-thumb {
-      width: 38px; height: 48px; border-radius: 7px; object-fit: contain;
-      border: 1px solid var(--borde); background: #FFFFFF; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--texto-suave);
-    }
-    .color-builder-actions {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     }
 
     .price-box { margin-top: auto; padding-top: 8px; }
@@ -817,7 +783,7 @@
         <img id="lbImg" src="" alt="" />
       </div>
       <div id="lbVariantesBox" style="margin-bottom: 12px; text-align: left; display: none;">
-        <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona color / opción:</div>
+        <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona opción / tono:</div>
         <div class="var-chips-wrap" id="lbVariantesChips"></div>
       </div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
@@ -871,6 +837,7 @@
           Para envíos por encomienda nacional el pago del pedido debe realizarse previamente por vía digital (<b>Pago Móvil, Zelle, Binance, Zinli</b>). El flete de la agencia viaja <b>Cobro en Destino</b>.
         </div>
 
+        <!-- DATOS OBLIGATORIOS PARA DELIVERY -->
         <div class="checkout-subcard" id="boxDatosDelivery" style="display: none;">
           <div class="checkout-subcard-title">
             <span>Datos Obligatorios para Delivery</span>
@@ -885,6 +852,7 @@
           </div>
         </div>
 
+        <!-- DATOS OBLIGATORIOS PARA ENCOMIENDAS: NOMBRE, APELLIDO, CÉDULA, TELÉFONO, ESTADO, DIRECCIÓN DE LA AGENCIA -->
         <div class="checkout-subcard" id="boxDatosEncomienda" style="display: none;">
           <div class="checkout-subcard-title">
             <span>Datos Obligatorios de Agencia de Envío</span>
@@ -1116,21 +1084,11 @@
               <div class="field"><label>Categoría</label><select id="prodCategoria" onchange="actualizarVistaPreviaTextos()"></select></div>
               <div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" oninput="actualizarVistaPreviaTextos()" placeholder="Ej. Lentes Hidrocor" /></div>
               <div class="field"><label>Detalle / Descripción</label><input type="text" id="prodDetalle" oninput="actualizarVistaPreviaTextos()" placeholder="Ej. Duración anual + estuche" /></div>
-
-              <!-- CONSTRUCTOR DE COLORES / OPCIONES CON FOTO ASOCIADA -->
               <div class="field" style="grid-column: 1 / -1;">
-                <label>Colores / Tonos del Producto (Agrega cada color y adjúntale su foto)</label>
-                <div class="color-builder-box">
-                  <div class="color-builder-row">
-                    <input type="text" id="nuevoColorNombreInput" placeholder="Color (ej. Negro, Miel, Verde...)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarColorConFotoAdmin();}" />
-                    <input type="file" id="nuevoColorFotoFile" accept="image/*" style="padding: 6px; font-size: 12px;" />
-                    <button type="button" class="btn btn-primary btn-sm" id="btnAgregarColorFoto" onclick="agregarColorConFotoAdmin()">+ Agregar</button>
-                  </div>
-                  <div class="color-builder-list" id="listaColoresConstructor"></div>
-                </div>
-                <input type="hidden" id="prodOpciones" value="" />
+                <label>Mini-opciones / Colores / Tonos (separados por coma, opcional)</label>
+                <input type="text" id="prodOpciones" placeholder="Ej. Miel, Gris, Verde Esmeralda, Azul Ice (el cliente elegirá antes de agregar)" />
+                <small style="color: var(--texto-suave);">Si colocas colores o tonos aquí, aparecerán como botones dentro de este mismo producto.</small>
               </div>
-
               <div class="field"><label>Precio Venta BCV (USD) *</label><input type="number" step="0.01" id="prodPrecioUsd" oninput="actualizarVistaPreviaTextos()" placeholder="0.00" /></div>
               <div class="field"><label>Precio Promo Divisas (opcional)</label><input type="number" step="0.01" id="prodPromoUsd" placeholder="0.00" /></div>
               <div class="field">
@@ -1143,11 +1101,9 @@
                 <input type="number" step="1" id="prodStock" value="5" oninput="actualizarVistaPreviaTextos()" />
               </div>
               <div class="field" style="grid-column: 1 / -1;">
-                <label>Foto Principal del Producto (Subir nueva o pegar URL existente)</label>
+                <label>Foto del Producto (Subir nueva o pegar URL existente)</label>
                 <input type="file" id="prodFotoFile" accept="image/*" onchange="subirFotoProducto(this)" />
-                <input type="text" id="prodImagenUrl" placeholder="URL de imagen principal" style="margin-top: 6px;" oninput="cargarImagenEnEditorLinkedIn(this.value, true)" />
-                <input type="hidden" id="prodImagenUrl2" value="" />
-                <input type="hidden" id="prodImagenUrl3" value="" />
+                <input type="text" id="prodImagenUrl" placeholder="URL de imagen" style="margin-top: 6px;" oninput="cargarImagenEnEditorLinkedIn(this.value, true)" />
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
@@ -1380,9 +1336,9 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxpIsjb_o99rhkskGWd0yJ4YKf9iLP7RIGX1IwkLV73LK0JNyvAfSR9MKsiVZuj1QbIbA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbz1EbG58In4pjbjQrYKuvMI8NTTvID6gKHgO8R56KSDo8EKEMQXT5WMKjcRbWkolLO1DQ/exec";
     const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v21";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v20";
 
     const SOCIAL_CONFIG = {
       whatsapp: "584123868391",
@@ -1423,9 +1379,7 @@
       ["prodPromoUsd", "precio_promo_divisas", ""],
       ["prodCostoUsd", "costo_unitario_usd", ""],
       ["prodStock", "stock", 0],
-      ["prodImagenUrl", "imagen_url", ""],
-      ["prodImagenUrl2", "imagen_url_2", ""],
-      ["prodImagenUrl3", "imagen_url_3", ""]
+      ["prodImagenUrl", "imagen_url", ""]
     ];
 
     let state = {
@@ -1455,8 +1409,7 @@
       adminPin: "",
       adminData: null,
       adminPagosCatalogo: [...METODOS_PAGO_DEFAULT],
-      adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT],
-      colorItemsDraft: []
+      adminEntregasCatalogo: [...LUGARES_ENTREGA_DEFAULT]
     };
 
     const liCrop = {
@@ -1494,225 +1447,23 @@
       return String(metodo || "").trim().toLowerCase() === "pago mixto";
     }
 
-    function swatchColorCss(nombreColor) {
-      const n = String(nombreColor || "").toLowerCase().trim();
-      const mapa = {
-        "negro": "#1A1A1A", "black": "#1A1A1A",
-        "blanco": "#FFFFFF", "white": "#FFFFFF",
-        "rojo": "#C62828", "red": "#C62828",
-        "vino": "#7B1E3A", "borgoña": "#6D1B35", "burgundy": "#6D1B35",
-        "rosa": "#E96B9B", "pink": "#E96B9B", "fucsia": "#D81B60",
-        "morado": "#7E57C2", "lila": "#B39DDB", "purple": "#7E57C2",
-        "azul": "#1E88E5", "blue": "#1E88E5", "azul ice": "#81D4FA",
-        "verde": "#2E7D32", "green": "#2E7D32", "verde esmeralda": "#00897B", "esmeralda": "#00897B",
-        "miel": "#C68B2C", "honey": "#C68B2C", "ambar": "#D98A1C", "ámbar": "#D98A1C",
-        "gris": "#757575", "gray": "#757575", "grey": "#757575",
-        "cafe": "#5D4037", "café": "#5D4037", "marron": "#4E342E", "marrón": "#4E342E", "chocolate": "#3E2723",
-        "nude": "#D7A892", "beige": "#E5D3B3", "durazno": "#F4A261", "coral": "#FF7043",
-        "dorado": "#D4AF37", "gold": "#D4AF37", "plateado": "#BDBDBD", "silver": "#BDBDBD",
-        "naranja": "#FB8C00", "amarillo": "#FDD835"
-      };
-      if (mapa[n]) return mapa[n];
-      for (const k of Object.keys(mapa)) {
-        if (n.includes(k)) return mapa[k];
-      }
-      return "#8D7B9E";
-    }
-
-    // Soporta tanto [OPCIONES: Negro, Miel] como [OPCIONES: Negro::https://..., Miel::https://...]
     function extraerDetalleYOpciones(rawDetalle) {
       const str = String(rawDetalle || "").trim();
       const match = str.match(/\[OPCIONES:\s*([^\]]+)\]/i);
       if (!match) {
-        return { descripcion: str, opciones: [], items: [] };
+        return { descripcion: str, opciones: [] };
       }
       const descripcion = str.replace(match[0], "").replace(/\s*\|\s*$/, "").trim();
-      const items = [];
-      const opciones = [];
-
-      const partesRaw = match[1].split(/[|,]/).map(s => s.trim()).filter(Boolean);
-      for (const chunk of partesRaw) {
-        const partes = chunk.split("::");
-        const nombre = String(partes[0] || "").trim();
-        const imagen = String(partes[1] || "").trim();
-        const hidden = String(partes[2] || "").trim().toUpperCase() === "HIDDEN";
-        if (!nombre || hidden) continue;
-        opciones.push(nombre);
-        items.push({ nombre, imagen });
-      }
-      return { descripcion, opciones, items };
+      const opciones = match[1].split(",").map(s => s.trim()).filter(Boolean);
+      return { descripcion, opciones };
     }
 
-    function serializarItemsColor(items) {
-      const limpios = (Array.isArray(items) ? items : [])
-        .map(it => ({
-          nombre: String(it?.nombre || "").trim(),
-          imagen: String(it?.imagen || "").trim()
-        }))
-        .filter(it => Boolean(it.nombre));
-
-      if (!limpios.length) return "";
-      const tieneFotos = limpios.some(it => Boolean(it.imagen));
-      if (!tieneFotos) {
-        return limpios.map(it => it.nombre).join(", ");
-      }
-      return limpios.map(it => it.imagen ? `${it.nombre}::${it.imagen}` : it.nombre).join(", ");
-    }
-
-    function combinarDetalleYOpciones(descripcion, opcionesSerializadas) {
+    function combinarDetalleYOpciones(descripcion, opcionesRaw) {
       const desc = String(descripcion || "").trim();
-      const optsStr = String(opcionesSerializadas || "").trim();
-      if (!optsStr) return desc;
-      const tag = `[OPCIONES: ${optsStr}]`;
+      const opts = String(opcionesRaw || "").split(",").map(s => s.trim()).filter(Boolean);
+      if (!opts.length) return desc;
+      const tag = `[OPCIONES: ${opts.join(", ")}]`;
       return desc ? `${desc} | ${tag}` : tag;
-    }
-
-    function obtenerImagenActivaProducto(prod, opcionElegida = "") {
-      if (!prod) return "";
-      const { items } = extraerDetalleYOpciones(prod.detalle_variante);
-      if (opcionElegida && items.length) {
-        const match = items.find(it => it.nombre.toLowerCase() === String(opcionElegida).trim().toLowerCase());
-        if (match && match.imagen) return match.imagen;
-      }
-      return prod.imagen_url || "";
-    }
-
-    function renderConstructorColoresAdmin() {
-      const listEl = $("listaColoresConstructor");
-      const hiddenInput = $("prodOpciones");
-      if (!listEl) return;
-
-      const items = state.colorItemsDraft || [];
-      if (hiddenInput) hiddenInput.value = serializarItemsColor(items);
-
-      if (!items.length) {
-        listEl.innerHTML = `<small style="color: var(--texto-suave);">Sin colores agregados. Escribe un color (ej. "Negro"), adjunta su foto si deseas y pulsa <b>+ Agregar</b>.</small>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map((it, idx) => {
-        const thumbHtml = it.imagen
-          ? `<img class="color-builder-thumb" src="${escAttr(it.imagen)}" alt="${escAttr(it.nombre)}" />`
-          : `<div class="color-builder-thumb">Sin foto</div>`;
-        return `
-          <div class="color-builder-item">
-            <div class="color-builder-left">
-              ${thumbHtml}
-              <div>
-                <div style="font-weight: 800; color: var(--texto); display:flex; align-items:center; gap:6px;">
-                  <span class="swatch-dot" style="background:${escAttr(swatchColorCss(it.nombre))};"></span>
-                  <span>${escHtml(it.nombre)}</span>
-                </div>
-                <small style="color: var(--texto-suave);">${it.imagen ? "Foto asignada ✓" : "Usa foto principal del producto"}</small>
-              </div>
-            </div>
-            <div class="color-builder-actions">
-              <label class="btn btn-soft btn-sm" style="cursor:pointer; margin:0;">
-                <span>${it.imagen ? "Cambiar foto" : "Adjuntar foto"}</span>
-                <input type="file" accept="image/*" style="display:none;" onchange="subirFotoColorExistente(${idx}, this)" />
-              </label>
-              <button type="button" class="btn btn-danger btn-sm" onclick="eliminarColorDraft(${idx})" title="Quitar color">✕</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function agregarColorConFotoAdmin() {
-      const nombreInput = $("nuevoColorNombreInput");
-      const fileInput = $("nuevoColorFotoFile");
-      const btn = $("btnAgregarColorFoto");
-      const msg = $("msgAdminProd");
-
-      const nombre = String(nombreInput?.value || "").trim();
-      if (!nombre) {
-        mostrarMsg(msg, "Escribe el nombre del color (por ejemplo: Negro) antes de pulsar Agregar.", false);
-        nombreInput?.focus();
-        return;
-      }
-
-      const file = fileInput?.files && fileInput.files[0];
-      let urlFoto = "";
-
-      if (file) {
-        btn.disabled = true;
-        btn.textContent = "Subiendo...";
-        try {
-          const base64 = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result || "").split(",")[1]);
-            reader.onerror = reject;
-            reader.readAsDataURL(file);
-          });
-          const data = await postAdmin({
-            action: "uploadMedia",
-            fileName: file.name,
-            mimeType: file.type,
-            base64
-          });
-          if (!data.ok) throw new Error(data.error || "No se pudo subir la foto del color.");
-          urlFoto = data.url;
-        } catch (err) {
-          mostrarMsg(msg, err.message || "Error al subir la foto del color.", false);
-          btn.disabled = false;
-          btn.textContent = "+ Agregar";
-          return;
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "+ Agregar";
-        }
-      }
-
-      const idxExistente = state.colorItemsDraft.findIndex(x => x.nombre.toLowerCase() === nombre.toLowerCase());
-      if (idxExistente >= 0) {
-        state.colorItemsDraft[idxExistente].nombre = nombre;
-        if (urlFoto) state.colorItemsDraft[idxExistente].imagen = urlFoto;
-      } else {
-        state.colorItemsDraft.push({ nombre, imagen: urlFoto });
-      }
-
-      nombreInput.value = "";
-      if (fileInput) fileInput.value = "";
-      renderConstructorColoresAdmin();
-      if (urlFoto) cargarImagenEnEditorLinkedIn(urlFoto, false);
-    }
-
-    async function subirFotoColorExistente(idx, inputEl) {
-      const file = inputEl?.files && inputEl.files[0];
-      const item = state.colorItemsDraft[idx];
-      if (!file || !item) return;
-
-      const msg = $("msgAdminProd");
-      mostrarMsg(msg, `Subiendo foto para "${item.nombre}"...`, true);
-
-      try {
-        const base64 = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || "").split(",")[1]);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-        const data = await postAdmin({
-          action: "uploadMedia",
-          fileName: file.name,
-          mimeType: file.type,
-          base64
-        });
-        if (!data.ok) throw new Error(data.error || "No se pudo subir la foto.");
-        state.colorItemsDraft[idx].imagen = data.url;
-        renderConstructorColoresAdmin();
-        cargarImagenEnEditorLinkedIn(data.url, false);
-        mostrarMsg(msg, `Foto actualizada para el color "${item.nombre}". Pulsa 'Guardar Producto' para confirmar.`, true);
-      } catch (err) {
-        mostrarMsg(msg, err.message || "Error al subir foto del color.", false);
-      } finally {
-        inputEl.value = "";
-      }
-    }
-
-    function eliminarColorDraft(idx) {
-      state.colorItemsDraft.splice(idx, 1);
-      renderConstructorColoresAdmin();
     }
 
     function normalizarTextoEntrega(txt) {
@@ -1803,7 +1554,6 @@
       iniciarSecuenciaMarcaAgua();
       poblarPaises();
       aplicarTemaYMarca();
-      renderConstructorColoresAdmin();
       cargarCatalogo();
       verificarParametroRastreoUrl();
       inicializarEventosArrastreLinkedIn();
@@ -2255,23 +2005,19 @@
         const stock = Number(p.stock) || 0;
         const sinStock = stock <= 0;
         const promoHtml = tienePromo ? `<div class="price-promo">Promo divisas: $${promoNum.toFixed(2)}</div>` : "";
-
-        const { descripcion, opciones } = extraerDetalleYOpciones(p.detalle_variante);
-        const selOpt = state.selectedVariants[String(p.id)] || (opciones[0] || "");
-        const fotoActiva = obtenerImagenActivaProducto(p, selOpt);
-
-        const tieneFoto = Boolean(fotoActiva);
+        const tieneFoto = Boolean(p.imagen_url);
         const imgHtml = tieneFoto
-          ? `<img src="${escAttr(fotoActiva)}" alt="${escAttr(p.nombre)}${selOpt ? ` - ${escAttr(selOpt)}` : ""}" loading="lazy" decoding="async" />`
+          ? `<img src="${escAttr(p.imagen_url)}" alt="${escAttr(p.nombre)}" loading="lazy" decoding="async" />`
           : `<span style="font-size: 28px; font-weight: 800; color: var(--acento); opacity: 0.45;">${escHtml(p.categoria.slice(0, 2).toUpperCase())}</span>`;
         const clickAttrs = `class="card-img clickable" onclick="abrirLightbox('${escAttr(p.id)}')" title="Ver ficha completa del producto"`;
 
+        const { descripcion, opciones } = extraerDetalleYOpciones(p.detalle_variante);
+        const selOpt = state.selectedVariants[String(p.id)] || (opciones[0] || "");
         const opcionesHtml = opciones.length
           ? `<div class="var-chips-wrap">
               ${opciones.map(opt => `
                 <button type="button" class="var-chip-btn ${opt === selOpt ? "active" : ""}" onclick="seleccionarVarianteProducto('${escAttr(p.id)}', '${escAttr(opt)}')">
-                  <span class="var-chip-dot" style="background:${escAttr(swatchColorCss(opt))};"></span>
-                  <span>${escHtml(opt)}</span>
+                  ${escHtml(opt)}
                 </button>
               `).join("")}
             </div>`
@@ -2321,20 +2067,9 @@
       const selOpt = state.selectedVariants[String(prodId)] || opciones[0];
       chipsContainer.innerHTML = opciones.map(opt => `
         <button type="button" class="var-chip-btn ${opt === selOpt ? "active" : ""}" onclick="seleccionarVarianteProducto('${escAttr(prod.id)}', '${escAttr(opt)}')">
-          <span class="var-chip-dot" style="background:${escAttr(swatchColorCss(opt))};"></span>
-          <span>${escHtml(opt)}</span>
+          ${escHtml(opt)}
         </button>
       `).join("");
-
-      const imgWrap = document.querySelector("#modalLightbox .lightbox-img-wrap");
-      const fotoActiva = obtenerImagenActivaProducto(prod, selOpt);
-      if (fotoActiva) {
-        $("lbImg").src = fotoActiva;
-        $("lbImg").alt = `${prod.nombre || "Producto"}${selOpt ? ` - ${selOpt}` : ""}`;
-        if (imgWrap) imgWrap.style.display = "flex";
-      } else if (imgWrap) {
-        imgWrap.style.display = "none";
-      }
     }
 
     function abrirLightbox(prodId) {
@@ -2345,15 +2080,13 @@
       const precioUsd = Number(prod.precio_bcv_usd) || 0;
       const stock = Number(prod.stock) || 0;
       const imgWrap = document.querySelector("#modalLightbox .lightbox-img-wrap");
-      const { descripcion, opciones } = extraerDetalleYOpciones(prod.detalle_variante);
-      const selOpt = state.selectedVariants[String(prod.id)] || (opciones[0] || "");
-      const fotoActiva = obtenerImagenActivaProducto(prod, selOpt);
+      const { descripcion } = extraerDetalleYOpciones(prod.detalle_variante);
 
       $("lbTitulo").textContent = prod.nombre || "";
       $("lbDetalle").textContent = [prod.categoria, descripcion].filter(Boolean).join(" • ");
-      if (fotoActiva) {
-        $("lbImg").src = fotoActiva;
-        $("lbImg").alt = `${prod.nombre || "Producto"}${selOpt ? ` - ${selOpt}` : ""}`;
+      if (prod.imagen_url) {
+        $("lbImg").src = prod.imagen_url;
+        $("lbImg").alt = prod.nombre || "Producto";
         if (imgWrap) imgWrap.style.display = "flex";
       } else {
         $("lbImg").src = "";
@@ -2879,7 +2612,6 @@
           return {
             id: it.id,
             nombre: it.variante ? `${it.nombre} (${it.variante})` : it.nombre,
-            color: it.variante || "",
             cantidad: it.cantidad,
             precio_usd: Number(unit.toFixed(2))
           };
@@ -3520,7 +3252,7 @@
         const eyeIcon = estaOculto ? "#ico-eye" : "#ico-eye-off";
         const { opciones } = extraerDetalleYOpciones(p.detalle_variante);
         const opcionesSub = opciones.length
-          ? `<br><small style="color:var(--acento); font-weight:700;">Colores: ${escHtml(opciones.join(", "))}</small>`
+          ? `<br><small style="color:var(--acento); font-weight:700;">Opciones: ${escHtml(opciones.join(", "))}</small>`
           : "";
 
         return `
@@ -4465,71 +4197,110 @@
         const localDataUrl = reader.result;
         cargarImagenEnEditorLinkedIn(localDataUrl, false);
 
-        try {
-          const base64 = String(localDataUrl || "").split(",")[1];
-          const data = await postAdmin({
-            action: "uploadMedia",
-            fileName: file.name,
-            mimeType: file.type,
-            base64
-          });
-          if (data.ok && data.url) {
-            $("prodImagenUrl").value = data.url;
-            statusTxt.textContent = "Ajusta el encuadre y pulsa Aplicar recorte";
-            mostrarMsg(msg, "Foto original subida a Drive. Ajusta el recuadre/zoom si deseas o guarda directamente.", true);
-          } else {
-            statusTxt.textContent = "Listo para recortar";
-            mostrarMsg(msg, data.error || "No se pudo subir la foto a Drive.", false);
-          }
-        } catch (err) {
-          statusTxt.textContent = "Listo para recortar";
-          mostrarMsg(msg, err.message || "Error al subir foto.", false);
+        const base64 = localDataUrl.split(",")[1];
+        const data = await postAdmin({
+          action: "uploadMedia",
+          fileName: file.name,
+          mimeType: file.type,
+          base64
+        });
+        if (data.ok) {
+          $("prodImagenUrl").value = data.url;
+          statusTxt.textContent = "✓ Foto en Drive (ajusta encuadre si deseas)";
+          mostrarMsg(msg, "Foto subida a Drive. Puedes arrastrar y hacer zoom en el cuadro de la derecha y pulsar 'Aplicar recorte centrado'.", true);
+        } else {
+          statusTxt.textContent = "";
+          mostrarMsg(msg, data.error || "Error al subir foto", false);
         }
       };
       reader.readAsDataURL(file);
     }
 
-    function subirArchivoConfig(inputEl, campoUrl) {
+    function subirArchivoConfig(inputEl, targetKey) {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
+      const msg = $("msgAdminCfg");
+      mostrarMsg(msg, "Subiendo imagen a Google Drive...", true);
+
       const reader = new FileReader();
       reader.onload = async () => {
         const base64 = reader.result.split(",")[1];
-        const data = await postAdmin({ action: "uploadMedia", fileName: file.name, mimeType: file.type, base64 });
+        const data = await postAdmin({
+          action: "uploadMedia",
+          fileName: file.name,
+          mimeType: file.type,
+          base64
+        });
         if (data.ok) {
-          if (campoUrl === "logo_url") {
+          if (targetKey === "logo_url") {
             $("cfgLogoUrl").value = data.url;
             previsualizarLogoAdmin(data.url);
           }
-          if (campoUrl === "portada_url") $("cfgPortadaUrl").value = data.url;
+          if (targetKey === "portada_url") $("cfgPortadaUrl").value = data.url;
+          mostrarMsg(msg, "Imagen subida con éxito. Pulsa 'Guardar Tasa, Colores y Configuración'.", true);
         } else {
-          alert(data.error || "No se pudo subir imagen");
+          mostrarMsg(msg, data.error || "Error al subir imagen", false);
         }
       };
       reader.readAsDataURL(file);
     }
 
+    async function guardarProductoAdmin() {
+      const msg = $("msgAdminProd");
+      const cats = state.adminData?.categorias || [];
+      const catSel = $("prodCategoria").value || (cats[0] ? cats[0].categoria : "Otros");
+      const rawCosto = $("prodCostoUsd").value.trim();
+
+      const detalleCombinado = combinarDetalleYOpciones(
+        $("prodDetalle").value,
+        $("prodOpciones").value
+      );
+
+      const data = await postAdmin({
+        action: "saveProduct",
+        product: {
+          id: $("prodId").value.trim(),
+          categoria: catSel,
+          nombre: $("prodNombre").value.trim(),
+          detalle_variante: detalleCombinado,
+          precio_bcv_usd: parseFloat($("prodPrecioUsd").value) || 0,
+          precio_promo_divisas: $("prodPromoUsd").value.trim(),
+          costo_unitario_usd: rawCosto === "" ? 0 : (parseFloat(rawCosto) || 0),
+          stock: parseInt($("prodStock").value, 10) || 0,
+          imagen_url: $("prodImagenUrl").value.trim(),
+          activo: "SI"
+        }
+      });
+      if (data.ok) {
+        mostrarMsg(msg, `Producto guardado (${data.id}).`, true);
+        limpiarFormProducto();
+        await refrescarAdminData();
+      } else {
+        mostrarMsg(msg, data.error || "Error al guardar producto", false);
+      }
+    }
+
     function editarProductoPorId(prodId) {
-      const lista = state.adminData?.productos || state.productos || [];
-      const p = lista.find(item => String(item.id) === String(prodId));
+      const p = (state.adminData?.productos || []).find(item => String(item.id) === String(prodId));
       if (!p) return;
 
-      const btnProdTab = $("btnTabProductos");
-      if (btnProdTab) cambiarTabAdmin("tabProductos", btnProdTab);
+      const cats = state.adminData?.categorias || [];
+      if (p.categoria && !cats.some(c => c.categoria === p.categoria)) {
+        cats.push({ categoria: p.categoria, orden: cats.length + 1, oculta: "NO" });
+      }
+      renderListaCategoriasAdmin(cats, p.categoria);
 
-      PROD_FIELDS.forEach(([elId, prop, fallback]) => {
+      for (const [elId, prop, fallback] of PROD_FIELDS) {
         const el = $(elId);
-        if (!el) return;
-        const val = p[prop];
-        el.value = (val !== undefined && val !== null && String(val) !== "") ? val : fallback;
-      });
+        if (el) el.value = p[prop] ?? fallback;
+      }
 
-      const { descripcion, items } = extraerDetalleYOpciones(p.detalle_variante);
-      $("prodDetalle").value = descripcion;
-      state.colorItemsDraft = items.map(it => ({ nombre: it.nombre, imagen: it.imagen }));
-      renderConstructorColoresAdmin();
+      const { descripcion, opciones } = extraerDetalleYOpciones(p.detalle_variante);
+      if ($("prodDetalle")) $("prodDetalle").value = descripcion;
+      if ($("prodOpciones")) $("prodOpciones").value = opciones.join(", ");
 
-      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
+      $("prodCostoHint").textContent = "Si ingresas más unidades en Stock, se registrará un nuevo lote DEBE con este costo unitario.";
+      $("liUploadStatusTxt").textContent = "";
       cargarImagenEnEditorLinkedIn(p.imagen_url || "", false);
       actualizarVistaPreviaTextos();
 
@@ -4538,107 +4309,47 @@
     }
 
     function limpiarFormProducto() {
-      PROD_FIELDS.forEach(([elId, , fallback]) => {
+      const cats = state.adminData?.categorias || [];
+      const firstCat = cats.length ? cats[0].categoria : "Otros";
+      for (const [elId, , fallback] of PROD_FIELDS) {
         const el = $(elId);
-        if (el) el.value = fallback;
-      });
-      if ($("prodStock")) $("prodStock").value = "5";
-      if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      if ($("nuevoColorNombreInput")) $("nuevoColorNombreInput").value = "";
-      if ($("nuevoColorFotoFile")) $("nuevoColorFotoFile").value = "";
-      state.colorItemsDraft = [];
-      renderConstructorColoresAdmin();
-      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
+        if (el) el.value = elId === "prodCategoria" ? firstCat : fallback;
+      }
+      if ($("prodOpciones")) $("prodOpciones").value = "";
+      $("prodStock").value = 5;
+      $("prodFotoFile").value = "";
+      $("liUploadStatusTxt").textContent = "";
+      $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
       cargarImagenEnEditorLinkedIn("", false);
       actualizarVistaPreviaTextos();
     }
 
-    async function guardarProductoAdmin() {
-      const msg = $("msgAdminProd");
-      const rawCosto = $("prodCostoUsd").value.trim();
-      const costoNum = parseFloat(rawCosto);
-      const stockNum = parseInt($("prodStock").value, 10) || 0;
-      const prodIdActual = $("prodId").value.trim();
-
-      if (!$("prodNombre").value.trim() || !$("prodPrecioUsd").value.trim()) {
-        mostrarMsg(msg, "Nombre y precio venta USD son obligatorios.", false);
-        return;
-      }
-
-      if (!prodIdActual && (rawCosto === "" || isNaN(costoNum) || costoNum < 0)) {
-        mostrarMsg(msg, "Indica el Costo Unitario de Compra (USD) del producto para calcular inversión y ganancia.", false);
-        return;
-      }
-
-      const opcionesSerializadas = serializarItemsColor(state.colorItemsDraft);
-      const detalleFinal = combinarDetalleYOpciones($("prodDetalle").value.trim(), opcionesSerializadas);
-
-      const prodPayload = {
-        id: prodIdActual,
-        categoria: $("prodCategoria").value,
-        nombre: $("prodNombre").value.trim(),
-        detalle_variante: detalleFinal,
-        precio_bcv_usd: $("prodPrecioUsd").value.trim(),
-        precio_promo_divisas: $("prodPromoUsd").value.trim(),
-        stock: stockNum,
-        imagen_url: $("prodImagenUrl").value.trim(),
-        imagen_url_2: $("prodImagenUrl2").value.trim(),
-        imagen_url_3: $("prodImagenUrl3").value.trim()
-      };
-
-      if (rawCosto !== "" && !isNaN(costoNum) && costoNum >= 0) {
-        prodPayload.costo_unitario_usd = costoNum;
-      }
-
-      const data = await postAdmin({
-        action: "saveProduct",
-        product: prodPayload
-      });
-
-      if (data.ok) {
-        mostrarMsg(msg, `Producto guardado (ID: ${data.id}).`, true);
-        limpiarFormProducto();
-        await refrescarAdminData();
-      } else {
-        mostrarMsg(msg, data.error || "Error al guardar producto", false);
-      }
-    }
-
-    async function cambiarEstadoPedido(pedidoId, estado) {
-      const data = await postAdmin({ action: "updateOrderStatus", pedido_id: pedidoId, estado });
+    async function cambiarEstadoPedido(pedidoId, nuevoEstado) {
+      const data = await postAdmin({ action: "updateOrderStatus", pedido_id: pedidoId, estado: nuevoEstado });
       if (data.ok) await refrescarAdminData();
     }
 
     function cambiarTabAdmin(tabId, btnEl) {
       document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => b.className = "btn btn-soft");
       $(tabId).classList.add("active");
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => {
-        b.classList.remove("btn-primary");
-        b.classList.add("btn-soft");
-      });
-      if (btnEl) {
-        btnEl.classList.remove("btn-soft");
-        btnEl.classList.add("btn-primary");
-      }
-      if (tabId === "tabProductos") {
-        actualizarVistaPreviaTextos();
-        if (liCrop.loaded) actualizarVistasPcYMovil();
-      } else if (tabId === "tabCola") {
-        renderColaOrdenesAdmin();
-      }
+      btnEl.className = "btn btn-primary";
     }
 
     function cerrarModal(id) { $(id).classList.remove("open"); }
-    function mostrarMsg(el, text, ok) {
-      el.textContent = text;
+
+    function mostrarMsg(el, texto, ok) {
+      el.textContent = texto;
       el.className = `status-msg ${ok ? "ok" : "err"}`;
       el.style.display = "block";
     }
-    function escHtml(s) {
-      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    function escHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
-    function escAttr(s) {
-      return String(s ?? "").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+
+    function escAttr(str) {
+      return escHtml(str);
     }
   </script>
 </body>
