@@ -3,626 +3,1707 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>Kelié Lenses &amp; Beauty — Catálogo</title>
+  <title>Kelie Lenses Beauty — Catálogo</title>
   <style>
     :root {
       --primario: #3D2A22;
-      --fondo: #FFFFFF;
-      --acento: #2B1D17;
+      --primario-suave: #FAF7F9;
+      --fondo: #F6F5F7;
+      --superficie: #FFFFFF;
       --texto: #231E33;
       --texto-suave: #665E80;
-      --blanco: #FFFFFF;
-      --borde: #EAE4F2;
-      --exito: #1F8A5B;
-      --peligro: #C63D5A;
+      --borde: #E6E0EC;
+      --acento: #2B1D17;
+      --exito: #1E8E5A;
+      --peligro: #C62828;
+      --sombra: 0 8px 24px rgba(35, 30, 51, 0.06);
+      --radio: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 255px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 
-    .topbar {
-      background: linear-gradient(135deg, var(--primario), var(--acento));
-      color: var(--blanco); padding: 12px 18px; position: sticky; top: 0; z-index: 40;
-      box-shadow: 0 4px 18px rgba(45, 25, 65, 0.2);
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+      padding: 12px 14px 96px;
+      border: 6px solid var(--primario);
     }
-    .topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      min-width: 50px; max-width: 155px; height: 48px; padding: 4px 8px; border-radius: 12px;
-      background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.55);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; overflow: hidden; flex-shrink: 0;
-    }
-    .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
-    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer; }
-    .brand-sub { font-size: 12px; opacity: 0.92; }
-
-    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .top-pill {
-      background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.45); color: var(--blanco);
-      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .top-pill:hover { background: rgba(255,255,255,0.34); transform: scale(1.03); }
-
-    .btn {
-      border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
-    .btn-white { background: var(--blanco); color: var(--acento); }
-    .btn-primary { background: var(--acento); color: var(--blanco); }
-    .btn-soft { background: #F3EFF8; color: var(--texto); }
-    .btn-danger { background: #FDECEF; color: var(--peligro); }
-
-    .btn-wa-mini, .btn-receipt-mini, .btn-wa-status {
-      padding: 5px 10px; font-size: 11.5px; border-radius: 8px; margin-top: 5px;
-      display: inline-flex; align-items: center; gap: 4px; font-weight: 700; text-decoration: none; cursor: pointer;
-    }
-    .btn-wa-mini { background: #25D366; color: #FFFFFF; border: none; }
-    .btn-wa-mini:hover { background: #1ebe5d; }
-    .btn-receipt-mini { background: var(--primario); color: #FFFFFF; border: none; }
-    .btn-receipt-mini:hover { background: var(--acento); }
-    .btn-wa-status { background: #E8F8EE; color: #128C43; border: 1px solid #B7E8CA; }
-    .btn-wa-status:hover { background: #D4F3DF; }
-
-    .container { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
-    .banner-pausa {
-      background: #FFF3CD; border: 1px solid #F2D388; color: #6B4E00;
-      padding: 14px 16px; border-radius: 14px; margin-bottom: 16px; font-weight: 600; display: none;
-    }
-    .portada-box {
-      width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 16px;
-      border: 1px solid var(--borde); background: linear-gradient(135deg, var(--primario), var(--acento)); display: none;
-    }
-    .portada-box img { width: 100%; max-height: 260px; object-fit: contain; display: block; margin: 0 auto; }
-
-    .entregas-card, .controls-bar {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px;
-      margin-bottom: 16px; box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
-    }
-    .entregas-card { padding: 16px 18px; text-align: center; }
-    .entregas-icon { display: inline-flex; color: var(--acento); margin-bottom: 6px; }
-    .entregas-badge {
-      display: inline-block; background: var(--acento); color: var(--blanco);
-      font-size: 12px; font-weight: 800; letter-spacing: 1.6px; padding: 5px 14px; border-radius: 6px; margin-bottom: 8px;
-    }
-    .entregas-linea { font-size: 14px; font-weight: 700; color: var(--texto); line-height: 1.45; }
-    .entregas-acuerdo { font-size: 12.5px; font-weight: 700; color: var(--texto-suave); margin-top: 2px; }
-    .entregas-horario { font-size: 13px; font-style: italic; color: var(--texto-suave); margin-top: 6px; }
-
-    .controls-bar { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .search-input {
-      width: 100%; padding: 11px 14px; border-radius: 11px; border: 1.5px solid var(--borde);
-      font-size: 14px; color: var(--texto); background: #FAF9FC; outline: none;
-    }
-    .search-input:focus { border-color: var(--acento); background: var(--blanco); }
-    .cats-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-    .cat-chip {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--borde);
-      background: #FAF9FC; color: var(--texto-suave); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .cat-chip.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
-
-    .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-    @media (max-width: 520px) { .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-    .card {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
-    }
-    .card-img {
-      width: 100%; aspect-ratio: 3 / 4; background: #FFFFFF;
-      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
-    }
-    .card-img.clickable { cursor: zoom-in; }
-    .card-img img { width: 100%; height: 100%; object-fit: contain; object-position: center center; transition: transform 0.25s ease; }
-    .card-img.clickable:hover img { transform: scale(1.03); }
-    .card-badge {
-      position: absolute; top: 10px; left: 10px; background: rgba(35, 30, 51, 0.72);
-      color: var(--blanco); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; pointer-events: none;
-    }
-    .card-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
-    .card-var { font-size: 12px; color: var(--texto-suave); min-height: 16px; }
-
-    .var-chips-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-    .var-chip-btn {
-      border: 1.5px solid var(--borde); background: #FAF9FC; color: var(--texto);
-      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700;
-      cursor: pointer; transition: all 0.12s ease; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .var-chip-btn:hover { border-color: var(--primario); }
-    .var-chip-btn.active { background: var(--primario); color: var(--blanco); border-color: var(--primario); }
-    .var-chip-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0; }
-
-    .color-builder-box { background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 12px; padding: 11px; margin-top: 4px; }
-    .color-builder-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
-    @media (max-width: 640px) { .color-builder-row { grid-template-columns: 1fr; } }
-    .color-builder-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
-    .color-builder-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 10px; padding: 7px 10px; font-size: 12.5px; flex-wrap: wrap;
-    }
-    .color-builder-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .color-builder-thumb {
-      width: 38px; height: 48px; border-radius: 7px; object-fit: contain; border: 1px solid var(--borde);
-      background: #FFFFFF; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--texto-suave);
-    }
-    .color-builder-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .price-box { margin-top: auto; padding-top: 8px; }
-    .price-usd { font-size: 17px; font-weight: 800; color: var(--acento); }
-    .price-promo { font-size: 11.5px; font-weight: 700; color: var(--exito); margin-top: 2px; }
-    .price-bs { font-size: 12.5px; color: var(--texto-suave); font-weight: 600; }
-    .card-footer { padding: 0 13px 13px; }
-    .stock-txt { font-size: 11.5px; margin-bottom: 8px; font-weight: 700; color: var(--texto-suave); }
-    .stock-out { color: var(--peligro); }
-
-    .prod-editor-layout {
-      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(350px, 1.05fr); gap: 16px;
-      margin-bottom: 14px; background: #FAF9FC; padding: 14px; border-radius: 14px; border: 1px solid var(--borde); align-items: start;
-    }
-    @media (max-width: 960px) { .prod-editor-layout { grid-template-columns: 1fr; } }
-    .linkedin-crop-card {
-      background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 14px;
-      padding: 14px; box-shadow: 0 6px 18px rgba(35, 30, 51, 0.06);
-    }
-    .linkedin-crop-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--borde); flex-wrap: wrap;
-    }
-    .linkedin-crop-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
-    .linkedin-mode-pills { display: flex; gap: 5px; }
-    .mode-pill-btn {
-      border: 1px solid var(--borde); background: #FAF9FC; color: var(--texto-suave);
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-    .mode-pill-btn.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
-
-    .li-viewport-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .li-viewport {
-      width: 100%; max-width: 245px; aspect-ratio: 3 / 4; background: #FFFFFF; border-radius: 14px;
-      position: relative; overflow: hidden; border: 2px solid var(--acento);
-      box-shadow: 0 8px 22px rgba(35, 30, 51, 0.14); cursor: grab; touch-action: none; user-select: none;
-    }
-    .li-viewport:active { cursor: grabbing; }
-    .li-viewport img, .mini-card-img img { position: absolute; top: 0; left: 0; max-width: none; max-height: none; transform-origin: center center; }
-    .li-viewport img { pointer-events: none; user-select: none; }
-    .li-grid-overlay, .li-center-crosshair { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
-    .li-grid-overlay {
-      background-image: linear-gradient(to right, rgba(61,42,34,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(61,42,34,0.28) 1px, transparent 1px);
-      background-size: 33.333% 33.333%;
-    }
-    .li-center-crosshair::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(31, 138, 91, 0.75); }
-    .li-center-crosshair::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(31, 138, 91, 0.75); }
-    .li-viewport.dragging .li-grid-overlay, .li-viewport:hover .li-grid-overlay, .li-viewport.dragging .li-center-crosshair { opacity: 1; }
-
-    .li-drag-hint {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      background: rgba(24, 19, 43, 0.78); color: #FFFFFF; font-size: 10.5px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
-    }
-    .li-empty-state {
-      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 6px; color: var(--texto-suave); text-align: center; padding: 16px; font-size: 12px; font-weight: 700;
-    }
-
-    .li-tools-panel {
-      width: 100%; background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px;
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 9px;
-    }
-    .li-tool-group-lbl {
-      font-size: 11px; font-weight: 800; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.4px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .li-presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
-    .li-align-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .li-preset-btn {
-      border: 1px solid var(--borde); background: #FFFFFF; color: var(--texto);
-      border-radius: 8px; padding: 6px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.12s ease;
-    }
-    .li-preset-btn:hover:not(:disabled) { border-color: var(--acento); background: #F6F1EE; }
-    .li-preset-btn:disabled, .li-zoom-step-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .li-zoom-row { display: flex; align-items: center; gap: 8px; }
-    .li-zoom-step-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--borde);
-      background: #FFFFFF; color: var(--texto); font-weight: 800; font-size: 15px;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .li-zoom-step-btn:hover:not(:disabled) { border-color: var(--acento); }
-    .li-zoom-row input[type="range"] { flex: 1; accent-color: var(--acento); cursor: pointer; height: 6px; }
-    .li-zoom-pct { min-width: 44px; text-align: right; font-size: 12px; font-weight: 800; color: var(--texto); }
-
-    .li-bg-swatches { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .li-bg-btn {
-      border: 1.5px solid var(--borde); background: #FFFFFF; border-radius: 999px;
-      padding: 3px 9px; font-size: 11px; font-weight: 700; color: var(--texto);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-    }
-    .li-bg-btn.active { border-color: var(--acento); background: #F6F1EE; }
-
-    .device-compare-grid { width: 100%; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; align-items: start; }
-    .device-preview-box { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px; padding: 8px; }
-    .device-preview-lbl { font-size: 11px; font-weight: 800; color: var(--texto-suave); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
-    .mini-card-preview { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; }
-    .mini-card-img { width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden; background: #FFFFFF; }
-    .mini-card-body { padding: 8px; }
-    .mini-card-title { font-size: 12px; font-weight: 800; color: var(--texto); line-height: 1.25; }
-    .mini-card-price { font-size: 13px; font-weight: 800; color: var(--acento); margin-top: 3px; }
-    .mini-card-bs { font-size: 10.5px; color: var(--texto-suave); font-weight: 600; }
 
     .dev-watermark {
-      position: fixed; bottom: 20px; left: 20px; z-index: 44; background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px); border: 1px solid var(--borde); border-radius: 999px; padding: 7px 13px;
-      font-size: 11.5px; color: var(--texto-suave); box-shadow: 0 4px 14px rgba(35, 30, 51, 0.08);
-      display: inline-flex; align-items: center; gap: 4px;
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--borde);
+      color: var(--texto-suave);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(35, 30, 51, 0.08);
+      backdrop-filter: blur(6px);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      max-width: calc(100vw - 140px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .dev-watermark .type-text { display: inline-flex; align-items: center; white-space: nowrap; }
-    .dev-watermark .type-cursor { display: inline-block; width: 1px; height: 12px; background: var(--acento); margin-left: 2px; animation: blinkCursor 0.75s infinite; }
-    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .dev-watermark a { color: var(--acento); font-weight: 800; text-decoration: none; }
-    @media (max-width: 560px) {
-      .dev-watermark { left: 12px; bottom: 24px; padding: 6px 10px; font-size: 10.5px; max-width: calc(100vw - 190px); overflow: hidden; text-overflow: ellipsis; }
+    .dev-watermark a {
+      color: var(--acento);
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .dev-watermark a:hover { text-decoration: underline; }
+    .dev-watermark-cursor {
+      display: inline-block;
+      width: 1.5px;
+      height: 12px;
+      background: var(--acento);
+      margin-left: 1px;
+      animation: blinkCursor 0.8s steps(1, end) infinite;
+      vertical-align: -2px;
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
-    .fab-social {
-      position: fixed; right: 20px; width: 54px; height: 54px; border-radius: 50%;
-      color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 45; transition: transform 0.15s ease;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #FFFFFF;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      max-width: 1180px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      box-shadow: var(--sombra);
     }
-    .fab-social:hover { transform: scale(1.05); }
-    .fab-tt { bottom: 210px; background: #111111; box-shadow: 0 8px 20px rgba(17, 17, 17, 0.32); }
-    .fab-ig { bottom: 146px; background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); box-shadow: 0 8px 20px rgba(129, 52, 175, 0.35); }
-    .fab-wa { bottom: 82px; background-color: #25D366; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35); }
-    .fab-cart {
-      position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, var(--primario), var(--acento));
-      color: var(--blanco); border: none; border-radius: 999px; padding: 14px 20px;
-      font-size: 14px; font-weight: 800; box-shadow: 0 8px 24px rgba(35, 30, 51, 0.28);
-      cursor: pointer; z-index: 45; display: flex; align-items: center; gap: 8px;
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    .brand-clickable {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primario);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; color: var(--texto); }
+    .brand-sub { font-size: 11.5px; color: var(--texto-suave); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tasa-pill {
+      background: var(--primario);
+      border: 1px solid var(--primario);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn-track-top {
+      background: #FFFFFF;
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+    .btn-track-top:hover { border-color: var(--primario); color: var(--acento); }
+    .btn-admin-top {
+      background: var(--primario-suave);
+      border: 1px solid var(--borde);
+      color: var(--acento);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+    .btn-admin-top:hover { background: var(--primario); color: #fff; border-color: var(--primario); }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--texto);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.15s ease;
+      white-space: nowrap;
+    }
+    .social-pill:hover {
+      border-color: var(--primario);
+      background: var(--primario-suave);
+      color: var(--acento);
+    }
+    .social-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .social-pill.ig svg { color: #D62976; }
+    .social-pill.wa svg { color: #1EA952; }
+    .social-pill.tt svg { color: #111111; }
+
+    .floating-social {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fab-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(35, 30, 51, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .fab-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(35, 30, 51, 0.28); }
+    .fab-btn svg { width: 20px; height: 20px; }
+    .fab-ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+    .fab-wa { background: #25D366; }
+    .fab-tt { background: #111111; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 4px;
+    }
+
+    .hero-entregas-card {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+    .hero-entregas-icon {
+      width: 24px;
+      height: 24px;
+      margin: 0 auto 6px;
+      color: var(--primario);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-entregas-badge {
+      display: inline-block;
+      background: var(--primario);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-entregas-list {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--texto);
+      line-height: 1.4;
+    }
+    .hero-entregas-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--texto);
+      margin-top: 2px;
+    }
+    .hero-entregas-horario {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--texto-suave);
+      margin-top: 3px;
+    }
+
+    .portada-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 360px;
+      border-radius: var(--radio);
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      margin-bottom: 14px;
+      background: var(--primario-suave);
+      display: none;
+    }
+    .portada-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .banner-pausa {
+      background: #FFF3E0;
+      border: 1px solid #FFCC80;
+      color: #7A4100;
+      padding: 12px 16px;
+      border-radius: var(--radio);
+      margin-bottom: 14px;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .filter-panel-card {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--sombra);
+    }
+    .controls-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: var(--superficie);
+      font-size: 13.5px;
+      color: var(--texto);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primario); }
+
+    .cats-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .cat-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--texto);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+    .cat-chip.active {
+      background: var(--primario);
+      color: #fff;
+      border-color: var(--primario);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--primario-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img.clickable { cursor: zoom-in; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #FFFFFF;
+      color: var(--texto);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .card-body { padding: 12px 14px 8px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .card-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; color: var(--texto); }
+    .card-var { font-size: 12px; color: var(--texto-suave); }
+
+    .var-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .var-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--texto);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    .var-chip-btn:hover { border-color: var(--primario); background: var(--primario-suave); }
+    .var-chip-btn.active {
+      border-color: var(--primario);
+      background: var(--primario);
+      color: #fff;
+    }
+    .var-chip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .price-box { margin-top: auto; padding-top: 6px; }
+    .price-usd { font-size: 16px; font-weight: 800; color: var(--acento); }
+    .price-bs { font-size: 12px; font-weight: 700; color: var(--texto-suave); }
+    .price-promo { font-size: 11.5px; color: var(--exito); font-weight: 700; margin-top: 2px; }
+
+    .card-footer { padding: 4px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .stock-txt { font-size: 11.5px; color: var(--texto-suave); }
+    .stock-out { color: var(--peligro); font-weight: 700; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primario); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--acento); }
+    .btn-soft { background: var(--primario-suave); color: var(--acento); border: 1px solid var(--borde); }
+    .btn-soft:hover:not(:disabled) { border-color: var(--primario); }
+    .btn-danger { background: #FFEBEE; color: var(--peligro); border: 1px solid #FFCDD2; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    .cart-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      background: var(--primario);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(35, 30, 51, 0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-fab:hover { background: var(--acento); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(24, 19, 43, 0.52);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; overflow-y: auto;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 38, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--blanco); border-radius: 18px; width: 100%; max-width: 560px;
-      max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 18px 40px rgba(25, 18, 52, 0.25);
+    #modalPin { z-index: 75; }
+    #modalConfirmacionPedido { z-index: 80; }
+    #modalLightbox { z-index: 85; }
+
+    .modal {
+      background: var(--superficie);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--borde);
     }
-    .modal-box.wide { width: 92vw; max-width: 92vw; }
-    @media (max-width: 640px) {
-      .modal-backdrop { padding: 10px 4vw; }
-      .modal-box.wide { width: 92vw; max-width: 92vw; padding: 14px; }
-    }
-    .lightbox-box { max-width: 560px; text-align: center; }
-    .lightbox-img-wrap {
-      width: 100%; background: #FAF8FC; border-radius: 14px; overflow: hidden;
-      margin-bottom: 14px; border: 1px solid var(--borde); display: flex; justify-content: center;
-    }
-    .lightbox-img-wrap img { width: 100%; max-height: 72vh; object-fit: contain; display: block; }
+    .modal.modal-lg { max-width: 1020px; }
+    .modal.modal-sm { max-width: 400px; }
+
     .modal-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); gap: 10px; text-align: left;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--superficie);
+      z-index: 5;
     }
-    .modal-head h3 { font-size: 17px; font-weight: 800; }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .close-btn {
+      background: #F4F1F8;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--texto);
+    }
+    .modal-body { padding: 18px 20px; }
 
-    .confirm-mini-box { max-width: 420px; text-align: center; padding: 24px 20px; }
-    .confirm-check-circle {
-      width: 54px; height: 54px; border-radius: 50%; background: #E7F7EF; color: var(--exito);
-      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800;
-      margin: 0 auto 12px; border: 2px solid #B7E8CA;
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--borde);
     }
-    .confirm-green-card {
-      background: #E7F7EF; border: 1.5px solid #B7E8CA; color: var(--exito); border-radius: 14px;
-      padding: 14px; font-size: 14px; font-weight: 700; line-height: 1.5; margin: 12px 0 16px; word-break: break-word;
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: var(--primario-suave);
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .track-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
-    .track-step { background: #FAF9FC; border: 1.5px solid var(--borde); border-radius: 12px; padding: 10px 6px; text-align: center; opacity: 0.6; }
-    .track-step.done { opacity: 1; border-color: var(--exito); background: #E7F7EF; color: var(--exito); }
-    .track-step.current { opacity: 1; border-color: var(--acento); background: #F6F1EE; color: var(--acento); box-shadow: 0 4px 12px rgba(61, 42, 34, 0.16); }
-    .track-step-num {
-      width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 5px;
-      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--borde); color: var(--texto);
+    .order-desc-box {
+      background: var(--primario-suave);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
     }
-    .track-step.done .track-step-num { background: var(--exito); color: #FFFFFF; }
-    .track-step.current .track-step-num { background: var(--acento); color: #FFFFFF; }
-    .track-step-lbl { font-size: 11px; font-weight: 800; line-height: 1.25; }
+    .order-desc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--acento);
+      margin-bottom: 6px;
+    }
+    .order-desc-list {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--texto);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .order-desc-total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--borde);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--texto);
+    }
+    .order-desc-bs {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--acento);
+      margin-top: 3px;
+    }
 
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--texto-suave); }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--texto); }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--borde);
-      font-size: 13.5px; color: var(--texto); background: #FAF9FC;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      font-size: 13.5px;
+      color: var(--texto);
+      background: #fff;
     }
-    .phone-split { display: flex; gap: 8px; align-items: stretch; }
-    .phone-split select { width: 148px; flex-shrink: 0; }
-    .phone-split input { flex: 1; min-width: 0; }
-
-    .color-bars-card { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
-    .color-bars-title { font-size: 13.5px; font-weight: 800; color: var(--texto); margin-bottom: 10px; }
-    .color-bar-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .color-bar-row input[type="color"] {
-      width: 54px; height: 38px; padding: 2px; border-radius: 10px; border: 1.5px solid var(--borde); background: #FFFFFF; cursor: pointer; flex-shrink: 0;
+    .phone-group {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 8px;
     }
-    .color-bar-row input[type="text"] { width: 112px; font-family: monospace; font-weight: 700; text-transform: uppercase; }
-    .color-presets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .color-swatch-btn {
-      border: 1px solid var(--borde); background: #FFFFFF; border-radius: 999px;
-      padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--texto);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+
+    .checkout-subbox {
+      background: #FAF8FC;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
-    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); display: inline-block; }
-
-    .options-checklist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .opt-pill-wrap { display: inline-flex; align-items: center; background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 999px; overflow: hidden; }
-    .opt-pill-wrap:has(input:checked) { border-color: var(--acento); background: #F6F1EE; }
-    .opt-pill-check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; color: var(--texto); cursor: pointer; }
-    .opt-pill-check input[type="checkbox"] { width: auto; accent-color: var(--acento); cursor: pointer; }
-    .opt-pill-del { border: none; background: transparent; color: var(--peligro); font-size: 12px; font-weight: 800; padding: 6px 9px 6px 2px; cursor: pointer; }
-    .opt-add-row { display: flex; gap: 6px; margin-top: 9px; }
-    .opt-add-row input { flex: 1; padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--borde); font-size: 12.5px; background: #FFFFFF; }
-
-    .checkout-subcard { background: #FAF9FC; border: 1.5px solid var(--borde); border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 12.5px; }
-    .checkout-subcard-title { font-weight: 800; font-size: 13px; color: var(--texto); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .encomienda-pago-aviso {
-      background: #EEF6FF; border: 1px solid #BCD8F8; color: #16487D;
-      border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; line-height: 1.4;
+    .checkout-subbox-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--acento);
+      margin-bottom: 8px;
     }
-    .vuelto-feedback { margin-top: 6px; font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 8px; background: #E7F7EF; color: var(--exito); }
-    .vuelto-feedback.warn { background: #FFF3CD; color: #6B4E00; }
-    .vuelto-feedback.err { background: #FDECEF; color: var(--peligro); }
+    .mixto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mixto-row {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .mixto-row label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--texto-suave);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .mixto-row input {
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+    .vuelto-feedback {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #E8F5E9;
+      color: #1B5E20;
+      border: 1px solid #C8E6C9;
+    }
+    .vuelto-feedback.warn {
+      background: #FFF8E1;
+      color: #7A4F01;
+      border-color: #FFE082;
+    }
+    .vuelto-feedback.err {
+      background: #FFEBEE;
+      color: #B71C1C;
+      border-color: #FFCDD2;
+    }
+    .terms-box {
+      background: #FFF9FB;
+      border: 1px solid #E9C8D8;
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--texto);
+      line-height: 1.45;
+    }
+    .terms-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .terms-check input { width: auto; margin-top: 2px; flex-shrink: 0; }
 
-    .mixto-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--borde); }
-    .mixto-row:last-of-type { border-bottom: none; }
-    .mixto-row label { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--texto); flex: 1; }
-    .mixto-row input { width: 115px; padding: 6px 9px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; font-weight: 700; text-align: right; background: #FFFFFF; }
-    .mixto-summary { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--borde); font-size: 12px; font-weight: 700; line-height: 1.45; }
+    .status-msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+    .status-msg.ok { background: #E8F5E9; color: #1B5E20; display: block; }
+    .status-msg.err { background: #FFEBEE; color: #B71C1C; display: block; }
 
-    .terms-box { background: #FFF9ED; border: 1.5px solid #F2D388; border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 12.5px; color: #573E00; line-height: 1.45; }
-    .terms-box-title { font-weight: 800; font-size: 13px; margin-bottom: 4px; color: #422E00; }
-    .terms-check-label { display: flex; align-items: flex-start; gap: 8px; margin-top: 9px; font-weight: 800; font-size: 12.5px; color: var(--texto); cursor: pointer; }
-    .terms-check-label input { width: auto; margin-top: 2px; accent-color: var(--acento); cursor: pointer; }
-
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--borde); background: #F5F2FA; font-weight: 800; cursor: pointer; }
-    .promo-note { font-size: 12px; color: var(--exito); font-weight: 700; margin-top: 6px; }
-
-    .order-desc-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: #FAF9FC; border: 1px solid var(--borde); font-size: 12.5px; }
-    .order-desc-title { font-size: 13px; font-weight: 800; color: var(--texto); margin-bottom: 8px; }
-    .order-desc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--texto-suave); margin-bottom: 8px; }
-    .order-desc-total { font-weight: 800; color: var(--texto); border-top: 1px dashed var(--borde); padding-top: 8px; line-height: 1.45; }
-    .order-desc-bs { color: var(--acento); font-weight: 800; margin-top: 3px; }
-
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--borde);
+      padding-bottom: 10px;
+    }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
-    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .admin-filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: stretch; }
-    .admin-quick-search {
-      flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
-      background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 12px; padding: 8px 12px;
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
-    .admin-quick-search:focus-within { border-color: var(--acento); }
-    .admin-quick-search input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; color: var(--texto); }
-    .admin-location-select {
-      min-width: 210px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--borde);
-      font-size: 13px; font-weight: 700; color: var(--texto); background: var(--blanco); cursor: pointer;
+    .color-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .cat-manager-box { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
-    .cat-manager-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .cat-manager-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
-    .cat-create-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .color-picker-row input[type="color"] {
+      width: 48px;
+      height: 38px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .color-picker-row input[type="text"] { flex: 1; }
+
+    .options-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: #FAF8FC;
+    }
+    .opt-pill-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      padding: 2px 6px 2px 10px;
+      gap: 4px;
+    }
+    .opt-pill-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .opt-pill-check input { width: auto; margin: 0; cursor: pointer; }
+    .opt-pill-del {
+      border: none;
+      background: transparent;
+      color: var(--peligro);
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 50%;
+      line-height: 1;
+    }
+    .opt-pill-del:hover { background: #FFEBEE; }
+    .opt-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .opt-add-row input { flex: 1; }
+
+    .color-builder-box {
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: #FAF8FC;
+      padding: 10px;
+    }
+    .color-builder-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .color-builder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .color-builder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .color-builder-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .color-builder-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--borde);
+      background: var(--primario-suave);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--texto-suave);
+    }
+    .color-builder-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .cat-manager-box {
+      background: var(--primario-suave);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .cat-manager-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .cat-manager-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--acento);
+    }
+    .cat-create-row {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+    }
     .cat-create-row input {
-      flex: 1; min-width: 190px; padding: 8px 11px; border-radius: 10px;
-      border: 1.5px solid var(--borde); font-size: 13px; color: var(--texto); background: var(--blanco);
+      flex: 1;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--borde);
+      font-size: 13px;
+      background: #fff;
     }
-    .cat-order-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
+    .cat-order-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .cat-order-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 9px; padding: 6px 10px; font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
     }
-    .cat-order-item.is-hidden, .prod-row-hidden { opacity: 0.72; background: #FAF9FC; }
-    .cat-order-name { font-weight: 700; color: var(--texto); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .cat-order-item.is-hidden {
+      opacity: 0.65;
+      background: #F3F1F6;
+      border-style: dashed;
+    }
     .cat-badge-hidden {
-      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-      background: #FFF3CD; color: #6B4E00; border: 1px solid #F2D388;
+      font-size: 10px;
+      background: #ECE8F2;
+      color: var(--texto-suave);
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 800;
     }
-    .cat-order-actions, .prod-actions-cell { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .cat-order-actions { display: inline-flex; gap: 4px; }
 
-    .mov-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; font-size: 12px; }
-    .mov-in { color: var(--exito); background: #E7F7EF; }
-    .mov-out { color: var(--peligro); background: #FDECEF; }
+    .admin-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .admin-quick-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primario-suave);
+      border: 1px solid var(--borde);
+      border-radius: 11px;
+      padding: 8px 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .admin-quick-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      color: var(--texto);
+      outline: none;
+    }
+    .admin-location-select {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--texto);
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 210px;
+    }
 
-    .queue-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
-    .queue-EN_PROCESO, .queue-PENDIENTE, .queue-NUEVO { background: #FFF3CD; color: #6B4E00; }
-    .queue-PROCESADO { background: #E3F2FD; color: #0D47A1; }
-    .queue-ENVIADO { background: #E8F5E9; color: #1B5E20; }
-    .queue-COMPLETADO { background: #E7F7EF; color: var(--exito); }
+    .prod-editor-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.9fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .linkedin-crop-card {
+      background: #FAF8FC;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .linkedin-crop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .linkedin-crop-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--acento);
+    }
+    .linkedin-mode-pills {
+      display: inline-flex;
+      background: #EDE8F3;
+      padding: 2px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .mode-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--texto-suave);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mode-pill-btn.active {
+      background: #fff;
+      color: var(--acento);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .li-viewport-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .li-viewport {
+      width: 100%;
+      max-width: 245px;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      border: 2px solid var(--primario);
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 6px 18px rgba(35, 30, 51, 0.1);
+    }
+    .li-viewport.dragging { cursor: grabbing; }
+    .li-viewport img {
+      position: absolute;
+      max-width: none;
+      max-height: none;
+      transform-origin: center center;
+      pointer-events: none;
+      user-select: none;
+    }
+    .li-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+      box-shadow: inset 0 0 0 1px rgba(61, 42, 34, 0.18);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .li-center-crosshair {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .li-center-crosshair::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(61, 42, 34, 0.35);
+    }
+    .li-center-crosshair::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(61, 42, 34, 0.35);
+    }
+    .li-viewport:hover .li-grid-overlay,
+    .li-viewport.dragging .li-grid-overlay,
+    .li-viewport:hover .li-center-crosshair,
+    .li-viewport.dragging .li-center-crosshair { opacity: 1; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .kpi-card { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-    .kpi-label { font-size: 12px; font-weight: 700; color: var(--texto-suave); }
-    .kpi-val { font-size: 21px; font-weight: 800; color: var(--texto); }
+    .li-drag-hint {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(24, 20, 38, 0.72);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .li-empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--texto-suave);
+      font-size: 11.5px;
+      gap: 6px;
+    }
+    .li-tools-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .li-tool-group-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--texto-suave);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .li-zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .li-zoom-step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--borde);
+      background: var(--primario-suave);
+      color: var(--acento);
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .li-zoom-step-btn:hover:not(:disabled) { border-color: var(--primario); background: #F2EAF8; }
+    .li-zoom-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .li-zoom-row input[type="range"] { flex: 1; accent-color: var(--primario); cursor: pointer; }
+    .li-zoom-pct { font-size: 11px; font-weight: 800; color: var(--acento); min-width: 40px; text-align: right; }
+
+    .li-presets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .li-align-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .li-preset-btn {
+      border: 1px solid var(--borde);
+      background: var(--primario-suave);
+      color: var(--texto);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.12s ease;
+    }
+    .li-preset-btn:hover:not(:disabled) { border-color: var(--primario); color: var(--acento); }
+    .li-preset-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .li-bg-swatches {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .li-bg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 7px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--texto);
+      cursor: pointer;
+    }
+    .li-bg-btn.active {
+      border-color: var(--primario);
+      background: var(--primario-suave);
+      color: var(--acento);
+      box-shadow: 0 0 0 1px var(--primario);
+    }
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .device-compare-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .device-preview-box {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .device-preview-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--texto-suave);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .mini-card-preview {
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .mini-card-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-card-img img {
+      position: absolute;
+      max-width: none;
+      max-height: none;
+      transform-origin: center center;
+    }
+    .mini-card-body { padding: 7px 8px; }
+    .mini-card-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--texto);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-card-price { font-size: 12.5px; font-weight: 800; color: var(--acento); margin-top: 2px; }
+    .mini-card-bs { font-size: 10.5px; color: var(--texto-suave); font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--primario-suave);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--texto-suave); text-transform: uppercase; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--acento); margin-top: 4px; }
     .kpi-val.green { color: var(--exito); }
     .kpi-val.red { color: var(--peligro); }
-    .kpi-sub { font-size: 11.5px; color: var(--texto-suave); }
+    .kpi-sub { font-size: 11px; color: var(--texto-suave); margin-top: 3px; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--borde); }
-    th { background: #F6F3FA; font-weight: 800; color: var(--texto); }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: middle; }
+    th { background: var(--primario-suave); font-weight: 800; color: var(--acento); }
+    tr.prod-row-hidden td { opacity: 0.62; background: #FAF9FC; }
 
-    .status-msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-top: 10px; display: none; }
-    .status-msg.ok { display: block; background: #E7F7EF; color: var(--exito); }
-    .status-msg.err { display: block; background: #FDECEF; color: var(--peligro); }
+    .prod-actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mov-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .mov-in { background: #E8F5E9; color: #1B5E20; border: 1px solid #C8E6C9; }
+    .mov-out { background: #FFF3E0; color: #8D4004; border: 1px solid #FFE0B2; }
+
+    .btn-wa-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #E8F5E9;
+      color: #1B5E20;
+      border: 1px solid #A5D6A7;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .btn-wa-mini:hover { background: #C8E6C9; }
+
+    .btn-receipt-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--primario-suave);
+      color: var(--acento);
+      border: 1px solid var(--borde);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-receipt-mini:hover { border-color: var(--primario); background: #F1EAF7; }
+
+    .btn-wa-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #25D366;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .btn-wa-status:hover { filter: brightness(0.95); }
+
+    .queue-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primario-suave);
+      color: var(--acento);
+      border: 1px solid var(--borde);
+    }
+    .queue-EN_PROCESO, .queue-PENDIENTE, .queue-NUEVO { background: #FFF8E1; color: #8A5300; border-color: #FFE082; }
+    .queue-PROCESADO { background: #E3F2FD; color: #0D47A1; border-color: #90CAF9; }
+    .queue-ENVIADO { background: #E8EAF6; color: #283593; border-color: #9FA8DA; }
+    .queue-COMPLETADO { background: #E8F5E9; color: #1B5E20; border-color: #A5D6A7; }
+    .queue-CANCELADO, .queue-VENCIDO { background: #FFEBEE; color: #B71C1C; border-color: #EF9A9A; }
+
+    .track-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .track-step {
+      background: #FAF8FC;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .track-step.done {
+      background: #E8F5E9;
+      border-color: #A5D6A7;
+      color: #1B5E20;
+    }
+    .track-step.current {
+      background: var(--primario);
+      border-color: var(--primario);
+      color: #fff;
+    }
+    .track-step-num { font-size: 11px; font-weight: 800; }
+    .track-step-lbl { font-size: 10.5px; font-weight: 700; margin-top: 2px; line-height: 1.2; }
+
+    .lightbox-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 420px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--primario-suave);
+      border: 1px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .lightbox-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lightbox-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+
+    @media (max-width: 820px) {
+      .prod-editor-layout { grid-template-columns: 1fr; }
+      .color-builder-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px 10px 92px; border-width: 4px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card-body { padding: 10px; }
+      .card-title { font-size: 13.5px; }
+      .price-usd { font-size: 15px; }
+      .topbar { padding: 10px 12px; border-radius: 14px; }
+      .brand-title { font-size: 15px; }
+      .social-pill span { display: none; }
+      .social-pill { padding: 7px; }
+      .floating-social { right: 12px; bottom: 68px; gap: 6px; }
+      .fab-btn { width: 40px; height: 40px; }
+      .fab-btn svg { width: 18px; height: 18px; }
+      .cart-fab { right: 12px; bottom: 12px; padding: 10px 15px; font-size: 13px; }
+      .dev-watermark { left: 10px; bottom: 12px; font-size: 10px; padding: 5px 9px; max-width: calc(100vw - 175px); }
+      .track-stepper { grid-template-columns: repeat(2, 1fr); }
+      .lightbox-actions { grid-template-columns: 1fr; }
+      .device-compare-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-
-  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
-    <symbol id="ico-tt" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.26 8.26 0 0 0 4.83 1.56V6.79a4.85 4.85 0 0 1-1.06-.1z"/>
-    </symbol>
-    <symbol id="ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <symbol id="ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
     </symbol>
-    <symbol id="ico-wa" viewBox="0 0 32 32" fill="currentColor">
-      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.73 6.49L3.5 28.5l6.22-1.63A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.57 18.47c-.32.9-1.85 1.72-2.58 1.83-.67.1-1.52.14-2.45-.16-.56-.18-1.29-.42-2.22-.82-3.91-1.69-6.46-5.63-6.66-5.89-.2-.26-1.59-2.12-1.59-4.04 0-1.92 1.01-2.87 1.37-3.26.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.39.65-.2.23-.41.51-.59.69-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.75 3.16 1.95.39.2.62.16.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.32.88-.19.36.13 2.29 1.08 2.68 1.28.39.2.65.29.75.46.1.16.1.94-.22 1.84z"/>
+    <symbol id="ico-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
     </symbol>
-    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="7"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    <symbol id="ico-tt" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
+    </symbol>
+    <symbol id="ico-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
     </symbol>
     <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
       <circle cx="12" cy="12" r="3"></circle>
     </symbol>
     <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-6.94"></path>
-      <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"></path>
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
       <line x1="1" y1="1" x2="23" y2="23"></line>
+    </symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </symbol>
   </svg>
 
+  <div class="floating-social" aria-label="Redes sociales rápidas">
+    <a id="fabTikTok" class="fab-btn fab-tt" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+      <svg aria-hidden="true"><use href="#ico-tt"></use></svg>
+    </a>
+    <a id="fabInstagram" class="fab-btn fab-ig" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+      <svg aria-hidden="true"><use href="#ico-ig"></use></svg>
+    </a>
+    <a id="fabWhatsApp" class="fab-btn fab-wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+      <svg aria-hidden="true"><use href="#ico-wa"></use></svg>
+    </a>
+  </div>
+
+  <div class="dev-watermark" id="devWatermark">
+    <span id="devWatermarkType"></span><span class="dev-watermark-cursor" id="devWatermarkCursor"></span>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand-clickable" onclick="abrirModalPin()" title="Acceso administrativo">
         <div class="brand-logo" id="brandLogo">KL</div>
         <div>
-          <div class="brand-title" id="brandTitle" role="button" tabindex="0" onclick="abrirModalPin()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalPin();}">Kelié Lenses &amp; Beauty</div>
-          <div class="brand-sub" id="brandSub">Lentes de Contacto &amp; Maquillaje • Caracas, Venezuela</div>
+          <div class="brand-title" id="brandTitle">Kelie Lenses Beauty</div>
+          <div class="brand-sub" id="brandSub">Lentes de Contacto Maquillaje • Caracas, Venezuela</div>
         </div>
       </div>
 
-      <div class="top-actions">
-        <button type="button" class="top-pill" onclick="abrirModalRastreo('')" title="Consulta el estado de tu pedido"><span>Rastrear Pedido</span></button>
-        <a id="headerTikTok" class="top-pill" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de Kelié Lenses & Beauty" title="Síguenos en TikTok">
-          <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
-          <span id="headerTtText">@kelie_beautyve</span>
-        </a>
-        <a id="headerInstagram" class="top-pill" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Kelié Lenses & Beauty" title="Síguenos en Instagram @kelie_beautyve">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg>
-          <span id="headerIgText">@kelie_beautyve</span>
-        </a>
-        <a id="headerWhatsApp" class="top-pill" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a Kelié Lenses & Beauty" title="Escríbenos por WhatsApp">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-wa"></use></svg>
-          <span id="headerWaText">+58 412-3868391</span>
-        </a>
-        <div class="top-pill" id="tasaPill">BCV: Bs. 937,00</div>
+      <div class="topbar-right">
+        <button type="button" class="btn-track-top" onclick="abrirModalRastreo()">Rastrear Pedido</button>
+        <div class="social-row">
+          <a id="headerTikTok" class="social-pill tt" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" title="TikTok">
+            <svg aria-hidden="true"><use href="#ico-tt"></use></svg>
+            <span id="headerTtText">@kelie_beautyve</span>
+          </a>
+          <a id="headerInstagram" class="social-pill ig" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" title="Instagram">
+            <svg aria-hidden="true"><use href="#ico-ig"></use></svg>
+            <span id="headerIgText">@kelie_beautyve</span>
+          </a>
+          <a id="headerWhatsApp" class="social-pill wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+            <svg aria-hidden="true"><use href="#ico-wa"></use></svg>
+            <span id="headerWaText">+58 412-3868391</span>
+          </a>
+        </div>
+        <button type="button" class="btn-admin-top" onclick="abrirModalPin()">Admin</button>
+        <div class="tasa-pill" id="tasaPill">BCV: Bs. 937,00</div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="banner-pausa" id="bannerPausa">
-      La tienda se encuentra temporalmente pausada. Puedes explorar el catálogo o escribirnos por WhatsApp.
-    </div>
-
-    <div class="portada-box" id="portadaBox">
-      <img id="portadaImg" src="" alt="Portada Kelié Lenses & Beauty" />
-    </div>
-
-    <section class="entregas-card" aria-label="Información de entregas">
-      <div class="entregas-icon">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9v11h18V9"></path><path d="M9 20v-6h6v6"></path>
-          <path d="M3 9c0 1.66 1.34 3 3 3s3-1.34 3-3c0 1.66 1.34 3 3 3s3-1.34 3-3c0 1.66 1.34 3 3 3s3-1.34 3-3"></path>
-        </svg>
+    <section class="hero-entregas-card" aria-label="Información de entregas">
+      <div class="hero-entregas-icon">
+        <svg width="22" height="22" aria-hidden="true"><use href="#ico-store"></use></svg>
       </div>
-      <div><span class="entregas-badge">ENTREGAS</span></div>
-      <div class="entregas-linea" id="entregasLineaPublica">Retiros en La Hoyada • ZOOM • MRW • LAE • Delivery</div>
-      <div class="entregas-acuerdo">-Previo acuerdo-</div>
-      <div class="entregas-horario">Lunes a Domingo, de 10:30 am a 5:00 pm.</div>
+      <div class="hero-entregas-badge">ENTREGAS</div>
+      <div class="hero-entregas-list" id="entregasLineaHero">Retiros en La Hoyada • ZOOM • MRW • LAE • Delivery</div>
+      <div class="hero-entregas-sub">-Previo acuerdo-</div>
+      <div class="hero-entregas-horario">Lunes a Domingo, de 10:30 am a 5:00 pm.</div>
     </section>
 
-    <section class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Buscar lentes de contacto, maquillaje, labiales, skincare, accesorios..." oninput="renderCatalogo()" />
+    <div class="portada-box" id="portadaBox">
+      <img id="portadaImg" src="" alt="Portada Kelie Lenses Beauty" />
+    </div>
+
+    <div class="banner-pausa" id="bannerPausa">
+      Aviso: El catálogo se encuentra temporalmente en pausa para actualización. Puedes explorar los productos disponibles.
+    </div>
+
+    <section class="filter-panel-card" aria-label="Buscar y filtrar categorías">
+      <div class="controls-bar">
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar lentes de contacto, maquillaje, labiales, skincare, accesorios..." oninput="renderCatalogo()" />
+      </div>
       <div class="cats-row" id="catsRow"></div>
     </section>
 
-    <section class="grid-productos" id="gridProductos">
-      <p style="color: var(--texto-suave);">Cargando catálogo de Kelié Lenses &amp; Beauty...</p>
-    </section>
+    <div class="grid" id="gridProductos"></div>
   </main>
 
-  <div class="dev-watermark" aria-label="Créditos de desarrollo">
-    <span class="type-text" id="devWatermarkType"></span><span class="type-cursor" id="devWatermarkCursor" aria-hidden="true"></span>
-  </div>
-
-  <a id="fabTikTok" class="fab-social fab-tt" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de Kelié Lenses & Beauty" title="Visitar TikTok">
-    <svg width="24" height="24" aria-hidden="true"><use href="#ico-tt"></use></svg>
-  </a>
-  <a id="fabInstagram" class="fab-social fab-ig" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Kelié Lenses & Beauty" title="Visitar Instagram">
-    <svg width="26" height="26" aria-hidden="true"><use href="#ico-ig"></use></svg>
-  </a>
-  <a id="fabWhatsApp" class="fab-social fab-wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp con Kelié Lenses & Beauty" title="Chatear por WhatsApp">
-    <svg width="28" height="28" aria-hidden="true"><use href="#ico-wa"></use></svg>
-  </a>
-
-  <button class="fab-cart" type="button" onclick="abrirCarrito()">
-    <span>Carrito</span><span id="cartCountBadge">(0)</span><span>•</span><span id="cartTotalUsdBadge">$0.00</span>
+  <button class="cart-fab" id="cartFab" type="button" onclick="abrirCarrito()">
+    <span>Carrito</span>
+    <span id="cartCountBadge">(0)</span>
+    <span>•</span>
+    <span id="cartTotalUsdBadge">$0.00</span>
   </button>
 
-  <!-- MINI VENTANA DE CONFIRMACIÓN DE PEDIDO -->
+  <!-- MODAL CARRITO Y CHECKOUT -->
+  <div class="modal-backdrop" id="modalCarrito">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Tu Pedido</div>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalCarrito')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList"></div>
+        <div id="cartPromoNote" style="font-size: 12px; color: var(--exito); font-weight: 700; margin-top: 8px;"></div>
+        <div id="orderDescriptionBox"></div>
+
+        <form id="formPedido" onsubmit="enviarPedido(event)" style="margin-top: 12px;">
+          <div class="field">
+            <label>Nombre y Apellido *</label>
+            <input type="text" id="cliNombre" required placeholder="Ej. María Pérez" oninput="sincronizarDestinatarioEncomienda()" />
+          </div>
+          <div class="field">
+            <label>Teléfono WhatsApp *</label>
+            <div class="phone-group">
+              <select id="cliCodigoPais" aria-label="Código de país" onchange="sincronizarDestinatarioEncomienda()"></select>
+              <input type="tel" id="cliTelefono" required placeholder="Ej. 4121234567" oninput="sincronizarDestinatarioEncomienda()" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Modalidad de Entrega *</label>
+            <select id="cliEntrega" onchange="alCambiarModalidadEntrega()"></select>
+            <small id="entregasLineaPublica" style="color: var(--texto-suave); display:block; margin-top:4px;"></small>
+          </div>
+          <div class="field">
+            <label>Método de Pago *</label>
+            <select id="cliPago" onchange="actualizarPanelesCheckout()"></select>
+            <div id="avisoPagoEncomienda" style="display:none; font-size:11.5px; color:var(--peligro); font-weight:700; margin-top:4px;">
+              Para envíos por encomienda no se acepta efectivo en divisas.
+            </div>
+          </div>
+
+          <div class="checkout-subbox" id="boxPagoMixto" style="display:none;">
+            <div class="checkout-subbox-title" style="display:flex; justify-content:space-between; align-items:center;">
+              <span>Desglose de Pago Mixto (USD)</span>
+              <span id="mixtoRestanteBadge" style="font-size:11.5px;"></span>
+            </div>
+            <div class="mixto-grid" id="mixtoInputsContainer"></div>
+            <div id="mixtoResumenText" style="font-size:12px; font-weight:700; color:var(--texto);"></div>
+          </div>
+
+          <div class="checkout-subbox" id="boxDivisasVuelto" style="display:none;">
+            <div class="checkout-subbox-title">Pago en Divisas y Cálculo de Vuelto</div>
+            <div class="field" style="margin-bottom:6px;">
+              <label style="font-size:12px;">¿Con qué billete(s) en divisas pagarás?</label>
+              <input type="text" id="cliDivisasDetalle" placeholder="Ej. 1 billete de $20" oninput="actualizarCalculoVuelto()" />
+            </div>
+            <div id="vueltoFeedbackBox"></div>
+          </div>
+
+          <div class="checkout-subbox" id="boxDatosDelivery" style="display:none;">
+            <div class="checkout-subbox-title">Datos para Delivery</div>
+            <div class="field">
+              <label>Dirección exacta de entrega *</label>
+              <input type="text" id="cliDireccionDelivery" placeholder="Urbanización, calle, edificio / casa, punto de referencia" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Nombre de quien recibe *</label>
+              <input type="text" id="cliRecibeDelivery" placeholder="Nombre y apellido de quien recibe" />
+            </div>
+          </div>
+
+          <div class="checkout-subbox" id="boxDatosEncomienda" style="display:none;">
+            <div class="checkout-subbox-title">Datos del Destinatario para Encomienda</div>
+            <div class="admin-grid-2">
+              <div class="field"><label>Nombre *</label><input type="text" id="cliNombreEnvio" placeholder="Nombre" /></div>
+              <div class="field"><label>Apellido *</label><input type="text" id="cliApellidoEnvio" placeholder="Apellido" /></div>
+              <div class="field"><label>Cédula *</label><input type="text" id="cliCedulaEnvio" placeholder="Ej. V-12345678" /></div>
+              <div class="field"><label>Teléfono *</label><input type="text" id="cliTelefonoEnvio" placeholder="Ej. 04121234567" /></div>
+              <div class="field"><label>Estado *</label><input type="text" id="cliEstadoEnvio" placeholder="Ej. Miranda / Carabobo" /></div>
+              <div class="field"><label>Dirección de la Agencia *</label><input type="text" id="cliDireccionAgenciaEnvio" placeholder="Agencia y dirección exacta" /></div>
+            </div>
+          </div>
+
+          <div class="terms-box" id="boxTerminosEntrega" style="display:none;">
+            <div id="termsEntregaTitulo" style="font-weight:800; color:var(--acento); margin-bottom:4px;"></div>
+            <div id="termsEntregaTexto"></div>
+            <label class="terms-check">
+              <input type="checkbox" id="chkAceptaTerminosEntrega" />
+              <span>Acepto los términos y condiciones de esta modalidad de entrega.</span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%;" type="submit" id="btnConfirmarPedido">Confirmar y Reservar Pedido</button>
+          <div class="status-msg" id="msgPedido"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN RÁPIDA DE PEDIDO -->
   <div class="modal-backdrop" id="modalConfirmacionPedido">
-    <div class="modal-box confirm-mini-box">
-      <div class="confirm-check-circle">✓</div>
-      <h3 style="font-size: 18px; font-weight: 800; color: var(--texto);">¡Has confirmado tu pedido!</h3>
-      <div class="confirm-green-card" id="confirmMiniTexto"></div>
-      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-        <button type="button" class="btn btn-soft" id="btnVerEstadoDesdeConfirm">Ver estado del pedido</button>
-        <button type="button" class="btn btn-primary" onclick="cerrarModal('modalConfirmacionPedido')">Aceptar</button>
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <div class="modal-title">Pedido Registrado</div>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalConfirmacionPedido')">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <p id="confirmMiniTexto" style="font-size: 14px; font-weight: 600; color: var(--texto); line-height: 1.5; margin-bottom: 14px;"></p>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" id="btnVerEstadoDesdeConfirm">Ver estado aquí</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="cerrarModal('modalConfirmacionPedido')">Aceptar</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- MODAL RASTREO DE PEDIDO PÚBLICO -->
   <div class="modal-backdrop" id="modalRastreo">
-    <div class="modal-box" style="max-width: 540px;">
+    <div class="modal">
       <div class="modal-head">
-        <h3>Estado de tu Pedido</h3>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalRastreo')">✕</button>
+        <div class="modal-title">Rastrear Estado de Pedido</div>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalRastreo')">&times;</button>
       </div>
-      <form onsubmit="buscarPedidoPublico(event)" style="display: flex; gap: 8px; margin-bottom: 12px;">
-        <input type="text" id="trackPedidoInput" class="search-input" placeholder="Ingresa tu código (ej. PED-123456)" required />
-        <button type="submit" class="btn btn-primary" id="btnBuscarTrack">Consultar</button>
-      </form>
-      <div id="trackResultadoBox"></div>
+      <div class="modal-body">
+        <form onsubmit="buscarPedidoPublico(event)" style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="text" id="trackPedidoInput" class="search-input" style="min-width:0;" placeholder="Ej. PED-123456" required />
+          <button type="submit" class="btn btn-primary" id="btnBuscarTrack">Consultar</button>
+        </form>
+        <div id="trackResultadoBox"></div>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL LIGHTBOX PRODUCTO -->
+  <!-- MODAL LIGHTBOX FOTO DE PRODUCTO -->
   <div class="modal-backdrop" id="modalLightbox" onclick="cerrarLightboxBackdrop(event)">
-    <div class="modal-box lightbox-box">
+    <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <div>
-          <h3 id="lbTitulo"></h3>
-          <small style="color: var(--texto-suave);" id="lbDetalle"></small>
-        </div>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalLightbox')">✕</button>
+        <div class="modal-title" id="lbTitulo">Producto</div>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalLightbox')">&times;</button>
       </div>
-      <div class="lightbox-img-wrap"><img id="lbImg" src="" alt="" /></div>
-      <div id="lbVariantesBox" style="margin-bottom: 12px; text-align: left; display: none;">
-        <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona color / opción:</div>
-        <div class="var-chips-wrap" id="lbVariantesChips"></div>
-      </div>
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-        <div style="text-align: left;">
-          <div class="price-usd" id="lbPrecioUsd"></div>
-          <div class="price-bs" id="lbPrecioBs"></div>
+      <div class="lightbox-body">
+        <div class="lightbox-img-wrap">
+          <img id="lbImg" src="" alt="" />
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <div id="lbVariantesBox" style="display:none;">
+          <div style="font-size:12px; font-weight:800; color:var(--texto-suave); margin-bottom:6px;">Selecciona un color o tono:</div>
+          <div class="var-chips-wrap" id="lbVariantesChips"></div>
+        </div>
+        <div class="lightbox-meta">
+          <div id="lbDetalle" style="font-size: 13px; color: var(--texto-suave);"></div>
+          <div style="text-align: right;">
+            <div id="lbPrecioUsd" style="font-size: 19px; font-weight: 800; color: var(--acento);"></div>
+            <div id="lbPrecioBs" style="font-size: 13px; font-weight: 700; color: var(--texto);"></div>
+          </div>
+        </div>
+        <div class="lightbox-actions">
           <button class="btn btn-soft" type="button" id="lbBtnAgregar">Añadir al carrito</button>
           <button class="btn btn-primary" type="button" id="lbBtnComprarAhora">Comprar ahora</button>
         </div>
@@ -630,212 +1711,102 @@
     </div>
   </div>
 
-  <!-- MODAL CARRITO / CHECKOUT -->
-  <div class="modal-backdrop" id="modalCarrito">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Tu Pedido en Kelié Lenses &amp; Beauty</h3>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
-      </div>
-      <div id="cartItemsList"></div>
-      <div class="promo-note" id="cartPromoNote"></div>
-      <div id="orderDescriptionBox"></div>
-
-      <form id="formPedido" style="margin-top: 14px;" onsubmit="enviarPedido(event)">
-        <div class="field">
-          <label>Nombre y Apellido *</label>
-          <input type="text" id="cliNombre" required placeholder="Ej. Valentina Pérez" oninput="sincronizarDestinatarioEncomienda()" />
-        </div>
-        <div class="field">
-          <label>Código de País y Número de WhatsApp *</label>
-          <div class="phone-split">
-            <select id="cliCodigoPais" aria-label="Código de país" onchange="sincronizarDestinatarioEncomienda()"></select>
-            <input type="tel" id="cliTelefono" required pattern="[0-9\s\-]{6,15}" placeholder="Ej. 4241913036" oninput="sincronizarDestinatarioEncomienda()" />
-          </div>
-        </div>
-        <div class="admin-grid-2">
-          <div class="field">
-            <label>Modalidad de Entrega *</label>
-            <select id="cliEntrega" required onchange="alCambiarModalidadEntrega()"></select>
-          </div>
-          <div class="field">
-            <label>Método de Pago *</label>
-            <select id="cliPago" required onchange="renderModalCarrito()"></select>
-          </div>
-        </div>
-
-        <div class="encomienda-pago-aviso" id="avisoPagoEncomienda" style="display: none;">
-          Para envíos por encomienda nacional el pago del pedido debe realizarse previamente por vía digital (<b>Pago Móvil, Zelle, Binance, Zinli</b>). El flete de la agencia viaja <b>Cobro en Destino</b>.
-        </div>
-
-        <div class="checkout-subcard" id="boxDatosDelivery" style="display: none;">
-          <div class="checkout-subcard-title"><span>Datos Obligatorios para Delivery</span></div>
-          <div class="field" style="margin-bottom: 8px;">
-            <label>Dirección Exacta y Punto de Referencia *</label>
-            <textarea id="cliDireccionDelivery" rows="2" placeholder="Ej. Urb. Las Mercedes, Calle París, Edif. Azul, Piso 2, Apto 2B (Frente a farmacia)"></textarea>
-          </div>
-          <div class="field" style="margin-bottom: 2px;">
-            <label>Nombre y Teléfono de quien recibe *</label>
-            <input type="text" id="cliRecibeDelivery" placeholder="Ej. Valentina Pérez / 0412-1234567" />
-          </div>
-        </div>
-
-        <div class="checkout-subcard" id="boxDatosEncomienda" style="display: none;">
-          <div class="checkout-subcard-title"><span>Datos Obligatorios de Agencia de Envío</span></div>
-          <div class="admin-grid-2" style="gap: 8px;">
-            <div class="field" style="margin-bottom: 4px;"><label>Nombre *</label><input type="text" id="cliNombreEnvio" placeholder="Ej. Valentina" /></div>
-            <div class="field" style="margin-bottom: 4px;"><label>Apellido *</label><input type="text" id="cliApellidoEnvio" placeholder="Ej. Pérez" /></div>
-            <div class="field" style="margin-bottom: 4px;"><label>Cédula *</label><input type="text" id="cliCedulaEnvio" placeholder="Ej. V-25123456" /></div>
-            <div class="field" style="margin-bottom: 4px;"><label>Teléfono *</label><input type="tel" id="cliTelefonoEnvio" placeholder="Ej. 0412-1234567" /></div>
-            <div class="field" style="margin-bottom: 4px; grid-column: 1 / -1;"><label>Estado *</label><input type="text" id="cliEstadoEnvio" placeholder="Ej. Carabobo / Zulia / Lara" /></div>
-          </div>
-          <div class="field" style="margin-bottom: 2px; margin-top: 4px;">
-            <label>Dirección de la Agencia *</label>
-            <textarea id="cliDireccionAgenciaEnvio" rows="2" placeholder="Ej. Agencia ZOOM Av. Bolívar Norte, Valencia (o dirección exacta de la oficina)"></textarea>
-          </div>
-        </div>
-
-        <div class="checkout-subcard" id="boxPagoMixto" style="display: none;">
-          <div class="checkout-subcard-title">
-            <span>Desglose de Pago Mixto (USD)</span>
-            <span id="mixtoRestanteBadge" style="font-size: 11.5px; color: var(--acento);"></span>
-          </div>
-          <p style="color: var(--texto-suave); margin-bottom: 8px; font-size: 12px;">Indica el monto en dólares ($) que cancelarás con cada método:</p>
-          <div id="mixtoInputsContainer"></div>
-          <div class="mixto-summary" id="mixtoResumenText"></div>
-        </div>
-
-        <div class="checkout-subcard" id="boxDivisasVuelto" style="display: none;">
-          <div class="checkout-subcard-title"><span>Detalle de Billetes / Vuelto en Divisas</span></div>
-          <div class="field" style="margin-bottom: 4px;">
-            <label>¿Con qué denominación o monto en efectivo pagarás? *</label>
-            <input type="text" id="cliDivisasDetalle" placeholder="Ej. Billete de $20, Billete de $50 o monto exacto" oninput="actualizarCalculoVuelto()" />
-          </div>
-          <div id="vueltoFeedbackBox"></div>
-        </div>
-
-        <div class="terms-box" id="boxTerminosEntrega" style="display: none;">
-          <div class="terms-box-title" id="termsEntregaTitulo">Condiciones de Entrega</div>
-          <div id="termsEntregaTexto"></div>
-          <label class="terms-check-label">
-            <input type="checkbox" id="chkAceptaTerminosEntrega" />
-            <span>He leído y acepto los términos y condiciones de esta modalidad de entrega.</span>
-          </label>
-        </div>
-
-        <button class="btn btn-primary" style="width: 100%; padding: 12px;" type="submit" id="btnConfirmarPedido">Confirmar y Reservar Pedido</button>
-        <div class="status-msg" id="msgPedido"></div>
-      </form>
-    </div>
-  </div>
-
   <!-- MODAL PIN ADMIN -->
   <div class="modal-backdrop" id="modalPin">
-    <div class="modal-box" style="max-width: 380px;">
+    <div class="modal modal-sm">
       <div class="modal-head">
-        <h3>PIN</h3>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalPin')">✕</button>
+        <div class="modal-title">Acceso Administrador</div>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalPin')">&times;</button>
       </div>
-      <form onsubmit="loginAdmin(event)">
-        <div class="field"><input type="password" id="adminPinInput" required placeholder="PIN" aria-label="PIN" /></div>
-        <button class="btn btn-primary" style="width: 100%;" type="submit">Entrar</button>
-        <div class="status-msg" id="msgPin"></div>
-      </form>
+      <div class="modal-body">
+        <form onsubmit="loginAdmin(event)">
+          <div class="field">
+            <label>PIN de seguridad</label>
+            <input type="password" id="adminPinInput" required placeholder="Ingresa tu PIN" />
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" type="submit" id="btnEntrarAdmin">Entrar</button>
+          <div class="status-msg" id="msgPin"></div>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL ADMIN -->
+  <!-- MODAL PANEL ADMINISTRATIVO -->
   <div class="modal-backdrop" id="modalAdmin">
-    <div class="modal-box wide">
+    <div class="modal modal-lg">
       <div class="modal-head">
-        <h3>Panel Administrativo — Kelié Lenses &amp; Beauty</h3>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn btn-soft" type="button" onclick="toggleEstadoTiendaAdmin()" id="btnEstadoTienda">Estado: ACTIVO</button>
-          <button class="btn btn-danger" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
+        <div class="modal-title">Panel Administrativo — Kelie Lenses Beauty</div>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalAdmin')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-tabs">
+          <button class="btn btn-primary" type="button" data-tab="tabConfig" onclick="cambiarTabAdmin('tabConfig', this)">Tasa BCV y Ajustes</button>
+          <button class="btn btn-soft" type="button" data-tab="tabProductos" onclick="cambiarTabAdmin('tabProductos', this)">Productos y Categorías</button>
+          <button class="btn btn-soft" type="button" data-tab="tabCola" onclick="cambiarTabAdmin('tabCola', this)">Órdenes en Cola <span class="queue-badge" id="colaCountBadge">0</span></button>
+          <button class="btn btn-soft" type="button" data-tab="tabPedidos" onclick="cambiarTabAdmin('tabPedidos', this)">Todos los Pedidos</button>
+          <button class="btn btn-soft" type="button" data-tab="tabMovs" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
+          <button class="btn btn-soft" type="button" data-tab="tabBalance" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
         </div>
-      </div>
 
-      <div class="admin-tabs">
-        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Tasa BCV y Ajustes</button>
-        <button class="btn btn-soft" type="button" id="btnTabProductos" onclick="cambiarTabAdmin('tabProductos', this)">Productos</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabCola', this)">Órdenes en Cola (<span id="colaCountBadge">0</span>)</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Todos los Pedidos</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
-        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
-      </div>
-
-      <!-- TAB 1: TASA BCV Y AJUSTES -->
-      <div class="admin-panel active" id="tabTasa">
-        <div class="color-bars-card">
-          <div class="color-bars-title">Colores Base de la Tienda (Marca y Fondo)</div>
+        <!-- TAB 1: CONFIGURACIÓN -->
+        <div class="admin-panel active" id="tabConfig">
           <div class="admin-grid-2">
-            <div class="field" style="margin-bottom: 4px;">
-              <label>Barra 1: Color Principal de Marca</label>
-              <div class="color-bar-row">
+            <div class="field">
+              <label>Tasa BCV Manual (Bs. por 1 USD)</label>
+              <input type="number" step="0.01" id="cfgTasaBcv" />
+              <small style="color: var(--texto-suave);" id="cfgUltimaAct"></small>
+            </div>
+            <div class="field">
+              <label>Nombre de la Tienda</label>
+              <input type="text" id="cfgNombreTienda" />
+            </div>
+            <div class="field">
+              <label>Color Principal de Marca (Botones, Chips y Acentos)</label>
+              <div class="color-picker-row">
                 <input type="color" id="cfgColorPrimarioPicker" value="#3D2A22" oninput="sincronizarColorPrimario(this.value)" />
-                <input type="text" id="cfgColorPrimario" value="#3D2A22" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" />
+                <input type="text" id="cfgColorPrimario" value="#3D2A22" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" placeholder="#3D2A22" />
               </div>
-              <div class="color-presets">
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#3D2A22')"><span class="swatch-dot" style="background:#3D2A22;"></span>Marrón</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#D96B9B')"><span class="swatch-dot" style="background:#D96B9B;"></span>Rosa</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#A99BE8')"><span class="swatch-dot" style="background:#A99BE8;"></span>Morado</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#D4846A')"><span class="swatch-dot" style="background:#D4846A;"></span>Nude</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#9B2C52')"><span class="swatch-dot" style="background:#9B2C52;"></span>Vino</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#C59B27')"><span class="swatch-dot" style="background:#C59B27;"></span>Dorado</button>
+              <small style="color: var(--texto-suave);">Cambia el color principal de toda la tienda.</small>
+            </div>
+            <div class="field">
+              <label>Color de Fondo de la Página</label>
+              <div class="color-picker-row">
+                <input type="color" id="cfgColorFondoPicker" value="#F6F5F7" oninput="sincronizarColorFondo(this.value)" />
+                <input type="text" id="cfgColorFondo" value="#F6F5F7" maxlength="7" oninput="sincronizarColorFondoHex(this.value)" placeholder="#F6F5F7" />
+              </div>
+              <small style="color: var(--texto-suave);">Elige el fondo general del catálogo (ej. #F6F5F7 o #FFFFFF).</small>
+            </div>
+            <input type="hidden" id="cfgColorAcento" value="#2B1D17" />
+            <div class="field">
+              <label>Logo de la Tienda (Subir a Drive o URL)</label>
+              <input type="file" accept="image/*" onchange="subirArchivoConfig(this, 'logo_url')" />
+              <input type="text" id="cfgLogoUrl" placeholder="URL del logo" style="margin-top: 6px;" oninput="previsualizarLogoAdmin(this.value)" />
+            </div>
+            <div class="field">
+              <label>Portada / Banner (Subir a Drive o URL)</label>
+              <input type="file" accept="image/*" onchange="subirArchivoConfig(this, 'portada_url')" />
+              <input type="text" id="cfgPortadaUrl" placeholder="URL de portada" style="margin-top: 6px;" />
+            </div>
+            <div class="field">
+              <label>Estado del Catálogo</label>
+              <div>
+                <button class="btn btn-soft" type="button" id="btnEstadoTienda" onclick="toggleEstadoTiendaAdmin()">Estado: ACTIVO</button>
               </div>
             </div>
+          </div>
 
-            <div class="field" style="margin-bottom: 4px;">
-              <label>Barra 2: Color de Fondo (puedes mantener Blanco)</label>
-              <div class="color-bar-row">
-                <input type="color" id="cfgColorFondoPicker" value="#FFFFFF" oninput="sincronizarColorFondo(this.value)" />
-                <input type="text" id="cfgColorFondo" value="#FFFFFF" maxlength="7" oninput="sincronizarColorFondoHex(this.value)" />
-              </div>
-              <div class="color-presets">
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FFFFFF')"><span class="swatch-dot" style="background:#FFFFFF;"></span>Blanco Puro</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FAF7F9')"><span class="swatch-dot" style="background:#FAF7F9;"></span>Blanco Perla</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#F7F3F0')"><span class="swatch-dot" style="background:#F7F3F0;"></span>Arena Suave</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#F4F2FC')"><span class="swatch-dot" style="background:#F4F2FC;"></span>Lila Suave</button>
-              </div>
-            </div>
-          </div>
-          <input type="hidden" id="cfgColorAcento" value="#2B1D17" />
-        </div>
+          <div class="checkout-subbox" style="margin-top: 6px;">
+            <div class="checkout-subbox-title">Métodos de Pago y Modalidades de Entrega del Catálogo</div>
 
-        <div class="admin-grid-2">
-          <div class="field">
-            <label>Tasa BCV Manual (Bs por $1) *</label>
-            <input type="number" step="0.01" min="0.01" id="cfgTasaBcv" />
-            <small style="color: var(--texto-suave);" id="cfgUltimaAct"></small>
-          </div>
-          <div class="field"><label>Nombre de la Tienda</label><input type="text" id="cfgNombreTienda" /></div>
-          <div class="field">
-            <label>Subir Logo (se guarda en Google Drive)</label>
-            <input type="file" id="cfgLogoFile" accept="image/*" onchange="subirArchivoConfig(this, 'logo_url')" />
-            <input type="text" id="cfgLogoUrl" placeholder="URL del logo" style="margin-top: 6px;" oninput="previsualizarLogoAdmin(this.value)" />
-          </div>
-          <div class="field">
-            <label>Subir Portada (se guarda en Google Drive)</label>
-            <input type="file" id="cfgPortadaFile" accept="image/*" onchange="subirArchivoConfig(this, 'portada_url')" />
-            <input type="text" id="cfgPortadaUrl" placeholder="URL de portada" style="margin-top: 6px;" />
-          </div>
-        </div>
-
-        <div class="color-bars-card" style="margin-top: 6px;">
-          <div class="admin-grid-2">
-            <div class="field" style="margin-bottom: 4px;">
+            <div class="field">
               <label>Métodos de Pago (Activar, Crear o Eliminar)</label>
               <div class="options-checklist" id="cfgPagosChecklist"></div>
-              <div style="margin-top: 8px;">
-                <label class="opt-pill-wrap" style="padding-right: 4px;">
-                  <span class="opt-pill-check">
-                    <input type="checkbox" id="chkPagoMixtoActivo" checked />
-                    <span>Habilitar opción "Pago Mixto" para clientes</span>
-                  </span>
-                </label>
-              </div>
+              <label class="terms-check" style="margin-top: 8px;">
+                <input type="checkbox" id="chkPagoMixtoActivo" checked />
+                <span>Habilitar opción <b>Pago Mixto</b> en el carrito (permite combinar 2 o más métodos)</span>
+              </label>
               <div class="opt-add-row">
-                <input type="text" id="nuevoMetodoPagoInput" placeholder="Nuevo método (ej. PayPal, Wally, Banesco Panamá...)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarOpcionConfig('pago');}" />
+                <input type="text" id="nuevoMetodoPagoInput" placeholder="Nuevo método de pago (ej. Pago Móvil, Zelle, Binance, Divisas...)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarOpcionConfig('pago');}" />
                 <button type="button" class="btn btn-soft btn-sm" onclick="agregarOpcionConfig('pago')">+ Agregar</button>
               </div>
             </div>
@@ -1131,11 +2102,10 @@
       </div>
     </div>
   </div>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbz1EbG58In4pjbjQrYKuvMI8NTTvID6gKHgO8R56KSDo8EKEMQXT5WMKjcRbWkolLO1DQ/exec";
-    const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Keli%C3%A9%20Lenses%20%26%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
-    const CACHE_KEY = "kelie_lenses_beauty_catalog_v21";
+    const DEV_WA_URL = "https://wa.me/584241913036?text=Hola%20Kevin%2C%20vi%20la%20p%C3%A1gina%20de%20Kelie%20Lenses%20Beauty%20y%20me%20gustar%C3%ADa%20cotizar%20una%20web%20para%20mi%20negocio.";
+    const CACHE_KEY = "kelie_lenses_beauty_catalog_v22";
 
     const SOCIAL_CONFIG = { whatsapp: "584123868391", instagram: "kelie_beautyve", tiktok: "kelie_beautyve" };
     const METODOS_PAGO_DEFAULT = ["Pago Móvil", "Zelle", "Zinli", "Binance", "Divisas"];
@@ -1184,8 +2154,8 @@
     const state = {
       config: {
         estado_servicio: "ACTIVO", tasa_bcv: 937, bcv_ultima_actualizacion: "",
-        nombre_tienda: "Kelié Lenses & Beauty", subtitulo_tienda: "Lentes de Contacto & Maquillaje • Caracas, Venezuela",
-        color_primario: "#3D2A22", color_fondo: "#FFFFFF", color_acento: "#2B1D17",
+        nombre_tienda: "Kelie Lenses Beauty", subtitulo_tienda: "Lentes de Contacto Maquillaje • Caracas, Venezuela",
+        color_primario: "#3D2A22", color_fondo: "#F6F5F7", color_acento: "#2B1D17",
         logo_url: "", portada_url: "",
         pagos_catalogo: METODOS_PAGO_DEFAULT.join(","), pagos_activos: METODOS_PAGO_DEFAULT.join(","),
         pago_mixto_activo: "SI",
@@ -1204,17 +2174,31 @@
     };
 
     const $ = (id) => document.getElementById(id);
+    const limpiarAmpersand = (str) => String(str ?? "").replace(/&amp;/gi, " ").replace(/&/g, " ").replace(/\s{2,}/g, " ").trim();
     const fmtBs = (val) => (Number(val) || 0).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const esEntregaEncomienda = (entrega) => /zoom|mrw|lae|tealca|encomienda/i.test(String(entrega || ""));
     const esMetodoDivisas = (metodo) => /divisa|efectivo/i.test(String(metodo || ""));
     const esMetodoMixto = (metodo) => String(metodo || "").trim().toLowerCase() === "pago mixto";
-    const normalizarTextoEntrega = (txt) => String(txt || "").replace(/Domicilio de la tienda/gi, "Delivery").trim();
+    const normalizarTextoEntrega = (txt) => limpiarAmpersand(String(txt || "").replace(/Domicilio de la tienda/gi, "Delivery"));
     const normalizarWhatsAppAdmin = (tel) => String(tel || "").replace(/\D/g, "");
-    const cerrarModal = (id) => $(id).classList.remove("open");
+    const cerrarModal = (id) => { const el = $(id); if (el) el.classList.remove("open"); };
     const escHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const escAttr = (s) => String(s ?? "").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
 
+    async function fetchApiJson(url, options = {}) {
+      const res = await fetch(url, { redirect: "follow", ...options });
+      const rawText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch (_) {
+        throw new Error("El servidor devolvió una respuesta no válida. Verifica la implementación de Google Apps Script.");
+      }
+      return data;
+    }
+
     function mostrarMsg(el, text, ok) {
+      if (!el) return;
       el.textContent = text;
       el.className = `status-msg ${ok ? "ok" : "err"}`;
       el.style.display = "block";
@@ -1445,7 +2429,7 @@
     const sincronizarColorPrimarioHex = (raw) => { if (/^#?[0-9a-fA-F]{6}$/.test(String(raw || "").trim())) sincronizarColorPrimario(raw); };
 
     function sincronizarColorFondo(hexVal) {
-      const hex = normalizarHex(hexVal, "#FFFFFF");
+      const hex = normalizarHex(hexVal, "#F6F5F7");
       if ($("cfgColorFondoPicker")) $("cfgColorFondoPicker").value = hex;
       if ($("cfgColorFondo")) $("cfgColorFondo").value = hex;
       document.documentElement.style.setProperty("--fondo", hex);
@@ -1466,6 +2450,7 @@
         if (e.key === "Escape") {
           cerrarModal("modalLightbox");
           cerrarModal("modalConfirmacionPedido");
+          cerrarModal("modalPin");
         }
       });
     });
@@ -1515,8 +2500,7 @@
       box.innerHTML = `<p style="color: var(--texto-suave); font-size: 13px;">Consultando estado del pedido <b>${escHtml(pedidoId)}</b>...</p>`;
 
       try {
-        const res = await fetch(`${API_URL}?action=trackOrder&pedido_id=${encodeURIComponent(pedidoId)}&_t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
+        const data = await fetchApiJson(`${API_URL}?action=trackOrder&pedido_id=${encodeURIComponent(pedidoId)}&_t=${Date.now()}`, { cache: "no-store" });
         if (!data.ok) throw new Error(data.error || "No se encontró el pedido.");
 
         const ped = data.pedido;
@@ -1625,6 +2609,12 @@
         incomingCfg.color_primario = "#3D2A22";
         incomingCfg.color_acento = "#2B1D17";
       }
+      if (!incomingCfg.color_fondo || incomingCfg.color_fondo.toUpperCase() === "#FFFFFF") {
+        incomingCfg.color_fondo = "#F6F5F7";
+      }
+      if (incomingCfg.nombre_tienda) incomingCfg.nombre_tienda = limpiarAmpersand(incomingCfg.nombre_tienda);
+      if (incomingCfg.subtitulo_tienda) incomingCfg.subtitulo_tienda = limpiarAmpersand(incomingCfg.subtitulo_tienda);
+
       Object.assign(state.config, incomingCfg);
       state.categorias = (data.categorias || []).filter(c => String(c.oculta || "NO").toUpperCase() !== "SI");
       state.productos = data.productos || [];
@@ -1645,8 +2635,7 @@
 
     async function cargarCatalogo() {
       try {
-        const res = await fetch(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
+        const data = await fetchApiJson(`${API_URL}?action=catalog&_t=${Date.now()}`, { cache: "no-store" });
         if (!data.ok) throw new Error(data.error || "Error al cargar catálogo");
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
         aplicarDatosCatalogo(data);
@@ -1669,7 +2658,7 @@
 
     function renderLogoHeader(logoUrl) {
       const url = String(logoUrl || "").trim();
-      $("brandLogo").innerHTML = url ? `<img src="${escAttr(url)}" alt="Logo Kelié Lenses & Beauty" />` : "KL";
+      $("brandLogo").innerHTML = url ? `<img src="${escAttr(url)}" alt="Logo Kelie Lenses Beauty" />` : "KL";
     }
     const previsualizarLogoAdmin = (url) => renderLogoHeader(url);
 
@@ -1701,6 +2690,7 @@
       }
       poblarOpcionesPagoSegunEntrega(selEntrega ? selEntrega.value : (entregas[0] || ""));
       if ($("entregasLineaPublica")) $("entregasLineaPublica").textContent = entregas.join(" • ");
+      if ($("entregasLineaHero")) $("entregasLineaHero").textContent = entregas.join(" • ");
     }
 
     function sincronizarDestinatarioEncomienda() {
@@ -1726,13 +2716,16 @@
       const c = state.config;
       const root = document.documentElement.style;
       const primario = normalizarHex(c.color_primario, "#3D2A22");
+      const rawFondo = (!c.color_fondo || c.color_fondo.toUpperCase() === "#FFFFFF") ? "#F6F5F7" : c.color_fondo;
       root.setProperty("--primario", primario);
-      root.setProperty("--fondo", normalizarHex(c.color_fondo, "#FFFFFF"));
+      root.setProperty("--fondo", normalizarHex(rawFondo, "#F6F5F7"));
       root.setProperty("--acento", normalizarHex(c.color_acento, oscurecerHex(primario, 0.72)));
 
-      $("brandTitle").textContent = c.nombre_tienda || "Kelié Lenses & Beauty";
-      $("brandSub").textContent = c.subtitulo_tienda || "Lentes de Contacto & Maquillaje • Caracas, Venezuela";
-      document.title = `${c.nombre_tienda || "Kelié Lenses & Beauty"} — Catálogo`;
+      const nombreLimpio = limpiarAmpersand(c.nombre_tienda || "Kelie Lenses Beauty");
+      const subLimpio = limpiarAmpersand(c.subtitulo_tienda || "Lentes de Contacto Maquillaje • Caracas, Venezuela");
+      $("brandTitle").textContent = nombreLimpio;
+      $("brandSub").textContent = subLimpio;
+      document.title = `${nombreLimpio} — Catálogo`;
 
       const ttUrl = `https://www.tiktok.com/@${encodeURIComponent(SOCIAL_CONFIG.tiktok)}`;
       $("headerTikTok").href = $("fabTikTok").href = ttUrl;
@@ -1769,7 +2762,7 @@
 
       $("catsRow").innerHTML = [
         `<button class="cat-chip ${state.categoriaActiva === "TODAS" ? "active" : ""}" onclick="seleccionarCategoria('TODAS')">Todas (${prodsVisibles.length})</button>`,
-        ...catsVisibles.map(cat => `<button class="cat-chip ${state.categoriaActiva === cat.categoria ? "active" : ""}" onclick="seleccionarCategoria('${escAttr(cat.categoria)}')">${escHtml(cat.categoria)}</button>`)
+        ...catsVisibles.map(cat => `<button class="cat-chip ${state.categoriaActiva === cat.categoria ? "active" : ""}" onclick="seleccionarCategoria('${escAttr(cat.categoria)}')">${escHtml(limpiarAmpersand(cat.categoria))}</button>`)
       ].join("");
     }
 
@@ -1817,18 +2810,20 @@
         const { descripcion, opciones } = extraerDetalleYOpciones(p.detalle_variante);
         const selOpt = state.selectedVariants[String(p.id)] || (opciones[0] || "");
         const fotoActiva = obtenerImagenActivaProducto(p, selOpt);
+        const nombreProdLimpio = limpiarAmpersand(p.nombre);
+        const catLimpia = limpiarAmpersand(p.categoria);
 
         return `
           <article class="card">
             <div class="card-img clickable" onclick="abrirLightbox('${escAttr(p.id)}')" title="Ver ficha completa del producto">
               ${fotoActiva
-                ? `<img src="${escAttr(fotoActiva)}" alt="${escAttr(p.nombre)}${selOpt ? ` - ${escAttr(selOpt)}` : ""}" loading="lazy" decoding="async" />`
-                : `<span style="font-size: 28px; font-weight: 800; color: var(--acento); opacity: 0.45;">${escHtml(p.categoria.slice(0, 2).toUpperCase())}</span>`}
-              <span class="card-badge">${escHtml(p.categoria)}</span>
+                ? `<img src="${escAttr(fotoActiva)}" alt="${escAttr(nombreProdLimpio)}${selOpt ? ` - ${escAttr(selOpt)}` : ""}" loading="lazy" decoding="async" />`
+                : `<span style="font-size: 28px; font-weight: 800; color: var(--acento); opacity: 0.45;">${escHtml(catLimpia.slice(0, 2).toUpperCase())}</span>`}
+              <span class="card-badge">${escHtml(catLimpia)}</span>
             </div>
             <div class="card-body">
-              <div class="card-title">${escHtml(p.nombre)}</div>
-              <div class="card-var">${escHtml(descripcion)}</div>
+              <div class="card-title">${escHtml(nombreProdLimpio)}</div>
+              <div class="card-var">${escHtml(limpiarAmpersand(descripcion))}</div>
               ${opciones.length ? `<div class="var-chips-wrap">${renderChipsOpcionesHtml(p.id, opciones, selOpt)}</div>` : ""}
               <div class="price-box">
                 <div class="price-usd">$${precioUsd.toFixed(2)}</div>
@@ -1864,7 +2859,7 @@
       const fotoActiva = obtenerImagenActivaProducto(prod, selOpt);
       if (fotoActiva) {
         $("lbImg").src = fotoActiva;
-        $("lbImg").alt = `${prod.nombre || "Producto"}${selOpt ? ` - ${selOpt}` : ""}`;
+        $("lbImg").alt = `${limpiarAmpersand(prod.nombre || "Producto")}${selOpt ? ` - ${selOpt}` : ""}`;
         if (imgWrap) imgWrap.style.display = "flex";
       } else if (imgWrap) {
         imgWrap.style.display = "none";
@@ -1883,10 +2878,10 @@
       const selOpt = state.selectedVariants[String(prod.id)] || (opciones[0] || "");
       const fotoActiva = obtenerImagenActivaProducto(prod, selOpt);
 
-      $("lbTitulo").textContent = prod.nombre || "";
-      $("lbDetalle").textContent = [prod.categoria, descripcion].filter(Boolean).join(" • ");
+      $("lbTitulo").textContent = limpiarAmpersand(prod.nombre || "");
+      $("lbDetalle").textContent = [limpiarAmpersand(prod.categoria), limpiarAmpersand(descripcion)].filter(Boolean).join(" • ");
       $("lbImg").src = fotoActiva || "";
-      $("lbImg").alt = fotoActiva ? `${prod.nombre || "Producto"}${selOpt ? ` - ${selOpt}` : ""}` : "";
+      $("lbImg").alt = fotoActiva ? `${limpiarAmpersand(prod.nombre || "Producto")}${selOpt ? ` - ${selOpt}` : ""}` : "";
       if (imgWrap) imgWrap.style.display = fotoActiva ? "flex" : "none";
 
       actualizarChipsVarianteLightbox(prod.id);
@@ -1934,7 +2929,7 @@
 
       const totalEnCarritoProd = state.carrito.filter(x => String(x.id) === String(prodId)).reduce((acc, x) => acc + x.cantidad, 0);
       if (totalEnCarritoProd + 1 > stock) {
-        alert(`Solo quedan ${stock} unidades disponibles de "${prod.nombre}".`);
+        alert(`Solo quedan ${stock} unidades disponibles de "${limpiarAmpersand(prod.nombre)}".`);
         return;
       }
 
@@ -1944,7 +2939,7 @@
       } else {
         const promoNum = parseFloat(prod.precio_promo_divisas);
         state.carrito.push({
-          cartKey, id: prod.id, nombre: prod.nombre, variante: varianteElegida,
+          cartKey, id: prod.id, nombre: limpiarAmpersand(prod.nombre), variante: varianteElegida,
           precio_usd: Number(prod.precio_bcv_usd) || 0,
           promo_divisas: (!isNaN(promoNum) && promoNum > 0) ? promoNum : null,
           cantidad: 1, maxStock: stock
@@ -2300,8 +3295,7 @@
       btn.textContent = "Registrando pedido...";
 
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-        const data = await res.json();
+        const data = await fetchApiJson(API_URL, { method: "POST", body: JSON.stringify(payload) });
         if (!data.ok) throw new Error(data.error || "No se pudo registrar el pedido");
 
         state.carrito = [];
@@ -2337,24 +3331,48 @@
     async function loginAdmin(ev) {
       ev.preventDefault();
       const pin = $("adminPinInput").value.trim();
+      const btn = $("btnEntrarAdmin");
+      const msg = $("msgPin");
+      if (!pin) return mostrarMsg(msg, "Ingresa el PIN de administrador.", false);
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+      msg.style.display = "none";
+
       try {
-        const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
+        const data = await fetchApiJson(`${API_URL}?action=adminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store" });
         if (!data.ok) throw new Error(data.error || "PIN incorrecto");
         state.adminPin = pin;
-        state.adminData = data;
+        state.adminData = {
+          config: data.config || {},
+          categorias: Array.isArray(data.categorias) ? data.categorias : [],
+          productos: Array.isArray(data.productos) ? data.productos : [],
+          pedidos: Array.isArray(data.pedidos) ? data.pedidos : [],
+          movimientos: Array.isArray(data.movimientos) ? data.movimientos : []
+        };
         cerrarModal("modalPin");
         poblarPanelAdmin();
         $("modalAdmin").classList.add("open");
       } catch (err) {
-        mostrarMsg($("msgPin"), err.message, false);
+        mostrarMsg(msg, err.message || "Error al conectar con el panel administrativo.", false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar";
       }
     }
 
     async function refrescarAdminData() {
-      const res = await fetch(`${API_URL}?action=adminData&pin=${encodeURIComponent(state.adminPin)}&_t=${Date.now()}`, { cache: "no-store" });
-      const data = await res.json();
-      if (data.ok) { state.adminData = data; poblarPanelAdmin(); }
+      const data = await fetchApiJson(`${API_URL}?action=adminData&pin=${encodeURIComponent(state.adminPin)}&_t=${Date.now()}`, { cache: "no-store" });
+      if (data.ok) {
+        state.adminData = {
+          config: data.config || {},
+          categorias: Array.isArray(data.categorias) ? data.categorias : [],
+          productos: Array.isArray(data.productos) ? data.productos : [],
+          pedidos: Array.isArray(data.pedidos) ? data.pedidos : [],
+          movimientos: Array.isArray(data.movimientos) ? data.movimientos : []
+        };
+        poblarPanelAdmin();
+      }
       sessionStorage.removeItem(CACHE_KEY);
       await cargarCatalogo();
     }
@@ -2397,10 +3415,10 @@
     const formatearDetalleParaWhatsApp = (detalleRaw) => String(detalleRaw || "").split(/\s*(?:\||;|\n)\s*/).map(limpiarCodigoInternoItem).filter(Boolean).map(s => `• ${s}`).join("\n");
 
     const construirMensajeWhatsAppClienteDirecto = (ped, cfg) =>
-      `¡Hola ${String(ped.cliente || "").trim()}! 👋 Te escribimos de *${String(cfg?.nombre_tienda || "Kelié Lenses & Beauty").trim()}* respecto a tu pedido *${ped.pedido_id}*.`;
+      `¡Hola ${String(ped.cliente || "").trim()}! 👋 Te escribimos de *${limpiarAmpersand(cfg?.nombre_tienda || "Kelie Lenses Beauty")}* respecto a tu pedido *${ped.pedido_id}*.`;
 
     function construirMensajeWhatsAppSeguimiento(ped, cfg) {
-      const tiendaStr = String(cfg?.nombre_tienda || "Kelié Lenses & Beauty").trim();
+      const tiendaStr = limpiarAmpersand(cfg?.nombre_tienda || "Kelie Lenses Beauty");
       const st = String(ped.estado || "EN_PROCESO").toUpperCase();
       const acciones = {
         PROCESADO: "ya fue procesado y empacado",
@@ -2428,11 +3446,16 @@
       if (!ped) return alert("No se encontraron los datos de este pedido para imprimir.");
 
       const cfg = state.adminData?.config || state.config || {};
-      const tienda = cfg.nombre_tienda || "Kelié Lenses & Beauty";
-      const subtitulo = cfg.subtitulo_tienda || "Caracas, Venezuela";
+      const tienda = limpiarAmpersand(cfg.nombre_tienda || "Kelie Lenses Beauty");
+      const subtitulo = limpiarAmpersand(cfg.subtitulo_tienda || "Caracas, Venezuela");
       const entregaFmt = normalizarTextoEntrega(ped.modalidad_entrega);
       const itemsLines = String(ped.detalle_items || "").split(/\s*\|\s*/).map(extraerSoloDescripcionYCantidad).filter(Boolean);
       const guia = extraerDatosGuiaEncomienda(ped);
+      const tasaFallback = parseFloat(cfg.tasa_bcv || state.config.tasa_bcv) || 937;
+      const montoBsNum = (Number(ped.total_bs) || 0) > 0
+        ? Number(ped.total_bs)
+        : (Number(ped.total_usd) || 0) * tasaFallback;
+      const totalBsTexto = `Bs. ${fmtBs(montoBsNum)}`;
 
       const win = window.open("", "_blank", "width=460,height=740");
       if (!win) return alert("Por favor permite las ventanas emergentes para imprimir el recibo.");
@@ -2454,6 +3477,7 @@
             .sec-title { font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #665E80; margin-bottom: 4px; }
             .items { list-style: none; font-size: 12.5px; line-height: 1.55; }
             .items li { padding: 4px 0; border-bottom: 1px dotted #ddd; font-weight: 700; color: #231E33; }
+            .total-bs-recibo { text-align: center; font-size: 13.5px; font-weight: 800; color: #231E33; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #D8D2E0; }
             .footer-top { text-align: center; font-size: 11px; color: #665E80; margin-top: 6px; }
             .cut-divider { margin: 18px 0 14px; border-top: 2px dashed #231E33; position: relative; text-align: center; }
             .cut-divider span { position: relative; top: -9px; background: #fff; padding: 0 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: #231E33; }
@@ -2482,6 +3506,7 @@
           <div class="sec" style="border-bottom:none;">
             <div class="sec-title">Descripción y Cantidad</div>
             <ul class="items">${itemsLines.map(line => `<li>• ${escHtml(line)}</li>`).join("")}</ul>
+            <div class="total-bs-recibo">Monto total: ${escHtml(totalBsTexto)}</div>
             <div class="footer-top">¡Gracias por tu compra en ${escHtml(tienda)}!</div>
           </div>
           <div class="cut-divider"><span>✂ RECORTAR AQUÍ — GUÍA DE AGENCIA ✂</span></div>
@@ -2642,7 +3667,7 @@
       const selectEl = $("prodCategoria");
       if (selectEl) {
         const prevVal = categoriaSeleccionadaActual || selectEl.value;
-        selectEl.innerHTML = todasCats.map(c => `<option value="${escAttr(c.categoria)}">${escHtml(c.categoria)}</option>`).join("");
+        selectEl.innerHTML = todasCats.map(c => `<option value="${escAttr(c.categoria)}">${escHtml(limpiarAmpersand(c.categoria))}</option>`).join("");
         if (prevVal && todasCats.some(c => c.categoria === prevVal)) selectEl.value = prevVal;
       }
 
@@ -2661,7 +3686,7 @@
         const estaOculta = String(c.oculta || "NO").toUpperCase() === "SI";
         return `
           <div class="cat-order-item ${estaOculta ? "is-hidden" : ""}">
-            <span class="cat-order-name">${idx + 1}. ${escHtml(c.categoria)} ${estaOculta ? `<span class="cat-badge-hidden">OCULTA</span>` : ""}</span>
+            <span class="cat-order-name">${idx + 1}. ${escHtml(limpiarAmpersand(c.categoria))} ${estaOculta ? `<span class="cat-badge-hidden">OCULTA</span>` : ""}</span>
             <div class="cat-order-actions">
               <button class="btn btn-soft btn-sm" type="button" ${idx <= 0 ? "disabled" : ""} onclick="moverCategoriaAdmin('${escAttr(c.categoria)}', 'up')">↑</button>
               <button class="btn btn-soft btn-sm" type="button" ${idx >= todasCats.length - 1 ? "disabled" : ""} onclick="moverCategoriaAdmin('${escAttr(c.categoria)}', 'down')">↓</button>
@@ -2691,8 +3716,8 @@
         return `
           <tr class="${estaOculto ? "prod-row-hidden" : ""}">
             <td><b>${escHtml(p.id)}</b></td>
-            <td>${escHtml(p.categoria)}</td>
-            <td>${escHtml(p.nombre)}${estaOculto ? ` <span class="cat-badge-hidden">OCULTO</span>` : ""}${opciones.length ? `<br><small style="color:var(--acento); font-weight:700;">Colores: ${escHtml(opciones.join(", "))}</small>` : ""}</td>
+            <td>${escHtml(limpiarAmpersand(p.categoria))}</td>
+            <td>${escHtml(limpiarAmpersand(p.nombre))}${estaOculto ? ` <span class="cat-badge-hidden">OCULTO</span>` : ""}${opciones.length ? `<br><small style="color:var(--acento); font-weight:700;">Colores: ${escHtml(opciones.join(", "))}</small>` : ""}</td>
             <td style="color: var(--texto-suave); font-weight: 700;">$${(Number(p.costo_unitario_usd) || 0).toFixed(2)}</td>
             <td><b>$${Number(p.precio_bcv_usd || 0).toFixed(2)}</b></td>
             <td>${!isNaN(promo) && promo > 0 ? `$${promo.toFixed(2)}` : "-"}</td>
@@ -2703,7 +3728,7 @@
                 <button class="btn btn-soft btn-sm" type="button" ${idx <= 0 ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'up')">↑</button>
                 <button class="btn btn-soft btn-sm" type="button" ${idx >= todos.length - 1 ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'down')">↓</button>
                 <button class="btn btn-soft btn-sm" type="button" onclick="toggleOcultarProductoAdmin('${escAttr(p.id)}', ${!estaOculto})"><svg width="14" height="14" aria-hidden="true"><use href="${estaOculto ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
-                <button class="btn btn-danger btn-sm" type="button" onclick="eliminarProductoAdmin('${escAttr(p.id)}', '${escAttr(p.nombre)}')">✕</button>
+                <button class="btn btn-danger btn-sm" type="button" onclick="eliminarProductoAdmin('${escAttr(p.id)}', '${escAttr(limpiarAmpersand(p.nombre))}')">✕</button>
               </div>
             </td>
           </tr>
@@ -2724,7 +3749,7 @@
           const cant = Number(m.cantidad) || 0;
           const cUnit = (Number(m.costo_unitario_usd) || 0) > 0 ? Number(m.costo_unitario_usd) : (Number(prod.costo_unitario_usd) || 0);
           const cTot = (Number(m.costo_total_usd) || 0) > 0 ? Number(m.costo_total_usd) : Number((cant * cUnit).toFixed(2));
-          return { _row: m._row, fecha: formatearFechaLimpia(m.fecha), referencia: m.referencia || "INGRESO", producto_id: m.producto_id, nombreP: prod.nombre || m.producto_id, cant, cUnit, cTot, motivo: m.motivo };
+          return { _row: m._row, fecha: formatearFechaLimpia(m.fecha), referencia: m.referencia || "INGRESO", producto_id: m.producto_id, nombreP: limpiarAmpersand(prod.nombre || m.producto_id), cant, cUnit, cTot, motivo: m.motivo };
         });
 
       const inversionTotalUsd = filasCompras.reduce((acc, item) => acc + item.cTot, 0);
@@ -2803,7 +3828,7 @@
 
     async function crearCategoriaAdmin() {
       const input = $("nuevaCategoriaInput"), msg = $("msgAdminCat"), btn = $("btnCrearCategoria");
-      const nombreCat = String(input?.value || "").trim();
+      const nombreCat = limpiarAmpersand(input?.value || "");
       if (!nombreCat) return mostrarMsg(msg, "Escribe un nombre para la nueva categoría.", false);
 
       btn.disabled = true;
@@ -2881,10 +3906,10 @@
     }
 
     function poblarPanelAdmin() {
-      const d = state.adminData, cfg = d.config || {};
+      const d = state.adminData || {}, cfg = d.config || {};
       $("cfgTasaBcv").value = cfg.tasa_bcv || "937";
       $("cfgUltimaAct").textContent = cfg.bcv_ultima_actualizacion ? `Última actualización: ${formatearFechaLimpia(cfg.bcv_ultima_actualizacion)}` : "Sin fecha registrada aún";
-      $("cfgNombreTienda").value = cfg.nombre_tienda || "Kelié Lenses & Beauty";
+      $("cfgNombreTienda").value = limpiarAmpersand(cfg.nombre_tienda || "Kelie Lenses Beauty");
       $("cfgLogoUrl").value = cfg.logo_url || "";
       $("cfgPortadaUrl").value = cfg.portada_url || "";
 
@@ -2893,7 +3918,8 @@
 
       const rawPrimario = (!cfg.color_primario || cfg.color_primario.toUpperCase() === "#D96B9B") ? "#3D2A22" : cfg.color_primario;
       const primario = normalizarHex(rawPrimario, "#3D2A22");
-      const fondo = normalizarHex(cfg.color_fondo, "#FFFFFF");
+      const rawFondo = (!cfg.color_fondo || cfg.color_fondo.toUpperCase() === "#FFFFFF") ? "#F6F5F7" : cfg.color_fondo;
+      const fondo = normalizarHex(rawFondo, "#F6F5F7");
       $("cfgColorPrimarioPicker").value = $("cfgColorPrimario").value = primario;
       $("cfgColorFondoPicker").value = $("cfgColorFondo").value = fondo;
       $("cfgColorAcento").value = oscurecerHex(primario, 0.72);
@@ -2921,7 +3947,7 @@
       `).join("");
     }
 
-    const postAdmin = (payload) => fetch(API_URL, { method: "POST", body: JSON.stringify({ pin: state.adminPin, ...payload }) }).then(r => r.json());
+    const postAdmin = (payload) => fetchApiJson(API_URL, { method: "POST", body: JSON.stringify({ pin: state.adminPin, ...payload }) });
 
     async function guardarConfigAdmin() {
       const msg = $("msgAdminCfg");
@@ -2934,9 +3960,9 @@
 
       const patch = {
         tasa_bcv: parseFloat($("cfgTasaBcv").value) || 937,
-        nombre_tienda: $("cfgNombreTienda").value.trim(),
+        nombre_tienda: limpiarAmpersand($("cfgNombreTienda").value),
         color_primario: colorPrimario,
-        color_fondo: normalizarHex($("cfgColorFondo").value, "#FFFFFF"),
+        color_fondo: normalizarHex($("cfgColorFondo").value, "#F6F5F7"),
         color_acento: oscurecerHex(colorPrimario, 0.72),
         logo_url: $("cfgLogoUrl").value.trim(),
         portada_url: $("cfgPortadaUrl").value.trim(),
@@ -2987,7 +4013,7 @@
     }
 
     function actualizarVistaPreviaTextos() {
-      const nombre = $("prodNombre")?.value.trim() || "Nombre del producto";
+      const nombre = limpiarAmpersand($("prodNombre")?.value) || "Nombre del producto";
       const precio = parseFloat($("prodPrecioUsd")?.value) || 0;
       const tasa = parseFloat($("cfgTasaBcv")?.value || state.config.tasa_bcv) || 937;
       if ($("devPcTitle")) $("devPcTitle").textContent = nombre;
@@ -3319,7 +4345,7 @@
       if (!p) return;
 
       const { descripcion, items } = extraerDetalleYOpciones(p.detalle_variante);
-      const pNormalizado = { ...p, detalle_variante: descripcion };
+      const pNormalizado = { ...p, nombre: limpiarAmpersand(p.nombre), detalle_variante: limpiarAmpersand(descripcion) };
       for (const [elId, key, defVal] of PROD_FIELDS) {
         $(elId).value = pNormalizado[key] !== undefined ? pNormalizado[key] : defVal;
       }
@@ -3353,12 +4379,12 @@
     async function guardarProductoAdmin() {
       const msg = $("msgAdminProd");
       const opcionesSerializadas = serializarItemsColor(state.colorItemsDraft);
-      const detalleCombinado = combinarDetalleYOpciones($("prodDetalle").value, opcionesSerializadas);
+      const detalleCombinado = combinarDetalleYOpciones(limpiarAmpersand($("prodDetalle").value), opcionesSerializadas);
 
       const product = {
         id: $("prodId").value.trim(),
-        categoria: $("prodCategoria").value.trim() || "Otros",
-        nombre: $("prodNombre").value.trim(),
+        categoria: limpiarAmpersand($("prodCategoria").value) || "Otros",
+        nombre: limpiarAmpersand($("prodNombre").value),
         detalle_variante: detalleCombinado,
         precio_bcv_usd: parseFloat($("prodPrecioUsd").value) || 0,
         precio_promo_divisas: $("prodPromoUsd").value !== "" ? parseFloat($("prodPromoUsd").value) : "",
