@@ -581,6 +581,10 @@
           <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
           <span>@kelie_lenses</span>
         </a>
+        <a class="footer-pill tt" href="https://www.tiktok.com/@kelie_beautyve?_r=1&_t=ZS-9C7ILoKMgOC" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
+          <span>@kelie_beautyve</span>
+        </a>
         <a id="footerWhatsApp" class="footer-pill wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" aria-hidden="true"><use href="#ico-wa"></use></svg>
           <span id="footerWaText">+58 412-3868391</span>
@@ -1113,6 +1117,10 @@
           <div class="manual-box">
             <div class="color-bars-title">Entrega, Pago y Total</div>
             <div class="field">
+              <label>Modalidad de Entrega *</label>
+              <select id="manualModalidadEntrega" onchange="alCambiarModalidadManual()"></select>
+            </div>
+            <div class="field">
               <label>Método de Pago *</label>
               <select id="manualMetodoPago" onchange="renderPedidoManual()"></select>
             </div>
@@ -1202,7 +1210,7 @@
     </div>
   </div>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyj1tsZ63T8Iod22H_sahcPmrpTwqDWpT7BH6OHxIVqYkNXCocnpABcP8EwqB3XpX2w-g/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyKQUsjxBJAayAT2M-_c3Qyl7zZi2T-WYMurgjP5V5rOtwIFZcv42MTyfZzOFvEqe8Q/exec";
 
     const DEFAULT_WHATSAPP = "584123868391";
     const DEFAULT_INSTAGRAM = "https://www.instagram.com/kelie_beautyve/";
@@ -3157,16 +3165,36 @@
 
     function poblarMetodosPagoManual() {
       const sel = document.getElementById("manualMetodoPago");
-      if (!sel) return;
-      const prev = sel.value;
-      const base = Array.isArray(state.config.metodos_pago) && state.config.metodos_pago.length
-        ? state.config.metodos_pago.map(m => limpiarSimboloAmpersand(m)).filter(Boolean)
-        : DEFAULT_PAGOS.slice();
-      const lista = base.filter(m => !esPagoMixto(m));
-      if (state.config.pago_mixto_activo) lista.push("Pago Mixto");
+      if (sel) {
+        const prev = sel.value;
+        const base = Array.isArray(state.config.metodos_pago) && state.config.metodos_pago.length
+          ? state.config.metodos_pago.map(m => limpiarSimboloAmpersand(m)).filter(Boolean)
+          : DEFAULT_PAGOS.slice();
+        const lista = base.filter(m => !esPagoMixto(m));
+        if (state.config.pago_mixto_activo) lista.push("Pago Mixto");
 
-      sel.innerHTML = lista.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-      if (prev && lista.includes(prev)) sel.value = prev;
+        sel.innerHTML = lista.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+        if (prev && lista.includes(prev)) sel.value = prev;
+      }
+
+      const selEnt = document.getElementById("manualModalidadEntrega");
+      if (selEnt) {
+        const prevEnt = selEnt.value;
+        const entregas = Array.isArray(state.config.lugares_entrega) && state.config.lugares_entrega.length
+          ? state.config.lugares_entrega.map(e => limpiarSimboloAmpersand(e)).filter(Boolean)
+          : DEFAULT_ENTREGAS.slice();
+        selEnt.innerHTML = entregas.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join("");
+        if (prevEnt && entregas.includes(prevEnt)) selEnt.value = prevEnt;
+      }
+    }
+
+    function alCambiarModalidadManual() {
+      const selEnt = document.getElementById("manualModalidadEntrega");
+      const chk = document.getElementById("manualIncluyeDelivery");
+      if (selEnt && chk) {
+        chk.checked = esModalidadDelivery(selEnt.value);
+        toggleDeliveryManual();
+      }
     }
 
     function poblarSelectProductosManual() {
@@ -3311,9 +3339,14 @@
       const chk = document.getElementById("manualIncluyeDelivery");
       const wrap = document.getElementById("manualDeliveryMontoWrap");
       const inp = document.getElementById("manualDeliveryUsd");
+      const selEnt = document.getElementById("manualModalidadEntrega");
       const activo = Boolean(chk && chk.checked);
       if (wrap) wrap.style.display = activo ? "block" : "none";
       if (!activo && inp) inp.value = "0";
+      if (activo && selEnt) {
+        const optDel = Array.from(selEnt.options).find(o => esModalidadDelivery(o.value));
+        if (optDel) selEnt.value = optDel.value;
+      }
       renderPedidoManual();
     }
 
@@ -3433,6 +3466,8 @@
       }
 
       const tot = calcularTotalesManual();
+      const modalidadSel = ((document.getElementById("manualModalidadEntrega") || {}).value || (tot.incluyeDel ? "Delivery" : "Retiro en La Hoyada")).trim();
+
       if (btn) {
         btn.disabled = true;
         btn.textContent = "Registrando venta...";
@@ -3444,6 +3479,7 @@
           body: JSON.stringify({
             action: "crearPedidoManual",
             pin: state.adminPin,
+            modalidad_entrega: modalidadSel,
             metodo_pago: tot.metodo || "Pago Móvil",
             incluye_delivery: tot.incluyeDel,
             monto_delivery_usd: tot.deliveryUsd,
@@ -3467,7 +3503,7 @@
           fecha: data.fecha || new Date().toISOString(),
           cliente_nombre: "Venta Manual",
           cliente_telefono: "",
-          modalidad_entrega: data.modalidad_entrega || (tot.incluyeDel ? "Delivery Manual" : "Venta Manual"),
+          modalidad_entrega: data.modalidad_entrega || modalidadSel,
           metodo_pago: data.metodo_pago || tot.metodo,
           detalle_items: data.detalle_items,
           delivery_usd: data.delivery_usd || tot.deliveryUsd,
