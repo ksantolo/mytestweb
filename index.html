@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Kelié Lenses &amp; Beauty — Catálogo</title>
+  <title>Kelié Lenses Beauty — Catálogo</title>
   <style>
     :root {
       --primario: #3D2A22;
@@ -2428,11 +2428,17 @@
       if (!ped) return alert("No se encontraron los datos de este pedido para imprimir.");
 
       const cfg = state.adminData?.config || state.config || {};
-      const tienda = cfg.nombre_tienda || "Kelié Lenses & Beauty";
+      const tiendaRaw = cfg.nombre_tienda || "Kelié Lenses Beauty";
+      const tienda = String(tiendaRaw).replace(/&/g, " ").replace(/\s+/g, " ").trim();
       const subtitulo = cfg.subtitulo_tienda || "Caracas, Venezuela";
       const entregaFmt = normalizarTextoEntrega(ped.modalidad_entrega);
       const itemsLines = String(ped.detalle_items || "").split(/\s*\|\s*/).map(extraerSoloDescripcionYCantidad).filter(Boolean);
       const guia = extraerDatosGuiaEncomienda(ped);
+      const tasaFallback = parseFloat(cfg.tasa_bcv || state.config.tasa_bcv) || 937;
+      const montoBsNum = (Number(ped.total_bs) || 0) > 0
+        ? Number(ped.total_bs)
+        : (Number(ped.total_usd) || 0) * tasaFallback;
+      const totalBsTexto = `Bs. ${fmtBs(montoBsNum)}`;
 
       const win = window.open("", "_blank", "width=460,height=740");
       if (!win) return alert("Por favor permite las ventanas emergentes para imprimir el recibo.");
@@ -2454,6 +2460,7 @@
             .sec-title { font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #665E80; margin-bottom: 4px; }
             .items { list-style: none; font-size: 12.5px; line-height: 1.55; }
             .items li { padding: 4px 0; border-bottom: 1px dotted #ddd; font-weight: 700; color: #231E33; }
+            .total-bs-recibo { text-align: center; font-size: 13.5px; font-weight: 800; color: #231E33; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #D8D2E0; }
             .footer-top { text-align: center; font-size: 11px; color: #665E80; margin-top: 6px; }
             .cut-divider { margin: 18px 0 14px; border-top: 2px dashed #231E33; position: relative; text-align: center; }
             .cut-divider span { position: relative; top: -9px; background: #fff; padding: 0 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: #231E33; }
@@ -2482,6 +2489,7 @@
           <div class="sec" style="border-bottom:none;">
             <div class="sec-title">Descripción y Cantidad</div>
             <ul class="items">${itemsLines.map(line => `<li>• ${escHtml(line)}</li>`).join("")}</ul>
+            <div class="total-bs-recibo">Monto total: ${escHtml(totalBsTexto)}</div>
             <div class="footer-top">¡Gracias por tu compra en ${escHtml(tienda)}!</div>
           </div>
           <div class="cut-divider"><span>✂ RECORTAR AQUÍ — GUÍA DE AGENCIA ✂</span></div>
@@ -2702,7 +2710,7 @@
                 <button class="btn btn-soft btn-sm" type="button" onclick="editarProductoPorId('${escAttr(p.id)}')">Editar / Foto</button>
                 <button class="btn btn-soft btn-sm" type="button" ${idx <= 0 ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'up')">↑</button>
                 <button class="btn btn-soft btn-sm" type="button" ${idx >= todos.length - 1 ? "disabled" : ""} onclick="moverProductoAdmin('${escAttr(p.id)}', 'down')">↓</button>
-                <button class="btn btn-soft btn-sm" type="button" onclick="toggleOcultarProductoAdmin('${escAttr(p.id)}', ${!estaOculto})"><svg width="14" height="14" aria-hidden="true"><use href="${estaOculto ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
+                <button class="btn btn-soft btn-sm" type="button" onclick="toggleOcultarProductoAdmin('${escAttr(p.id)}', ${!estaOculto})"><svg width="14" height="14" aria-hidden="true"><use href="${estaOculta ? "#ico-eye" : "#ico-eye-off"}"></use></svg></button>
                 <button class="btn btn-danger btn-sm" type="button" onclick="eliminarProductoAdmin('${escAttr(p.id)}', '${escAttr(p.nombre)}')">✕</button>
               </div>
             </td>
