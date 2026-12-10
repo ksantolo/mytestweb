@@ -464,6 +464,10 @@
     .status-msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-top: 10px; display: none; }
     .status-msg.ok { display: block; background: #E7F7EF; color: var(--exito); }
     .status-msg.err { display: block; background: #FDECEF; color: var(--peligro); }
+
+    .manual-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; align-items: start; }
+    @media (max-width: 860px) { .manual-grid { grid-template-columns: 1fr; } }
+    .manual-box { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 14px; padding: 14px; }
   </style>
 </head>
 <body>
@@ -614,7 +618,7 @@
       </div>
       <div class="lightbox-img-wrap"><img id="lbImg" src="" alt="" /></div>
       <div id="lbVariantesBox" style="margin-bottom: 12px; text-align: left; display: none;">
-        <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona color / opción:</div>
+        <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona un color / opción para agregar al carrito *:</div>
         <div class="var-chips-wrap" id="lbVariantesChips"></div>
       </div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
@@ -758,6 +762,7 @@
       <div class="admin-tabs">
         <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Tasa BCV y Ajustes</button>
         <button class="btn btn-soft" type="button" id="btnTabProductos" onclick="cambiarTabAdmin('tabProductos', this)">Productos</button>
+        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidoManual', this)">Pedido Manual</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
@@ -1051,7 +1056,71 @@
         </div>
       </div>
 
-      <!-- TAB 3: PEDIDOS -->
+      <!-- TAB 3: PEDIDO MANUAL (SIN DATOS DE CLIENTE) -->
+      <div class="admin-panel" id="tabPedidoManual">
+        <div class="manual-grid">
+          <div class="manual-box">
+            <div class="color-bars-title">Agregar Productos al Pedido Manual</div>
+            <div class="field">
+              <label>Buscar producto (filtra la lista desplegable)</label>
+              <input type="search" id="manualProdSearch" placeholder="Escribe nombre, categoría o ID..." oninput="poblarSelectProductosManual()" />
+            </div>
+            <div class="field">
+              <label>Seleccionar Producto Activo *</label>
+              <select id="manualProdSelect" onchange="alCambiarProductoManual()"></select>
+            </div>
+            <div class="admin-grid-2">
+              <div class="field" id="manualVarianteWrap" style="display: none;">
+                <label>Color / Opción *</label>
+                <select id="manualVarianteSelect"></select>
+              </div>
+              <div class="field">
+                <label>Cantidad *</label>
+                <input type="number" id="manualCantidadInput" min="1" step="1" value="1" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="agregarItemPedidoManual()">+ Agregar Producto</button>
+
+            <div style="margin-top: 14px;">
+              <div class="color-bars-title" style="margin-bottom: 6px;">Productos en este Pedido Manual</div>
+              <div id="manualItemsList"></div>
+            </div>
+          </div>
+
+          <div class="manual-box">
+            <div class="color-bars-title">Entrega, Pago y Total</div>
+            <div class="field">
+              <label>Método de Pago *</label>
+              <select id="manualMetodoPago" onchange="renderPedidoManual()"></select>
+            </div>
+
+            <div class="field" style="margin-top: 8px;">
+              <label class="opt-pill-wrap" style="padding-right: 6px;">
+                <span class="opt-pill-check">
+                  <input type="checkbox" id="manualIncluyeDelivery" onchange="toggleDeliveryManual()" />
+                  <span>Incluye Delivery</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="field" id="manualDeliveryMontoWrap" style="display: none;">
+              <label>Monto del Delivery (USD) *</label>
+              <input type="number" id="manualDeliveryUsd" min="0" step="0.01" value="0" placeholder="Ej. 3.00" oninput="renderPedidoManual()" />
+              <small style="color: var(--texto-suave);" id="manualDeliveryBsHint">Bs. 0,00</small>
+            </div>
+
+            <div class="order-desc-box" id="manualResumenBox"></div>
+
+            <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" style="flex: 1;" id="btnConfirmarManual" onclick="confirmarPedidoManual()">Confirmar Venta e Imprimir Recibo</button>
+              <button type="button" class="btn btn-soft" onclick="limpiarPedidoManual()">Limpiar</button>
+            </div>
+            <div class="status-msg" id="msgPedidoManual"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PEDIDOS -->
       <div class="admin-panel" id="tabPedidos">
         <div class="admin-filter-row">
           <div class="admin-quick-search">
@@ -1073,7 +1142,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: MOVIMIENTOS DEBE/HABER -->
+      <!-- TAB 5: MOVIMIENTOS DEBE/HABER -->
       <div class="admin-panel" id="tabMovs">
         <div class="table-wrap">
           <table>
@@ -1085,7 +1154,7 @@
         </div>
       </div>
 
-      <!-- TAB 5: BALANCE Y GANANCIAS -->
+      <!-- TAB 6: BALANCE Y GANANCIAS -->
       <div class="admin-panel" id="tabBalance">
         <div class="kpi-grid" id="balanceKpiGrid"></div>
         <h4 style="font-size: 14px; font-weight: 800; margin: 14px 0 8px;">Historial de Compras / Lotes Ingresados (DEBE)</h4>
@@ -1178,6 +1247,7 @@
       compras: [],
       categoriaActiva: "Todos",
       carrito: [],
+      pedidoManualItems: [],
       adminPin: "",
       ultimoPedidoGuardado: null,
       coloresConstructor: [],
@@ -1407,8 +1477,11 @@
       const totUsd = formatearUsd(pedido.total_usd);
       const totBs = formatearBs(pedido.total_bs);
       const tipoEnvio = obtenerTipoEnvioBase(pedido.modalidad_entrega);
+      const notaEnvio = (esModalidadDelivery(tipoEnvio) || esModalidadEncomienda(tipoEnvio))
+        ? " En breves momentos te indicaremos el monto del envío."
+        : "";
 
-      return `Hola ${nom}, te escribimos de ${tienda}. El estatus de tu pedido ${cod} es: ${estLabel}. Detalle: ${det}. Total: ${totUsd} (${totBs}). Tipo de envío: ${tipoEnvio}.`;
+      return `Hola ${nom}, te escribimos de ${tienda}. El estatus de tu pedido ${cod} es: ${estLabel}. Detalle: ${det}. Total: ${totUsd} (${totBs}). Tipo de envío: ${tipoEnvio}.${notaEnvio}`;
     }
 
     function parsearDatosGuia(modalidadRaw) {
@@ -1453,20 +1526,30 @@
 
     function abrirReciboPedido(pedido) {
       if (!pedido) return;
+      const esManual = String(pedido.id_pedido || "").toUpperCase().startsWith("MAN-") ||
+                       normalizarTexto(pedido.cliente_nombre || "") === "venta manual";
       const tienda = limpiarSimboloAmpersand(state.config.nombre_tienda || "Kelié Lenses Beauty");
       const subtitulo = String(state.config.subtitulo_tienda || "Lentes de Contacto & Maquillaje · Caracas, Venezuela").trim();
       const fechaFmt = formatearFechaHora(pedido.fecha);
-      const guia = parsearDatosGuia(pedido.modalidad_entrega);
+      const guia = esManual ? { tipo: "MANUAL", agencia: obtenerTipoEnvioBase(pedido.modalidad_entrega) } : parsearDatosGuia(pedido.modalidad_entrega);
       const itemsHtml = String(pedido.detalle_items || "")
         .split(/\s*\|\s*/)
         .filter(Boolean)
         .map(it => `<div class="item-linea">• ${escapeHtml(it)}</div>`)
         .join("");
 
+      const clienteRowHtml = esManual
+        ? ""
+        : `<div class="dato"><b>Cliente:</b> ${escapeHtml(limpiarSimboloAmpersand(pedido.cliente_nombre || ""))}</div>`;
+
+      const deliveryRowHtml = (esManual && Number(pedido.delivery_usd) > 0)
+        ? `<div class="dato" style="margin-top:6px;"><b>Delivery:</b> ${escapeHtml(formatearUsd(pedido.delivery_usd))}</div>`
+        : "";
+
       let seccionGuiaHtml = "";
       let textoBoton = "Imprimir Recibo";
 
-      if (guia.tipo === "ENCOMIENDA") {
+      if (!esManual && guia.tipo === "ENCOMIENDA") {
         textoBoton = "Imprimir Recibo y Guía";
         seccionGuiaHtml = `
           <div class="corte-linea"><span>✂ RECORTAR AQUÍ — GUÍA DE AGENCIA ✂</span></div>
@@ -1483,7 +1566,7 @@
             <div class="guia-row"><b>Dirección de la Agencia:</b> ${escapeHtml(guia.direccion || "")}</div>
             <div class="guia-cobro">MODALIDAD: COBRO EN DESTINO</div>
           </div>`;
-      } else if (guia.tipo === "DELIVERY") {
+      } else if (!esManual && guia.tipo === "DELIVERY") {
         textoBoton = "Imprimir Recibo y Guía";
         seccionGuiaHtml = `
           <div class="corte-linea"><span>✂ RECORTAR AQUÍ — GUÍA DE DELIVERY ✂</span></div>
@@ -1516,7 +1599,7 @@
     .dato { font-size: 13.5px; margin-bottom: 5px; }
     .sep { border: none; border-top: 1px solid #EAE4F2; margin: 14px 0; }
     .item-linea { font-size: 13.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.45; }
-    .total-bs-linea { font-size: 13.5px; font-weight: 800; color: #1F1B1D; margin-top: 10px; }
+    .total-bs-linea { font-size: 13.5px; font-weight: 800; color: #1F1B1D; margin-top: 8px; }
     .gracias { text-align: center; font-size: 12.5px; color: #665E80; margin: 14px 0 8px; }
     .corte-linea { text-align: center; border-top: 2px dashed #3D2A22; margin: 22px 0 18px; position: relative; }
     .corte-linea span { position: relative; top: -10px; background: #FFFFFF; padding: 0 10px; font-size: 11px; font-weight: 800; color: #2B1D17; letter-spacing: 0.5px; }
@@ -1540,13 +1623,16 @@
 
     <div class="sec-title">DATOS DEL PEDIDO</div>
     <div class="dato"><b>Fecha:</b> ${escapeHtml(fechaFmt)}</div>
-    <div class="dato"><b>Cliente:</b> ${escapeHtml(limpiarSimboloAmpersand(pedido.cliente_nombre || ""))}</div>
+    ${clienteRowHtml}
     <div class="dato"><b>Modalidad de Entrega:</b> ${escapeHtml(guia.agencia)}</div>
+    ${esManual ? `<div class="dato"><b>Método de Pago:</b> ${escapeHtml(limpiarSimboloAmpersand(pedido.metodo_pago || ""))}</div>` : ""}
 
     <hr class="sep" />
 
     <div class="sec-title">DESCRIPCIÓN Y CANTIDAD</div>
     ${itemsHtml}
+    ${deliveryRowHtml}
+    ${esManual ? `<div class="total-bs-linea"><b>Total USD:</b> ${escapeHtml(formatearUsd(pedido.total_usd))}</div>` : ""}
     <div class="total-bs-linea"><b>Total en Bolívares:</b> ${escapeHtml(formatearBs(pedido.total_bs))}</div>
 
     <hr class="sep" />
@@ -1703,39 +1789,6 @@
       if (t.includes("morado") || t.includes("lila") || t.includes("violeta") || t.includes("uva")) return "#8A56C9";
       if (t.includes("dorado") || t.includes("gold")) return "#D4A42A";
       return null;
-    }
-
-    function seleccionarColorEnCatalogo(prodId, variante) {
-      const prod = state.productos.find(p => String(p.id) === String(prodId));
-      if (!prod) return;
-      prod._selectedVar = limpiarSimboloAmpersand(variante || "");
-      const imgEl = document.getElementById("card-img-" + prod.id);
-      if (imgEl) {
-        const nuevaUrl = obtenerImagenParaVariante(prod, prod._selectedVar);
-        if (nuevaUrl) imgEl.src = nuevaUrl;
-      }
-      const varTxtEl = document.getElementById("card-var-txt-" + prod.id);
-      if (varTxtEl) {
-        const baseDetalle = limpiarSimboloAmpersand(prod.detalle || "");
-        const agot = esVarianteAgotada(prod, prod._selectedVar);
-        varTxtEl.innerHTML = baseDetalle
-          ? `${escapeHtml(baseDetalle)} • <b>${escapeHtml(prod._selectedVar)}</b>${agot ? ' <span style="color:var(--peligro);">(Agotado)</span>' : ''}`
-          : `Color: <b>${escapeHtml(prod._selectedVar)}</b>${agot ? ' <span style="color:var(--peligro);">(Agotado)</span>' : ''}`;
-      }
-      const wrap = document.getElementById("card-chips-" + prod.id);
-      if (wrap) {
-        wrap.querySelectorAll(".var-chip-btn").forEach(btn => {
-          const isMatch = normalizarTexto(btn.dataset.var || "") === normalizarTexto(prod._selectedVar);
-          btn.classList.toggle("active", isMatch);
-        });
-      }
-      const btnAdd = document.getElementById("card-btn-add-" + prod.id);
-      if (btnAdd) {
-        const agotadoTotal = Number(prod.stock || 0) <= 0 || contarVariantesDisponibles(prod) === 0;
-        const agotEsta = esVarianteAgotada(prod, prod._selectedVar);
-        btnAdd.disabled = agotadoTotal || agotEsta;
-        btnAdd.textContent = agotadoTotal ? "Agotado" : (agotEsta ? "Color Agotado" : "Agregar al carrito");
-      }
     }
 
     function renderColoresConstructor() {
@@ -2512,55 +2565,39 @@
 
       grid.innerHTML = filtrados.map(p => {
         const variantes = obtenerVariantesDeProducto(p);
-        if (variantes.length && (!p._selectedVar || !variantes.some(v => normalizarTexto(v) === normalizarTexto(p._selectedVar)))) {
-          const primeraDisp = variantes.find(v => !esVarianteAgotada(p, v));
-          p._selectedVar = primeraDisp || variantes[0];
-        }
-
-        const varActiva = p._selectedVar || "";
-        const imgUrl = obtenerImagenParaVariante(p, varActiva);
+        const tieneColores = variantes.length > 0;
+        const imgUrl = String(p.imagen_url || "").trim();
         const stockTotal = Number(p.stock) || 0;
         const dispCount = contarVariantesDisponibles(p);
         const agotadoTotal = stockTotal <= 0 || dispCount === 0;
-        const agotEsta = varActiva ? esVarianteAgotada(p, varActiva) : false;
 
         const precioUsd = Number(p.precio_usd) || 0;
         const promoUsd = Number(p.promo_divisas_usd) || 0;
         const precioBs = precioUsd * tasa;
         const detalleLimpio = limpiarSimboloAmpersand(p.detalle || "");
 
-        const chipsHtml = variantes.length
-          ? `<div class="var-chips-wrap" id="card-chips-${escapeHtml(p.id)}">${
-              variantes.map(v => {
-                const isAct = normalizarTexto(v) === normalizarTexto(varActiva);
-                const vAgot = esVarianteAgotada(p, v);
-                const dotColor = obtenerColorDot(v);
-                const dotHtml = dotColor ? `<span class="var-chip-dot" style="background:${dotColor};"></span>` : "";
-                return `<button type="button" class="var-chip-btn ${isAct ? "active" : ""}" data-var="${escapeHtml(v)}" onclick="event.stopPropagation(); seleccionarColorEnCatalogo('${escapeHtml(p.id)}', '${escapeHtml(v)}')">${dotHtml}<span>${escapeHtml(v)}${vAgot ? " (Agot.)" : ""}</span></button>`;
-              }).join("")
-            }</div>`
-          : "";
-
-        const detalleLineaHtml = detalleLimpio || varActiva
-          ? `${escapeHtml(detalleLimpio)}${detalleLimpio && varActiva ? " • " : ""}${varActiva ? `Color: <b>${escapeHtml(varActiva)}</b>${agotEsta ? ' <span style="color:var(--peligro);">(Agotado)</span>' : ""}` : ""}`
-          : "";
-
-        const btnDisabled = agotadoTotal || agotEsta || pausada;
-        const btnLabel = pausada ? "Tienda Pausada" : (agotadoTotal ? "Agotado" : (agotEsta ? "Color Agotado" : "Agregar al carrito"));
+        const btnDisabled = agotadoTotal || pausada;
+        const btnLabel = pausada
+          ? "Tienda Pausada"
+          : (agotadoTotal
+              ? "Agotado"
+              : (tieneColores ? "Elegir color" : "Agregar al carrito"));
+        const btnAction = tieneColores
+          ? `abrirLightboxProducto('${escapeHtml(p.id)}')`
+          : `agregarAlCarrito('${escapeHtml(p.id)}')`;
 
         return `
           <article class="card">
             <div>
-              <div class="card-img ${imgUrl ? "clickable" : ""}" ${imgUrl ? `onclick="abrirLightboxProducto('${escapeHtml(p.id)}')"` : ""}>
+              <div class="card-img clickable" onclick="abrirLightboxProducto('${escapeHtml(p.id)}')">
                 ${imgUrl
                   ? `<img id="card-img-${escapeHtml(p.id)}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(limpiarSimboloAmpersand(p.nombre))}" loading="lazy" />`
                   : `<span style="color: var(--texto-suave); font-size: 12px;">Sin imagen</span>`}
                 <span class="card-badge">${escapeHtml(limpiarSimboloAmpersand(p.categoria || "Catálogo"))}</span>
               </div>
               <div class="card-body">
-                <div class="card-title">${escapeHtml(limpiarSimboloAmpersand(p.nombre))}</div>
-                <div class="card-var" id="card-var-txt-${escapeHtml(p.id)}">${detalleLineaHtml}</div>
-                ${chipsHtml}
+                <div class="card-title" style="cursor:pointer;" onclick="abrirLightboxProducto('${escapeHtml(p.id)}')">${escapeHtml(limpiarSimboloAmpersand(p.nombre))}</div>
+                <div class="card-var">${escapeHtml(detalleLimpio)}</div>
                 <div class="price-box">
                   <div class="price-usd">${formatearUsd(precioUsd)}</div>
                   ${promoUsd > 0 ? `<div class="price-promo">Promo Divisas: ${formatearUsd(promoUsd)}</div>` : ""}
@@ -2572,7 +2609,7 @@
               <div class="stock-txt ${agotadoTotal ? "stock-out" : ""}">
                 ${agotadoTotal ? "Sin stock disponible" : `Disponible (${stockTotal} en stock)`}
               </div>
-              <button class="btn btn-primary" id="card-btn-add-${escapeHtml(p.id)}" style="width: 100%;" ${btnDisabled ? "disabled" : ""} onclick="agregarAlCarrito('${escapeHtml(p.id)}')">
+              <button class="btn btn-primary" id="card-btn-add-${escapeHtml(p.id)}" style="width: 100%;" ${btnDisabled ? "disabled" : ""} onclick="${btnAction}">
                 ${btnLabel}
               </button>
             </div>
@@ -2580,14 +2617,18 @@
       }).join("");
     }
 
-    function abrirLightboxProducto(prodId) {
+    function abrirLightboxProducto(prodId, mantenerSeleccion = false) {
       const p = state.productos.find(item => String(item.id) === String(prodId));
       if (!p) return;
 
       const variantes = obtenerVariantesDeProducto(p);
-      let varActiva = p._selectedVar || (variantes[0] || "");
-      const imgUrl = obtenerImagenParaVariante(p, varActiva) || p.imagen_url;
-      if (!imgUrl) return;
+      const tieneColores = variantes.length > 0;
+      if (!mantenerSeleccion) {
+        p._selectedVar = "";
+      }
+
+      const varActiva = tieneColores ? (p._selectedVar || "") : "";
+      const imgUrl = (varActiva ? obtenerImagenParaVariante(p, varActiva) : "") || String(p.imagen_url || "").trim();
 
       const tasa = Number(state.config.tasa_bcv) || 937;
       const precioUsd = Number(p.precio_usd) || 0;
@@ -2595,35 +2636,60 @@
       const pausada = String(state.config.estado_tienda).toUpperCase() === "PAUSADO";
 
       document.getElementById("lbTitulo").textContent = limpiarSimboloAmpersand(p.nombre || "");
-      document.getElementById("lbDetalle").textContent = [limpiarSimboloAmpersand(p.categoria || ""), limpiarSimboloAmpersand(p.detalle || ""), varActiva ? `Color: ${varActiva}` : ""].filter(Boolean).join(" • ");
-      document.getElementById("lbImg").src = imgUrl;
-      document.getElementById("lbImg").alt = limpiarSimboloAmpersand(p.nombre || "");
-      document.getElementById("lbPrecioUsd").textContent = promoUsd > 0 ? `${formatearUsd(precioUsd)} • Promo Divisas: ${formatearUsd(promoUsd)}` : formatearUsd(precioUsd);
+      document.getElementById("lbDetalle").textContent = [
+        limpiarSimboloAmpersand(p.categoria || ""),
+        limpiarSimboloAmpersand(p.detalle || ""),
+        varActiva ? `Color seleccionado: ${varActiva}` : ""
+      ].filter(Boolean).join(" • ");
+
+      const lbImg = document.getElementById("lbImg");
+      if (imgUrl) {
+        lbImg.src = imgUrl;
+        lbImg.style.display = "block";
+      } else {
+        lbImg.removeAttribute("src");
+        lbImg.style.display = "none";
+      }
+      lbImg.alt = limpiarSimboloAmpersand(p.nombre || "");
+
+      document.getElementById("lbPrecioUsd").textContent = promoUsd > 0
+        ? `${formatearUsd(precioUsd)} • Promo Divisas: ${formatearUsd(promoUsd)}`
+        : formatearUsd(precioUsd);
       document.getElementById("lbPrecioBs").textContent = formatearBs(precioUsd * tasa);
 
       const varBox = document.getElementById("lbVariantesBox");
       const varChips = document.getElementById("lbVariantesChips");
-      if (variantes.length && varBox && varChips) {
+      if (tieneColores && varBox && varChips) {
         varBox.style.display = "block";
         varChips.innerHTML = variantes.map(v => {
-          const isAct = normalizarTexto(v) === normalizarTexto(varActiva);
+          const isAct = varActiva && normalizarTexto(v) === normalizarTexto(varActiva);
           const vAgot = esVarianteAgotada(p, v);
-          return `<button type="button" class="var-chip-btn ${isAct ? "active" : ""}" onclick="seleccionarVarianteEnLightbox('${escapeHtml(p.id)}', '${escapeHtml(v)}')">${escapeHtml(v)}${vAgot ? " (Agot.)" : ""}</button>`;
+          const dotColor = obtenerColorDot(v);
+          const dotHtml = dotColor ? `<span class="var-chip-dot" style="background:${dotColor};"></span>` : "";
+          return `<button type="button" class="var-chip-btn ${isAct ? "active" : ""}" ${vAgot ? "disabled" : ""} onclick="seleccionarVarianteEnLightbox('${escapeHtml(p.id)}', '${escapeHtml(v)}')">${dotHtml}<span>${escapeHtml(v)}${vAgot ? " (Agot.)" : ""}</span></button>`;
         }).join("");
       } else if (varBox) {
         varBox.style.display = "none";
       }
 
-      const agotado = Number(p.stock || 0) <= 0 || contarVariantesDisponibles(p) === 0 || (varActiva ? esVarianteAgotada(p, varActiva) : false) || pausada;
+      const agotadoTotal = Number(p.stock || 0) <= 0 || contarVariantesDisponibles(p) === 0;
+      const faltaElegirColor = tieneColores && !varActiva;
+      const colorAgotado = varActiva ? esVarianteAgotada(p, varActiva) : false;
+      const bloquearAccion = agotadoTotal || faltaElegirColor || colorAgotado || pausada;
+
       const btnAdd = document.getElementById("lbBtnAgregar");
       const btnBuy = document.getElementById("lbBtnComprarAhora");
-      btnAdd.disabled = agotado;
-      btnBuy.disabled = agotado;
+      btnAdd.disabled = bloquearAccion;
+      btnBuy.disabled = bloquearAccion;
+      btnAdd.textContent = faltaElegirColor ? "Elige un color" : "Añadir al carrito";
+
       btnAdd.onclick = () => {
+        if (tieneColores && !varActiva) return;
         agregarAlCarrito(p.id, varActiva);
         cerrarModal("modalLightbox");
       };
       btnBuy.onclick = () => {
+        if (tieneColores && !varActiva) return;
         agregarAlCarrito(p.id, varActiva);
         cerrarModal("modalLightbox");
         abrirCarrito();
@@ -2634,9 +2700,9 @@
     function seleccionarVarianteEnLightbox(prodId, variante) {
       const p = state.productos.find(item => String(item.id) === String(prodId));
       if (!p) return;
+      if (esVarianteAgotada(p, variante)) return;
       p._selectedVar = limpiarSimboloAmpersand(variante || "");
-      seleccionarColorEnCatalogo(prodId, p._selectedVar);
-      abrirLightboxProducto(prodId);
+      abrirLightboxProducto(prodId, true);
     }
 
     function cerrarLightboxBackdrop(e) {
@@ -2649,7 +2715,12 @@
       const stockDisp = Number(p.stock) || 0;
       if (stockDisp <= 0) return;
 
-      const variante = limpiarSimboloAmpersand(varianteForzada !== undefined ? varianteForzada : (p._selectedVar || ""));
+      const variantes = obtenerVariantesDeProducto(p);
+      const variante = limpiarSimboloAmpersand(varianteForzada !== undefined ? varianteForzada : "");
+      if (variantes.length > 0 && !variante) {
+        abrirLightboxProducto(prodId, false);
+        return;
+      }
       if (variante && esVarianteAgotada(p, variante)) {
         alert(`El color "${variante}" está agotado por ahora.`);
         return;
@@ -2928,7 +2999,6 @@
           const errText = data.error || "No se pudo registrar el pedido.";
           const esChoqueStock = data.error_code === "STOCK_INSUFICIENTE" || /stock|disponible/i.test(errText);
           if (esChoqueStock) {
-            // Recarga inmediata ignorando caché para mostrar unidades reales disponibles
             await cargarDatosIniciales(true);
             renderModalCarrito();
             msg.className = "status-msg err";
@@ -3067,6 +3137,349 @@
       }
     }
 
+    /* ==================== PEDIDO MANUAL (PANEL ADMIN) ==================== */
+
+    function poblarMetodosPagoManual() {
+      const sel = document.getElementById("manualMetodoPago");
+      if (!sel) return;
+      const prev = sel.value;
+      const base = Array.isArray(state.config.metodos_pago) && state.config.metodos_pago.length
+        ? state.config.metodos_pago.map(m => limpiarSimboloAmpersand(m)).filter(Boolean)
+        : DEFAULT_PAGOS.slice();
+      const lista = base.filter(m => !esPagoMixto(m));
+      if (state.config.pago_mixto_activo) lista.push("Pago Mixto");
+
+      sel.innerHTML = lista.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+      if (prev && lista.includes(prev)) sel.value = prev;
+    }
+
+    function poblarSelectProductosManual() {
+      const sel = document.getElementById("manualProdSelect");
+      if (!sel) return;
+      const q = normalizarTexto((document.getElementById("manualProdSearch") || {}).value || "");
+      const activos = state.productos.filter(p => {
+        if (String(p.activo).toUpperCase() === "FALSE") return false;
+        if (!q) return true;
+        const txt = normalizarTexto(`${p.id || ""} ${p.categoria || ""} ${p.nombre || ""} ${p.detalle || ""} ${p.opciones || ""}`);
+        return txt.includes(q);
+      });
+
+      if (!activos.length) {
+        sel.innerHTML = `<option value="">Sin productos que coincidan</option>`;
+        alCambiarProductoManual();
+        return;
+      }
+
+      const prev = sel.value;
+      sel.innerHTML = activos.map(p => {
+        const st = Number(p.stock) || 0;
+        const label = `${limpiarSimboloAmpersand(p.nombre)} — ${formatearUsd(p.precio_usd)} (Stock: ${st})`;
+        return `<option value="${escapeHtml(p.id)}" ${st <= 0 ? "disabled" : ""}>${escapeHtml(label)}</option>`;
+      }).join("");
+
+      if (prev && activos.some(p => String(p.id) === String(prev) && Number(p.stock) > 0)) {
+        sel.value = prev;
+      } else {
+        const firstDisp = activos.find(p => Number(p.stock) > 0);
+        if (firstDisp) sel.value = firstDisp.id;
+      }
+      alCambiarProductoManual();
+    }
+
+    function alCambiarProductoManual() {
+      const sel = document.getElementById("manualProdSelect");
+      const varWrap = document.getElementById("manualVarianteWrap");
+      const varSel = document.getElementById("manualVarianteSelect");
+      if (!sel || !varWrap || !varSel) return;
+
+      const prod = state.productos.find(p => String(p.id) === String(sel.value));
+      if (!prod) {
+        varWrap.style.display = "none";
+        varSel.innerHTML = "";
+        return;
+      }
+
+      const vars = obtenerVariantesDeProducto(prod).filter(v => !esVarianteAgotada(prod, v));
+      if (vars.length) {
+        varWrap.style.display = "block";
+        varSel.innerHTML = vars.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+      } else {
+        varWrap.style.display = "none";
+        varSel.innerHTML = "";
+      }
+    }
+
+    function agregarItemPedidoManual() {
+      const msg = document.getElementById("msgPedidoManual");
+      if (msg) msg.className = "status-msg";
+
+      const prodId = (document.getElementById("manualProdSelect") || {}).value || "";
+      const prod = state.productos.find(p => String(p.id) === String(prodId));
+      if (!prod) {
+        if (msg) {
+          msg.className = "status-msg err";
+          msg.textContent = "Selecciona un producto válido.";
+        }
+        return;
+      }
+
+      const stockDisp = Number(prod.stock) || 0;
+      const qty = Math.max(1, parseInt((document.getElementById("manualCantidadInput") || {}).value, 10) || 1);
+      const vars = obtenerVariantesDeProducto(prod);
+      const varSel = document.getElementById("manualVarianteSelect");
+      const variante = vars.length ? limpiarSimboloAmpersand((varSel || {}).value || "") : "";
+
+      if (vars.length && !variante) {
+        if (msg) {
+          msg.className = "status-msg err";
+          msg.textContent = "Selecciona un color disponible para este producto.";
+        }
+        return;
+      }
+
+      const yaEnManual = state.pedidoManualItems
+        .filter(i => String(i.id) === String(prod.id))
+        .reduce((acc, i) => acc + i.cantidad, 0);
+
+      if (yaEnManual + qty > stockDisp) {
+        if (msg) {
+          msg.className = "status-msg err";
+          msg.textContent = `Stock insuficiente para "${prod.nombre}". Disponible: ${stockDisp} und.`;
+        }
+        return;
+      }
+
+      const key = `${prod.id}::${variante}`;
+      const exist = state.pedidoManualItems.find(i => i.key === key);
+      if (exist) {
+        exist.cantidad += qty;
+      } else {
+        state.pedidoManualItems.push({
+          key,
+          id: prod.id,
+          nombre: limpiarSimboloAmpersand(prod.nombre),
+          detalle: limpiarSimboloAmpersand(prod.detalle || ""),
+          variante,
+          precio_usd: Number(prod.precio_usd) || 0,
+          promo_divisas_usd: Number(prod.promo_divisas_usd) || 0,
+          cantidad: qty
+        });
+      }
+
+      const qtyInp = document.getElementById("manualCantidadInput");
+      if (qtyInp) qtyInp.value = "1";
+      renderPedidoManual();
+    }
+
+    function cambiarCantidadManual(idx, delta) {
+      const item = state.pedidoManualItems[idx];
+      if (!item) return;
+      const prod = state.productos.find(p => String(p.id) === String(item.id));
+      const maxStock = prod ? Number(prod.stock) || 0 : 0;
+      const nuevaCant = item.cantidad + delta;
+
+      if (nuevaCant <= 0) {
+        state.pedidoManualItems.splice(idx, 1);
+      } else if (delta < 0) {
+        item.cantidad = nuevaCant;
+      } else {
+        const totalMismo = state.pedidoManualItems
+          .filter(i => String(i.id) === String(item.id))
+          .reduce((acc, i) => acc + i.cantidad, 0);
+        if (totalMismo + delta <= maxStock) item.cantidad = nuevaCant;
+      }
+      renderPedidoManual();
+    }
+
+    function toggleDeliveryManual() {
+      const chk = document.getElementById("manualIncluyeDelivery");
+      const wrap = document.getElementById("manualDeliveryMontoWrap");
+      const inp = document.getElementById("manualDeliveryUsd");
+      const activo = Boolean(chk && chk.checked);
+      if (wrap) wrap.style.display = activo ? "block" : "none";
+      if (!activo && inp) inp.value = "0";
+      renderPedidoManual();
+    }
+
+    function calcularTotalesManual() {
+      const metodo = (document.getElementById("manualMetodoPago") || {}).value || "";
+      const esDivisas = normalizarTexto(metodo).includes("divisa") || normalizarTexto(metodo).includes("zelle") ||
+                        normalizarTexto(metodo).includes("binance") || normalizarTexto(metodo).includes("zinli");
+      let subtotalUsd = 0;
+
+      state.pedidoManualItems.forEach(item => {
+        const reg = Number(item.precio_usd) || 0;
+        const promo = Number(item.promo_divisas_usd) || 0;
+        const unit = (esDivisas && promo > 0 && promo < reg) ? promo : reg;
+        subtotalUsd += unit * item.cantidad;
+      });
+
+      const incluyeDel = Boolean((document.getElementById("manualIncluyeDelivery") || {}).checked);
+      const deliveryUsd = incluyeDel ? Math.max(0, parseFloat((document.getElementById("manualDeliveryUsd") || {}).value) || 0) : 0;
+      const totalUsd = Number((subtotalUsd + deliveryUsd).toFixed(2));
+      const tasa = Number(state.config.tasa_bcv) || 937;
+      const totalBs = Number((totalUsd * tasa).toFixed(2));
+
+      return {
+        subtotalUsd: Number(subtotalUsd.toFixed(2)),
+        deliveryUsd: Number(deliveryUsd.toFixed(2)),
+        incluyeDel,
+        totalUsd,
+        totalBs,
+        esDivisas,
+        tasa,
+        metodo
+      };
+    }
+
+    function renderPedidoManual() {
+      const listEl = document.getElementById("manualItemsList");
+      const resBox = document.getElementById("manualResumenBox");
+      const delBsHint = document.getElementById("manualDeliveryBsHint");
+      const tot = calcularTotalesManual();
+
+      if (delBsHint) {
+        delBsHint.textContent = `Equivalente Delivery: ${formatearBs(tot.deliveryUsd * tot.tasa)}`;
+      }
+
+      if (listEl) {
+        if (!state.pedidoManualItems.length) {
+          listEl.innerHTML = `<p style="font-size:12.5px; color:var(--texto-suave); padding:8px 0;">Aún no has agregado productos.</p>`;
+        } else {
+          listEl.innerHTML = state.pedidoManualItems.map((item, idx) => {
+            const reg = Number(item.precio_usd) || 0;
+            const promo = Number(item.promo_divisas_usd) || 0;
+            const unit = (tot.esDivisas && promo > 0 && promo < reg) ? promo : reg;
+            const subUsd = unit * item.cantidad;
+            return `
+              <div class="cart-item">
+                <div>
+                  <div style="font-weight:800;">${escapeHtml(item.nombre)} ${item.variante ? `<small style="color:var(--texto-suave);">(${escapeHtml(item.variante)})</small>` : ""}</div>
+                  <div style="font-size:12px; color:var(--texto-suave);">${formatearUsd(unit)} c/u • ${formatearUsd(subUsd)} (${formatearBs(subUsd * tot.tasa)})</div>
+                </div>
+                <div class="qty-controls">
+                  <button class="qty-btn" type="button" onclick="cambiarCantidadManual(${idx}, -1)">-</button>
+                  <span style="font-weight:800; min-width:18px; text-align:center;">${item.cantidad}</span>
+                  <button class="qty-btn" type="button" onclick="cambiarCantidadManual(${idx}, 1)">+</button>
+                </div>
+              </div>`;
+          }).join("");
+        }
+      }
+
+      if (resBox) {
+        resBox.innerHTML = `
+          <div class="order-desc-title">Resumen Pedido Manual (Tasa BCV: ${escapeHtml(formatearBs(tot.tasa))})</div>
+          <div style="display:flex; justify-content:space-between; margin:4px 0;">
+            <span>Subtotal productos:</span><b>${escapeHtml(formatearUsd(tot.subtotalUsd))}</b>
+          </div>
+          ${tot.incluyeDel ? `
+          <div style="display:flex; justify-content:space-between; margin:4px 0;">
+            <span>Delivery:</span><b>${escapeHtml(formatearUsd(tot.deliveryUsd))}</b>
+          </div>` : ""}
+          <div class="order-desc-total">
+            <div style="display:flex; justify-content:space-between;">
+              <span>Total USD (${escapeHtml(tot.metodo || "Pago")}):</span><span>${escapeHtml(formatearUsd(tot.totalUsd))}</span>
+            </div>
+            <div class="order-desc-bs" style="display:flex; justify-content:space-between;">
+              <span>Total en Bolívares:</span><span>${escapeHtml(formatearBs(tot.totalBs))}</span>
+            </div>
+          </div>`;
+      }
+    }
+
+    function limpiarPedidoManual() {
+      state.pedidoManualItems = [];
+      const chk = document.getElementById("manualIncluyeDelivery");
+      const inpDel = document.getElementById("manualDeliveryUsd");
+      const inpSearch = document.getElementById("manualProdSearch");
+      const msg = document.getElementById("msgPedidoManual");
+      if (chk) chk.checked = false;
+      if (inpDel) inpDel.value = "0";
+      if (inpSearch) inpSearch.value = "";
+      if (msg) msg.className = "status-msg";
+      toggleDeliveryManual();
+      poblarSelectProductosManual();
+      renderPedidoManual();
+    }
+
+    async function confirmarPedidoManual() {
+      const msg = document.getElementById("msgPedidoManual");
+      const btn = document.getElementById("btnConfirmarManual");
+      if (msg) msg.className = "status-msg";
+
+      if (!state.pedidoManualItems.length) {
+        if (msg) {
+          msg.className = "status-msg err";
+          msg.textContent = "Agrega al menos un producto antes de confirmar.";
+        }
+        return;
+      }
+
+      const tot = calcularTotalesManual();
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Registrando venta...";
+      }
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "crearPedidoManual",
+            pin: state.adminPin,
+            metodo_pago: tot.metodo || "Pago Móvil",
+            incluye_delivery: tot.incluyeDel,
+            monto_delivery_usd: tot.deliveryUsd,
+            items: state.pedidoManualItems.map(i => ({
+              id: i.id,
+              variante: i.variante,
+              cantidad: i.cantidad
+            }))
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          if (data.error_code === "STOCK_INSUFICIENTE") {
+            await recargarTodoAdmin();
+          }
+          throw new Error(data.error || "No se pudo registrar el pedido manual");
+        }
+
+        const reciboManual = {
+          id_pedido: data.id_pedido,
+          fecha: data.fecha || new Date().toISOString(),
+          cliente_nombre: "Venta Manual",
+          cliente_telefono: "",
+          modalidad_entrega: data.modalidad_entrega || (tot.incluyeDel ? "Delivery Manual" : "Venta Manual"),
+          metodo_pago: data.metodo_pago || tot.metodo,
+          detalle_items: data.detalle_items,
+          delivery_usd: data.delivery_usd || tot.deliveryUsd,
+          total_usd: data.total_usd,
+          total_bs: data.total_bs,
+          estado: "COMPLETADO"
+        };
+
+        limpiarPedidoManual();
+        if (msg) {
+          msg.className = "status-msg ok";
+          msg.textContent = `Venta manual ${data.id_pedido} registrada (${formatearUsd(data.total_usd)} / ${formatearBs(data.total_bs)}).`;
+        }
+        abrirReciboPedido(reciboManual);
+        await recargarTodoAdmin();
+      } catch (err) {
+        if (msg) {
+          msg.className = "status-msg err";
+          msg.textContent = "Error: " + err.message;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Confirmar Venta e Imprimir Recibo";
+        }
+      }
+    }
+
     function abrirModalPin() {
       document.getElementById("adminPinInput").value = "";
       document.getElementById("msgPin").className = "status-msg";
@@ -3170,6 +3583,9 @@
       renderSelectCategoriasAdmin();
       renderColoresConstructor();
       filtrarAdminCatalogo();
+      poblarMetodosPagoManual();
+      poblarSelectProductosManual();
+      renderPedidoManual();
       poblarFiltrosUbicacionAdmin();
       filtrarPedidosAdmin();
       renderMovimientosAdmin();
@@ -3284,6 +3700,11 @@
         renderGestorCategoriasAdmin();
         renderColoresConstructor();
         actualizarVistaPreviaTextos();
+      }
+      if (tabId === "tabPedidoManual") {
+        poblarMetodosPagoManual();
+        poblarSelectProductosManual();
+        renderPedidoManual();
       }
     }
 
