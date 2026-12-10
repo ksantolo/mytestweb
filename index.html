@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
   <title>Kelié Lenses &amp; Beauty — Catálogo</title>
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
   <style>
     :root {
       --primario: #3D2A22;
@@ -14,794 +13,673 @@
       --acento: #2B1D17;
       --texto: #231E33;
       --texto-suave: #665E80;
-      --blanco: #FFFFFF;
-      --borde: #EAE4F2;
-      --exito: #1F8A5B;
-      --peligro: #C63D5A;
+      --tarjeta: #FFFFFF;
+      --borde: #E6E0EC;
+      --exito: #1B8754;
+      --peligro: #C93B4B;
+      --sombra: 0 10px 26px rgba(35, 30, 51, 0.08);
+      --radio: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 255px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 132px; transition: background 0.25s ease; }
 
-    .topbar {
-      background: linear-gradient(135deg, var(--primario), var(--acento));
-      color: var(--blanco); padding: 12px 18px; position: sticky; top: 0; z-index: 40;
-      box-shadow: 0 4px 18px rgba(45, 25, 65, 0.2);
-    }
-    .topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      min-width: 50px; max-width: 155px; height: 48px; padding: 4px 8px; border-radius: 12px;
-      background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.55);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; overflow: hidden; flex-shrink: 0;
-    }
-    .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
-    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer; }
-    .brand-sub { font-size: 12px; opacity: 0.92; }
+    /* BANNER PAUSA */
+    #bannerPausa { display: none; background: #231E33; color: #FFFFFF; text-align: center; padding: 12px 16px; font-weight: 600; font-size: 14px; }
 
-    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .top-pill {
-      background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.45); color: var(--blanco);
-      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .top-pill:hover { background: rgba(255,255,255,0.34); transform: scale(1.03); }
+    /* HEADER / PORTADA */
+    header { background: linear-gradient(135deg, var(--primario), var(--acento)); color: #FFFFFF; padding: 20px 16px 26px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; box-shadow: var(--sombra); }
+    .container { max-width: 1120px; margin: 0 auto; }
 
-    .btn {
-      border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
-    .btn-white { background: var(--blanco); color: var(--acento); }
-    .btn-primary { background: var(--acento); color: var(--blanco); }
-    .btn-soft { background: #F3EFF8; color: var(--texto); }
-    .btn-danger { background: #FDECEF; color: var(--peligro); }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .brand-logo { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.75); object-fit: cover; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; overflow: hidden; flex-shrink: 0; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-size: clamp(19px, 3vw, 25px); font-weight: 800; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 12.5px; opacity: 0.93; margin-top: 2px; }
 
-    .btn-wa-mini, .btn-receipt-mini, .btn-wa-status {
-      padding: 5px 10px; font-size: 11.5px; border-radius: 8px; margin-top: 5px;
-      display: inline-flex; align-items: center; gap: 4px; font-weight: 700; text-decoration: none; cursor: pointer;
-    }
-    .btn-wa-mini { background: #25D366; color: #FFFFFF; border: none; }
-    .btn-wa-mini:hover { background: #1ebe5d; }
-    .btn-receipt-mini { background: var(--primario); color: #FFFFFF; border: none; }
-    .btn-receipt-mini:hover { background: var(--acento); }
-    .btn-wa-status { background: #E8F8EE; color: #128C43; border: 1px solid #B7E8CA; }
-    .btn-wa-status:hover { background: #D4F3DF; }
+    .header-socials { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+    .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; text-decoration: none; color: #FFFFFF; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.34); transition: transform 0.15s ease, background 0.15s ease; }
+    .social-pill:hover { transform: translateY(-1px); background: rgba(255,255,255,0.28); }
+    .social-pill svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
 
-    .container { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
-    .banner-pausa {
-      background: #FFF3CD; border: 1px solid #F2D388; color: #6B4E00;
-      padding: 14px 16px; border-radius: 14px; margin-bottom: 16px; font-weight: 600; display: none;
-    }
-    .portada-box {
-      width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 16px;
-      border: 1px solid var(--borde); background: linear-gradient(135deg, var(--primario), var(--acento)); display: none;
-    }
-    .portada-box img { width: 100%; max-height: 260px; object-fit: contain; display: block; margin: 0 auto; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tasa-pill { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; }
 
-    .entregas-card, .controls-bar {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px;
-      margin-bottom: 16px; box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
-    }
-    .entregas-card { padding: 16px 18px; text-align: center; }
-    .entregas-icon { display: inline-flex; color: var(--acento); margin-bottom: 6px; }
-    .entregas-badge {
-      display: inline-block; background: var(--acento); color: var(--blanco);
-      font-size: 12px; font-weight: 800; letter-spacing: 1.6px; padding: 5px 14px; border-radius: 6px; margin-bottom: 8px;
-    }
-    .entregas-linea { font-size: 14px; font-weight: 700; color: var(--texto); line-height: 1.45; }
-    .entregas-acuerdo { font-size: 12.5px; font-weight: 700; color: var(--texto-suave); margin-top: 2px; }
-    .entregas-horario { font-size: 13px; font-style: italic; color: var(--texto-suave); margin-top: 6px; }
+    .btn-track-header { background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.55); color: #FFFFFF; padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s ease; }
+    .btn-track-header:hover { background: rgba(255,255,255,0.34); }
+    .btn-admin-open { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.4); color: #FFFFFF; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
 
-    .controls-bar { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .search-input {
-      width: 100%; padding: 11px 14px; border-radius: 11px; border: 1.5px solid var(--borde);
-      font-size: 14px; color: var(--texto); background: #FAF9FC; outline: none;
-    }
-    .search-input:focus { border-color: var(--acento); background: var(--blanco); }
-    .cats-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-    .cat-chip {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--borde);
-      background: #FAF9FC; color: var(--texto-suave); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .cat-chip.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
+    .portada-banner { margin-top: 14px; border-radius: 14px; overflow: hidden; max-height: 170px; display: none; border: 1px solid rgba(255,255,255,0.3); }
+    .portada-banner img { width: 100%; height: 170px; object-fit: cover; display: block; }
 
-    .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-    @media (max-width: 520px) { .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-    .card {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
-    }
-    .card-img {
-      width: 100%; aspect-ratio: 3 / 4; background: #FFFFFF;
-      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
-    }
+    /* FILTROS Y CATEGORÍAS */
+    .controls-section { padding: 18px 16px 6px; }
+    .search-box { width: 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--tarjeta); font-size: 14px; color: var(--texto); outline: none; box-shadow: 0 4px 14px rgba(0,0,0,0.03); }
+    .search-box:focus { border-color: var(--primario); }
+
+    .cats-row { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 6px; scrollbar-width: none; }
+    .cats-row::-webkit-scrollbar { display: none; }
+    .cat-chip { border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.18s ease; }
+    .cat-chip.active { background: var(--primario); color: #FFFFFF; border-color: var(--primario); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+
+    /* GRID DE PRODUCTOS */
+    .catalog-section { padding: 10px 16px 24px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 16px; }
+
+    .card { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s ease; }
+    .card:hover { transform: translateY(-3px); }
+    .card-img { width: 100%; aspect-ratio: 3 / 4; background: #FAF7F9; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border-bottom: 1px solid #F1ECF5; }
     .card-img.clickable { cursor: zoom-in; }
-    .card-img img { width: 100%; height: 100%; object-fit: contain; object-position: center center; transition: transform 0.25s ease; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center center; transition: transform 0.25s ease; }
     .card-img.clickable:hover img { transform: scale(1.03); }
-    .card-badge {
-      position: absolute; top: 10px; left: 10px; background: rgba(35, 30, 51, 0.72);
-      color: var(--blanco); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; pointer-events: none;
-    }
-    .card-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
-    .card-var { font-size: 12px; color: var(--texto-suave); min-height: 16px; }
+    .card-badge { position: absolute; top: 10px; left: 10px; background: rgba(35,30,51,0.82); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
 
-    .var-chips-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-    .var-chip-btn {
-      border: 1.5px solid var(--borde); background: #FAF9FC; color: var(--texto);
-      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700;
-      cursor: pointer; transition: all 0.12s ease; display: inline-flex; align-items: center; gap: 5px;
-    }
+    .card-body { padding: 12px 14px 8px; }
+    .card-title { font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .card-var { font-size: 12px; color: var(--texto-suave); margin-top: 3px; min-height: 16px; }
+
+    /* SELECTORES DE COLOR / VARIANTE EN TARJETA */
+    .var-chips-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .var-chip-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--borde); background: #FAF8FC; color: var(--texto); font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
     .var-chip-btn:hover { border-color: var(--primario); }
-    .var-chip-btn.active { background: var(--primario); color: var(--blanco); border-color: var(--primario); }
-    .var-chip-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0; }
+    .var-chip-btn.active { background: var(--primario); color: #FFFFFF; border-color: var(--primario); box-shadow: 0 3px 8px rgba(0,0,0,0.14); }
+    .var-chip-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0; }
+    .var-chip-btn.active .var-chip-dot { border-color: rgba(255,255,255,0.8); }
 
-    .color-builder-box { background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 12px; padding: 11px; margin-top: 4px; }
-    .color-builder-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
-    @media (max-width: 640px) { .color-builder-row { grid-template-columns: 1fr; } }
-    .color-builder-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
-    .color-builder-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #FAF9FC; border: 1px solid var(--borde); border-radius: 10px; padding: 7px 10px; font-size: 12.5px; flex-wrap: wrap;
-    }
-    .color-builder-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .color-builder-thumb {
-      width: 38px; height: 48px; border-radius: 7px; object-fit: contain; border: 1px solid var(--borde);
-      background: #FFFFFF; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--texto-suave);
-    }
-    .color-builder-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .price-box { margin-top: 10px; }
+    .price-usd { font-size: 18px; font-weight: 800; color: var(--acento); }
+    .price-bs { font-size: 13px; font-weight: 700; color: var(--texto); margin-top: 1px; }
+    .price-promo { display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--exito); background: rgba(27, 135, 84, 0.1); padding: 3px 8px; border-radius: 6px; }
 
-    .price-box { margin-top: auto; padding-top: 8px; }
-    .price-usd { font-size: 17px; font-weight: 800; color: var(--acento); }
-    .price-promo { font-size: 11.5px; font-weight: 700; color: var(--exito); margin-top: 2px; }
-    .price-bs { font-size: 12.5px; color: var(--texto-suave); font-weight: 600; }
-    .card-footer { padding: 0 13px 13px; }
-    .stock-txt { font-size: 11.5px; margin-bottom: 8px; font-weight: 700; color: var(--texto-suave); }
-    .stock-out { color: var(--peligro); }
+    .card-footer { padding: 8px 14px 14px; }
+    .stock-txt { font-size: 11.5px; color: var(--texto-suave); margin-bottom: 7px; }
+    .stock-out { color: var(--peligro); font-weight: 700; }
 
-    .prod-editor-layout {
-      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(350px, 1.05fr); gap: 16px;
-      margin-bottom: 14px; background: #FAF9FC; padding: 14px; border-radius: 14px; border: 1px solid var(--borde); align-items: start;
-    }
-    @media (max-width: 960px) { .prod-editor-layout { grid-template-columns: 1fr; } }
-    .linkedin-crop-card {
-      background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 14px;
-      padding: 14px; box-shadow: 0 6px 18px rgba(35, 30, 51, 0.06);
-    }
-    .linkedin-crop-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--borde); flex-wrap: wrap;
-    }
-    .linkedin-crop-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
-    .linkedin-mode-pills { display: flex; gap: 5px; }
-    .mode-pill-btn {
-      border: 1px solid var(--borde); background: #FAF9FC; color: var(--texto-suave);
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-    .mode-pill-btn.active { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
+    .btn { border: none; border-radius: 11px; padding: 10px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: opacity 0.15s ease; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primario); color: #FFFFFF; }
+    .btn-soft { background: #EFEAF6; color: var(--texto); }
+    .btn-danger { background: var(--peligro); color: #FFFFFF; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-    .li-viewport-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .li-viewport {
-      width: 100%; max-width: 245px; aspect-ratio: 3 / 4; background: #FFFFFF; border-radius: 14px;
-      position: relative; overflow: hidden; border: 2px solid var(--acento);
-      box-shadow: 0 8px 22px rgba(35, 30, 51, 0.14); cursor: grab; touch-action: none; user-select: none;
-    }
-    .li-viewport:active { cursor: grabbing; }
-    .li-viewport img, .mini-card-img img { position: absolute; top: 0; left: 0; max-width: none; max-height: none; transform-origin: center center; }
-    .li-viewport img { pointer-events: none; user-select: none; }
-    .li-grid-overlay, .li-center-crosshair { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
-    .li-grid-overlay {
-      background-image: linear-gradient(to right, rgba(61,42,34,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(61,42,34,0.28) 1px, transparent 1px);
-      background-size: 33.333% 33.333%;
-    }
-    .li-center-crosshair::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(31, 138, 91, 0.75); }
-    .li-center-crosshair::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(31, 138, 91, 0.75); }
-    .li-viewport.dragging .li-grid-overlay, .li-viewport:hover .li-grid-overlay, .li-viewport.dragging .li-center-crosshair { opacity: 1; }
+    /* REDES SOCIALES FLOTANTES (ESQUINA INFERIOR IZQUIERDA) */
+    .social-floating-dock { position: fixed; left: 16px; bottom: 72px; z-index: 44; display: flex; flex-direction: column; gap: 9px; }
+    .social-fab { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; box-shadow: 0 8px 20px rgba(35, 30, 51, 0.22); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .social-fab:hover { transform: scale(1.08); box-shadow: 0 10px 24px rgba(35, 30, 51, 0.3); }
+    .social-fab svg { width: 20px; height: 20px; fill: currentColor; }
+    .fab-wa { background: #25D366; }
+    .fab-ig { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); }
+    .fab-tt { background: #111111; border: 1px solid rgba(255,255,255,0.22); }
 
-    .li-drag-hint {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      background: rgba(24, 19, 43, 0.78); color: #FFFFFF; font-size: 10.5px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
-    }
-    .li-empty-state {
-      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 6px; color: var(--texto-suave); text-align: center; padding: 16px; font-size: 12px; font-weight: 700;
-    }
+    /* BARRA FLOTANTE CARRITO */
+    .cart-floating { position: fixed; left: 50%; transform: translateX(-50%); bottom: 64px; z-index: 45; background: var(--acento); color: #FFFFFF; border: none; border-radius: 999px; padding: 13px 22px; font-weight: 800; font-size: 14px; box-shadow: 0 12px 28px rgba(35,30,51,0.28); cursor: pointer; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 
-    .li-tools-panel {
-      width: 100%; background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px;
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 9px;
-    }
-    .li-tool-group-lbl {
-      font-size: 11px; font-weight: 800; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.4px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .li-presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
-    .li-align-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .li-preset-btn {
-      border: 1px solid var(--borde); background: #FFFFFF; color: var(--texto);
-      border-radius: 8px; padding: 6px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.12s ease;
-    }
-    .li-preset-btn:hover:not(:disabled) { border-color: var(--acento); background: #F6F1EE; }
-    .li-preset-btn:disabled, .li-zoom-step-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .li-zoom-row { display: flex; align-items: center; gap: 8px; }
-    .li-zoom-step-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--borde);
-      background: #FFFFFF; color: var(--texto); font-weight: 800; font-size: 15px;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .li-zoom-step-btn:hover:not(:disabled) { border-color: var(--acento); }
-    .li-zoom-row input[type="range"] { flex: 1; accent-color: var(--acento); cursor: pointer; height: 6px; }
-    .li-zoom-pct { min-width: 44px; text-align: right; font-size: 12px; font-weight: 800; color: var(--texto); }
+    /* PIE DE PÁGINA */
+    .site-footer { max-width: 1120px; margin: 22px auto 0; padding: 18px 16px 8px; border-top: 1px solid var(--borde); text-align: center; font-size: 12.5px; color: var(--texto-suave); }
+    .site-footer strong { color: var(--texto); }
 
-    .li-bg-swatches { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .li-bg-btn {
-      border: 1.5px solid var(--borde); background: #FFFFFF; border-radius: 999px;
-      padding: 3px 9px; font-size: 11px; font-weight: 700; color: var(--texto);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-    }
-    .li-bg-btn.active { border-color: var(--acento); background: #F6F1EE; }
+    /* MARCA DE AGUA CON SECUENCIA DE ESCRITURA */
+    .dev-watermark { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 42; background: rgba(35, 30, 51, 0.88); backdrop-filter: blur(8px); color: #FFFFFF; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.25px; box-shadow: 0 8px 22px rgba(35, 30, 51, 0.22); border: 1px solid rgba(255,255,255,0.16); display: inline-flex; align-items: center; gap: 4px; max-width: calc(100vw - 24px); white-space: nowrap; overflow: hidden; }
+    .dev-watermark a { color: #FFD6E8; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .dev-watermark a:hover { color: #FFFFFF; }
+    .type-cursor { display: inline-block; width: 2px; height: 13px; background: #FFD6E8; animation: blinkCursor 0.75s steps(1) infinite; }
+    @keyframes blinkCursor { 50% { opacity: 0; } }
 
-    .device-compare-grid { width: 100%; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; align-items: start; }
-    .device-preview-box { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px; padding: 8px; }
-    .device-preview-lbl { font-size: 11px; font-weight: 800; color: var(--texto-suave); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
-    .mini-card-preview { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; }
-    .mini-card-img { width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden; background: #FFFFFF; }
-    .mini-card-body { padding: 8px; }
-    .mini-card-title { font-size: 12px; font-weight: 800; color: var(--texto); line-height: 1.25; }
-    .mini-card-price { font-size: 13px; font-weight: 800; color: var(--acento); margin-top: 3px; }
-    .mini-card-bs { font-size: 10.5px; color: var(--texto-suave); font-weight: 600; }
-
-    .dev-watermark {
-      position: fixed; bottom: 20px; left: 20px; z-index: 44; background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px); border: 1px solid var(--borde); border-radius: 999px; padding: 7px 13px;
-      font-size: 11.5px; color: var(--texto-suave); box-shadow: 0 4px 14px rgba(35, 30, 51, 0.08);
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .dev-watermark .type-text { display: inline-flex; align-items: center; white-space: nowrap; }
-    .dev-watermark .type-cursor { display: inline-block; width: 1px; height: 12px; background: var(--acento); margin-left: 2px; animation: blinkCursor 0.75s infinite; }
-    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .dev-watermark a { color: var(--acento); font-weight: 800; text-decoration: none; }
-    @media (max-width: 560px) {
-      .dev-watermark { left: 12px; bottom: 24px; padding: 6px 10px; font-size: 10.5px; max-width: calc(100vw - 190px); overflow: hidden; text-overflow: ellipsis; }
-    }
-
-    .fab-social {
-      position: fixed; right: 20px; width: 54px; height: 54px; border-radius: 50%;
-      color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 45; transition: transform 0.15s ease;
-    }
-    .fab-social:hover { transform: scale(1.05); }
-    .fab-tt { bottom: 210px; background: #111111; box-shadow: 0 8px 20px rgba(17, 17, 17, 0.32); }
-    .fab-ig { bottom: 146px; background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); box-shadow: 0 8px 20px rgba(129, 52, 175, 0.35); }
-    .fab-wa { bottom: 82px; background-color: #25D366; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35); }
-    .fab-cart {
-      position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, var(--primario), var(--acento));
-      color: var(--blanco); border: none; border-radius: 999px; padding: 14px 20px;
-      font-size: 14px; font-weight: 800; box-shadow: 0 8px 24px rgba(35, 30, 51, 0.28);
-      cursor: pointer; z-index: 45; display: flex; align-items: center; gap: 8px;
-    }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(24, 19, 43, 0.52);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; overflow-y: auto;
-    }
+    /* MODALES */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 16, 32, 0.58); z-index: 90; display: none; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--blanco); border-radius: 18px; width: 100%; max-width: 560px;
-      max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 18px 40px rgba(25, 18, 52, 0.25);
-    }
-    .modal-box.wide { width: 92vw; max-width: 92vw; }
-    @media (max-width: 640px) {
-      .modal-backdrop { padding: 10px 4vw; }
-      .modal-box.wide { width: 92vw; max-width: 92vw; padding: 14px; }
-    }
-    .lightbox-box { max-width: 560px; text-align: center; }
-    .lightbox-img-wrap {
-      width: 100%; background: #FAF8FC; border-radius: 14px; overflow: hidden;
-      margin-bottom: 14px; border: 1px solid var(--borde); display: flex; justify-content: center;
-    }
-    .lightbox-img-wrap img { width: 100%; max-height: 72vh; object-fit: contain; display: block; }
-    .modal-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); gap: 10px; text-align: left;
-    }
-    .modal-head h3 { font-size: 17px; font-weight: 800; }
+    .modal-card { background: #FFFFFF; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+    .modal-card.wide { max-width: 1080px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--borde); padding-bottom: 10px; }
+    .modal-head h3 { font-size: 18px; font-weight: 800; }
+    .close-btn { background: #F1ECF6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
 
-    .confirm-mini-box { max-width: 420px; text-align: center; padding: 24px 20px; }
-    .confirm-check-circle {
-      width: 54px; height: 54px; border-radius: 50%; background: #E7F7EF; color: var(--exito);
-      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800;
-      margin: 0 auto 12px; border: 2px solid #B7E8CA;
-    }
-    .confirm-green-card {
-      background: #E7F7EF; border: 1.5px solid #B7E8CA; color: var(--exito); border-radius: 14px;
-      padding: 14px; font-size: 14px; font-weight: 700; line-height: 1.5; margin: 12px 0 16px; word-break: break-word;
-    }
+    /* LIGHTBOX DE IMAGEN DEL CATÁLOGO */
+    .lightbox-card { max-width: 500px; text-align: center; padding: 18px; }
+    .lightbox-img-wrap { width: 100%; max-height: 56vh; background: #FAF7F9; border-radius: 14px; border: 1px solid var(--borde); overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .lightbox-img-wrap img { width: 100%; max-height: 56vh; object-fit: contain; display: block; }
+    .lightbox-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 
-    .track-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
-    .track-step { background: #FAF9FC; border: 1.5px solid var(--borde); border-radius: 12px; padding: 10px 6px; text-align: center; opacity: 0.6; }
-    .track-step.done { opacity: 1; border-color: var(--exito); background: #E7F7EF; color: var(--exito); }
-    .track-step.current { opacity: 1; border-color: var(--acento); background: #F6F1EE; color: var(--acento); box-shadow: 0 4px 12px rgba(61, 42, 34, 0.16); }
-    .track-step-num {
-      width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 5px;
-      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--borde); color: var(--texto);
-    }
-    .track-step.done .track-step-num { background: var(--exito); color: #FFFFFF; }
-    .track-step.current .track-step-num { background: var(--acento); color: #FFFFFF; }
-    .track-step-lbl { font-size: 11px; font-weight: 800; line-height: 1.25; }
+    /* CARRITO Y FORMULARIOS */
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--borde); background: #FAF8FC; font-weight: 800; cursor: pointer; }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--texto-suave); }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--borde);
-      font-size: 13.5px; color: var(--texto); background: #FAF9FC;
-    }
-    .phone-split { display: flex; gap: 8px; align-items: stretch; }
-    .phone-split select { width: 148px; flex-shrink: 0; }
-    .phone-split input { flex: 1; min-width: 0; }
+    .order-desc-box { background: #FAF8FC; border: 1px solid var(--borde); border-radius: 14px; padding: 12px 14px; margin: 12px 0 14px; }
+    .order-desc-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--acento); margin-bottom: 8px; }
+    .order-desc-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+    .order-desc-total { border-top: 1px dashed var(--borde); margin-top: 9px; padding-top: 9px; font-weight: 800; font-size: 14.5px; }
+    .order-desc-bs { font-size: 13px; font-weight: 700; color: var(--acento); margin-top: 2px; }
 
-    .color-bars-card { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
-    .color-bars-title { font-size: 13.5px; font-weight: 800; color: var(--texto); margin-bottom: 10px; }
-    .color-bar-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .color-bar-row input[type="color"] {
-      width: 54px; height: 38px; padding: 2px; border-radius: 10px; border: 1.5px solid var(--borde); background: #FFFFFF; cursor: pointer; flex-shrink: 0;
-    }
-    .color-bar-row input[type="text"] { width: 112px; font-family: monospace; font-weight: 700; text-transform: uppercase; }
-    .color-presets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .color-swatch-btn {
-      border: 1px solid var(--borde); background: #FFFFFF; border-radius: 999px;
-      padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--texto);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); display: inline-block; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; font-size: 14px; background: #fff; color: var(--texto); }
+    .phone-row { display: grid; grid-template-columns: 125px 1fr; gap: 8px; }
 
-    .options-checklist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .opt-pill-wrap { display: inline-flex; align-items: center; background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 999px; overflow: hidden; }
-    .opt-pill-wrap:has(input:checked) { border-color: var(--acento); background: #F6F1EE; }
-    .opt-pill-check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; color: var(--texto); cursor: pointer; }
-    .opt-pill-check input[type="checkbox"] { width: auto; accent-color: var(--acento); cursor: pointer; }
-    .opt-pill-del { border: none; background: transparent; color: var(--peligro); font-size: 12px; font-weight: 800; padding: 6px 9px 6px 2px; cursor: pointer; }
-    .opt-add-row { display: flex; gap: 6px; margin-top: 9px; }
-    .opt-add-row input { flex: 1; padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--borde); font-size: 12.5px; background: #FFFFFF; }
+    /* SUB-PANELES DE CHECKOUT (PAGO MIXTO, DIVISAS, ENCOMIENDA, DELIVERY) */
+    .checkout-subpanel { background: #FAF7FC; border: 1px solid var(--borde); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .checkout-subpanel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .checkout-subpanel-title { font-size: 12.5px; font-weight: 800; color: var(--acento); }
+    .mixto-grid { display: flex; flex-direction: column; gap: 7px; }
+    .mixto-row { display: grid; grid-template-columns: 1fr 125px; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--borde); border-radius: 9px; padding: 6px 10px; }
+    .mixto-row label { margin: 0; font-size: 13px; font-weight: 700; }
+    .mixto-row input { padding: 6px 9px; font-size: 13.5px; text-align: right; font-weight: 700; }
+    .mixto-summary { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--borde); font-size: 12.5px; line-height: 1.45; }
+    .vuelto-feedback { margin-top: 7px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; background: #E9F7EF; color: var(--exito); }
+    .vuelto-feedback.warn { background: #FFF8E6; color: #9A5B00; }
+    .vuelto-feedback.err { background: #FDECEC; color: var(--peligro); }
 
-    .checkout-subcard { background: #FAF9FC; border: 1.5px solid var(--borde); border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 12.5px; }
-    .checkout-subcard-title { font-weight: 800; font-size: 13px; color: var(--texto); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .encomienda-pago-aviso {
-      background: #EEF6FF; border: 1px solid #BCD8F8; color: #16487D;
-      border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; line-height: 1.4;
-    }
-    .vuelto-feedback { margin-top: 6px; font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 8px; background: #E7F7EF; color: var(--exito); }
-    .vuelto-feedback.warn { background: #FFF3CD; color: #6B4E00; }
-    .vuelto-feedback.err { background: #FDECEF; color: var(--peligro); }
+    .terms-box { background: #FFFBF4; border: 1px solid #F1DEC2; border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.45; color: #4A3928; }
+    .terms-check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-weight: 700; color: var(--texto); cursor: pointer; }
+    .terms-check-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 1px; accent-color: var(--primario); flex-shrink: 0; }
 
-    .mixto-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--borde); }
-    .mixto-row:last-of-type { border-bottom: none; }
-    .mixto-row label { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--texto); flex: 1; }
-    .mixto-row input { width: 115px; padding: 6px 9px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; font-weight: 700; text-align: right; background: #FFFFFF; }
-    .mixto-summary { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--borde); font-size: 12px; font-weight: 700; line-height: 1.45; }
+    .status-msg { padding: 11px 13px; border-radius: 11px; font-size: 13px; font-weight: 600; margin-top: 10px; display: none; word-break: break-word; }
+    .status-msg.ok { display: block; background: #E9F7EF; color: var(--exito); }
+    .status-msg.err { display: block; background: #FDECEC; color: var(--peligro); }
 
-    .terms-box { background: #FFF9ED; border: 1.5px solid #F2D388; border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 12.5px; color: #573E00; line-height: 1.45; }
-    .terms-box-title { font-weight: 800; font-size: 13px; margin-bottom: 4px; color: #422E00; }
-    .terms-check-label { display: flex; align-items: flex-start; gap: 8px; margin-top: 9px; font-weight: 800; font-size: 12.5px; color: var(--texto); cursor: pointer; }
-    .terms-check-label input { width: auto; margin-top: 2px; accent-color: var(--acento); cursor: pointer; }
-
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--borde); background: #F5F2FA; font-weight: 800; cursor: pointer; }
-    .promo-note { font-size: 12px; color: var(--exito); font-weight: 700; margin-top: 6px; }
-
-    .order-desc-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: #FAF9FC; border: 1px solid var(--borde); font-size: 12.5px; }
-    .order-desc-title { font-size: 13px; font-weight: 800; color: var(--texto); margin-bottom: 8px; }
-    .order-desc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--texto-suave); margin-bottom: 8px; }
-    .order-desc-total { font-weight: 800; color: var(--texto); border-top: 1px dashed var(--borde); padding-top: 8px; line-height: 1.45; }
-    .order-desc-bs { color: var(--acento); font-weight: 800; margin-top: 3px; }
-
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    /* PANEL ADMIN */
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
-    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .admin-filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: stretch; }
-    .admin-quick-search {
-      flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
-      background: var(--blanco); border: 1.5px solid var(--borde); border-radius: 12px; padding: 8px 12px;
-    }
-    .admin-quick-search:focus-within { border-color: var(--acento); }
-    .admin-quick-search input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; color: var(--texto); }
-    .admin-location-select {
-      min-width: 210px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--borde);
-      font-size: 13px; font-weight: 700; color: var(--texto); background: var(--blanco); cursor: pointer;
-    }
-    .cat-manager-box { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
-    .cat-manager-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .cat-manager-title { font-size: 13.5px; font-weight: 800; color: var(--texto); }
-    .cat-create-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cat-create-row input {
-      flex: 1; min-width: 190px; padding: 8px 11px; border-radius: 10px;
-      border: 1.5px solid var(--borde); font-size: 13px; color: var(--texto); background: var(--blanco);
-    }
-    .cat-order-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
-    .cat-order-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 9px; padding: 6px 10px; font-size: 12.5px;
-    }
-    .cat-order-item.is-hidden, .prod-row-hidden { opacity: 0.72; background: #FAF9FC; }
-    .cat-order-name { font-weight: 700; color: var(--texto); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .cat-badge-hidden {
-      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-      background: #FFF3CD; color: #6B4E00; border: 1px solid #F2D388;
-    }
-    .cat-order-actions, .prod-actions-cell { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 
-    .mov-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; font-size: 12px; }
-    .mov-in { color: var(--exito); background: #E7F7EF; }
-    .mov-out { color: var(--peligro); background: #FDECEF; }
+    .color-bars-card { background: #FAF8FC; border: 1px solid var(--borde); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .color-bar-control { display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid var(--borde); border-radius: 11px; padding: 6px 10px; }
+    .color-bar-control input[type="color"] { -webkit-appearance: none; appearance: none; width: 46px; height: 34px; border: none; border-radius: 8px; background: transparent; cursor: pointer; padding: 0; flex-shrink: 0; }
+    .color-bar-control input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-bar-control input[type="color"]::-webkit-color-swatch { border: 1px solid rgba(0,0,0,0.16); border-radius: 8px; }
+    .color-hex-txt { border: none !important; padding: 4px 6px !important; font-family: monospace; font-weight: 700; font-size: 13.5px !important; text-transform: uppercase; width: 96px !important; }
+    .color-swatches-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .color-swatch-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--borde); background: #FFFFFF; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; color: var(--texto); cursor: pointer; }
+    .color-swatch-btn:hover { border-color: var(--primario); }
+    .swatch-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); display: inline-block; }
 
-    .queue-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
-    .queue-EN_PROCESO, .queue-PENDIENTE, .queue-NUEVO { background: #FFF3CD; color: #6B4E00; }
-    .queue-PROCESADO { background: #E3F2FD; color: #0D47A1; }
-    .queue-ENVIADO { background: #E8F5E9; color: #1B5E20; }
-    .queue-COMPLETADO { background: #E7F7EF; color: var(--exito); }
+    /* CONSTRUCTOR DE COLORES CON FOTO POR VARIANTE (ADMIN) */
+    .color-builder-box { background: #FAF8FC; border: 1px solid var(--borde); border-radius: 12px; padding: 10px 12px; }
+    .color-builder-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+    .color-builder-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .color-builder-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FFFFFF; border: 1px solid var(--borde); border-radius: 10px; padding: 6px 9px; font-size: 12.5px; flex-wrap: wrap; }
+    .color-builder-left { display: flex; align-items: center; gap: 8px; }
+    .color-builder-thumb { width: 34px; height: 34px; border-radius: 7px; object-fit: cover; border: 1px solid var(--borde); background: #F5F1FA; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--texto-suave); flex-shrink: 0; }
+    .color-builder-actions { display: flex; align-items: center; gap: 5px; }
+    @media (max-width: 600px) { .color-builder-row { grid-template-columns: 1fr; } }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .kpi-card { background: #FAF9FC; border: 1px solid var(--borde); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-    .kpi-label { font-size: 12px; font-weight: 700; color: var(--texto-suave); }
-    .kpi-val { font-size: 21px; font-weight: 800; color: var(--texto); }
+    /* CHECKLISTS MÉTODOS DE PAGO Y LUGARES DE ENTREGA EN ADMIN */
+    .options-checklist { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .opt-pill-wrap { display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; }
+    .opt-pill-check { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; user-select: none; margin: 0; }
+    .opt-pill-check input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primario); cursor: pointer; }
+    .opt-pill-del { border: none; border-left: 1px solid var(--borde); background: #FFF5F6; color: var(--peligro); font-weight: 800; font-size: 11px; padding: 6px 8px; cursor: pointer; }
+    .opt-pill-del:hover { background: var(--peligro); color: #FFFFFF; }
+    .opt-add-row { display: flex; gap: 6px; margin-top: 8px; }
+    .opt-add-row input { padding: 7px 10px !important; font-size: 13px !important; }
+
+    /* ESTUDIO DE ENCUADRE Y RECORTE (PC Y MÓVIL) */
+    .prod-editor-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
+    @media (max-width: 840px) { .prod-editor-layout { grid-template-columns: 1fr; } }
+
+    .linkedin-crop-card { background: #FAF8FC; border: 1px solid var(--borde); border-radius: 16px; padding: 14px; }
+    .linkedin-crop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .linkedin-crop-title { font-size: 13px; font-weight: 800; color: var(--acento); }
+    .linkedin-mode-pills { display: inline-flex; background: #ECE6F4; border-radius: 999px; padding: 3px; gap: 2px; }
+    .mode-pill-btn { border: none; background: transparent; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--texto-suave); cursor: pointer; }
+    .mode-pill-btn.active { background: #FFFFFF; color: var(--acento); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .li-viewport-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .li-viewport { width: 100%; max-width: 245px; aspect-ratio: 3 / 4; border-radius: 14px; border: 2px solid var(--primario); background: #FFFFFF; position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none; box-shadow: 0 8px 22px rgba(35,30,51,0.12); }
+    .li-viewport.dragging { cursor: grabbing; }
+    .li-viewport img { position: absolute; top: 0; left: 0; max-width: none; max-height: none; pointer-events: none; transform-origin: center center; will-change: transform, left, top, width, height; }
+    .li-grid-overlay { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, rgba(255,255,255,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 33.333% 33.333%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14); }
+    .li-center-crosshair { position: absolute; inset: 0; pointer-events: none; }
+    .li-center-crosshair::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(255, 255, 255, 0.72); box-shadow: 0 0 2px rgba(0,0,0,0.45); }
+    .li-center-crosshair::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, 0.72); box-shadow: 0 0 2px rgba(0,0,0,0.45); }
+    .li-drag-hint { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); background: rgba(35, 30, 51, 0.78); color: #FFFFFF; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+    .li-empty-state { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--texto-suave); font-size: 12px; gap: 6px; }
+
+    .li-tools-panel { width: 100%; background: #FFFFFF; border: 1px solid var(--borde); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 9px; }
+    .li-tool-group-lbl { font-size: 11px; font-weight: 800; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.4px; display: flex; justify-content: space-between; align-items: center; }
+    .li-zoom-row { display: flex; align-items: center; gap: 7px; }
+    .li-zoom-row input[type="range"] { flex: 1; accent-color: var(--primario); cursor: pointer; }
+    .li-zoom-step-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--borde); background: #FAF8FC; font-weight: 800; font-size: 14px; cursor: pointer; color: var(--texto); }
+    .li-zoom-step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .li-zoom-pct { font-size: 11.5px; font-weight: 800; color: var(--acento); min-width: 40px; text-align: right; }
+
+    .li-presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .li-preset-btn { border: 1px solid var(--borde); background: #FAF8FC; color: var(--texto); border-radius: 8px; padding: 5px 7px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; }
+    .li-preset-btn:hover:not(:disabled) { border-color: var(--primario); background: #F4EFFA; }
+    .li-preset-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .li-align-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .li-bg-swatches { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .li-bg-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--borde); background: #FAF8FC; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .li-bg-btn.active { border-color: var(--primario); background: #EFEAF6; color: var(--acento); }
+
+    .device-compare-grid { display: grid; grid-template-columns: 1fr 0.78fr; gap: 10px; align-items: start; }
+    .device-preview-box { background: #FFFFFF; border: 1px solid var(--borde); border-radius: 12px; padding: 8px; }
+    .device-preview-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--texto-suave); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .mini-card-preview { border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+    .mini-card-img { width: 100%; aspect-ratio: 3 / 4; background: #FAF7F9; position: relative; overflow: hidden; border-bottom: 1px solid #F1ECF5; }
+    .mini-card-img img { position: absolute; max-width: none; max-height: none; transform-origin: center center; }
+    .mini-card-body { padding: 7px 8px; }
+    .mini-card-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-card-price { font-size: 13px; font-weight: 800; color: var(--acento); margin-top: 2px; }
+    .mini-card-bs { font-size: 10.5px; color: var(--texto-suave); }
+
+    /* BÚSQUEDA RÁPIDA EN ADMIN */
+    .admin-filter-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .admin-quick-search { display: flex; align-items: center; gap: 8px; background: #FAF8FC; border: 1px solid var(--borde); border-radius: 12px; padding: 8px 12px; flex: 1; min-width: 240px; }
+    .admin-quick-search input { border: none; background: transparent; width: 100%; font-size: 13.5px; color: var(--texto); outline: none; }
+    .admin-location-select { padding: 9px 12px; border: 1px solid var(--borde); border-radius: 12px; background: #FFFFFF; font-size: 13px; font-weight: 700; color: var(--texto); min-width: 210px; }
+
+    /* GESTOR DE CATEGORÍAS EN ADMIN */
+    .cat-manager-box { background: #FAF8FC; border: 1px solid var(--borde); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+    .cat-manager-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .cat-manager-title { font-size: 13.5px; font-weight: 800; color: var(--acento); }
+    .cat-create-row { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; max-width: 440px; }
+    .cat-create-row input { flex: 1; min-width: 180px; padding: 8px 11px; border: 1px solid var(--borde); border-radius: 9px; font-size: 13px; }
+    .cat-order-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-order-item { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid var(--borde); border-radius: 10px; padding: 5px 8px 5px 11px; font-size: 12.5px; font-weight: 700; }
+    .cat-order-item.is-hidden { opacity: 0.62; background: #F5F2F8; border-style: dashed; }
+    .cat-order-name { margin-right: 4px; }
+    .cat-badge-hidden { font-size: 10px; font-weight: 800; background: #E9E2F2; color: #5C4D7D; padding: 2px 6px; border-radius: 999px; }
+    .cat-order-actions { display: inline-flex; align-items: center; gap: 4px; }
+
+    .prod-row-hidden { opacity: 0.58; background: #FAF8FC; }
+    .prod-actions-cell { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+    /* KPI CARDS BALANCE */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi-card { background: #FAF8FC; border: 1px solid var(--borde); border-radius: 14px; padding: 14px; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--texto); }
     .kpi-val.green { color: var(--exito); }
     .kpi-val.red { color: var(--peligro); }
-    .kpi-sub { font-size: 11.5px; color: var(--texto-suave); }
+    .kpi-sub { font-size: 11.5px; color: var(--texto-suave); margin-top: 2px; }
+
+    .mov-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .mov-in { background: #E9F7EF; color: var(--exito); }
+    .mov-out { background: #FDECEC; color: var(--peligro); }
+
+    /* TRACKER PÚBLICO DE PEDIDO */
+    .track-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0; }
+    .track-step { background: #FAF8FC; border: 1px solid var(--borde); border-radius: 10px; padding: 9px 6px; text-align: center; opacity: 0.55; }
+    .track-step.done { opacity: 1; background: #E9F7EF; border-color: #B7E4C7; color: var(--exito); }
+    .track-step.current { opacity: 1; background: var(--primario); border-color: var(--primario); color: #FFFFFF; box-shadow: 0 6px 14px rgba(0,0,0,0.14); }
+    .track-step-num { font-size: 13px; font-weight: 800; }
+    .track-step-lbl { font-size: 11px; font-weight: 700; margin-top: 2px; line-height: 1.2; }
+
+    .queue-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .queue-EN_PROCESO { background: #FFF4E5; color: #B26A00; }
+    .queue-PROCESADO { background: #E8F4FD; color: #0B69A3; }
+    .queue-ENVIADO { background: #EFE8FD; color: #5B21B6; }
+    .queue-COMPLETADO { background: #E9F7EF; color: var(--exito); }
+    .queue-CANCELADO, .queue-VENCIDO { background: #FDECEC; color: var(--peligro); }
+
+    .btn-wa-mini { display: inline-flex; align-items: center; gap: 4px; background: #25D366; color: #FFFFFF; text-decoration: none; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; margin-top: 4px; }
+    .btn-wa-mini:hover { opacity: 0.9; }
+    .btn-wa-status { display: inline-flex; align-items: center; gap: 4px; background: #128C7E; color: #FFFFFF; text-decoration: none; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 7px; margin-top: 4px; }
+    .btn-receipt-mini { display: inline-flex; align-items: center; gap: 4px; background: #3D2A22; color: #FFFFFF; border: none; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; margin-top: 4px; cursor: pointer; }
+    .btn-receipt-mini:hover { opacity: 0.9; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--borde); }
-    th { background: #F6F3FA; font-weight: 800; color: var(--texto); }
-
-    .status-msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-top: 10px; display: none; }
-    .status-msg.ok { display: block; background: #E7F7EF; color: var(--exito); }
-    .status-msg.err { display: block; background: #FDECEF; color: var(--peligro); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--borde); text-align: left; }
+    th { background: #F7F4FB; font-weight: 700; }
   </style>
 </head>
 <body>
-
-  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
-    <symbol id="ico-tt" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.26 8.26 0 0 0 4.83 1.56V6.79a4.85 4.85 0 0 1-1.06-.1z"/>
-    </symbol>
-    <symbol id="ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-    </symbol>
-    <symbol id="ico-wa" viewBox="0 0 32 32" fill="currentColor">
-      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.73 6.49L3.5 28.5l6.22-1.63A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.57 18.47c-.32.9-1.85 1.72-2.58 1.83-.67.1-1.52.14-2.45-.16-.56-.18-1.29-.42-2.22-.82-3.91-1.69-6.46-5.63-6.66-5.89-.2-.26-1.59-2.12-1.59-4.04 0-1.92 1.01-2.87 1.37-3.26.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.39.65-.2.23-.41.51-.59.69-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.75 3.16 1.95.39.2.62.16.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.32.88-.19.36.13 2.29 1.08 2.68 1.28.39.2.65.29.75.46.1.16.1.94-.22 1.84z"/>
-    </symbol>
-    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="7"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </symbol>
-    <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-      <circle cx="12" cy="12" r="3"></circle>
-    </symbol>
-    <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-6.94"></path>
-      <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"></path>
-      <line x1="1" y1="1" x2="23" y2="23"></line>
-    </symbol>
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="ico-whatsapp" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></symbol>
+      <symbol id="ico-instagram" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm4.25 3.25a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5zm0 2a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5zm5.25-2.75a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></symbol>
+      <symbol id="ico-tiktok" viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></symbol>
+      <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="ico-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="ico-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.26M1 1l22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
   </svg>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo" id="brandLogo">KL</div>
-        <div>
-          <div class="brand-title" id="brandTitle" role="button" tabindex="0" onclick="abrirModalPin()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalPin();}">Kelié Lenses &amp; Beauty</div>
-          <div class="brand-sub" id="brandSub">Lentes de Contacto &amp; Maquillaje • Caracas, Venezuela</div>
+  <div id="bannerPausa">
+    Tienda temporalmente en pausa. Puedes explorar el catálogo, pero no se reciben pedidos en este momento.
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <div class="brand-box">
+          <div class="brand-logo" id="brandLogo">KL</div>
+          <div>
+            <div class="brand-title" id="brandTitle">Kelié Lenses &amp; Beauty</div>
+            <div class="brand-sub" id="brandSub">Lentes de Contacto &amp; Maquillaje • Caracas, Venezuela</div>
+            <div class="header-socials">
+              <a id="headerWhatsApp" class="social-pill" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#ico-whatsapp"></use></svg>
+                <span id="headerWaText">+58 412-3868391</span>
+              </a>
+              <a id="headerInstagram" class="social-pill" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#ico-instagram"></use></svg>
+                <span id="headerIgText">@kelie_beautyve</span>
+              </a>
+              <a id="headerTikTok" class="social-pill" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#ico-tiktok"></use></svg>
+                <span id="headerTtText">@kelie_beautyve</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="tasa-pill" id="tasaPill">BCV: Bs. 937,00</div>
+          <button class="btn-track-header" type="button" onclick="abrirModalRastreo('')" title="Consultar estado de tu pedido">Estado de mi pedido</button>
+          <button class="btn-admin-open" type="button" title="Panel Administrador" onclick="abrirModalPin()">⚙</button>
         </div>
       </div>
 
-      <div class="top-actions">
-        <button type="button" class="top-pill" onclick="abrirModalRastreo('')" title="Consulta el estado de tu pedido"><span>Rastrear Pedido</span></button>
-        <a id="headerTikTok" class="top-pill" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de Kelié Lenses & Beauty" title="Síguenos en TikTok">
-          <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
-          <span id="headerTtText">@kelie_beautyve</span>
-        </a>
-        <a id="headerInstagram" class="top-pill" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Kelié Lenses & Beauty" title="Síguenos en Instagram @kelie_beautyve">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg>
-          <span id="headerIgText">@kelie_beautyve</span>
-        </a>
-        <a id="headerWhatsApp" class="top-pill" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a Kelié Lenses & Beauty" title="Escríbenos por WhatsApp">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-wa"></use></svg>
-          <span id="headerWaText">+58 412-3868391</span>
-        </a>
-        <div class="top-pill" id="tasaPill">BCV: Bs. 937,00</div>
+      <div class="portada-banner" id="portadaBox">
+        <img id="portadaImg" src="" alt="Portada tienda" />
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="banner-pausa" id="bannerPausa">
-      La tienda se encuentra temporalmente pausada. Puedes explorar el catálogo o escribirnos por WhatsApp.
-    </div>
-
-    <div class="portada-box" id="portadaBox">
-      <img id="portadaImg" src="" alt="Portada Kelié Lenses & Beauty" />
-    </div>
-
-    <section class="entregas-card" aria-label="Información de entregas">
-      <div class="entregas-icon">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9v11h18V9"></path><path d="M9 20v-6h6v6"></path>
-          <path d="M3 9c0 1.66 1.34 3 3 3s3-1.34 3-3c0 1.66 1.34 3 3 3s3-1.34 3-3c0 1.66 1.34 3 3 3s3-1.34 3-3"></path>
-        </svg>
-      </div>
-      <div><span class="entregas-badge">ENTREGAS</span></div>
-      <div class="entregas-linea" id="entregasLineaPublica">Retiros en La Hoyada • ZOOM • MRW • LAE • Delivery</div>
-      <div class="entregas-acuerdo">-Previo acuerdo-</div>
-      <div class="entregas-horario">Lunes a Domingo, de 10:30 am a 5:00 pm.</div>
-    </section>
-
-    <section class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Buscar lentes de contacto, maquillaje, labiales, skincare, accesorios..." oninput="renderCatalogo()" />
+    <section class="controls-section">
+      <input type="search" class="search-box" id="searchInput" placeholder="Buscar lentes de contacto, maquillaje, tonos..." oninput="renderCatalogo()" />
       <div class="cats-row" id="catsRow"></div>
     </section>
 
-    <section class="grid-productos" id="gridProductos">
-      <p style="color: var(--texto-suave);">Cargando catálogo de Kelié Lenses &amp; Beauty...</p>
+    <section class="catalog-section">
+      <div class="products-grid" id="gridProductos">
+        <p style="color: var(--texto-suave);">Cargando catálogo...</p>
+      </div>
     </section>
+
+    <footer class="site-footer">
+      <div><strong>Kelié Lenses &amp; Beauty</strong> • Ventas al Detal y al Mayor</div>
+      <div style="margin-top: 4px;" id="entregasLineaPublica">Retiros en La Hoyada • ZOOM • MRW • LAE • Delivery</div>
+    </footer>
   </main>
 
-  <div class="dev-watermark" aria-label="Créditos de desarrollo">
-    <span class="type-text" id="devWatermarkType"></span><span class="type-cursor" id="devWatermarkCursor" aria-hidden="true"></span>
+  <div class="social-floating-dock" aria-label="Redes sociales de la tienda">
+    <a id="fabWhatsApp" class="social-fab fab-wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" title="WhatsApp: +58 412-3868391">
+      <svg aria-hidden="true"><use href="#ico-whatsapp"></use></svg>
+    </a>
+    <a id="fabInstagram" class="social-fab fab-ig" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" title="Instagram: @kelie_beautyve">
+      <svg aria-hidden="true"><use href="#ico-instagram"></use></svg>
+    </a>
+    <a id="fabTikTok" class="social-fab fab-tt" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" title="TikTok: @kelie_beautyve">
+      <svg aria-hidden="true"><use href="#ico-tiktok"></use></svg>
+    </a>
   </div>
 
-  <a id="fabTikTok" class="fab-social fab-tt" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de Kelié Lenses & Beauty" title="Visitar TikTok">
-    <svg width="24" height="24" aria-hidden="true"><use href="#ico-tt"></use></svg>
-  </a>
-  <a id="fabInstagram" class="fab-social fab-ig" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Kelié Lenses & Beauty" title="Visitar Instagram">
-    <svg width="26" height="26" aria-hidden="true"><use href="#ico-ig"></use></svg>
-  </a>
-  <a id="fabWhatsApp" class="fab-social fab-wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp con Kelié Lenses & Beauty" title="Chatear por WhatsApp">
-    <svg width="28" height="28" aria-hidden="true"><use href="#ico-wa"></use></svg>
-  </a>
-
-  <button class="fab-cart" type="button" onclick="abrirCarrito()">
-    <span>Carrito</span><span id="cartCountBadge">(0)</span><span>•</span><span id="cartTotalUsdBadge">$0.00</span>
+  <button class="cart-floating" id="btnAbrirCarrito" type="button" onclick="abrirCarrito()">
+    <span>Mi Pedido</span>
+    <span id="cartCountBadge">(0)</span>
+    <span id="cartTotalUsdBadge">$0.00</span>
   </button>
 
-  <!-- MINI VENTANA DE CONFIRMACIÓN DE PEDIDO -->
+  <div class="dev-watermark" id="devWatermark" aria-label="Crédito de desarrollo">
+    <span id="devWatermarkType"></span><span class="type-cursor" id="devWatermarkCursor"></span>
+  </div>
+
+  <!-- MODAL MINI CONFIRMACIÓN DE PEDIDO -->
   <div class="modal-backdrop" id="modalConfirmacionPedido">
-    <div class="modal-box confirm-mini-box">
-      <div class="confirm-check-circle">✓</div>
-      <h3 style="font-size: 18px; font-weight: 800; color: var(--texto);">¡Has confirmado tu pedido!</h3>
-      <div class="confirm-green-card" id="confirmMiniTexto"></div>
-      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-        <button type="button" class="btn btn-soft" id="btnVerEstadoDesdeConfirm">Ver estado del pedido</button>
-        <button type="button" class="btn btn-primary" onclick="cerrarModal('modalConfirmacionPedido')">Aceptar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL RASTREO DE PEDIDO PÚBLICO -->
-  <div class="modal-backdrop" id="modalRastreo">
-    <div class="modal-box" style="max-width: 540px;">
+    <div class="modal-card" style="max-width: 430px;">
       <div class="modal-head">
-        <h3>Estado de tu Pedido</h3>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalRastreo')">✕</button>
+        <h3 style="color: var(--exito);">Pedido Reservado ✓</h3>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalConfirmacionPedido')">×</button>
       </div>
-      <form onsubmit="buscarPedidoPublico(event)" style="display: flex; gap: 8px; margin-bottom: 12px;">
-        <input type="text" id="trackPedidoInput" class="search-input" placeholder="Ingresa tu código (ej. PED-123456)" required />
-        <button type="submit" class="btn btn-primary" id="btnBuscarTrack">Consultar</button>
-      </form>
-      <div id="trackResultadoBox"></div>
+      <div id="confirmMiniTexto" style="font-size: 13.5px; line-height: 1.55; color: var(--texto); word-break: break-word;"></div>
+      <div style="display: flex; gap: 8px; margin-top: 16px;">
+        <button class="btn btn-primary" type="button" style="flex: 1;" id="btnVerEstadoDesdeConfirm">Ver estado ahora</button>
+        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalConfirmacionPedido')">Cerrar</button>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL LIGHTBOX PRODUCTO -->
+  <!-- MODAL LIGHTBOX -->
   <div class="modal-backdrop" id="modalLightbox" onclick="cerrarLightboxBackdrop(event)">
-    <div class="modal-box lightbox-box">
-      <div class="modal-head">
-        <div>
-          <h3 id="lbTitulo"></h3>
-          <small style="color: var(--texto-suave);" id="lbDetalle"></small>
-        </div>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalLightbox')">✕</button>
+    <div class="modal-card lightbox-card" onclick="event.stopPropagation()">
+      <div class="modal-head" style="margin-bottom: 10px;">
+        <h3 id="lbTitulo" style="font-size: 16px; text-align: left;">Producto</h3>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalLightbox')">×</button>
       </div>
-      <div class="lightbox-img-wrap"><img id="lbImg" src="" alt="" /></div>
-      <div id="lbVariantesBox" style="margin-bottom: 12px; text-align: left; display: none;">
-        <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona color / opción:</div>
-        <div class="var-chips-wrap" id="lbVariantesChips"></div>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="" />
       </div>
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-        <div style="text-align: left;">
-          <div class="price-usd" id="lbPrecioUsd"></div>
-          <div class="price-bs" id="lbPrecioBs"></div>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn btn-soft" type="button" id="lbBtnAgregar">Añadir al carrito</button>
-          <button class="btn btn-primary" type="button" id="lbBtnComprarAhora">Comprar ahora</button>
-        </div>
+      <div id="lbDetalle" style="font-size: 13px; color: var(--texto-suave); margin-bottom: 6px;"></div>
+
+      <div id="lbVariantesBox" style="display: none; margin: 8px 0;">
+        <div style="font-size: 11.5px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona el color / tono:</div>
+        <div class="var-chips-wrap" id="lbVariantesChips" style="justify-content: center;"></div>
+      </div>
+
+      <div style="display: flex; justify-content: center; align-items: baseline; gap: 10px;">
+        <span id="lbPrecioUsd" style="font-size: 20px; font-weight: 800; color: var(--acento);">$0.00</span>
+        <span id="lbPrecioBs" style="font-size: 14px; font-weight: 700; color: var(--texto);">Bs. 0,00</span>
+      </div>
+      <div class="lightbox-actions">
+        <button class="btn btn-soft" type="button" id="lbBtnAgregar">Añadir al carrito</button>
+        <button class="btn btn-primary" type="button" id="lbBtnComprarAhora">Comprar ahora</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL CARRITO / CHECKOUT -->
+  <!-- MODAL CARRITO Y CHECKOUT -->
   <div class="modal-backdrop" id="modalCarrito">
-    <div class="modal-box">
+    <div class="modal-card">
       <div class="modal-head">
-        <h3>Tu Pedido en Kelié Lenses &amp; Beauty</h3>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
+        <h3>Resumen de tu Pedido</h3>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalCarrito')">×</button>
       </div>
+
       <div id="cartItemsList"></div>
-      <div class="promo-note" id="cartPromoNote"></div>
+      <div id="cartPromoNote" style="font-size: 12.5px; font-weight: 700; color: var(--exito); margin-top: 8px;"></div>
       <div id="orderDescriptionBox"></div>
 
-      <form id="formPedido" style="margin-top: 14px;" onsubmit="enviarPedido(event)">
+      <form id="formPedido" onsubmit="enviarPedido(event)">
         <div class="field">
           <label>Nombre y Apellido *</label>
-          <input type="text" id="cliNombre" required placeholder="Ej. Valentina Pérez" oninput="sincronizarDestinatarioEncomienda()" />
+          <input type="text" id="cliNombre" required placeholder="Ej. María Pérez" oninput="sincronizarDestinatarioEncomienda()" />
         </div>
+
         <div class="field">
-          <label>Código de País y Número de WhatsApp *</label>
-          <div class="phone-split">
+          <label>WhatsApp con Código de País *</label>
+          <div class="phone-row">
             <select id="cliCodigoPais" aria-label="Código de país" onchange="sincronizarDestinatarioEncomienda()"></select>
-            <input type="tel" id="cliTelefono" required pattern="[0-9\s\-]{6,15}" placeholder="Ej. 4241913036" oninput="sincronizarDestinatarioEncomienda()" />
-          </div>
-        </div>
-        <div class="admin-grid-2">
-          <div class="field">
-            <label>Modalidad de Entrega *</label>
-            <select id="cliEntrega" required onchange="alCambiarModalidadEntrega()"></select>
-          </div>
-          <div class="field">
-            <label>Método de Pago *</label>
-            <select id="cliPago" required onchange="renderModalCarrito()"></select>
+            <input type="tel" id="cliTelefono" required placeholder="4121234567" oninput="sincronizarDestinatarioEncomienda()" />
           </div>
         </div>
 
-        <div class="encomienda-pago-aviso" id="avisoPagoEncomienda" style="display: none;">
-          Para envíos por encomienda nacional el pago del pedido debe realizarse previamente por vía digital (<b>Pago Móvil, Zelle, Binance, Zinli</b>). El flete de la agencia viaja <b>Cobro en Destino</b>.
+        <div class="field">
+          <label>Modalidad / Lugar de Entrega *</label>
+          <select id="cliEntrega" onchange="alCambiarModalidadEntrega()"></select>
         </div>
 
-        <div class="checkout-subcard" id="boxDatosDelivery" style="display: none;">
-          <div class="checkout-subcard-title"><span>Datos Obligatorios para Delivery</span></div>
+        <!-- DATOS ADICIONALES PARA DELIVERY -->
+        <div class="checkout-subpanel" id="boxDatosDelivery" style="display: none;">
+          <div class="checkout-subpanel-head">
+            <span class="checkout-subpanel-title">Datos de Entrega Delivery</span>
+          </div>
           <div class="field" style="margin-bottom: 8px;">
-            <label>Dirección Exacta y Punto de Referencia *</label>
-            <textarea id="cliDireccionDelivery" rows="2" placeholder="Ej. Urb. Las Mercedes, Calle París, Edif. Azul, Piso 2, Apto 2B (Frente a farmacia)"></textarea>
+            <label>Dirección exacta de entrega *</label>
+            <input type="text" id="cliDireccionDelivery" placeholder="Municipio, urbanización, calle, edificio o punto de referencia" />
           </div>
-          <div class="field" style="margin-bottom: 2px;">
-            <label>Nombre y Teléfono de quien recibe *</label>
-            <input type="text" id="cliRecibeDelivery" placeholder="Ej. Valentina Pérez / 0412-1234567" />
+          <div class="field" style="margin-bottom: 0;">
+            <label>Nombre y teléfono de quien recibe *</label>
+            <input type="text" id="cliRecibeDelivery" placeholder="Ej. María Pérez - 04121234567" />
           </div>
         </div>
 
-        <div class="checkout-subcard" id="boxDatosEncomienda" style="display: none;">
-          <div class="checkout-subcard-title"><span>Datos Obligatorios de Agencia de Envío</span></div>
+        <!-- DATOS OBLIGATORIOS PARA ENCOMIENDA (ZOOM, MRW, LAE, TEALCA...) -->
+        <div class="checkout-subpanel" id="boxDatosEncomienda" style="display: none;">
+          <div class="checkout-subpanel-head">
+            <span class="checkout-subpanel-title">Datos para Guía de Encomienda (Cobro en Destino)</span>
+          </div>
           <div class="admin-grid-2" style="gap: 8px;">
-            <div class="field" style="margin-bottom: 4px;"><label>Nombre *</label><input type="text" id="cliNombreEnvio" placeholder="Ej. Valentina" /></div>
-            <div class="field" style="margin-bottom: 4px;"><label>Apellido *</label><input type="text" id="cliApellidoEnvio" placeholder="Ej. Pérez" /></div>
-            <div class="field" style="margin-bottom: 4px;"><label>Cédula *</label><input type="text" id="cliCedulaEnvio" placeholder="Ej. V-25123456" /></div>
-            <div class="field" style="margin-bottom: 4px;"><label>Teléfono *</label><input type="tel" id="cliTelefonoEnvio" placeholder="Ej. 0412-1234567" /></div>
-            <div class="field" style="margin-bottom: 4px; grid-column: 1 / -1;"><label>Estado *</label><input type="text" id="cliEstadoEnvio" placeholder="Ej. Carabobo / Zulia / Lara" /></div>
-          </div>
-          <div class="field" style="margin-bottom: 2px; margin-top: 4px;">
-            <label>Dirección de la Agencia *</label>
-            <textarea id="cliDireccionAgenciaEnvio" rows="2" placeholder="Ej. Agencia ZOOM Av. Bolívar Norte, Valencia (o dirección exacta de la oficina)"></textarea>
+            <div class="field" style="margin-bottom: 6px;">
+              <label>Nombre *</label>
+              <input type="text" id="cliNombreEnvio" placeholder="Ej. María" />
+            </div>
+            <div class="field" style="margin-bottom: 6px;">
+              <label>Apellido *</label>
+              <input type="text" id="cliApellidoEnvio" placeholder="Ej. Pérez" />
+            </div>
+            <div class="field" style="margin-bottom: 6px;">
+              <label>Cédula de Identidad *</label>
+              <input type="text" id="cliCedulaEnvio" placeholder="Ej. V-25123456" />
+            </div>
+            <div class="field" style="margin-bottom: 6px;">
+              <label>Teléfono del Destinatario *</label>
+              <input type="tel" id="cliTelefonoEnvio" placeholder="Ej. 04121234567" />
+            </div>
+            <div class="field" style="margin-bottom: 6px;">
+              <label>Estado *</label>
+              <input type="text" id="cliEstadoEnvio" placeholder="Ej. Carabobo, Zulia, Miranda..." />
+            </div>
+            <div class="field" style="margin-bottom: 0; grid-column: 1 / -1;">
+              <label>Dirección de la Agencia *</label>
+              <input type="text" id="cliDireccionAgenciaEnvio" placeholder="Ej. Agencia ZOOM / MRW Av. Bolívar, oficina..." />
+            </div>
           </div>
         </div>
 
-        <div class="checkout-subcard" id="boxPagoMixto" style="display: none;">
-          <div class="checkout-subcard-title">
-            <span>Desglose de Pago Mixto (USD)</span>
-            <span id="mixtoRestanteBadge" style="font-size: 11.5px; color: var(--acento);"></span>
+        <!-- TÉRMINOS Y CONDICIONES DINÁMICOS -->
+        <div class="terms-box" id="boxTerminosEntrega" style="display: none;">
+          <div style="font-weight: 800; margin-bottom: 4px; color: #2B1D17;" id="termsEntregaTitulo">Términos y Condiciones de Entrega</div>
+          <div id="termsEntregaTexto"></div>
+          <label class="terms-check-row">
+            <input type="checkbox" id="chkAceptaTerminosEntrega" />
+            <span>He leído y acepto las condiciones de envío indicadas arriba.</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label>Método de Pago *</label>
+          <select id="cliPago" onchange="renderModalCarrito()"></select>
+          <small id="avisoPagoEncomienda" style="display:none; color: var(--acento); font-weight: 700; margin-top: 4px;">
+            En envíos nacionales por encomienda solo se aceptan métodos digitales (Pago Móvil, Zelle, Binance, Zinli). No se recibe efectivo.
+          </small>
+        </div>
+
+        <!-- DESGLOSE PAGO MIXTO -->
+        <div class="checkout-subpanel" id="boxPagoMixto" style="display: none;">
+          <div class="checkout-subpanel-head">
+            <span class="checkout-subpanel-title">Desglose de Pago Mixto (en USD)</span>
+            <span id="mixtoRestanteBadge" style="font-size: 12px; font-weight: 800;"></span>
           </div>
-          <p style="color: var(--texto-suave); margin-bottom: 8px; font-size: 12px;">Indica el monto en dólares ($) que cancelarás con cada método:</p>
-          <div id="mixtoInputsContainer"></div>
+          <div class="mixto-grid" id="mixtoInputsContainer"></div>
           <div class="mixto-summary" id="mixtoResumenText"></div>
         </div>
 
-        <div class="checkout-subcard" id="boxDivisasVuelto" style="display: none;">
-          <div class="checkout-subcard-title"><span>Detalle de Billetes / Vuelto en Divisas</span></div>
+        <!-- DENOMINACIÓN DE BILLETES EN DIVISAS Y CÁLCULO DE VUELTO -->
+        <div class="checkout-subpanel" id="boxDivisasVuelto" style="display: none;">
+          <div class="checkout-subpanel-head">
+            <span class="checkout-subpanel-title">Pago en Divisas Efectivo — Vuelto</span>
+          </div>
           <div class="field" style="margin-bottom: 4px;">
-            <label>¿Con qué denominación o monto en efectivo pagarás? *</label>
-            <input type="text" id="cliDivisasDetalle" placeholder="Ej. Billete de $20, Billete de $50 o monto exacto" oninput="actualizarCalculoVuelto()" />
+            <label>¿Con qué denominación de billetes pagarás? *</label>
+            <input type="text" id="cliDivisasDetalle" placeholder="Ej. Un billete de $20, o $10 + $5, o monto exacto" oninput="actualizarCalculoVuelto()" />
           </div>
           <div id="vueltoFeedbackBox"></div>
         </div>
 
-        <div class="terms-box" id="boxTerminosEntrega" style="display: none;">
-          <div class="terms-box-title" id="termsEntregaTitulo">Condiciones de Entrega</div>
-          <div id="termsEntregaTexto"></div>
-          <label class="terms-check-label">
-            <input type="checkbox" id="chkAceptaTerminosEntrega" />
-            <span>He leído y acepto los términos y condiciones de esta modalidad de entrega.</span>
-          </label>
-        </div>
-
-        <button class="btn btn-primary" style="width: 100%; padding: 12px;" type="submit" id="btnConfirmarPedido">Confirmar y Reservar Pedido</button>
+        <button class="btn btn-primary" style="width: 100%;" type="submit" id="btnConfirmarPedido">Confirmar y Reservar Pedido</button>
         <div class="status-msg" id="msgPedido"></div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL PIN ADMIN -->
-  <div class="modal-backdrop" id="modalPin">
-    <div class="modal-box" style="max-width: 380px;">
+  <!-- MODAL RASTREO PÚBLICO -->
+  <div class="modal-backdrop" id="modalRastreo">
+    <div class="modal-card">
       <div class="modal-head">
-        <h3>PIN</h3>
-        <button class="btn btn-soft" type="button" onclick="cerrarModal('modalPin')">✕</button>
+        <h3>Estado de mi Pedido</h3>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalRastreo')">×</button>
+      </div>
+      <form onsubmit="buscarPedidoPublico(event)" style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <input type="text" id="trackPedidoInput" placeholder="Código de pedido (ej. PED-123456)" required style="flex:1; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; font-size: 14px;" />
+        <button class="btn btn-primary" type="submit" id="btnBuscarTrack">Consultar</button>
+      </form>
+      <div id="trackResultadoBox"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div class="modal-backdrop" id="modalPin">
+    <div class="modal-card" style="max-width: 390px;">
+      <div class="modal-head">
+        <h3>Acceso Administrador</h3>
+        <button class="close-btn" type="button" onclick="cerrarModal('modalPin')">×</button>
       </div>
       <form onsubmit="loginAdmin(event)">
-        <div class="field"><input type="password" id="adminPinInput" required placeholder="PIN" aria-label="PIN" /></div>
+        <div class="field">
+          <label>PIN de Seguridad</label>
+          <input type="password" id="adminPinInput" required placeholder="Ingresa tu PIN" />
+        </div>
         <button class="btn btn-primary" style="width: 100%;" type="submit">Entrar</button>
         <div class="status-msg" id="msgPin"></div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL ADMIN -->
+  <!-- MODAL PANEL ADMINISTRADOR -->
   <div class="modal-backdrop" id="modalAdmin">
-    <div class="modal-box wide">
+    <div class="modal-card wide">
       <div class="modal-head">
-        <h3>Panel Administrativo — Kelié Lenses &amp; Beauty</h3>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn btn-soft" type="button" onclick="toggleEstadoTiendaAdmin()" id="btnEstadoTienda">Estado: ACTIVO</button>
-          <button class="btn btn-danger" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
+        <h3>Panel de Control — Kelié Lenses &amp; Beauty</h3>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button class="btn btn-soft btn-sm" id="btnEstadoTienda" type="button" onclick="toggleEstadoTiendaAdmin()">Estado: ACTIVO</button>
+          <button class="close-btn" type="button" onclick="cerrarModal('modalAdmin')">×</button>
         </div>
       </div>
 
       <div class="admin-tabs">
-        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabTasa', this)">Tasa BCV y Ajustes</button>
-        <button class="btn btn-soft" type="button" id="btnTabProductos" onclick="cambiarTabAdmin('tabProductos', this)">Productos</button>
+        <button class="btn btn-primary" type="button" onclick="cambiarTabAdmin('tabConfig', this)">Tasa BCV y Marca</button>
+        <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabProductos', this)">Productos e Inventario</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabCola', this)">Órdenes en Cola (<span id="colaCountBadge">0</span>)</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Todos los Pedidos</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabMovs', this)">Movimientos DEBE/HABER</button>
         <button class="btn btn-soft" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
       </div>
 
-      <!-- TAB 1: TASA BCV Y AJUSTES -->
-      <div class="admin-panel active" id="tabTasa">
+      <!-- TAB 1: CONFIGURACIÓN -->
+      <div class="admin-panel active" id="tabConfig">
         <div class="color-bars-card">
-          <div class="color-bars-title">Colores Base de la Tienda (Marca y Fondo)</div>
+          <div style="font-size: 13.5px; font-weight: 800; color: var(--acento); margin-bottom: 10px;">
+            Personalización de Colores (Se ajusta en vivo en toda la tienda)
+          </div>
           <div class="admin-grid-2">
             <div class="field" style="margin-bottom: 4px;">
-              <label>Barra 1: Color Principal de Marca</label>
-              <div class="color-bar-row">
+              <label>Color Principal (Encabezado, Botones y Categorías)</label>
+              <div class="color-bar-control">
                 <input type="color" id="cfgColorPrimarioPicker" value="#3D2A22" oninput="sincronizarColorPrimario(this.value)" />
-                <input type="text" id="cfgColorPrimario" value="#3D2A22" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" />
+                <input type="text" class="color-hex-txt" id="cfgColorPrimario" value="#3D2A22" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" />
               </div>
-              <div class="color-presets">
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#3D2A22')"><span class="swatch-dot" style="background:#3D2A22;"></span>Marrón</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#D96B9B')"><span class="swatch-dot" style="background:#D96B9B;"></span>Rosa</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#A99BE8')"><span class="swatch-dot" style="background:#A99BE8;"></span>Morado</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#D4846A')"><span class="swatch-dot" style="background:#D4846A;"></span>Nude</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#9B2C52')"><span class="swatch-dot" style="background:#9B2C52;"></span>Vino</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#C59B27')"><span class="swatch-dot" style="background:#C59B27;"></span>Dorado</button>
+              <div class="color-swatches-row">
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#3D2A22')"><span class="swatch-dot" style="background:#3D2A22;"></span>Marrón Oscuro</button>
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#D96B9B')"><span class="swatch-dot" style="background:#D96B9B;"></span>Rosa Kelié</button>
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#C44569')"><span class="swatch-dot" style="background:#C44569;"></span>Fucsia</button>
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#7E57C2')"><span class="swatch-dot" style="background:#7E57C2;"></span>Lila</button>
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#2E294E')"><span class="swatch-dot" style="background:#2E294E;"></span>Vino Oscuro</button>
               </div>
             </div>
 
             <div class="field" style="margin-bottom: 4px;">
-              <label>Barra 2: Color de Fondo (puedes mantener Blanco)</label>
-              <div class="color-bar-row">
+              <label>Color de Fondo de la Página</label>
+              <div class="color-bar-control">
                 <input type="color" id="cfgColorFondoPicker" value="#FFFFFF" oninput="sincronizarColorFondo(this.value)" />
-                <input type="text" id="cfgColorFondo" value="#FFFFFF" maxlength="7" oninput="sincronizarColorFondoHex(this.value)" />
+                <input type="text" class="color-hex-txt" id="cfgColorFondo" value="#FFFFFF" maxlength="7" oninput="sincronizarColorFondoHex(this.value)" />
               </div>
-              <div class="color-presets">
+              <div class="color-swatches-row">
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FFFFFF')"><span class="swatch-dot" style="background:#FFFFFF;"></span>Blanco Puro</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FAF7F9')"><span class="swatch-dot" style="background:#FAF7F9;"></span>Blanco Perla</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#F7F3F0')"><span class="swatch-dot" style="background:#F7F3F0;"></span>Arena Suave</button>
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FAF7F5')"><span class="swatch-dot" style="background:#FAF7F5;"></span>Crema Suave</button>
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#FFF7FA')"><span class="swatch-dot" style="background:#FFF7FA;"></span>Rosa Nube</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorFondo('#F4F2FC')"><span class="swatch-dot" style="background:#F4F2FC;"></span>Lila Suave</button>
               </div>
             </div>
           </div>
           <input type="hidden" id="cfgColorAcento" value="#2B1D17" />
         </div>
-
         <div class="admin-grid-2">
           <div class="field">
             <label>Tasa BCV Manual (Bs por $1) *</label>
@@ -2428,11 +2306,14 @@
       if (!ped) return alert("No se encontraron los datos de este pedido para imprimir.");
 
       const cfg = state.adminData?.config || state.config || {};
-      const tienda = cfg.nombre_tienda || "Kelié Lenses & Beauty";
+      const tienda = "Kelié Lenses Beauty";
       const subtitulo = cfg.subtitulo_tienda || "Caracas, Venezuela";
       const entregaFmt = normalizarTextoEntrega(ped.modalidad_entrega);
       const itemsLines = String(ped.detalle_items || "").split(/\s*\|\s*/).map(extraerSoloDescripcionYCantidad).filter(Boolean);
       const guia = extraerDatosGuiaEncomienda(ped);
+
+      const tasa = parseFloat(ped.tasa_bcv_aplicada) || parseFloat(cfg.tasa_bcv) || 937;
+      const totalBsCalc = (Number(ped.total_bs) > 0) ? Number(ped.total_bs) : ((Number(ped.total_usd) || 0) * tasa);
 
       const win = window.open("", "_blank", "width=460,height=740");
       if (!win) return alert("Por favor permite las ventanas emergentes para imprimir el recibo.");
@@ -2454,6 +2335,7 @@
             .sec-title { font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #665E80; margin-bottom: 4px; }
             .items { list-style: none; font-size: 12.5px; line-height: 1.55; }
             .items li { padding: 4px 0; border-bottom: 1px dotted #ddd; font-weight: 700; color: #231E33; }
+            .total-bs-box { text-align: center; font-size: 14px; font-weight: 800; color: #3D2A22; margin-top: 10px; padding: 6px 8px; background: #FAF7F5; border-radius: 6px; border: 1px solid #E6E0EC; }
             .footer-top { text-align: center; font-size: 11px; color: #665E80; margin-top: 6px; }
             .cut-divider { margin: 18px 0 14px; border-top: 2px dashed #231E33; position: relative; text-align: center; }
             .cut-divider span { position: relative; top: -9px; background: #fff; padding: 0 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: #231E33; }
@@ -2482,6 +2364,7 @@
           <div class="sec" style="border-bottom:none;">
             <div class="sec-title">Descripción y Cantidad</div>
             <ul class="items">${itemsLines.map(line => `<li>• ${escHtml(line)}</li>`).join("")}</ul>
+            <div class="total-bs-box">Total Bs. ${fmtBs(totalBsCalc)}</div>
             <div class="footer-top">¡Gracias por tu compra en ${escHtml(tienda)}!</div>
           </div>
           <div class="cut-divider"><span>✂ RECORTAR AQUÍ — GUÍA DE AGENCIA ✂</span></div>
@@ -2927,10 +2810,10 @@
       const msg = $("msgAdminCfg");
       const colorPrimario = normalizarHex($("cfgColorPrimario").value, "#3D2A22");
       const pagosSel = Array.from(document.querySelectorAll('input[name="chkPagoMetodo"]:checked')).map(el => el.value);
-      const entregasSel = Array.from(document.querySelectorAll('input[name="chkEntregaLugar"]:checked')).map(el => normalizarTextoEntrega(el.value));
+      const entregasSel = Array.from(document.querySelectorAll('input[name="chkEntregaLugar"]:checked')).map(el => el.value);
 
-      if (!pagosSel.length) return mostrarMsg(msg, "Selecciona al menos un método de pago.", false);
-      if (!entregasSel.length) return mostrarMsg(msg, "Selecciona al menos un lugar o modalidad de entrega.", false);
+      if (!pagosSel.length) return mostrarMsg(msg, "Debes dejar al menos un método de pago activo.", false);
+      if (!entregasSel.length) return mostrarMsg(msg, "Debes dejar al menos un lugar o modalidad de entrega activo.", false);
 
       const patch = {
         tasa_bcv: parseFloat($("cfgTasaBcv").value) || 937,
@@ -2947,437 +2830,84 @@
         entregas_activas: entregasSel.join(",")
       };
 
-      const data = await postAdmin({ action: "updateConfig", patch });
-      if (data.ok) { mostrarMsg(msg, "Configuración guardada y aplicada al catálogo.", true); await refrescarAdminData(); }
-      else mostrarMsg(msg, data.error || "Error al guardar", false);
+      try {
+        const data = await postAdmin({ action: "updateConfig", patch });
+        if (!data.ok) throw new Error(data.error);
+        mostrarMsg(msg, "Configuración guardada correctamente.", true);
+        await refrescarAdminData();
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
+      }
     }
 
     async function toggleEstadoTiendaAdmin() {
       const actual = String(state.adminData?.config?.estado_servicio || "ACTIVO").toUpperCase();
-      const nuevo = actual === "ACTIVO" ? "PAUSADO" : "ACTIVO";
+      const nuevo = actual === "ACTIVO" ? "INACTIVO" : "ACTIVO";
       const data = await postAdmin({ action: "toggleService", estado: nuevo });
       if (data.ok) await refrescarAdminData();
     }
 
-    async function subirArchivoConfig(inputEl, targetKey) {
-      const file = inputEl.files?.[0];
-      if (!file) return;
-      const msg = $("msgAdminCfg");
-      mostrarMsg(msg, "Subiendo imagen a Google Drive...", true);
-
-      try {
-        const base64 = await leerArchivoBase64(file);
-        const data = await postAdmin({ action: "uploadMedia", fileName: file.name, mimeType: file.type, base64 });
-        if (!data.ok) return mostrarMsg(msg, data.error || "Error al subir imagen", false);
-        $(targetKey === "logo_url" ? "cfgLogoUrl" : "cfgPortadaUrl").value = data.url;
-        if (targetKey === "logo_url") renderLogoHeader(data.url);
-        mostrarMsg(msg, "Imagen subida a Drive. Ahora pulsa 'Guardar Tasa, Colores y Configuración'.", true);
-      } catch (err) {
-        mostrarMsg(msg, err.message || "Error al subir imagen", false);
-      }
-    }
-
-    function cambiarModoPreview(modo) {
-      const esCropper = modo === "cropper";
-      $("panelLiCropper").style.display = esCropper ? "flex" : "none";
-      $("panelLiDevices").style.display = esCropper ? "none" : "block";
-      $("btnModeCropper").classList.toggle("active", esCropper);
-      $("btnModeDevices").classList.toggle("active", !esCropper);
-      if (!esCropper) actualizarComparativaDispositivos();
-    }
-
-    function actualizarVistaPreviaTextos() {
-      const nombre = $("prodNombre")?.value.trim() || "Nombre del producto";
-      const precio = parseFloat($("prodPrecioUsd")?.value) || 0;
-      const tasa = parseFloat($("cfgTasaBcv")?.value || state.config.tasa_bcv) || 937;
-      if ($("devPcTitle")) $("devPcTitle").textContent = nombre;
-      if ($("devMobTitle")) $("devMobTitle").textContent = nombre;
-      if ($("devPcPrice")) $("devPcPrice").textContent = `$${precio.toFixed(2)}`;
-      if ($("devMobPrice")) $("devMobPrice").textContent = `$${precio.toFixed(2)}`;
-      if ($("devPcBs")) $("devPcBs").textContent = `Bs. ${fmtBs(precio * tasa)}`;
-    }
-
-    function setControlesEditorLinkedInHabilitados(enabled) {
-      [
-        "liZoomSlider", "btnLiZoomOut", "btnLiZoomIn", "btnLiEncajar", "btnLiLlenar",
-        "btnLiTop", "btnLiBottom", "btnLiCentrarTodo", "btnLiCentrarH", "btnLiCentrarV",
-        "btnLiRotLeft", "btnLiRotRight", "btnLiFlipH", "liBrightnessSlider",
-        "btnLiResetFilter", "btnLiGuardarRecorte"
-      ].forEach(id => { if ($(id)) $(id).disabled = !enabled; });
-    }
-
-    function obtenerColorFondoActual() {
-      return liCrop.bgColor === "AUTO" ? (liCrop.detectedEdgeColor || "#FFFFFF") : (liCrop.bgColor || "#FFFFFF");
-    }
-
-    function cambiarFondoRecorte(bgVal, btnEl) {
-      liCrop.bgColor = bgVal;
-      document.querySelectorAll(".li-bg-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      const bg = obtenerColorFondoActual();
-      if ($("liCropViewport")) $("liCropViewport").style.backgroundColor = bg;
-      if ($("devPcImgBox")) $("devPcImgBox").style.backgroundColor = bg;
-      if ($("devMobImgBox")) $("devMobImgBox").style.backgroundColor = bg;
-    }
-
-    function detectarColorBordeImagen(imgEl) {
-      try {
-        const c = document.createElement("canvas");
-        c.width = c.height = 32;
-        const ctx = c.getContext("2d");
-        ctx.drawImage(imgEl, 0, 0, 32, 32);
-        const pts = [[1,1], [30,1], [1,30], [30,30], [16,1], [16,30]];
-        let r = 0, g = 0, b = 0, count = 0;
-        for (const [x, y] of pts) {
-          const d = ctx.getImageData(x, y, 1, 1).data;
-          if (d[3] > 200) { r += d[0]; g += d[1]; b += d[2]; count++; }
-        }
-        if (count > 0) {
-          const toHex = (n) => Math.round(n / count).toString(16).padStart(2, "0");
-          liCrop.detectedEdgeColor = `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
-        }
-      } catch (_) {
-        liCrop.detectedEdgeColor = "#FFFFFF";
-      }
-    }
-
-    function obtenerDimensionesRotadas() {
-      const rot = ((liCrop.rotation % 360) + 360) % 360;
-      const swapped = rot === 90 || rot === 270;
-      return { w: swapped ? liCrop.natH : liCrop.natW, h: swapped ? liCrop.natW : liCrop.natH };
-    }
-
-    function calcularBaseScale(vpW, vpH) {
-      const { w, h } = obtenerDimensionesRotadas();
-      return (!w || !h) ? 1 : Math.max(vpW / w, vpH / h);
-    }
-
-    function aplicarTransformacionVisualLinkedIn() {
-      const vp = $("liCropViewport"), img = $("liCropImg");
-      if (!vp || !img || !liCrop.loaded) return;
-
-      const vpW = vp.clientWidth || 245, vpH = vp.clientHeight || 326.66;
-      const scale = calcularBaseScale(vpW, vpH) * liCrop.zoom;
-      const dispW = liCrop.natW * scale, dispH = liCrop.natH * scale;
-      const left = (vpW - dispW) / 2 + liCrop.offsetX;
-      const top = (vpH - dispH) / 2 + liCrop.offsetY;
-
-      img.style.width = `${dispW}px`;
-      img.style.height = `${dispH}px`;
-      img.style.left = `${left}px`;
-      img.style.top = `${top}px`;
-      img.style.transform = `rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1})`;
-      img.style.filter = `brightness(${liCrop.brightness}%)`;
-      vp.style.backgroundColor = obtenerColorFondoActual();
-
-      if ($("liZoomSlider")) $("liZoomSlider").value = String(liCrop.zoom);
-      if ($("liZoomPctLabel")) $("liZoomPctLabel").textContent = `${Math.round(liCrop.zoom * 100)}%`;
-      if ($("liBrightnessSlider")) $("liBrightnessSlider").value = String(liCrop.brightness);
-      if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = `${liCrop.brightness}%`;
-
-      if ($("panelLiDevices")?.style.display !== "none") actualizarComparativaDispositivos();
-    }
-
-    function actualizarComparativaDispositivos() {
-      const pcBox = $("devPcImgBox"), mobBox = $("devMobImgBox");
-      if (!pcBox || !mobBox) return;
-      const src = $("liCropImg")?.src || "";
-      if (!liCrop.loaded || !src) {
-        pcBox.innerHTML = mobBox.innerHTML = "";
-        return;
-      }
-
-      const bg = obtenerColorFondoActual();
-      pcBox.style.backgroundColor = mobBox.style.backgroundColor = bg;
-      const vpRefW = $("liCropViewport")?.clientWidth || 245;
-
-      const renderInBox = (box, fallbackW) => {
-        const bw = box.clientWidth || fallbackW;
-        const bh = bw * (4 / 3);
-        const ratio = bw / vpRefW;
-        const scale = calcularBaseScale(bw, bh) * liCrop.zoom;
-        const dw = liCrop.natW * scale, dh = liCrop.natH * scale;
-        const l = (bw - dw) / 2 + (liCrop.offsetX * ratio);
-        const t = (bh - dh) / 2 + (liCrop.offsetY * ratio);
-        box.innerHTML = `<img src="${escAttr(src)}" alt="Preview" style="width:${dw}px;height:${dh}px;left:${l}px;top:${t}px;transform:rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1});filter:brightness(${liCrop.brightness}%);" />`;
-      };
-      renderInBox(pcBox, 165);
-      renderInBox(mobBox, 115);
-    }
-
-    function setZoomLinkedIn(newZoom) {
-      if (!liCrop.loaded) return;
-      liCrop.zoom = Math.max(0.3, Math.min(3.0, newZoom));
-      aplicarTransformacionVisualLinkedIn();
-    }
-    const stepZoomLinkedIn = (delta) => setZoomLinkedIn(liCrop.zoom + delta);
-
-    function centrarImagenLinkedIn(axis) {
-      if (!liCrop.loaded) return;
-      if (axis === "both" || axis === "h") liCrop.offsetX = 0;
-      if (axis === "both" || axis === "v") liCrop.offsetY = 0;
-      aplicarTransformacionVisualLinkedIn();
-    }
-
-    function aplicarPresetEncuadre(preset) {
-      if (!liCrop.loaded) return;
-      const vp = $("liCropViewport");
-      const vpW = vp?.clientWidth || 245, vpH = vp?.clientHeight || 326.66;
-      const { w, h } = obtenerDimensionesRotadas();
-      const baseCover = Math.max(vpW / w, vpH / h);
-      const fitScale = Math.min(vpW / w, vpH / h);
-
-      if (preset === "fit") {
-        liCrop.zoom = Math.max(0.3, Math.min(3, (fitScale / baseCover) * 0.96));
-        liCrop.offsetX = liCrop.offsetY = 0;
-      } else if (preset === "cover") {
-        liCrop.zoom = 1; liCrop.offsetX = liCrop.offsetY = 0;
-      } else if (preset === "top") {
-        liCrop.zoom = 1.15; liCrop.offsetX = 0;
-        liCrop.offsetY = Math.max(0, (h * baseCover * liCrop.zoom - vpH) / 2);
-      } else if (preset === "bottom") {
-        liCrop.zoom = 1.15; liCrop.offsetX = 0;
-        liCrop.offsetY = -Math.max(0, (h * baseCover * liCrop.zoom - vpH) / 2);
-      }
-      aplicarTransformacionVisualLinkedIn();
-    }
-
-    function rotarImagenLinkedIn(deg) {
-      if (!liCrop.loaded) return;
-      liCrop.rotation = (liCrop.rotation + deg + 360) % 360;
-      liCrop.offsetX = liCrop.offsetY = 0;
-      aplicarTransformacionVisualLinkedIn();
-    }
-
-    function voltearImagenLinkedIn() {
-      if (!liCrop.loaded) return;
-      liCrop.flipH = !liCrop.flipH;
-      aplicarTransformacionVisualLinkedIn();
-    }
-
-    function setBrilloLinkedIn(val) {
-      if (!liCrop.loaded) return;
-      liCrop.brightness = Math.max(80, Math.min(130, val));
-      aplicarTransformacionVisualLinkedIn();
-    }
-
-    function cargarImagenEnEditorLinkedIn(src, isRemoteUrl = false) {
-      const cleanSrc = String(src || "").trim();
-      const img = $("liCropImg"), empty = $("liEmptyPlaceholder"), hint = $("liDragHint");
-
-      if (!cleanSrc) {
-        liCrop.loaded = false;
-        if (img) { img.style.display = "none"; img.src = ""; }
-        if (empty) empty.style.display = "flex";
-        if (hint) hint.style.display = "none";
-        if ($("liImgInfoTxt")) $("liImgInfoTxt").textContent = "Sin imagen";
-        setControlesEditorLinkedInHabilitados(false);
-        return;
-      }
-
-      if (isRemoteUrl) img.crossOrigin = "anonymous";
-      else img.removeAttribute("crossorigin");
-
-      img.onload = () => {
-        liCrop.loaded = true;
-        liCrop.natW = img.naturalWidth || 900;
-        liCrop.natH = img.naturalHeight || 1200;
-        liCrop.zoom = 1; liCrop.offsetX = 0; liCrop.offsetY = 0;
-        liCrop.rotation = 0; liCrop.flipH = false; liCrop.brightness = 100;
-
-        detectarColorBordeImagen(img);
-        img.style.display = "block";
-        if (empty) empty.style.display = "none";
-        if (hint) hint.style.display = "block";
-        if ($("liImgInfoTxt")) $("liImgInfoTxt").textContent = `${liCrop.natW} × ${liCrop.natH} px`;
-
-        setControlesEditorLinkedInHabilitados(true);
-        aplicarTransformacionVisualLinkedIn();
-      };
-
-      img.onerror = () => {
-        liCrop.loaded = false;
-        if (img) img.style.display = "none";
-        if (empty) empty.style.display = "flex";
-        if (hint) hint.style.display = "none";
-        if ($("liImgInfoTxt")) $("liImgInfoTxt").textContent = "No se pudo previsualizar";
-        setControlesEditorLinkedInHabilitados(false);
-      };
-
-      img.src = cleanSrc;
-    }
-
-    function inicializarEventosArrastreLinkedIn() {
-      const vp = $("liCropViewport");
-      if (!vp) return;
-
-      const onDown = (clientX, clientY) => {
-        if (!liCrop.loaded) return;
-        liCrop.dragging = true;
-        liCrop.startX = clientX; liCrop.startY = clientY;
-        liCrop.startOffX = liCrop.offsetX; liCrop.startOffY = liCrop.offsetY;
-        vp.classList.add("dragging");
-      };
-      const onMove = (clientX, clientY) => {
-        if (!liCrop.dragging) return;
-        let nx = liCrop.startOffX + (clientX - liCrop.startX);
-        let ny = liCrop.startOffY + (clientY - liCrop.startY);
-        if (Math.abs(nx) < 5) nx = 0;
-        if (Math.abs(ny) < 5) ny = 0;
-        liCrop.offsetX = nx; liCrop.offsetY = ny;
-        aplicarTransformacionVisualLinkedIn();
-      };
-      const onUp = () => { if (liCrop.dragging) { liCrop.dragging = false; vp.classList.remove("dragging"); } };
-
-      vp.addEventListener("mousedown", (e) => { e.preventDefault(); onDown(e.clientX, e.clientY); });
-      window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
-      window.addEventListener("mouseup", onUp);
-
-      vp.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 1) { e.preventDefault(); onDown(e.touches[0].clientX, e.touches[0].clientY); }
-      }, { passive: false });
-      window.addEventListener("touchmove", (e) => {
-        if (liCrop.dragging && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-      window.addEventListener("touchend", onUp);
-    }
-
-    async function subirFotoProducto(inputEl) {
-      const file = inputEl.files?.[0];
-      if (!file) return;
-      const msg = $("msgAdminProd"), statusTxt = $("liUploadStatusTxt");
-      liCrop.fileName = file.name || "producto_encuadre.jpg";
-
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const dataUrl = String(reader.result || "");
-        cargarImagenEnEditorLinkedIn(dataUrl, false);
-        if (statusTxt) statusTxt.textContent = "Subiendo original...";
-        mostrarMsg(msg, "Foto cargada en el visor. Subiendo respaldo a Google Drive...", true);
-
-        const data = await postAdmin({ action: "uploadMedia", fileName: file.name, mimeType: file.type, base64: dataUrl.split(",")[1] });
-        if (data.ok) {
-          $("prodImagenUrl").value = data.url;
-          if (statusTxt) statusTxt.textContent = "Lista en Drive ✓";
-          mostrarMsg(msg, "Foto lista. Ajusta el encuadre (zoom/centrado) o pulsa 'Guardar Producto'.", true);
-        } else {
-          if (statusTxt) statusTxt.textContent = "Error al subir";
-          mostrarMsg(msg, data.error || "Error al subir foto", false);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function aplicarRecorteLinkedInYSubir() {
-      if (!liCrop.loaded) return;
-      const vp = $("liCropViewport"), img = $("liCropImg"), btn = $("btnLiGuardarRecorte"), msg = $("msgAdminProd"), statusTxt = $("liUploadStatusTxt");
-
-      btn.disabled = true;
-      if (statusTxt) statusTxt.textContent = "Procesando...";
-
-      try {
-        const outW = 900, outH = 1200;
-        const vpW = vp.clientWidth || 245, vpH = vp.clientHeight || 326.66;
-        const ratio = outW / vpW;
-        const scale = calcularBaseScale(vpW, vpH) * liCrop.zoom * ratio;
-        const drawW = liCrop.natW * scale, drawH = liCrop.natH * scale;
-        const centerX = outW / 2 + (liCrop.offsetX * ratio), centerY = outH / 2 + (liCrop.offsetY * ratio);
-
-        const canvas = document.createElement("canvas");
-        canvas.width = outW; canvas.height = outH;
-        const ctx = canvas.getContext("2d");
-
-        ctx.fillStyle = obtenerColorFondoActual();
-        ctx.fillRect(0, 0, outW, outH);
-        ctx.save();
-        ctx.translate(centerX, centerY);
-        ctx.rotate((liCrop.rotation * Math.PI) / 180);
-        if (liCrop.flipH) ctx.scale(-1, 1);
-        ctx.filter = `brightness(${liCrop.brightness}%)`;
-        ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-        ctx.restore();
-
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-        const baseName = liCrop.fileName.replace(/\.[^.]+$/, "");
-        const data = await postAdmin({ action: "uploadMedia", fileName: `${baseName}_3x4.jpg`, mimeType: "image/jpeg", base64: dataUrl.split(",")[1] });
-        if (!data.ok) throw new Error(data.error || "No se pudo guardar el recorte en Drive.");
-
-        $("prodImagenUrl").value = data.url;
-        cargarImagenEnEditorLinkedIn(dataUrl, false);
-        if (statusTxt) statusTxt.textContent = "Recorte guardado ✓";
-        mostrarMsg(msg, "Recorte 3:4 centrado aplicado y guardado en Drive. Ahora pulsa 'Guardar Producto'.", true);
-      } catch (err) {
-        if (statusTxt) statusTxt.textContent = "Error";
-        mostrarMsg(msg, err.message || "No se pudo exportar el recorte (verifica que la imagen permita edición).", false);
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function editarProductoPorId(id) {
-      const p = (state.adminData?.productos || []).find(item => String(item.id) === String(id));
+    function editarProductoPorId(prodId) {
+      const p = (state.adminData?.productos || []).find(item => String(item.id) === String(prodId));
       if (!p) return;
 
       const { descripcion, items } = extraerDetalleYOpciones(p.detalle_variante);
-      const pNormalizado = { ...p, detalle_variante: descripcion };
-      for (const [elId, key, defVal] of PROD_FIELDS) {
-        $(elId).value = pNormalizado[key] !== undefined ? pNormalizado[key] : defVal;
-      }
+      PROD_FIELDS.forEach(([elId, key, def]) => {
+        if ($(elId)) $(elId).value = key === "detalle_variante" ? descripcion : (p[key] ?? def);
+      });
 
-      state.colorItemsDraft = items.map(it => ({ nombre: it.nombre, imagen: it.imagen || "" }));
+      state.colorItemsDraft = items.map(it => ({ ...it }));
       renderConstructorColoresAdmin();
-
-      if ($("prodCostoHint")) {
-        $("prodCostoHint").textContent = `Costo registrado actual: $${(Number(p.costo_unitario_usd) || 0).toFixed(2)} USD. Si aumentas el stock, este costo se aplicará al nuevo lote.`;
-      }
-
-      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
-      cargarImagenEnEditorLinkedIn(p.imagen_url || "", true);
+      renderListaCategoriasAdmin(state.adminData?.categorias || [], p.categoria);
+      cargarImagenEnEditorLinkedIn(p.imagen_url || "", false);
       actualizarVistaPreviaTextos();
-      $("prodEditorSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      const editorEl = $("prodEditorSection");
+      if (editorEl) editorEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function limpiarFormProducto() {
-      for (const [elId, , defVal] of PROD_FIELDS) $(elId).value = defVal;
+      PROD_FIELDS.forEach(([elId, , def]) => {
+        if ($(elId) && elId !== "prodCategoria") $(elId).value = def === 0 && elId === "prodStock" ? 5 : def;
+      });
       state.colorItemsDraft = [];
       renderConstructorColoresAdmin();
       if ($("nuevoColorNombreInput")) $("nuevoColorNombreInput").value = "";
       if ($("nuevoColorFotoFile")) $("nuevoColorFotoFile").value = "";
-      if ($("prodCostoHint")) $("prodCostoHint").textContent = "Privado: se usa para calcular inversión y ganancia neta.";
       if ($("prodFotoFile")) $("prodFotoFile").value = "";
-      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
-      cargarImagenEnEditorLinkedIn("", false);
+      limpiarEditorLinkedIn();
       actualizarVistaPreviaTextos();
     }
 
     async function guardarProductoAdmin() {
       const msg = $("msgAdminProd");
-      const opcionesSerializadas = serializarItemsColor(state.colorItemsDraft);
-      const detalleCombinado = combinarDetalleYOpciones($("prodDetalle").value, opcionesSerializadas);
+      const promoRaw = $("prodPromoUsd").value.trim(), costoRaw = $("prodCostoUsd").value.trim();
+      const detalleCombinado = combinarDetalleYOpciones($("prodDetalle").value, serializarItemsColor(state.colorItemsDraft));
 
-      const product = {
+      const prod = {
         id: $("prodId").value.trim(),
-        categoria: $("prodCategoria").value.trim() || "Otros",
+        categoria: $("prodCategoria").value,
         nombre: $("prodNombre").value.trim(),
         detalle_variante: detalleCombinado,
         precio_bcv_usd: parseFloat($("prodPrecioUsd").value) || 0,
-        precio_promo_divisas: $("prodPromoUsd").value !== "" ? parseFloat($("prodPromoUsd").value) : "",
-        costo_unitario_usd: parseFloat($("prodCostoUsd").value) || 0,
+        precio_promo_divisas: promoRaw === "" ? "" : (parseFloat(promoRaw) || ""),
+        costo_unitario_usd: costoRaw === "" ? 0 : (parseFloat(costoRaw) || 0),
         stock: parseInt($("prodStock").value, 10) || 0,
         imagen_url: $("prodImagenUrl").value.trim(),
         imagen_url_2: $("prodImagenUrl2").value.trim(),
         imagen_url_3: $("prodImagenUrl3").value.trim(),
         activo: "SI"
       };
-      if (!product.nombre) return mostrarMsg(msg, "El nombre del producto es obligatorio.", false);
+      if (!prod.nombre) return mostrarMsg(msg, "El nombre del producto es obligatorio.", false);
 
-      const data = await postAdmin({ action: "saveProduct", product });
-      if (data.ok) {
-        mostrarMsg(msg, `Producto guardado (${data.id}). Inventario y contabilidad actualizados.`, true);
+      try {
+        const data = await postAdmin({ action: "saveProduct", product: prod });
+        if (!data.ok) throw new Error(data.error);
+        mostrarMsg(msg, "Producto guardado y movimiento DEBE/HABER actualizado.", true);
         limpiarFormProducto();
         await refrescarAdminData();
-      } else {
-        mostrarMsg(msg, data.error || "Error al guardar producto", false);
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
       }
     }
 
@@ -3386,11 +2916,367 @@
       if (data.ok) await refrescarAdminData();
     }
 
-    function cambiarTabAdmin(tabId, btn) {
+    async function subirArchivoConfig(inputEl, targetKey) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const msg = $("msgAdminCfg");
+      mostrarMsg(msg, "Subiendo imagen a Google Drive...", true);
+
+      try {
+        const base64 = await leerArchivoBase64(file);
+        const data = await postAdmin({ action: "uploadMedia", fileName: file.name, mimeType: file.type, base64 });
+        if (!data.ok) throw new Error(data.error);
+        const targetInput = targetKey === "logo_url" ? $("cfgLogoUrl") : $("cfgPortadaUrl");
+        targetInput.value = data.url;
+        if (targetKey === "logo_url") previsualizarLogoAdmin(data.url);
+        mostrarMsg(msg, "Imagen subida a Drive. Ahora pulsa 'Guardar Tasa, Colores y Configuración'.", true);
+      } catch (err) {
+        mostrarMsg(msg, err.message, false);
+      }
+    }
+
+    async function subirFotoProducto(inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const msg = $("msgAdminProd");
+      liCrop.fileName = file.name || "producto_encuadre.jpg";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        cargarImagenEnEditorLinkedIn(dataUrl, false);
+        mostrarMsg(msg, "Foto cargada en el Estudio de Encuadre. Puedes reducirla (<100%), ampliarla (>100%), centrarla y luego pulsar 'Aplicar recorte centrado y guardar en Drive'.", true);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function cambiarModoPreview(modo) {
+      const esCropper = modo === "cropper";
+      $("panelLiCropper").style.display = esCropper ? "flex" : "none";
+      $("panelLiDevices").style.display = esCropper ? "none" : "block";
+      $("btnModeCropper").classList.toggle("active", esCropper);
+      $("btnModeDevices").classList.toggle("active", !esCropper);
+      if (!esCropper) actualizarPrevisualizacionesDispositivos();
+    }
+
+    function cargarImagenEnEditorLinkedIn(src, silencioso = false) {
+      const url = String(src || "").trim();
+      if (!url) { limpiarEditorLinkedIn(); return; }
+
+      const img = $("liCropImg");
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        liCrop.loaded = true;
+        liCrop.natW = img.naturalWidth || 600;
+        liCrop.natH = img.naturalHeight || 800;
+        liCrop.rotation = 0;
+        liCrop.flipH = false;
+        liCrop.brightness = 100;
+        liCrop.detectedEdgeColor = detectarColorBordeImagen(img);
+        if (liCrop.bgColor === "AUTO") $("liCropViewport").style.background = liCrop.detectedEdgeColor;
+
+        $("liEmptyPlaceholder").style.display = "none";
+        img.style.display = "block";
+        $("liDragHint").style.display = "block";
+        $("liImgInfoTxt").textContent = `${liCrop.natW} × ${liCrop.natH} px`;
+
+        [
+          "liZoomSlider", "btnLiZoomOut", "btnLiZoomIn", "btnLiEncajar", "btnLiLlenar",
+          "btnLiTop", "btnLiBottom", "btnLiCentrarTodo", "btnLiCentrarH", "btnLiCentrarV",
+          "btnLiRotLeft", "btnLiRotRight", "btnLiFlipH", "liBrightnessSlider", "btnLiResetFilter", "btnLiGuardarRecorte"
+        ].forEach(id => { if ($(id)) $(id).disabled = false; });
+
+        if ($("liBrightnessSlider")) $("liBrightnessSlider").value = 100;
+        if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = "100%";
+
+        aplicarPresetEncuadre("fit");
+        if (!silencioso && $("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Listo para encuadrar";
+      };
+      img.onerror = () => {
+        liCrop.loaded = false;
+        if (!silencioso) $("liImgInfoTxt").textContent = "URL externa (vista directa)";
+        actualizarPrevisualizacionesDispositivos();
+      };
+      img.src = url;
+    }
+
+    function detectarColorBordeImagen(imgEl) {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 24; c.height = 24;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, 24, 24);
+        const pts = [[1, 1], [22, 1], [1, 22], [22, 22], [12, 1], [12, 22]];
+        let r = 0, g = 0, b = 0, n = 0;
+        for (const [x, y] of pts) {
+          const d = ctx.getImageData(x, y, 1, 1).data;
+          if (d[3] > 200) { r += d[0]; g += d[1]; b += d[2]; n++; }
+        }
+        if (!n) return "#FFFFFF";
+        const toH = (v) => Math.round(v / n).toString(16).padStart(2, "0");
+        return `#${toH(r)}${toH(g)}${toH(b)}`.toUpperCase();
+      } catch (_) {
+        return "#FFFFFF";
+      }
+    }
+
+    function cambiarFondoRecorte(colorVal, btnEl) {
+      liCrop.bgColor = colorVal;
+      document.querySelectorAll(".li-bg-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      $("liCropViewport").style.background = colorVal === "AUTO" ? (liCrop.detectedEdgeColor || "#FFFFFF") : colorVal;
+      actualizarPrevisualizacionesDispositivos();
+    }
+
+    function limpiarEditorLinkedIn() {
+      Object.assign(liCrop, { loaded: false, zoom: 1, offsetX: 0, offsetY: 0, rotation: 0, flipH: false, brightness: 100 });
+      const img = $("liCropImg");
+      if (img) { img.src = ""; img.style.display = "none"; img.style.filter = "none"; }
+      if ($("liEmptyPlaceholder")) $("liEmptyPlaceholder").style.display = "flex";
+      if ($("liDragHint")) $("liDragHint").style.display = "none";
+      if ($("liImgInfoTxt")) $("liImgInfoTxt").textContent = "Sin imagen";
+      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "";
+      if ($("liZoomSlider")) { $("liZoomSlider").value = 1; $("liZoomSlider").disabled = true; }
+      if ($("liZoomPctLabel")) $("liZoomPctLabel").textContent = "100%";
+
+      [
+        "btnLiZoomOut", "btnLiZoomIn", "btnLiEncajar", "btnLiLlenar", "btnLiTop", "btnLiBottom",
+        "btnLiCentrarTodo", "btnLiCentrarH", "btnLiCentrarV", "btnLiRotLeft", "btnLiRotRight",
+        "btnLiFlipH", "liBrightnessSlider", "btnLiResetFilter", "btnLiGuardarRecorte"
+      ].forEach(id => { if ($(id)) $(id).disabled = true; });
+      actualizarPrevisualizacionesDispositivos();
+    }
+
+    function obtenerDimensionesRotadas() {
+      const rotNorm = ((liCrop.rotation % 360) + 360) % 360;
+      return (rotNorm === 90 || rotNorm === 270) ? { w: liCrop.natH, h: liCrop.natW } : { w: liCrop.natW, h: liCrop.natH };
+    }
+
+    function obtenerEscalaBaseEncaje(vpW, vpH) {
+      const { w, h } = obtenerDimensionesRotadas();
+      return (!w || !h) ? 1 : Math.min(vpW / w, vpH / h);
+    }
+
+    function aplicarPresetEncuadre(tipo) {
+      if (!liCrop.loaded) return;
+      const vp = $("liCropViewport");
+      const vpW = vp.clientWidth || 245, vpH = vp.clientHeight || 326;
+      const { w, h } = obtenerDimensionesRotadas();
+      const baseScale = obtenerEscalaBaseEncaje(vpW, vpH);
+      const coverScale = Math.max(vpW / w, vpH / h);
+
+      if (tipo === "fit") {
+        liCrop.zoom = 1; liCrop.offsetX = 0; liCrop.offsetY = 0;
+      } else if (tipo === "cover") {
+        liCrop.zoom = Math.min(3, Math.max(0.3, coverScale / baseScale));
+        liCrop.offsetX = 0; liCrop.offsetY = 0;
+      } else if (tipo === "top") {
+        liCrop.zoom = Math.min(3, Math.max(1.05, coverScale / baseScale));
+        liCrop.offsetX = 0; liCrop.offsetY = Math.max(0, (h * baseScale * liCrop.zoom - vpH) / 2);
+      } else if (tipo === "bottom") {
+        liCrop.zoom = Math.min(3, Math.max(1.05, coverScale / baseScale));
+        liCrop.offsetX = 0; liCrop.offsetY = -Math.max(0, (h * baseScale * liCrop.zoom - vpH) / 2);
+      }
+
+      if ($("liZoomSlider")) $("liZoomSlider").value = liCrop.zoom.toFixed(2);
+      renderTransformacionLinkedIn();
+    }
+
+    function centrarImagenLinkedIn(eje) {
+      if (!liCrop.loaded) return;
+      if (eje === "h" || eje === "both") liCrop.offsetX = 0;
+      if (eje === "v" || eje === "both") liCrop.offsetY = 0;
+      renderTransformacionLinkedIn();
+    }
+
+    function rotarImagenLinkedIn(grados) {
+      if (!liCrop.loaded) return;
+      liCrop.rotation = (liCrop.rotation + grados) % 360;
+      liCrop.offsetX = 0; liCrop.offsetY = 0;
+      renderTransformacionLinkedIn();
+    }
+
+    function voltearImagenLinkedIn() {
+      if (!liCrop.loaded) return;
+      liCrop.flipH = !liCrop.flipH;
+      renderTransformacionLinkedIn();
+    }
+
+    function setBrilloLinkedIn(val) {
+      liCrop.brightness = Math.max(80, Math.min(130, val || 100));
+      if ($("liBrightnessLabel")) $("liBrightnessLabel").textContent = `${liCrop.brightness}%`;
+      renderTransformacionLinkedIn();
+    }
+
+    function stepZoomLinkedIn(delta) {
+      if (!liCrop.loaded) return;
+      const nuevo = Math.max(0.3, Math.min(3, Number((liCrop.zoom + delta).toFixed(2))));
+      if ($("liZoomSlider")) $("liZoomSlider").value = nuevo;
+      setZoomLinkedIn(nuevo);
+    }
+
+    function setZoomLinkedIn(nuevoZoom) {
+      if (!liCrop.loaded) return;
+      liCrop.zoom = Math.max(0.3, Math.min(3, nuevoZoom || 1));
+      renderTransformacionLinkedIn();
+    }
+
+    function limitarOffsetsLinkedIn() {
+      const vp = $("liCropViewport");
+      if (!vp || !liCrop.loaded) return;
+      const vpW = vp.clientWidth || 245, vpH = vp.clientHeight || 326;
+      const { w, h } = obtenerDimensionesRotadas();
+      const baseScale = obtenerEscalaBaseEncaje(vpW, vpH);
+      const drawW = w * baseScale * liCrop.zoom, drawH = h * baseScale * liCrop.zoom;
+      const maxX = Math.max(Math.abs(drawW - vpW) / 2, vpW * 0.45);
+      const maxY = Math.max(Math.abs(drawH - vpH) / 2, vpH * 0.45);
+      liCrop.offsetX = Math.max(-maxX, Math.min(maxX, liCrop.offsetX));
+      liCrop.offsetY = Math.max(-maxY, Math.min(maxY, liCrop.offsetY));
+    }
+
+    function renderTransformacionLinkedIn() {
+      const vp = $("liCropViewport"), img = $("liCropImg");
+      if (!vp || !img || !liCrop.loaded) return;
+      limitarOffsetsLinkedIn();
+
+      const vpW = vp.clientWidth || 245, vpH = vp.clientHeight || 326;
+      const scale = obtenerEscalaBaseEncaje(vpW, vpH) * liCrop.zoom;
+      const drawW = liCrop.natW * scale, drawH = liCrop.natH * scale;
+      const left = (vpW - drawW) / 2 + liCrop.offsetX, top = (vpH - drawH) / 2 + liCrop.offsetY;
+
+      img.style.width = `${drawW}px`;
+      img.style.height = `${drawH}px`;
+      img.style.left = `${left}px`;
+      img.style.top = `${top}px`;
+      img.style.transform = `rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1})`;
+      img.style.filter = `brightness(${liCrop.brightness}%)`;
+      if ($("liZoomPctLabel")) $("liZoomPctLabel").textContent = `${Math.round(liCrop.zoom * 100)}%`;
+
+      actualizarPrevisualizacionesDispositivos();
+    }
+
+    function inicializarEventosArrastreLinkedIn() {
+      const vp = $("liCropViewport");
+      if (!vp) return;
+      vp.addEventListener("pointerdown", (e) => {
+        if (!liCrop.loaded) return;
+        liCrop.dragging = true;
+        liCrop.startX = e.clientX; liCrop.startY = e.clientY;
+        liCrop.startOffX = liCrop.offsetX; liCrop.startOffY = liCrop.offsetY;
+        vp.classList.add("dragging");
+        vp.setPointerCapture(e.pointerId);
+      });
+      vp.addEventListener("pointermove", (e) => {
+        if (!liCrop.dragging) return;
+        liCrop.offsetX = liCrop.startOffX + (e.clientX - liCrop.startX);
+        liCrop.offsetY = liCrop.startOffY + (e.clientY - liCrop.startY);
+        renderTransformacionLinkedIn();
+      });
+      const finArrastre = () => { liCrop.dragging = false; vp.classList.remove("dragging"); };
+      vp.addEventListener("pointerup", finArrastre);
+      vp.addEventListener("pointercancel", finArrastre);
+      vp.addEventListener("wheel", (e) => {
+        if (!liCrop.loaded) return;
+        e.preventDefault();
+        stepZoomLinkedIn(e.deltaY < 0 ? 0.06 : -0.06);
+      }, { passive: false });
+    }
+
+    function actualizarVistaPreviaTextos() {
+      const nombre = ($("prodNombre")?.value || "").trim() || "Nombre del producto";
+      const precio = parseFloat($("prodPrecioUsd")?.value) || 0;
+      const tasa = parseFloat(state.config.tasa_bcv) || 937;
+      if ($("devPcTitle")) $("devPcTitle").textContent = nombre;
+      if ($("devMobTitle")) $("devMobTitle").textContent = nombre;
+      if ($("devPcPrice")) $("devPcPrice").textContent = `$${precio.toFixed(2)}`;
+      if ($("devMobPrice")) $("devMobPrice").textContent = `$${precio.toFixed(2)}`;
+      if ($("devPcBs")) $("devPcBs").textContent = `Bs. ${fmtBs(precio * tasa)}`;
+    }
+
+    function actualizarPrevisualizacionesDispositivos() {
+      const url = ($("prodImagenUrl")?.value || "").trim();
+      const vp = $("liCropViewport"), vpW = vp?.clientWidth || 245, vpH = vp?.clientHeight || 326;
+      const bgAplicado = liCrop.bgColor === "AUTO" ? (liCrop.detectedEdgeColor || "#FFFFFF") : liCrop.bgColor;
+
+      ["devPcImgBox", "devMobImgBox"].forEach(boxId => {
+        const box = $(boxId);
+        if (!box) return;
+        box.style.background = bgAplicado;
+        if (!url) {
+          box.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--texto-suave);font-size:11px;">Sin foto</div>`;
+          return;
+        }
+        if (liCrop.loaded) {
+          const boxW = box.clientWidth || (boxId === "devPcImgBox" ? 160 : 120);
+          const ratio = boxW / vpW;
+          const scale = obtenerEscalaBaseEncaje(vpW, vpH) * liCrop.zoom * ratio;
+          const drawW = liCrop.natW * scale, drawH = liCrop.natH * scale;
+          const left = ((vpW * ratio) - drawW) / 2 + (liCrop.offsetX * ratio);
+          const top = ((vpH * ratio) - drawH) / 2 + (liCrop.offsetY * ratio);
+          box.innerHTML = `<img src="${escAttr(url)}" alt="Preview" style="width:${drawW}px;height:${drawH}px;left:${left}px;top:${top}px;transform:rotate(${liCrop.rotation}deg) scaleX(${liCrop.flipH ? -1 : 1});filter:brightness(${liCrop.brightness}%);" />`;
+        } else {
+          box.innerHTML = `<img src="${escAttr(url)}" alt="Preview" style="width:100%;height:100%;object-fit:contain;position:static;" />`;
+        }
+      });
+    }
+
+    async function aplicarRecorteLinkedInYSubir() {
+      const img = $("liCropImg"), msg = $("msgAdminProd"), btn = $("btnLiGuardarRecorte");
+      if (!liCrop.loaded || !img || !img.src) return;
+
+      btn.disabled = true;
+      if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Procesando y subiendo...";
+      mostrarMsg(msg, "Generando imagen encuadrada 3:4 en alta calidad y subiendo a Google Drive...", true);
+
+      try {
+        const vp = $("liCropViewport");
+        const vpW = vp.clientWidth || 245, vpH = vp.clientHeight || 326;
+        const outW = 900, outH = 1200, ratioOut = outW / vpW;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = outW; canvas.height = outH;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = liCrop.bgColor === "AUTO" ? (liCrop.detectedEdgeColor || "#FFFFFF") : liCrop.bgColor;
+        ctx.fillRect(0, 0, outW, outH);
+        ctx.filter = `brightness(${liCrop.brightness}%)`;
+
+        const scale = obtenerEscalaBaseEncaje(vpW, vpH) * liCrop.zoom * ratioOut;
+        const drawW = liCrop.natW * scale, drawH = liCrop.natH * scale;
+        const cx = (outW / 2) + (liCrop.offsetX * ratioOut);
+        const cy = (outH / 2) + (liCrop.offsetY * ratioOut);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((liCrop.rotation * Math.PI) / 180);
+        if (liCrop.flipH) ctx.scale(-1, 1);
+        ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        const base64 = dataUrl.split(",")[1];
+        const cleanName = liCrop.fileName.replace(/\.[^.]+$/, "") + "_encuadrado.jpg";
+
+        const data = await postAdmin({ action: "uploadMedia", fileName: cleanName, mimeType: "image/jpeg", base64 });
+        if (!data.ok) throw new Error(data.error || "Error al subir el recorte a Drive");
+
+        $("prodImagenUrl").value = data.url;
+        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "✓ Guardada en Drive";
+        cargarImagenEnEditorLinkedIn(data.url, true);
+        mostrarMsg(msg, "Foto encuadrada y subida a Drive. Ahora pulsa 'Guardar Producto' para aplicarla en el catálogo.", true);
+      } catch (err) {
+        if ($("liUploadStatusTxt")) $("liUploadStatusTxt").textContent = "Error al subir";
+        mostrarMsg(msg, `No se pudo procesar el recorte: ${err.message}. Si la URL es externa, súbela desde tu dispositivo.`, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function cambiarTabAdmin(tabId, btnEl) {
       document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.className = "btn btn-soft"; });
+      document.querySelectorAll(".admin-tabs .btn").forEach(b => b.className = "btn btn-soft");
       $(tabId).classList.add("active");
-      btn.className = "btn btn-primary";
+      btnEl.className = "btn btn-primary";
     }
   </script>
 </body>
