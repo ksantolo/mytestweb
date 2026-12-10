@@ -837,7 +837,6 @@
           Para envíos por encomienda nacional el pago del pedido debe realizarse previamente por vía digital (<b>Pago Móvil, Zelle, Binance, Zinli</b>). El flete de la agencia viaja <b>Cobro en Destino</b>.
         </div>
 
-        <!-- DATOS OBLIGATORIOS PARA DELIVERY -->
         <div class="checkout-subcard" id="boxDatosDelivery" style="display: none;">
           <div class="checkout-subcard-title">
             <span>Datos Obligatorios para Delivery</span>
@@ -852,7 +851,6 @@
           </div>
         </div>
 
-        <!-- DATOS OBLIGATORIOS PARA ENCOMIENDAS: NOMBRE, APELLIDO, CÉDULA, TELÉFONO, ESTADO, DIRECCIÓN DE LA AGENCIA -->
         <div class="checkout-subcard" id="boxDatosEncomienda" style="display: none;">
           <div class="checkout-subcard-title">
             <span>Datos Obligatorios de Agencia de Envío</span>
@@ -1104,6 +1102,8 @@
                 <label>Foto del Producto (Subir nueva o pegar URL existente)</label>
                 <input type="file" id="prodFotoFile" accept="image/*" onchange="subirFotoProducto(this)" />
                 <input type="text" id="prodImagenUrl" placeholder="URL de imagen" style="margin-top: 6px;" oninput="cargarImagenEnEditorLinkedIn(this.value, true)" />
+                <input type="hidden" id="prodImagenUrl2" value="" />
+                <input type="hidden" id="prodImagenUrl3" value="" />
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
@@ -1379,7 +1379,9 @@
       ["prodPromoUsd", "precio_promo_divisas", ""],
       ["prodCostoUsd", "costo_unitario_usd", ""],
       ["prodStock", "stock", 0],
-      ["prodImagenUrl", "imagen_url", ""]
+      ["prodImagenUrl", "imagen_url", ""],
+      ["prodImagenUrl2", "imagen_url_2", ""],
+      ["prodImagenUrl3", "imagen_url_3", ""]
     ];
 
     let state = {
@@ -1454,13 +1456,23 @@
         return { descripcion: str, opciones: [] };
       }
       const descripcion = str.replace(match[0], "").replace(/\s*\|\s*$/, "").trim();
-      const opciones = match[1].split(",").map(s => s.trim()).filter(Boolean);
+      const opciones = match[1]
+        .split(/[|,]/)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(chunk => {
+          const partes = chunk.split("::");
+          const nombre = String(partes[0] || "").trim();
+          const hidden = String(partes[2] || "").trim().toUpperCase() === "HIDDEN";
+          return hidden ? "" : nombre;
+        })
+        .filter(Boolean);
       return { descripcion, opciones };
     }
 
     function combinarDetalleYOpciones(descripcion, opcionesRaw) {
       const desc = String(descripcion || "").trim();
-      const opts = String(opcionesRaw || "").split(",").map(s => s.trim()).filter(Boolean);
+      const opts = String(opcionesRaw || "").split(/[|,]/).map(s => s.trim()).filter(Boolean);
       if (!opts.length) return desc;
       const tag = `[OPCIONES: ${opts.join(", ")}]`;
       return desc ? `${desc} | ${tag}` : tag;
@@ -2612,6 +2624,7 @@
           return {
             id: it.id,
             nombre: it.variante ? `${it.nombre} (${it.variante})` : it.nombre,
+            color: it.variante || "",
             cantidad: it.cantidad,
             precio_usd: Number(unit.toFixed(2))
           };
@@ -4268,11 +4281,14 @@
           costo_unitario_usd: rawCosto === "" ? 0 : (parseFloat(rawCosto) || 0),
           stock: parseInt($("prodStock").value, 10) || 0,
           imagen_url: $("prodImagenUrl").value.trim(),
+          imagen_url_2: ($("prodImagenUrl2")?.value || "").trim(),
+          imagen_url_3: ($("prodImagenUrl3")?.value || "").trim(),
           activo: "SI"
         }
       });
       if (data.ok) {
-        mostrarMsg(msg, `Producto guardado (${data.id}).`, true);
+        const nombreGuardado = data.product?.nombre || $("prodNombre").value.trim() || data.id;
+        mostrarMsg(msg, `Producto "${nombreGuardado}" guardado (${data.id}).`, true);
         limpiarFormProducto();
         await refrescarAdminData();
       } else {
