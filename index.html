@@ -21,7 +21,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 255px; }
+    body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 150px; }
 
     .topbar {
       background: linear-gradient(135deg, var(--primario), var(--acento));
@@ -97,6 +97,23 @@
     .entregas-linea { font-size: 14px; font-weight: 700; color: var(--texto); line-height: 1.45; }
     .entregas-acuerdo { font-size: 12.5px; font-weight: 700; color: var(--texto-suave); margin-top: 2px; }
     .entregas-horario { font-size: 13px; font-style: italic; color: var(--texto-suave); margin-top: 6px; }
+
+    .footer-contact-card {
+      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px;
+      padding: 18px; margin-top: 18px; text-align: center;
+      box-shadow: 0 4px 14px rgba(35, 30, 51, 0.05);
+    }
+    .footer-contact-title { font-size: 14.5px; font-weight: 800; color: var(--texto); margin-bottom: 12px; }
+    .footer-pills-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+    .footer-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      text-decoration: none; color: #FFFFFF; transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .footer-pill:hover { transform: scale(1.04); filter: brightness(1.06); }
+    .footer-pill.ig { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); }
+    .footer-pill.tt { background: #111111; }
+    .footer-pill.wa { background: #25D366; }
 
     .controls-bar { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .search-input {
@@ -277,8 +294,6 @@
       color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 45; transition: transform 0.15s ease;
     }
     .fab-social:hover { transform: scale(1.05); }
-    .fab-tt { bottom: 210px; background: #111111; box-shadow: 0 8px 20px rgba(17, 17, 17, 0.32); }
-    .fab-ig { bottom: 146px; background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); box-shadow: 0 8px 20px rgba(129, 52, 175, 0.35); }
     .fab-wa { bottom: 82px; background-color: #25D366; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35); }
     .fab-cart {
       position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, var(--primario), var(--acento));
@@ -511,14 +526,6 @@
 
       <div class="top-actions">
         <button type="button" class="top-pill" onclick="abrirModalRastreo('')" title="Consulta el estado de tu pedido"><span>Rastrear Pedido</span></button>
-        <a id="headerTikTok" class="top-pill" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de Kelié Lenses Beauty" title="Síguenos en TikTok">
-          <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
-          <span id="headerTtText">@kelie_beautyve</span>
-        </a>
-        <a id="headerInstagram" class="top-pill" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Kelié Lenses Beauty" title="Síguenos en Instagram @kelie_beautyve">
-          <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg>
-          <span id="headerIgText">@kelie_beautyve</span>
-        </a>
         <a id="headerWhatsApp" class="top-pill" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a Kelié Lenses Beauty" title="Escríbenos por WhatsApp">
           <svg width="16" height="16" aria-hidden="true"><use href="#ico-wa"></use></svg>
           <span id="headerWaText">+58 412-3868391</span>
@@ -537,7 +544,16 @@
       <img id="portadaImg" src="" alt="Portada Kelié Lenses Beauty" />
     </div>
 
-    <section class="entregas-card" aria-label="Información de entregas">
+    <section class="controls-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar lentes de contacto, maquillaje, labiales, skincare, accesorios..." oninput="renderCatalogo()" />
+      <div class="cats-row" id="catsRow"></div>
+    </section>
+
+    <section class="grid-productos" id="gridProductos">
+      <p style="color: var(--texto-suave);">Cargando catálogo de Kelié Lenses Beauty...</p>
+    </section>
+
+    <section class="entregas-card" style="margin-top: 22px;" aria-label="Información de entregas">
       <div class="entregas-icon">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9v11h18V9"></path><path d="M9 20v-6h6v6"></path>
@@ -550,26 +566,33 @@
       <div class="entregas-horario">Lunes a Domingo, de 10:30 am a 5:00 pm.</div>
     </section>
 
-    <section class="controls-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Buscar lentes de contacto, maquillaje, labiales, skincare, accesorios..." oninput="renderCatalogo()" />
-      <div class="cats-row" id="catsRow"></div>
-    </section>
-
-    <section class="grid-productos" id="gridProductos">
-      <p style="color: var(--texto-suave);">Cargando catálogo de Kelié Lenses Beauty...</p>
-    </section>
+    <footer class="footer-contact-card" aria-label="Redes y contacto">
+      <div class="footer-contact-title">¿En dónde escribirnos? Contáctanos @</div>
+      <div class="footer-pills-row">
+        <a class="footer-pill ig" href="https://www.instagram.com/kelie_lenses?knvt=MXMyeml5bm81bHVm" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg>
+          <span>@kelie_lenses</span>
+        </a>
+        <a class="footer-pill ig" href="https://www.instagram.com/kelie_beautyve?bqrl=djBvMDZxYjBtb2tv" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" aria-hidden="true"><use href="#ico-ig"></use></svg>
+          <span>@kelie_beautyve</span>
+        </a>
+        <a class="footer-pill tt" href="https://www.tiktok.com/@kelie_lenses?_r=1&_t=ZS-9C7EMKKK4Yf" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" aria-hidden="true"><use href="#ico-tt"></use></svg>
+          <span>@kelie_lenses</span>
+        </a>
+        <a id="footerWhatsApp" class="footer-pill wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" aria-hidden="true"><use href="#ico-wa"></use></svg>
+          <span id="footerWaText">+58 412-3868391</span>
+        </a>
+      </div>
+    </footer>
   </main>
 
   <div class="dev-watermark" aria-label="Créditos de desarrollo">
     <span class="type-text" id="devWatermarkType"></span><span class="type-cursor" id="devWatermarkCursor" aria-hidden="true"></span>
   </div>
 
-  <a id="fabTikTok" class="fab-social fab-tt" href="https://www.tiktok.com/@kelie_beautyve" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de Kelié Lenses Beauty" title="Visitar TikTok">
-    <svg width="24" height="24" aria-hidden="true"><use href="#ico-tt"></use></svg>
-  </a>
-  <a id="fabInstagram" class="fab-social fab-ig" href="https://www.instagram.com/kelie_beautyve/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Kelié Lenses Beauty" title="Visitar Instagram">
-    <svg width="26" height="26" aria-hidden="true"><use href="#ico-ig"></use></svg>
-  </a>
   <a id="fabWhatsApp" class="fab-social fab-wa" href="https://wa.me/584123868391" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp con Kelié Lenses Beauty" title="Chatear por WhatsApp">
     <svg width="28" height="28" aria-hidden="true"><use href="#ico-wa"></use></svg>
   </a>
@@ -1179,11 +1202,11 @@
     </div>
   </div>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyj1tsZ63T8Iod22H_sahcPmrpTwqDWpT7BH6OHxIVqYkNXCocnpABcP8EwqB3XpX2w-g/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxhFDp2umsrqACpTRIqEh8aqMybrhcND3iMaf61mPpIzh31VxN7ENVM8UN9g414M_VA8A/exec";
 
     const DEFAULT_WHATSAPP = "584123868391";
     const DEFAULT_INSTAGRAM = "https://www.instagram.com/kelie_beautyve/";
-    const DEFAULT_TIKTOK = "https://www.tiktok.com/@kelie_beautyve";
+    const DEFAULT_TIKTOK = "https://www.tiktok.com/@kelie_lenses?_r=1&_t=ZS-9C7EMKKK4Yf";
     const DEFAULT_ENTREGAS_LINEA = "Retiros en La Hoyada • ZOOM • MRW • LAE • Delivery";
     const DEFAULT_PAGOS = ["Pago Móvil", "Zelle", "Binance", "Zinli", "Efectivo Bs", "Efectivo Divisas"];
     const DEFAULT_ENTREGAS = ["Retiro en La Hoyada", "Delivery", "ZOOM", "MRW", "LAE"];
@@ -1632,7 +1655,6 @@
     <div class="sec-title">DESCRIPCIÓN Y CANTIDAD</div>
     ${itemsHtml}
     ${deliveryRowHtml}
-    ${esManual ? `<div class="total-bs-linea"><b>Total USD:</b> ${escapeHtml(formatearUsd(pedido.total_usd))}</div>` : ""}
     <div class="total-bs-linea"><b>Total en Bolívares:</b> ${escapeHtml(formatearBs(pedido.total_bs))}</div>
 
     <hr class="sep" />
@@ -2498,25 +2520,19 @@
 
       const waNum = (state.config.whatsapp_numero || DEFAULT_WHATSAPP).replace(/\D/g, "") || DEFAULT_WHATSAPP;
       const waHref = `https://wa.me/${waNum}`;
-      const igHref = state.config.instagram_url || DEFAULT_INSTAGRAM;
-      const ttHref = state.config.tiktok_url || DEFAULT_TIKTOK;
+      const waMostrar = formatearTelefonoParaMostrar(waNum);
 
       const fabWa = document.getElementById("fabWhatsApp");
       const hdrWa = document.getElementById("headerWhatsApp");
       const hdrWaTxt = document.getElementById("headerWaText");
+      const ftrWa = document.getElementById("footerWhatsApp");
+      const ftrWaTxt = document.getElementById("footerWaText");
+
       if (fabWa) fabWa.href = waHref;
       if (hdrWa) hdrWa.href = waHref;
-      if (hdrWaTxt) hdrWaTxt.textContent = formatearTelefonoParaMostrar(waNum);
-
-      const fabIg = document.getElementById("fabInstagram");
-      const hdrIg = document.getElementById("headerInstagram");
-      if (fabIg) fabIg.href = igHref;
-      if (hdrIg) hdrIg.href = igHref;
-
-      const fabTt = document.getElementById("fabTikTok");
-      const hdrTt = document.getElementById("headerTikTok");
-      if (fabTt) fabTt.href = ttHref;
-      if (hdrTt) hdrTt.href = ttHref;
+      if (hdrWaTxt) hdrWaTxt.textContent = waMostrar;
+      if (ftrWa) ftrWa.href = waHref;
+      if (ftrWaTxt) ftrWaTxt.textContent = waMostrar;
 
       const pausada = String(state.config.estado_tienda).toUpperCase() === "PAUSADO";
       document.getElementById("bannerPausa").style.display = pausada ? "block" : "none";
