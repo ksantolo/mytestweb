@@ -1165,6 +1165,14 @@
 
     const ESTADOS_PEDIDO_ORDEN = ["EN PROCESO", "PROCESADO", "ENVIADO", "COMPLETADO"];
 
+    const ETIQUETAS_ESTADO = {
+      "EN PROCESO": "Orden Recibida",
+      "PROCESADO": "Procesada",
+      "ENVIADO": "Enviada",
+      "COMPLETADO": "Completada",
+      "CANCELADO": "Cancelada"
+    };
+
     const ESTADOS_DELIVERY_PERMITIDOS = new Set([
       "EN PROCESO", "PROCESADO", "ENVIADO", "COMPLETADO",
       "PENDIENTE", "NUEVO"
@@ -1386,6 +1394,11 @@
       return u;
     }
 
+    function obtenerEtiquetaEstado(estadoRaw) {
+      const norm = obtenerEstadoPedidoNormalizado(estadoRaw);
+      return ETIQUETAS_ESTADO[norm] || norm;
+    }
+
     function esEstadoPermitidoDelivery(raw) {
       const u = String(raw || "").trim().toUpperCase();
       return ESTADOS_DELIVERY_PERMITIDOS.has(u);
@@ -1393,11 +1406,16 @@
 
     function formatearBadgeEstado(estadoRaw) {
       const est = obtenerEstadoPedidoNormalizado(estadoRaw);
+      const label = obtenerEtiquetaEstado(est);
       const cls = est === "COMPLETADO" ? "queue-COMPLETADO"
                 : est === "ENVIADO" ? "queue-ENVIADO"
                 : est === "PROCESADO" ? "queue-PROCESADO"
                 : "queue-EN_PROCESO";
-      return `<span class="queue-badge ${cls}">${escapeHtml(est)}</span>`;
+      return `<span class="queue-badge ${cls}">${escapeHtml(label)}</span>`;
+    }
+
+    function obtenerTipoEnvioBase(modalidadRaw) {
+      return limpiarSimboloAmpersand(String(modalidadRaw || "Retiro en tienda").split("[")[0].trim()) || "Retiro en tienda";
     }
 
     function construirEnlaceWhatsApp(telefono, texto) {
@@ -1409,52 +1427,105 @@
 
     function construirMensajeEstadoCliente(pedido) {
       const est = obtenerEstadoPedidoNormalizado(pedido.estado);
+      const estLabel = obtenerEtiquetaEstado(est);
       const tienda = limpiarSimboloAmpersand(state.config.nombre_tienda || "Kelié Lenses Beauty");
       const cod = pedido.id_pedido || "";
       const nom = limpiarSimboloAmpersand(pedido.cliente_nombre || "cliente");
       const det = limpiarSimboloAmpersand(pedido.detalle_items || "");
       const totUsd = formatearUsd(pedido.total_usd);
       const totBs = formatearBs(pedido.total_bs);
+      const tipoEnvio = obtenerTipoEnvioBase(pedido.modalidad_entrega);
 
-      if (est === "PROCESADO") {
-        return `Hola ${nom}, te escribimos de ${tienda}. Tu pedido ${cod} ya fue PROCESADO y está en preparación. Detalle: ${det}. Total: ${totUsd} (${totBs}).`;
-      }
-      if (est === "ENVIADO") {
-        return `Hola ${nom}, te escribimos de ${tienda}. Tu pedido ${cod} ya fue ENVIADO / despachado (${pedido.modalidad_entrega || "entrega"}). Detalle: ${det}.`;
-      }
-      if (est === "COMPLETADO") {
-        return `Hola ${nom}, te escribimos de ${tienda}. Tu pedido ${cod} ha sido COMPLETADO con éxito. ¡Gracias por preferirnos!`;
-      }
-      return `Hola ${nom}, te escribimos de ${tienda}. El estado actual de tu pedido ${cod} es: ${est}. Detalle: ${det}. Total: ${totUsd} (${totBs}).`;
+      return `Tipo de envío: ${tipoEnvio}\n\nHola ${nom}, te escribimos de ${tienda}. El estatus de tu pedido ${cod} es: ${estLabel}. Detalle: ${det}. Total: ${totUsd} (${totBs}).`;
     }
 
-    function construirTextoReciboCliente(pedido) {
-      const tienda = limpiarSimboloAmpersand(state.config.nombre_tienda || "Kelié Lenses Beauty");
-      const fechaFmt = formatearFechaHora(pedido.fecha);
-      const lines = [
-        `RECIBO DE PEDIDO - ${tienda}`,
-        `Código: ${pedido.id_pedido || ""}`,
-        `Fecha: ${fechaFmt}`,
-        `Estado: ${obtenerEstadoPedidoNormalizado(pedido.estado)}`,
-        `Cliente: ${limpiarSimboloAmpersand(pedido.cliente_nombre || "")}`,
-        `WhatsApp: ${formatearTelefonoParaMostrar(pedido.cliente_telefono || "")}`,
-        `Entrega: ${limpiarSimboloAmpersand(pedido.modalidad_entrega || "")}`,
-        `Pago: ${limpiarSimboloAmpersand(pedido.metodo_pago || "")}`,
-        `Detalle: ${limpiarSimboloAmpersand(pedido.detalle_items || "")}`,
-        `Total USD: ${formatearUsd(pedido.total_usd)}`,
-        `Total Bs: ${formatearBs(pedido.total_bs)}`
-      ];
-      return lines.join("\n");
+    function parsearDatosGuia(modalidadRaw) {
+      const raw = String(modalidadRaw || "");
+      const base = obtenerTipoEnvioBase(raw);
+      const match = raw.match(/\[(.*)\]/);
+      const interior = match ? match[1] : "";
+
+      if (esModalidadEncomienda(base)) {
+        const getVal = (etiqueta) => {
+          const re = new RegExp(etiqueta + ":\\s*([^|;\\]]+)", "i");
+          const m = interior.match(re);
+          return m ? m[1].trim() : "";
+        };
+        const nombreComp = getVal("Encomienda");
+        const partes = nombreComp.split(/\s+/);
+        return {
+          tipo: "ENCOMIENDA",
+          agencia: base.toUpperCase(),
+          nombre: partes[0] || "",
+          apellido: partes.slice(1).join(" ") || "",
+          cedula: getVal("CI"),
+          telefono: getVal("Tel"),
+          estado: getVal("Estado"),
+          direccion: getVal("Agencia")
+        };
+      }
+
+      if (esModalidadDelivery(base)) {
+        const mDir = interior.match(/Delivery Dir:\s*([^|;\]]+)/i);
+        const mRec = interior.match(/Recibe:\s*([^|;\]]+)/i);
+        return {
+          tipo: "DELIVERY",
+          agencia: base.toUpperCase(),
+          direccion: mDir ? mDir[1].trim() : "",
+          recibe: mRec ? mRec[1].trim() : ""
+        };
+      }
+
+      return { tipo: "RETIRO", agencia: base };
     }
 
     function abrirReciboPedido(pedido) {
       if (!pedido) return;
       const tienda = limpiarSimboloAmpersand(state.config.nombre_tienda || "Kelié Lenses Beauty");
+      const subtitulo = limpiarSimboloAmpersand(state.config.subtitulo_tienda || "Lentes de Contacto & Maquillaje • Caracas, Venezuela");
       const fechaFmt = formatearFechaHora(pedido.fecha);
-      const estadoTxt = obtenerEstadoPedidoNormalizado(pedido.estado);
-      const telFmt = formatearTelefonoParaMostrar(pedido.cliente_telefono || "");
-      const waText = construirTextoReciboCliente(pedido);
-      const waLink = construirEnlaceWhatsApp(pedido.cliente_telefono, waText);
+      const guia = parsearDatosGuia(pedido.modalidad_entrega);
+      const itemsHtml = limpiarSimboloAmpersand(pedido.detalle_items || "")
+        .split(/\s*,\s*/)
+        .filter(Boolean)
+        .map(it => `<div class="item-linea">• ${escapeHtml(it)}</div>`)
+        .join("");
+
+      let seccionGuiaHtml = "";
+      let textoBoton = "Imprimir Recibo";
+
+      if (guia.tipo === "ENCOMIENDA") {
+        textoBoton = "Imprimir Recibo y Guía";
+        seccionGuiaHtml = `
+          <div class="corte-linea"><span>✂ RECORTAR AQUÍ — GUÍA DE AGENCIA ✂</span></div>
+          <div class="guia-box">
+            <div class="guia-head">
+              <span>GUÍA DE ENVÍO (${escapeHtml(guia.agencia)})</span>
+              <span>${escapeHtml(pedido.id_pedido || "")}</span>
+            </div>
+            <div class="guia-row"><b>Nombre:</b> ${escapeHtml(guia.nombre || pedido.cliente_nombre || "")}</div>
+            <div class="guia-row"><b>Apellido:</b> ${escapeHtml(guia.apellido || "")}</div>
+            <div class="guia-row"><b>Cédula:</b> ${escapeHtml(guia.cedula || "")}</div>
+            <div class="guia-row"><b>Teléfono:</b> ${escapeHtml(guia.telefono || formatearTelefonoParaMostrar(pedido.cliente_telefono))}</div>
+            <div class="guia-row"><b>Estado:</b> ${escapeHtml(guia.estado || "")}</div>
+            <div class="guia-row"><b>Dirección de la Agencia:</b> ${escapeHtml(guia.direccion || "")}</div>
+            <div class="guia-cobro">MODALIDAD: COBRO EN DESTINO</div>
+          </div>`;
+      } else if (guia.tipo === "DELIVERY") {
+        textoBoton = "Imprimir Recibo y Guía";
+        seccionGuiaHtml = `
+          <div class="corte-linea"><span>✂ RECORTAR AQUÍ — GUÍA DE DELIVERY ✂</span></div>
+          <div class="guia-box">
+            <div class="guia-head">
+              <span>GUÍA DE DELIVERY</span>
+              <span>${escapeHtml(pedido.id_pedido || "")}</span>
+            </div>
+            <div class="guia-row"><b>Cliente / Recibe:</b> ${escapeHtml(guia.recibe || pedido.cliente_nombre || "")}</div>
+            <div class="guia-row"><b>Teléfono:</b> ${escapeHtml(formatearTelefonoParaMostrar(pedido.cliente_telefono))}</div>
+            <div class="guia-row"><b>Dirección Exacta:</b> ${escapeHtml(guia.direccion || "")}</div>
+            <div class="guia-cobro">MODALIDAD: ${escapeHtml(guia.agencia)}</div>
+          </div>`;
+      }
 
       const html = `<!DOCTYPE html>
 <html lang="es">
@@ -1463,49 +1534,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recibo ${escapeHtml(pedido.id_pedido || "")} - ${escapeHtml(tienda)}</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F5F2FA; color: #231E33; margin: 0; padding: 24px 14px; }
-    .recibo-card { max-width: 460px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; border: 1px solid #E5DFEE; padding: 22px; box-shadow: 0 10px 28px rgba(35, 30, 51, 0.08); }
-    .recibo-head { text-align: center; border-bottom: 2px dashed #E5DFEE; padding-bottom: 14px; margin-bottom: 14px; }
-    .recibo-brand { font-size: 19px; font-weight: 800; color: #3D2A22; }
-    .recibo-sub { font-size: 12px; color: #665E80; margin-top: 3px; }
-    .recibo-id { display: inline-block; margin-top: 8px; background: #F3EFF8; color: #231E33; font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
-    .fila { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #F4F1F8; font-size: 13px; }
-    .fila-lbl { color: #665E80; font-weight: 700; }
-    .fila-val { font-weight: 700; text-align: right; word-break: break-word; }
-    .detalle-box { background: #FAF9FC; border: 1px solid #EAE4F2; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 13px; line-height: 1.45; }
-    .totales-box { background: #F6F1EE; border-radius: 12px; padding: 12px; margin-top: 10px; }
-    .total-usd { font-size: 18px; font-weight: 800; color: #2B1D17; display: flex; justify-content: space-between; }
-    .total-bs { font-size: 14px; font-weight: 800; color: #1F8A5B; display: flex; justify-content: space-between; margin-top: 4px; }
-    .acciones { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-    .btn { flex: 1; min-width: 120px; border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center; display: inline-block; }
-    .btn-print { background: #3D2A22; color: #FFFFFF; }
-    .btn-wa { background: #25D366; color: #FFFFFF; }
-    @media print { body { background: #FFFFFF; padding: 0; } .recibo-card { box-shadow: none; border: none; } .acciones { display: none; } }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #FFFFFF; color: #1F1B1D; margin: 0; padding: 24px 16px; }
+    .wrap { max-width: 460px; margin: 0 auto; }
+    .head { text-align: center; padding-bottom: 14px; border-bottom: 1.5px solid #2B1D17; }
+    .brand { font-size: 22px; font-weight: 800; color: #3D2A22; }
+    .sub { font-size: 12px; color: #665E80; margin-top: 3px; }
+    .badge-id { display: inline-block; margin-top: 10px; background: #3D2A22; color: #FFFFFF; font-size: 12.5px; font-weight: 800; padding: 5px 16px; border-radius: 999px; letter-spacing: 0.4px; }
+    .sec-title { font-size: 11.5px; font-weight: 800; color: #665E80; letter-spacing: 0.6px; margin: 16px 0 8px; text-transform: uppercase; }
+    .dato { font-size: 13.5px; margin-bottom: 5px; }
+    .sep { border: none; border-top: 1px solid #EAE4F2; margin: 14px 0; }
+    .item-linea { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; line-height: 1.4; }
+    .totales-recibo { margin-top: 12px; padding: 10px 12px; background: #FAF8FC; border: 1px solid #EAE4F2; border-radius: 10px; font-size: 13.5px; }
+    .totales-recibo div { display: flex; justify-content: space-between; margin: 3px 0; }
+    .gracias { text-align: center; font-size: 12.5px; color: #665E80; margin: 14px 0 8px; }
+    .corte-linea { text-align: center; border-top: 2px dashed #3D2A22; margin: 22px 0 18px; position: relative; }
+    .corte-linea span { position: relative; top: -10px; background: #FFFFFF; padding: 0 10px; font-size: 11px; font-weight: 800; color: #2B1D17; letter-spacing: 0.5px; }
+    .guia-box { border: 1.5px solid #2B1D17; border-radius: 14px; padding: 14px; }
+    .guia-head { background: #3D2A22; color: #FFFFFF; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .guia-row { font-size: 13px; padding: 6px 0; border-bottom: 1px dashed #E5DFEE; }
+    .guia-row:last-of-type { border-bottom: none; }
+    .guia-cobro { margin-top: 10px; border: 1px solid #2B1D17; border-radius: 8px; text-align: center; padding: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.4px; }
+    .btn-wrap { text-align: center; margin-top: 18px; }
+    .btn-print { background: #3D2A22; color: #FFFFFF; border: none; border-radius: 10px; padding: 11px 24px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    @media print { body { padding: 0; } .btn-wrap { display: none; } }
   </style>
 </head>
 <body>
-  <div class="recibo-card">
-    <div class="recibo-head">
-      <div class="recibo-brand">${escapeHtml(tienda)}</div>
-      <div class="recibo-sub">Comprobante de Pedido</div>
-      <div class="recibo-id">${escapeHtml(pedido.id_pedido || "")} • ${escapeHtml(estadoTxt)}</div>
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">${escapeHtml(tienda)}</div>
+      <div class="sub">${escapeHtml(subtitulo)}</div>
+      <div class="badge-id">RECIBO DE PEDIDO: ${escapeHtml(pedido.id_pedido || "")}</div>
     </div>
-    <div class="fila"><span class="fila-lbl">Fecha</span><span class="fila-val">${escapeHtml(fechaFmt)}</span></div>
-    <div class="fila"><span class="fila-lbl">Cliente</span><span class="fila-val">${escapeHtml(limpiarSimboloAmpersand(pedido.cliente_nombre || ""))}</span></div>
-    <div class="fila"><span class="fila-lbl">WhatsApp</span><span class="fila-val">${escapeHtml(telFmt)}</span></div>
-    <div class="fila"><span class="fila-lbl">Entrega</span><span class="fila-val">${escapeHtml(limpiarSimboloAmpersand(pedido.modalidad_entrega || ""))}</span></div>
-    <div class="fila"><span class="fila-lbl">Pago</span><span class="fila-val">${escapeHtml(limpiarSimboloAmpersand(pedido.metodo_pago || ""))}</span></div>
-    <div class="detalle-box">
-      <div style="font-weight:800; margin-bottom:4px;">Productos solicitados:</div>
-      <div>${escapeHtml(limpiarSimboloAmpersand(pedido.detalle_items || ""))}</div>
+
+    <div class="sec-title">DATOS DEL PEDIDO</div>
+    <div class="dato"><b>Fecha:</b> ${escapeHtml(fechaFmt)}</div>
+    <div class="dato"><b>Cliente:</b> ${escapeHtml(limpiarSimboloAmpersand(pedido.cliente_nombre || ""))}</div>
+    <div class="dato"><b>Modalidad de Entrega:</b> ${escapeHtml(guia.agencia)}</div>
+
+    <hr class="sep" />
+
+    <div class="sec-title">DESCRIPCIÓN Y CANTIDAD</div>
+    ${itemsHtml}
+
+    <div class="totales-recibo">
+      <div><span><b>Total USD:</b></span><span><b>${escapeHtml(formatearUsd(pedido.total_usd))}</b></span></div>
+      <div><span><b>Total en Bolívares:</b></span><span><b>${escapeHtml(formatearBs(pedido.total_bs))}</b></span></div>
     </div>
-    <div class="totales-box">
-      <div class="total-usd"><span>Total USD</span><span>${escapeHtml(formatearUsd(pedido.total_usd))}</span></div>
-      <div class="total-bs"><span>Total en Bolívares</span><span>${escapeHtml(formatearBs(pedido.total_bs))}</span></div>
-    </div>
-    <div class="acciones">
-      <button type="button" class="btn btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
-      ${waLink ? `<a class="btn btn-wa" href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>` : ""}
+
+    <div class="gracias">¡Gracias por tu compra en ${escapeHtml(tienda)}!</div>
+
+    ${seccionGuiaHtml}
+
+    <div class="btn-wrap">
+      <button type="button" class="btn-print" onclick="window.print()">${escapeHtml(textoBoton)}</button>
     </div>
   </div>
 </body>
@@ -1518,8 +1600,7 @@
         win.document.close();
       } else {
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        window.open(url, "_blank");
+        window.open(URL.createObjectURL(blob), "_blank");
       }
     }
 
@@ -1572,7 +1653,6 @@
 
       renderStep();
     }
-
     function obtenerVariantesDeProducto(prod) {
       const raw = String((prod && prod.opciones) || "").trim();
       if (!raw) return [];
@@ -2899,7 +2979,7 @@
         box.innerHTML = `
           <div>Código de pedido: <b>${escapeHtml(pedidoObj.id_pedido)}</b></div>
           <div style="margin-top:4px;">Total: <b>${escapeHtml(formatearUsd(pedidoObj.total_usd))}</b> (${escapeHtml(formatearBs(pedidoObj.total_bs))})</div>
-          <div style="margin-top:4px; font-size:12.5px;">Estado inicial: <b>${escapeHtml(obtenerEstadoPedidoNormalizado(pedidoObj.estado))}</b></div>`;
+          <div style="margin-top:4px; font-size:12.5px;">Estado inicial: <b>${escapeHtml(obtenerEtiquetaEstado(pedidoObj.estado))}</b></div>`;
       }
       if (btnEstado) {
         btnEstado.onclick = () => {
@@ -2955,7 +3035,7 @@
             return `
               <div class="track-step ${cls}">
                 <div class="track-step-num">${isDone && !isCurrent ? "✓" : (idx + 1)}</div>
-                <div class="track-step-lbl">${escapeHtml(stepName)}</div>
+                <div class="track-step-lbl">${escapeHtml(obtenerEtiquetaEstado(stepName))}</div>
               </div>`;
           }).join("")
         }</div>`;
@@ -2971,7 +3051,7 @@
             </div>
             ${stepperHtml}
             <div style="font-size:12.5px; margin-top:8px;"><b>Detalle:</b> ${escapeHtml(limpiarSimboloAmpersand(p.detalle_items || ""))}</div>
-            <div style="font-size:12.5px; margin-top:4px;"><b>Entrega:</b> ${escapeHtml(limpiarSimboloAmpersand(p.modalidad_entrega || ""))} • <b>Pago:</b> ${escapeHtml(limpiarSimboloAmpersand(p.metodo_pago || ""))}</div>
+            <div style="font-size:12.5px; margin-top:4px;"><b>Entrega:</b> ${escapeHtml(obtenerTipoEnvioBase(p.modalidad_entrega))} • <b>Pago:</b> ${escapeHtml(limpiarSimboloAmpersand(p.metodo_pago || ""))}</div>
             <div style="font-size:13.5px; font-weight:800; color:var(--acento); margin-top:8px;">
               Total: ${escapeHtml(formatearUsd(p.total_usd))} (${escapeHtml(formatearBs(p.total_bs))})
             </div>
@@ -4162,7 +4242,7 @@
         const estNorm = obtenerEstadoPedidoNormalizado(p.estado);
         const idSafe = escapeHtml(p.id_pedido || "");
         const optionsHtml = ESTADOS_PEDIDO_ORDEN.map(st =>
-          `<option value="${st}" ${estNorm === st ? "selected" : ""}>${st}</option>`
+          `<option value="${st}" ${estNorm === st ? "selected" : ""}>${escapeHtml(obtenerEtiquetaEstado(st))}</option>`
         ).join("");
 
         return `
@@ -4215,7 +4295,7 @@
       const filtrados = state.pedidos.filter(p => {
         if (!coincideUbicacionPedido(p, locFiltro)) return false;
         if (!q) return true;
-        const txt = normalizarTexto(`${p.id_pedido || ""} ${p.cliente_nombre || ""} ${p.cliente_telefono || ""} ${p.modalidad_entrega || ""} ${p.metodo_pago || ""} ${p.detalle_items || ""} ${p.estado || ""}`);
+        const txt = normalizarTexto(`${p.id_pedido || ""} ${p.cliente_nombre || ""} ${p.cliente_telefono || ""} ${p.modalidad_entrega || ""} ${p.metodo_pago || ""} ${p.detalle_items || ""} ${p.estado || ""} ${obtenerEtiquetaEstado(p.estado)}`);
         return txt.includes(q);
       });
 
@@ -4241,7 +4321,7 @@
         const estNorm = obtenerEstadoPedidoNormalizado(p.estado);
         const idSafe = escapeHtml(p.id_pedido || "");
         const optionsHtml = ESTADOS_PEDIDO_ORDEN.map(st =>
-          `<option value="${st}" ${estNorm === st ? "selected" : ""}>${st}</option>`
+          `<option value="${st}" ${estNorm === st ? "selected" : ""}>${escapeHtml(obtenerEtiquetaEstado(st))}</option>`
         ).join("");
 
         return `
