@@ -158,6 +158,10 @@
       position: absolute; top: 10px; left: 10px; background: rgba(35, 30, 51, 0.72);
       color: var(--blanco); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; pointer-events: none;
     }
+    .card-gallery-count {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(35, 30, 51, 0.72);
+      color: var(--blanco); font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; pointer-events: none;
+    }
     .card-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
     .card-var { font-size: 12px; color: var(--texto-suave); min-height: 16px; }
@@ -186,6 +190,19 @@
       background: #FFFFFF; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--texto-suave);
     }
     .color-builder-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .gallery-builder-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .gallery-builder-card {
+      position: relative; width: 78px; background: #FAF9FC; border: 1.5px solid var(--borde);
+      border-radius: 10px; padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .gallery-builder-card img { width: 68px; height: 84px; object-fit: contain; border-radius: 6px; background: #FFFFFF; cursor: pointer; }
+    .gallery-builder-btns { display: flex; gap: 3px; width: 100%; justify-content: center; }
+    .gallery-builder-btns button {
+      border: 1px solid var(--borde); background: #FFFFFF; color: var(--texto);
+      border-radius: 5px; font-size: 10px; font-weight: 800; padding: 2px 5px; cursor: pointer;
+    }
+    .gallery-builder-btns .btn-g-del { color: var(--peligro); border-color: #F5C2CE; background: #FDECEF; }
 
     .price-box { margin-top: auto; padding-top: 8px; }
     .price-usd { font-size: 17px; font-weight: 800; color: var(--acento); }
@@ -332,9 +349,30 @@
     .lightbox-box { max-width: 560px; text-align: center; }
     .lightbox-img-wrap {
       width: 100%; background: #FAF8FC; border-radius: 14px; overflow: hidden;
-      margin-bottom: 14px; border: 1px solid var(--borde); display: flex; justify-content: center;
+      margin-bottom: 10px; border: 1px solid var(--borde); display: flex; justify-content: center;
+      position: relative; align-items: center;
     }
-    .lightbox-img-wrap img { width: 100%; max-height: 72vh; object-fit: contain; display: block; }
+    .lightbox-img-wrap img { width: 100%; max-height: 62vh; object-fit: contain; display: block; }
+    .lb-nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: rgba(35, 30, 51, 0.65); color: #FFFFFF; font-size: 20px; font-weight: 800;
+      cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 2;
+    }
+    .lb-nav-btn:hover { background: var(--acento); }
+    .lb-nav-prev { left: 8px; }
+    .lb-nav-next { right: 8px; }
+    .lb-thumbs-row {
+      display: none; gap: 7px; overflow-x: auto; padding: 4px 2px 10px;
+      justify-content: center; scrollbar-width: thin;
+    }
+    .lb-thumb-btn {
+      width: 52px; height: 64px; border-radius: 8px; border: 2px solid var(--borde);
+      padding: 2px; background: #FFFFFF; cursor: pointer; flex-shrink: 0; overflow: hidden;
+    }
+    .lb-thumb-btn.active { border-color: var(--acento); box-shadow: 0 2px 8px rgba(43, 29, 23, 0.22); }
+    .lb-thumb-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
     .modal-head {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); gap: 10px; text-align: left;
@@ -652,7 +690,12 @@
         </div>
         <button class="btn btn-soft" type="button" onclick="cerrarModal('modalLightbox')">✕</button>
       </div>
-      <div class="lightbox-img-wrap"><img id="lbImg" src="" alt="" /></div>
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lb-nav-btn lb-nav-prev" id="lbBtnPrev" onclick="moverGaleriaLightbox(-1)" aria-label="Foto anterior">‹</button>
+        <img id="lbImg" src="" alt="" />
+        <button type="button" class="lb-nav-btn lb-nav-next" id="lbBtnNext" onclick="moverGaleriaLightbox(1)" aria-label="Foto siguiente">›</button>
+      </div>
+      <div class="lb-thumbs-row" id="lbThumbsRow"></div>
       <div id="lbVariantesBox" style="margin-bottom: 12px; text-align: left; display: none;">
         <div style="font-size: 12px; font-weight: 800; color: var(--texto-suave); margin-bottom: 5px;">Selecciona un color / opción para agregar al carrito *:</div>
         <div class="var-chips-wrap" id="lbVariantesChips"></div>
@@ -956,6 +999,17 @@
                 <input type="hidden" id="prodImagenUrl2" value="" />
                 <input type="hidden" id="prodImagenUrl3" value="" />
               </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label>Galería de Fotos Adicionales del Producto (ilimitadas — independientes de los colores)</label>
+                <div class="color-builder-box">
+                  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <input type="file" id="prodGaleriaFiles" accept="image/*" multiple style="flex:1; padding:6px; font-size:12px;" onchange="subirFotosGaleriaAdmin(this)" />
+                    <span style="font-size:11px; color:var(--texto-suave);">Puedes seleccionar varias fotos a la vez</span>
+                  </div>
+                  <div class="gallery-builder-grid" id="listaGaleriaConstructor"></div>
+                </div>
+              </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
               <button class="btn btn-primary" type="button" onclick="guardarProductoAdmin()">Guardar Producto</button>
@@ -1219,7 +1273,7 @@
     </div>
   </div>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyKQUsjxBJAayAT2M-_c3Qyl7zZi2T-WYMurgjP5V5rOtwIFZcv42MTyfZzOFvEqe8Q/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwiJxRWktKrxpZTAd8B6YvhHS18gQo7I15WQ3Tla_knV827MwZreBVPFeuLuAFMQTjDfQ/exec";
 
     const DEFAULT_WHATSAPP = "584123868391";
     const DEFAULT_INSTAGRAM = "https://www.instagram.com/kelie_beautyve/";
@@ -1291,7 +1345,10 @@
       adminPin: "",
       ultimoPedidoGuardado: null,
       coloresConstructor: [],
-      editandoColorIndex: -1
+      editandoColorIndex: -1,
+      galeriaConstructor: [],
+      lightboxGaleria: [],
+      lightboxIdx: 0
     };
 
     let liCropState = {
@@ -1788,15 +1845,23 @@
           if (cleanKey && url) map[cleanKey] = url;
         });
       }
-      const variantes = obtenerVariantesDeProducto(prod);
-      const extraImgs = [prod.imagen_url2, prod.imagen_url3].map(u => String(u || "").trim()).filter(Boolean);
-      variantes.forEach((v, idx) => {
-        const key = normalizarTexto(v);
-        if (!map[key] && extraImgs[idx]) {
-          map[key] = extraImgs[idx];
-        }
-      });
       return map;
+    }
+
+    function obtenerGaleriaDeProducto(prod) {
+      if (!prod) return [];
+      const out = [];
+      const addUnique = (u) => {
+        const clean = String(u || "").trim();
+        if (clean && !out.includes(clean)) out.push(clean);
+      };
+      addUnique(prod.imagen_url);
+      if (Array.isArray(prod.galeria)) {
+        prod.galeria.forEach(addUnique);
+      }
+      addUnique(prod.imagen_url2);
+      addUnique(prod.imagen_url3);
+      return out;
     }
 
     function obtenerImagenParaVariante(prod, variante) {
@@ -1843,6 +1908,79 @@
       if (t.includes("morado") || t.includes("lila") || t.includes("violeta") || t.includes("uva")) return "#8A56C9";
       if (t.includes("dorado") || t.includes("gold")) return "#D4A42A";
       return null;
+    }
+
+    function renderGaleriaConstructor() {
+      const grid = document.getElementById("listaGaleriaConstructor");
+      if (!grid) return;
+      const arr = Array.isArray(state.galeriaConstructor) ? state.galeriaConstructor : [];
+
+      if (!arr.length) {
+        grid.innerHTML = `<div style="font-size:12px; color:var(--texto-suave);">Sin fotos adicionales aún. Selecciona una o varias imágenes arriba para agregarlas a la galería del producto.</div>`;
+        return;
+      }
+
+      grid.innerHTML = arr.map((url, idx) => `
+        <div class="gallery-builder-card">
+          <img src="${escapeHtml(url)}" alt="Foto ${idx + 2}" title="Clic para previsualizar en el encuadre" onclick="usarFotoGaleriaEnEditor(${idx})" />
+          <div class="gallery-builder-btns">
+            <button type="button" title="Mover izquierda" onclick="moverFotoGaleriaAdmin(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>←</button>
+            <button type="button" title="Mover derecha" onclick="moverFotoGaleriaAdmin(${idx}, 1)" ${idx === arr.length - 1 ? "disabled" : ""}>→</button>
+            <button type="button" class="btn-g-del" title="Quitar foto" onclick="eliminarFotoGaleriaAdmin(${idx})">✕</button>
+          </div>
+        </div>`).join("");
+    }
+
+    async function subirFotosGaleriaAdmin(inputEl) {
+      const files = Array.from((inputEl && inputEl.files) || []);
+      if (!files.length) return;
+      const msg = document.getElementById("msgAdminProd");
+      inputEl.disabled = true;
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          if (msg) {
+            msg.className = "status-msg ok";
+            msg.textContent = `Subiendo foto adicional ${i + 1} de ${files.length} a Google Drive...`;
+          }
+          const url = await subirImagenBase64ADrive(files[i]);
+          if (url && !state.galeriaConstructor.includes(url)) {
+            state.galeriaConstructor.push(url);
+            renderGaleriaConstructor();
+          }
+        }
+        if (msg) {
+          msg.className = "status-msg ok";
+          msg.textContent = `${files.length} foto(s) agregada(s) a la galería. Pulsa 'Guardar Producto' para aplicar los cambios.`;
+        }
+      } catch (err) {
+        if (msg) {
+          msg.className = "status-msg err";
+          msg.textContent = "Error subiendo galería: " + err.message;
+        }
+      } finally {
+        inputEl.value = "";
+        inputEl.disabled = false;
+      }
+    }
+
+    function moverFotoGaleriaAdmin(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= state.galeriaConstructor.length) return;
+      const tmp = state.galeriaConstructor[idx];
+      state.galeriaConstructor[idx] = state.galeriaConstructor[target];
+      state.galeriaConstructor[target] = tmp;
+      renderGaleriaConstructor();
+    }
+
+    function eliminarFotoGaleriaAdmin(idx) {
+      state.galeriaConstructor.splice(idx, 1);
+      renderGaleriaConstructor();
+    }
+
+    function usarFotoGaleriaEnEditor(idx) {
+      const url = state.galeriaConstructor[idx];
+      if (url) cargarImagenEnEditorLinkedIn(url, true);
     }
 
     function renderColoresConstructor() {
@@ -2610,7 +2748,8 @@
       grid.innerHTML = filtrados.map(p => {
         const variantes = obtenerVariantesDeProducto(p);
         const tieneColores = variantes.length > 0;
-        const imgUrl = String(p.imagen_url || "").trim();
+        const galeria = obtenerGaleriaDeProducto(p);
+        const imgUrl = galeria[0] || "";
         const stockTotal = Number(p.stock) || 0;
         const dispCount = contarVariantesDisponibles(p);
         const agotadoTotal = stockTotal <= 0 || dispCount === 0;
@@ -2638,6 +2777,7 @@
                   ? `<img id="card-img-${escapeHtml(p.id)}" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(limpiarSimboloAmpersand(p.nombre))}" loading="lazy" />`
                   : `<span style="color: var(--texto-suave); font-size: 12px;">Sin imagen</span>`}
                 <span class="card-badge">${escapeHtml(limpiarSimboloAmpersand(p.categoria || "Catálogo"))}</span>
+                ${galeria.length > 1 ? `<span class="card-gallery-count">📷 ${galeria.length}</span>` : ""}
               </div>
               <div class="card-body">
                 <div class="card-title" style="cursor:pointer;" onclick="abrirLightboxProducto('${escapeHtml(p.id)}')">${escapeHtml(limpiarSimboloAmpersand(p.nombre))}</div>
@@ -2661,6 +2801,55 @@
       }).join("");
     }
 
+    function renderGaleriaLightbox(urlForzada) {
+      const lbImg = document.getElementById("lbImg");
+      const btnPrev = document.getElementById("lbBtnPrev");
+      const btnNext = document.getElementById("lbBtnNext");
+      const thumbsRow = document.getElementById("lbThumbsRow");
+      const fotos = Array.isArray(state.lightboxGaleria) ? state.lightboxGaleria : [];
+      const tieneVarias = fotos.length > 1;
+
+      const urlMostrar = urlForzada || fotos[state.lightboxIdx] || "";
+      if (lbImg) {
+        if (urlMostrar) {
+          lbImg.src = urlMostrar;
+          lbImg.style.display = "block";
+        } else {
+          lbImg.removeAttribute("src");
+          lbImg.style.display = "none";
+        }
+      }
+
+      if (btnPrev) btnPrev.style.display = tieneVarias ? "flex" : "none";
+      if (btnNext) btnNext.style.display = tieneVarias ? "flex" : "none";
+
+      if (thumbsRow) {
+        if (tieneVarias) {
+          thumbsRow.style.display = "flex";
+          thumbsRow.innerHTML = fotos.map((u, idx) => {
+            const isAct = (!urlForzada && idx === state.lightboxIdx) || (urlForzada && u === urlForzada);
+            return `<button type="button" class="lb-thumb-btn ${isAct ? "active" : ""}" onclick="seleccionarFotoGaleriaLightbox(${idx})"><img src="${escapeHtml(u)}" alt="Foto ${idx + 1}" /></button>`;
+          }).join("");
+        } else {
+          thumbsRow.style.display = "none";
+          thumbsRow.innerHTML = "";
+        }
+      }
+    }
+
+    function moverGaleriaLightbox(delta) {
+      const len = state.lightboxGaleria.length;
+      if (len <= 1) return;
+      state.lightboxIdx = (state.lightboxIdx + delta + len) % len;
+      renderGaleriaLightbox();
+    }
+
+    function seleccionarFotoGaleriaLightbox(idx) {
+      if (idx < 0 || idx >= state.lightboxGaleria.length) return;
+      state.lightboxIdx = idx;
+      renderGaleriaLightbox();
+    }
+
     function abrirLightboxProducto(prodId, mantenerSeleccion = false) {
       const p = state.productos.find(item => String(item.id) === String(prodId));
       if (!p) return;
@@ -2669,10 +2858,15 @@
       const tieneColores = variantes.length > 0;
       if (!mantenerSeleccion) {
         p._selectedVar = "";
+        state.lightboxIdx = 0;
       }
 
+      const galeria = obtenerGaleriaDeProducto(p);
+      state.lightboxGaleria = galeria;
+      if (state.lightboxIdx >= galeria.length) state.lightboxIdx = 0;
+
       const varActiva = tieneColores ? (p._selectedVar || "") : "";
-      const imgUrl = (varActiva ? obtenerImagenParaVariante(p, varActiva) : "") || String(p.imagen_url || "").trim();
+      const fotoColor = varActiva ? obtenerImagenParaVariante(p, varActiva) : "";
 
       const tasa = Number(state.config.tasa_bcv) || 937;
       const precioUsd = Number(p.precio_usd) || 0;
@@ -2687,14 +2881,19 @@
       ].filter(Boolean).join(" • ");
 
       const lbImg = document.getElementById("lbImg");
-      if (imgUrl) {
-        lbImg.src = imgUrl;
-        lbImg.style.display = "block";
+      if (lbImg) lbImg.alt = limpiarSimboloAmpersand(p.nombre || "");
+
+      if (varActiva && fotoColor) {
+        const idxEnGal = galeria.indexOf(fotoColor);
+        if (idxEnGal >= 0) {
+          state.lightboxIdx = idxEnGal;
+          renderGaleriaLightbox();
+        } else {
+          renderGaleriaLightbox(fotoColor);
+        }
       } else {
-        lbImg.removeAttribute("src");
-        lbImg.style.display = "none";
+        renderGaleriaLightbox();
       }
-      lbImg.alt = limpiarSimboloAmpersand(p.nombre || "");
 
       document.getElementById("lbPrecioUsd").textContent = promoUsd > 0
         ? `${formatearUsd(precioUsd)} • Promo Divisas: ${formatearUsd(promoUsd)}`
@@ -3654,6 +3853,7 @@
       renderGestorCategoriasAdmin();
       renderSelectCategoriasAdmin();
       renderColoresConstructor();
+      renderGaleriaConstructor();
       filtrarAdminCatalogo();
       poblarMetodosPagoManual();
       poblarSelectProductosManual();
@@ -3771,6 +3971,7 @@
       if (tabId === "tabProductos") {
         renderGestorCategoriasAdmin();
         renderColoresConstructor();
+        renderGaleriaConstructor();
         actualizarVistaPreviaTextos();
       }
       if (tabId === "tabPedidoManual") {
@@ -4401,6 +4602,7 @@
         const stockAct = Number(p.stock) || 0;
         const activa = String(p.activo).toUpperCase() !== "FALSE";
         const variantes = obtenerVariantesDeProducto(p);
+        const galCount = obtenerGaleriaDeProducto(p).length;
         const agotadasList = Array.isArray(p.variantes_agotadas)
           ? p.variantes_agotadas.map(x => normalizarTexto(limpiarSimboloAmpersand(x)))
           : [];
@@ -4419,7 +4621,7 @@
             <td><b>${escapeHtml(p.id)}</b></td>
             <td>${escapeHtml(limpiarSimboloAmpersand(p.categoria || ""))}</td>
             <td>
-              <div><b>${escapeHtml(limpiarSimboloAmpersand(p.nombre))}</b> ${!activa ? '<span class="cat-badge-hidden">Oculto</span>' : ""}</div>
+              <div><b>${escapeHtml(limpiarSimboloAmpersand(p.nombre))}</b> ${!activa ? '<span class="cat-badge-hidden">Oculto</span>' : ""} ${galCount > 1 ? `<small style="color:var(--texto-suave);">(📷 ${galCount})</small>` : ""}</div>
               ${p.opciones ? `<small style="color:var(--texto-suave);">Colores: ${escapeHtml(limpiarSimboloAmpersand(p.opciones))}</small>` : ""}
               ${varAdminHtml}
             </td>
@@ -4528,16 +4730,28 @@
       if (btnAddColor) btnAddColor.textContent = "+ Agregar";
       renderColoresConstructor();
 
+      const imgMainUrl = String(p.imagen_url || "").trim();
+      const galExtras = [];
+      const addGal = (u) => {
+        const clean = String(u || "").trim();
+        if (clean && clean !== imgMainUrl && !galExtras.includes(clean)) galExtras.push(clean);
+      };
+      if (Array.isArray(p.galeria)) p.galeria.forEach(addGal);
+      addGal(p.imagen_url2);
+      addGal(p.imagen_url3);
+      state.galeriaConstructor = galExtras;
+      renderGaleriaConstructor();
+
       document.getElementById("prodPrecioUsd").value = p.precio_usd;
       document.getElementById("prodPromoUsd").value = p.promo_divisas_usd || "";
       document.getElementById("prodCostoUsd").value = p.costo_unitario_usd !== undefined ? p.costo_unitario_usd : "";
       document.getElementById("prodCostoHint").textContent = `Costo actual: ${formatearUsd(p.costo_unitario_usd || 0)}. Si subes el stock, este costo se registra como nuevo lote.`;
       document.getElementById("prodStock").value = p.stock;
-      document.getElementById("prodImagenUrl").value = p.imagen_url || "";
+      document.getElementById("prodImagenUrl").value = imgMainUrl;
       document.getElementById("prodImagenUrl2").value = p.imagen_url2 || "";
       document.getElementById("prodImagenUrl3").value = p.imagen_url3 || "";
 
-      cargarImagenEnEditorLinkedIn(p.imagen_url || "", true);
+      cargarImagenEnEditorLinkedIn(imgMainUrl, true);
       actualizarVistaPreviaTextos();
 
       const editorEl = document.getElementById("prodEditorSection");
@@ -4558,6 +4772,11 @@
       if (inpColorNom) inpColorNom.value = "";
       if (inpColorFile) inpColorFile.value = "";
       renderColoresConstructor();
+
+      state.galeriaConstructor = [];
+      const inpGalFiles = document.getElementById("prodGaleriaFiles");
+      if (inpGalFiles) inpGalFiles.value = "";
+      renderGaleriaConstructor();
 
       document.getElementById("prodPrecioUsd").value = "";
       document.getElementById("prodPromoUsd").value = "";
@@ -4593,7 +4812,12 @@
       const opcionesFinal = nombresColores.join(", ");
       const imagenPrincipalInput = document.getElementById("prodImagenUrl").value.trim();
       const primeraFotoColor = state.coloresConstructor.find(c => c.foto && String(c.foto).trim());
-      const imagenPrincipalFinal = imagenPrincipalInput || (primeraFotoColor ? String(primeraFotoColor.foto).trim() : "");
+      const primeraFotoGal = state.galeriaConstructor.find(u => u && String(u).trim());
+      const imagenPrincipalFinal = imagenPrincipalInput || (primeraFotoColor ? String(primeraFotoColor.foto).trim() : "") || (primeraFotoGal || "");
+
+      const galeriaLimpia = state.galeriaConstructor
+        .map(u => String(u || "").trim())
+        .filter(u => u && u !== imagenPrincipalFinal);
 
       const prod = {
         id: idVal,
@@ -4608,8 +4832,9 @@
         costo_unitario_usd: parseFloat(document.getElementById("prodCostoUsd").value) || 0,
         stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
         imagen_url: imagenPrincipalFinal,
-        imagen_url2: document.getElementById("prodImagenUrl2").value.trim() || "",
-        imagen_url3: document.getElementById("prodImagenUrl3").value.trim() || "",
+        imagen_url2: "",
+        imagen_url3: "",
+        galeria: galeriaLimpia,
         activo: existente ? (String(existente.activo).toUpperCase() !== "FALSE") : true
       };
 
@@ -4982,6 +5207,7 @@
 
     initLinkedInDragInteractions();
     renderColoresConstructor();
+    renderGaleriaConstructor();
     iniciarMarcaAguaEscritura();
     cargarDatosIniciales();
   </script>
