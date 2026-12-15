@@ -377,6 +377,2607 @@
       margin: 0;
     }
 
+    /* ANIMACIÓN 1 (CUADRÍCULAS + DATOS) Y ANIMACIÓN 2 (WHATSAPP 8 MENSAJES) */
+    .demo-portal-section {
+      padding: 6px 0 24px;
+    }
+
+    .demo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .demo-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .demo-stage-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .demo-portal-box {
+      position: relative;
+      background: #0F172A;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .demo-portal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .demo-included-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6EE7B7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+
+    /* CUADRÍCULAS SIN MARCAR (OFRECEMOS TODO EN CONJUNTO) */
+    .demo-mini-quads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .demo-quad-tile {
+      background: #172033;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.73rem;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .demo-quad-tile strong {
+      display: block;
+      color: #F8FAFC;
+      font-size: 0.76rem;
+      margin-bottom: 2px;
+    }
+
+    .demo-quad-tile span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.69rem;
+      line-height: 1.32;
+    }
+
+    .demo-quad-tile.hover-inspect {
+      border-color: rgba(6, 182, 212, 0.65);
+      background: rgba(23, 32, 51, 0.98);
+    }
+
+    .demo-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .demo-field {
+      background: #0B1120;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      min-height: 34px;
+      color: #F8FAFC;
+      transition: border-color 0.25s ease;
+    }
+
+    .demo-field.full-span {
+      grid-column: 1 / -1;
+      margin-bottom: 10px;
+    }
+
+    .demo-field.typing-active {
+      border-color: #38BDF8;
+    }
+
+    .demo-send-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #031018;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .demo-cursor {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      width: 22px;
+      height: 22px;
+      z-index: 10;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demo-cursor.click-pulse svg {
+      transform: scale(0.82);
+    }
+
+    .demo-cursor svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.15s ease;
+    }
+
+    /* ANIMACIÓN 2: CONVERSACIÓN DE 8 MENSAJES POR WHATSAPP */
+    .demo-wa-box {
+      background: #0F172A;
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-wa-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #4ADE80;
+    }
+
+    .demo-wa-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 295px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .demo-bubble {
+      max-width: 92%;
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.74rem;
+      line-height: 1.35;
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .demo-bubble.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .demo-bubble.client-msg {
+      align-self: flex-end;
+      background: #1E293B;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #E2E8F0;
+    }
+
+    .demo-bubble.vendor-msg {
+      align-self: flex-start;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #DCFCE7;
+    }
+
+    .demo-wa-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* CONSTRUCTOR SECTION */
+    .workspace-section {
+      padding: 10px 0 34px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      margin-bottom: 16px;
+    }
+
+    .card-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .card-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .service-window {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .service-window:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      background: rgba(23, 32, 51, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .module-visual {
+      height: 54px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(59, 130, 246, 0.16));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .module-visual svg {
+      width: 30px;
+      height: 30px;
+      stroke: #67E8F9;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .module-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .module-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    .client-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .client-box-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #67E8F9;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .phone-group {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 8px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: #0B1120;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--primary);
+    }
+
+    .textarea-ctrl {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      min-height: 18px;
+    }
+
+    .fb-ok { color: #6EE7B7; }
+    .fb-err { color: #FCA5A5; }
+
+    /* OTHER PRODUCTS SECTION (BOTTOM) */
+    .other-products-section {
+      padding: 10px 0 36px;
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .svc-card {
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .svc-zinli {
+      background: linear-gradient(155deg, rgba(109, 40, 217, 0.34), rgba(17, 24, 39, 0.96) 58%);
+      border-color: rgba(168, 85, 247, 0.42);
+    }
+
+    .svc-xbox {
+      background: linear-gradient(155deg, rgba(21, 128, 61, 0.32), rgba(17, 24, 39, 0.96) 58%);
+      border-color: rgba(34, 197, 94, 0.42);
+    }
+
+    .svc-support {
+      background: linear-gradient(155deg, rgba(6, 182, 212, 0.22), rgba(17, 24, 39, 0.96) 58%);
+      border-color: rgba(6, 182, 212, 0.38);
+    }
+
+    .svc-banner {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .svc-zinli .svc-banner {
+      background: linear-gradient(90deg, var(--zinli-a), var(--zinli-b));
+      color: #FFFFFF;
+    }
+
+    .svc-xbox .svc-banner {
+      background: linear-gradient(90deg, var(--xbox-a), var(--xbox-b));
+      color: #FFFFFF;
+    }
+
+    .svc-support .svc-banner {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: #031018;
+    }
+
+    .svc-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .svc-card p {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .plan-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .plan-btn {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .plan-btn.active {
+      border-color: #4ADE80;
+      background: rgba(22, 163, 74, 0.22);
+    }
+
+    .plan-btn strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .plan-btn span {
+      font-size: 0.72rem;
+      color: #BBF7D0;
+    }
+
+    .btn-zinli {
+      width: 100%;
+      background: linear-gradient(90deg, var(--zinli-a), var(--zinli-b));
+      color: #FFFFFF;
+    }
+
+    .btn-xbox {
+      width: 100%;
+      background: linear-gradient(90deg, var(--xbox-a), var(--xbox-b));
+      color: #FFFFFF;
+    }
+
+    /* TRUST STRIP */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .trust-item {
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    /* ABOUT / MISSION / VISION */
+    .identity-section {
+      padding: 6px 0 54px;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .id-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .id-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #67E8F9;
+      margin-bottom: 8px;
+    }
+
+    .id-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .id-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1020px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .demo-stage-grid,
+      .demo-mini-quads,
+      .demo-fields-grid,
+      .modules-grid,
+      .other-grid,
+      .identity-grid,
+      .trust-strip,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" id="brandLink">
+        <span class="brand-badge" id="brandBadge">KS</span>
+        <span id="brandName">Automatizaciones KS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#simulador-live">Automatización en Vivo</a>
+        <a href="#constructor">Funciones y Servicios</a>
+        <a href="#otros-productos">Otros Productos</a>
+        <a href="#quienes-somos">Quiénes Somos</a>
+        <button type="button" class="nav-btn-link" id="btnOpenTrack">Rastrear Solicitud</button>
+        <button type="button" class="nav-btn-link" id="btnOpenAdmin">🔒 Panel Admin</button>
+      </nav>
+
+      <a class="btn btn-whatsapp btn-sm" id="navWhatsappBtn" href="https://wa.me/584241913036" target="_blank" rel="noopener">
+        💬 Contacto WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-alert">⚡ ALERTAS DE PEDIDOS EN &lt; 1 MINUTO</div>
+          <h1>TU NEGOCIO EN TIEMPO REAL: <span>WEB + APP ANDROID</span></h1>
+          <p id="heroSubtitle">
+            Por Automatizaciones KS: Diseñamos tu catálogo web con dominio propio, cruce de inventario en tiempo real, facturación, respuesta ágil en el primer contacto y app Android sincronizada para recibir alertas al instante.
+          </p>
+          <div class="hero-cta">
+            <a href="#constructor" class="btn btn-primary">Cotizar mi Sistema Web + App</a>
+            <a href="#simulador-live" class="btn btn-secondary">Ver Automatización Animada</a>
+          </div>
+          <div class="hero-meta-strip">
+            <span id="heroEntregaLine">Atención personalizada • Control en tiempo real • Soporte Directo 24/7</span>
+          </div>
+        </div>
+
+        <div class="device-stage" aria-hidden="true">
+          <div class="laptop-frame">
+            <div class="laptop-bar">
+              <span class="dot r"></span>
+              <span class="dot y"></span>
+              <span class="dot g"></span>
+            </div>
+            <div class="laptop-screen">
+              <div class="mini-store-top">
+                <span>panel.automatizacionesks.com</span>
+                <span>En tiempo real</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-item">
+                  <div class="mini-thumb">CATÁLOGO</div>
+                  <div>Carrito + Web</div>
+                </div>
+                <div class="mini-item">
+                  <div class="mini-thumb">STOCK</div>
+                  <div>Inventario + Caja</div>
+                </div>
+                <div class="mini-item">
+                  <div class="mini-thumb">AGENDA</div>
+                  <div>Guías + Calendario</div>
+                </div>
+              </div>
+              <div class="mini-sync-bar">
+                <span>Primer contacto &lt; 1 min</span>
+                <span>Sheets + Drive</span>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+
+          <div class="phone-float">
+            <div class="phone-notif">
+              <div class="phone-notif-title">
+                <span>🔔 NUEVO PEDIDO #KS-208</span>
+                <span>&lt; 1m</span>
+              </div>
+              <p>Carrito recibido, stock descontado y alerta enviada a tu app Android.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLO 2 ANIMACIONES AL ABRIR: 1) CUADRÍCULAS SIN MARCAR + LLENADO LENTO (50%) 2) WHATSAPP 8 MENSAJES -->
+    <section class="demo-portal-section" id="simulador-live">
+      <div class="container">
+        <div class="card">
+          <div class="demo-top">
+            <div>
+              <h2>AUTOMATIZACIÓN EN VIVO: CUADRÍCULAS, DATOS Y WHATSAPP EN &lt; 1 MIN</h2>
+              <p style="color:var(--muted); font-size:0.88rem;" id="demoStatusText">
+                Simulación 1 de 2: Recorriendo las cuadrículas de funciones y servicios...
+              </p>
+            </div>
+            <div class="demo-controls">
+              <span style="font-size:0.78rem; color:var(--muted);" id="demoRunCounter">Ciclo 1 / 2</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDemoPause">⏸ Pausar</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnDemoRestart">↻ Repetir</button>
+            </div>
+          </div>
+
+          <div class="demo-stage-grid">
+            <!-- ANIMACIÓN 1: CUADRÍCULAS SIN MARCAR + CURSOR + LLENADO ALEATORIO AL 50% -->
+            <div class="demo-portal-box" id="demoPortalBox">
+              <div class="demo-cursor" id="demoCursor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6">
+                  <path d="M4 2l15 10-6.5 1.8L16 20l-3.2 1.4-3.4-6.3L4 19V2z" />
+                </svg>
+              </div>
+
+              <div class="demo-portal-header">
+                <span>Funciones y Servicios · Incluido en el Sistema</span>
+                <span class="demo-included-pill">Todo Integrado</span>
+              </div>
+
+              <div class="demo-mini-quads" id="demoMiniQuads">
+                <div class="demo-quad-tile" data-quad="0">
+                  <strong>Catálogo + Carrito + Dominio</strong>
+                  <span>Pedidos ordenados y dominio propio con SSL.</span>
+                </div>
+                <div class="demo-quad-tile" data-quad="1">
+                  <strong>App Android + Inventario</strong>
+                  <span>Alertas al instante y cruce de stock en vivo.</span>
+                </div>
+                <div class="demo-quad-tile" data-quad="2">
+                  <strong>Balances + Facturas y Guías</strong>
+                  <span>Cuadre de caja, recibos y guías de despacho.</span>
+                </div>
+                <div class="demo-quad-tile" data-quad="3">
+                  <strong>Agenda + Usuarios &lt; 1m</strong>
+                  <span>Calendario, roles, métricas y contacto &lt; 1 min.</span>
+                </div>
+              </div>
+
+              <div class="demo-fields-grid">
+                <div class="demo-field" id="demoFieldName">Nombre...</div>
+                <div class="demo-field" id="demoFieldPhone">WhatsApp...</div>
+              </div>
+              <div class="demo-field full-span" id="demoFieldBusiness">Empresa o necesidad...</div>
+
+              <button type="button" class="demo-send-btn" id="demoSendBtn">Enviar Solicitud de Cotización</button>
+            </div>
+
+            <!-- ANIMACIÓN 2: CONVERSACIÓN DE 8 MENSAJES POR WHATSAPP -->
+            <div class="demo-wa-box">
+              <div class="demo-wa-header">
+                <span>💬 WhatsApp · Contacto &lt; 1 min</span>
+                <span style="font-size:0.72rem; color:#86EFAC;">EN LÍNEA</span>
+              </div>
+
+              <div class="demo-wa-thread" id="demoWaThread">
+                <div class="demo-bubble client-msg" id="waMsg1"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg2"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg3"></div>
+                <div class="demo-bubble client-msg" id="waMsg4"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg5"></div>
+                <div class="demo-bubble client-msg" id="waMsg6"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg7"></div>
+                <div class="demo-bubble client-msg" id="waMsg8"></div>
+              </div>
+
+              <div class="demo-wa-meta" id="demoWaMeta">
+                Esperando envío de la solicitud...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTOR A MEDIDA -->
+    <section class="workspace-section" id="constructor">
+      <div class="container">
+        <div class="card">
+          <div class="card-header">
+            <h2>ARMA TU SISTEMA A MEDIDA — FUNCIONES Y SERVICIOS</h2>
+            <p>Conoce todo lo que incluye cada servicio y cuéntanos qué necesitas para cotizar tu sistema a medida.</p>
+          </div>
+
+          <div class="modules-grid" id="modulesList">
+            <!-- 1. Catálogo con Carrito de Compras -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.2 11h10.6l2-8H6.2"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Catálogo + Carrito</span>
+                <span class="module-sub">
+                  Ideal para empresas que venden productos; el cliente arma su pedido con cantidades y variantes desde móvil o PC.
+                  Genera resúmenes claros y ordenados para atender más rápido sin depender de mensajes sueltos.
+                </span>
+              </div>
+            </div>
+
+            <!-- 2. Dominio Personalizado (SSL + Redirecciones) -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Dominio Personalizado</span>
+                <span class="module-sub">
+                  Publica tu marca en su propio dominio con certificado HTTPS automático, subdominios y redirecciones limpias.
+                  Proyecta mayor confianza y orden en cada enlace compartido con clientes, aliados o campañas.
+                </span>
+              </div>
+            </div>
+
+            <!-- 3. App Android de Control -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M10 6h4"/></svg>
+              </div>
+              <div>
+                <span class="module-title">App Android de Control</span>
+                <span class="module-sub">
+                  Recibe alertas inmediatas cuando entra un pedido o solicitud y revisa movimientos desde tu celular Android.
+                  Mantén el control operativo en movimiento sin tener que estar pegado al computador todo el día.
+                </span>
+              </div>
+            </div>
+
+            <!-- 4. Cruce de Inventario -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Cruce de Inventario</span>
+                <span class="module-sub">
+                  Controla existencias, lotes, entradas y salidas con actualización sincronizada al registrar movimientos.
+                  Evita vender sin stock y detecta a tiempo qué productos requieren reposición o ajuste.
+                </span>
+              </div>
+            </div>
+
+            <!-- 5. Cruce de Balances -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M6 14h12M8 19h8"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Cruce de Balances</span>
+                <span class="module-sub">
+                  Concilia pedidos, cobros por distintos métodos de pago y egresos operativos en una vista clara.
+                  Facilita el seguimiento de caja, rentabilidad y cuadres diarios o mensuales sin hojas dispersas.
+                </span>
+              </div>
+            </div>
+
+            <!-- 6. Facturación, Recibos, Guías y Facturas -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Facturación, Recibos y Guías</span>
+                <span class="module-sub">
+                  Organiza la emisión y registro de facturas, recibos de cobro y guías de despacho o entrega.
+                  Vincula cada comprobante con su cliente y movimiento para auditar entregas y pagos fácilmente.
+                </span>
+              </div>
+            </div>
+
+            <!-- 7. Gestión de Agenda y Calendario de la Entidad -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h4"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Agenda y Calendario</span>
+                <span class="module-sub">
+                  Administra el calendario de la entidad para citas, reservas, turnos, visitas o despachos programados.
+                  Evita choques de horario y mantén a tu equipo alineado con las actividades del día y la semana.
+                </span>
+              </div>
+            </div>
+
+            <!-- 8. Gestión de Usuarios, Estadísticas y Primer Contacto -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-2"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Usuarios, Estadísticas y &lt; 1 Min</span>
+                <span class="module-sub">
+                  Define roles y permisos por usuario, consulta estadísticas e historial y responde en &lt; 1 minuto.
+                  Todo respaldado de forma ordenada con avisos directos para operar con agilidad desde cualquier lugar.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DATOS DEL CLIENTE Y EMPRENDIMIENTO -->
+          <div class="client-box">
+            <div class="client-box-title">
+              <span>Datos para tu cotización</span>
+              <span>Solo nombre y WhatsApp son obligatorios</span>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="clientName">Tu nombre *</label>
+                <input type="text" id="clientName" class="input-ctrl" placeholder="Ej. Carlos Mendoza" />
+              </div>
+              <div>
+                <label class="field-label" for="clientPhone">WhatsApp (solo números) *</label>
+                <div class="phone-group">
+                  <select id="countryCode" class="select-ctrl" aria-label="Código de país">
+                    <option value="1" selected>🇺🇸 +1</option>
+                    <option value="58">🇻🇪 +58</option>
+                    <option value="57">🇨🇴 +57</option>
+                    <option value="52">🇲🇽 +52</option>
+                    <option value="56">🇨🇱 +56</option>
+                    <option value="54">🇦🇷 +54</option>
+                    <option value="51">🇵🇪 +51</option>
+                    <option value="593">🇪🇨 +593</option>
+                    <option value="other">🌐 Otro</option>
+                  </select>
+                  <input type="tel" id="clientPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 3051234567" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2" style="margin-bottom:0;">
+              <div>
+                <label class="field-label" for="clientEmail">Tu correo / Gmail (opcional)</label>
+                <input type="email" id="clientEmail" class="input-ctrl" placeholder="Ej. contacto@gmail.com" />
+              </div>
+              <div>
+                <label class="field-label" for="businessInfo">Nombre o breve descripción del emprendimiento (opcional)</label>
+                <input type="text" id="businessInfo" class="input-ctrl" placeholder="Ej. miemprendimiento.com — Venta de calzado y accesorios" />
+              </div>
+            </div>
+
+            <div id="customCodeWrap" style="display:none; margin-top:8px;">
+              <label class="field-label" for="customCountryCode">Código de país (solo números)</label>
+              <input type="text" id="customCountryCode" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 507" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label class="field-label" for="quoteNotes">Cuéntanos por escrito qué necesitas (opcional)</label>
+            <textarea id="quoteNotes" class="textarea-ctrl" placeholder="Ej: Necesito catálogo con carrito, facturación/recibos/guías, agenda de la entidad, inventario y balances..."></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnSubmitQuote" style="width:100%;">
+            Cotizar por WhatsApp
+          </button>
+          <div class="form-feedback" id="quoteFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTROS PRODUCTOS Y SERVICIOS (PARTE INFERIOR) -->
+    <section class="other-products-section" id="otros-productos">
+      <div class="container">
+        <div class="section-head">
+          <h2>OTROS PRODUCTOS Y SERVICIOS</h2>
+          <p>Completa tu número de WhatsApp (solo números) y cotiza directamente por WhatsApp.</p>
+        </div>
+
+        <div class="other-grid">
+          <!-- 1. RECARGAS ZINLI -->
+          <div class="svc-card svc-zinli">
+            <div>
+              <div class="svc-banner">Zinli</div>
+              <h3>RECARGAS ZINLI</h3>
+              <p>Indica el monto en USD que deseas recargar y tu WhatsApp para cotizar contigo al instante.</p>
+
+              <div class="field-stack">
+                <div>
+                  <label class="field-label" for="zinliMonto">Monto a consultar (USD) *</label>
+                  <input type="number" id="zinliMonto" class="input-ctrl" min="1" step="0.5" placeholder="Ej. 20" />
+                </div>
+
+                <div>
+                  <label class="field-label" for="zinliPhone">Tu WhatsApp (solo números) *</label>
+                  <div class="phone-group">
+                    <select id="zinliCode" class="select-ctrl" aria-label="Código de país Zinli">
+                      <option value="1" selected>🇺🇸 +1</option>
+                      <option value="58">🇻🇪 +58</option>
+                      <option value="57">🇨🇴 +57</option>
+                      <option value="56">🇨🇱 +56</option>
+                      <option value="54">🇦🇷 +54</option>
+                      <option value="51">🇵🇪 +51</option>
+                      <option value="593">🇪🇨 +593</option>
+                    </select>
+                    <input type="tel" id="zinliPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 3051234567" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="zinliCorreo">Correo Zinli (opcional)</label>
+                  <input type="email" id="zinliCorreo" class="input-ctrl" placeholder="cliente@correo.com" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-zinli" id="btnSubmitZinli">Cotizar Recarga Zinli</button>
+              <div class="form-feedback" id="zinliFeedback"></div>
+            </div>
+          </div>
+
+          <!-- 2. XBOX GAME PASS ULTIMATE (1 MES PRINCIPAL, VENEZUELA Y COLOMBIA) -->
+          <div class="svc-card svc-xbox">
+            <div>
+              <div class="svc-banner">XBOX GAME PASS ULTIMATE</div>
+              <h3>COTIZAR 1 MES (VENEZUELA / COLOMBIA)</h3>
+              <p>Mayormente desde 1 mes para Venezuela y Colombia. Marca tu opción y coloca tu WhatsApp.</p>
+
+              <div class="field-stack">
+                <div class="plan-selector" id="gamepassPlans">
+                  <button type="button" class="plan-btn active" data-plan="1 Mes">
+                    <strong>Cotizar 1 Mes</strong>
+                    <span>Principal</span>
+                  </button>
+                  <button type="button" class="plan-btn" data-plan="3 Meses">
+                    <strong>Cotizar 3 Meses</strong>
+                    <span>Opcional</span>
+                  </button>
+                </div>
+
+                <div>
+                  <label class="field-label" for="gpCountry">País *</label>
+                  <select id="gpCountry" class="select-ctrl">
+                    <option value="Venezuela" selected>Venezuela</option>
+                    <option value="Colombia">Colombia</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="field-label" for="gpPhone">Tu WhatsApp (solo números) *</label>
+                  <div class="phone-group">
+                    <select id="gpCode" class="select-ctrl" aria-label="Código de país Game Pass">
+                      <option value="1">🇺🇸 +1</option>
+                      <option value="58" selected>🇻🇪 +58</option>
+                      <option value="57">🇨🇴 +57</option>
+                    </select>
+                    <input type="tel" id="gpPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 4121234567" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-xbox" id="btnSubmitGamePass">Cotizar Game Pass</button>
+              <div class="form-feedback" id="gpFeedback"></div>
+            </div>
+          </div>
+
+          <!-- 3. SOPORTE DE EQUIPOS Y COMPUTADORAS -->
+          <div class="svc-card svc-support">
+            <div>
+              <div class="svc-banner">SOPORTE DE EQUIPOS</div>
+              <h3>SOPORTE DE EQUIPOS Y COMPUTADORAS</h3>
+              <p>Indica el modelo, la falla y tu WhatsApp (solo números). Te contactamos en unos minutos.</p>
+
+              <div class="field-stack">
+                <div>
+                  <label class="field-label" for="supModelo">Modelo del equipo o computadora *</label>
+                  <input type="text" id="supModelo" class="input-ctrl" placeholder="Ej. MacBook Air A1466 / Laptop HP" />
+                </div>
+
+                <div>
+                  <label class="field-label" for="supFalla">Descripción de la falla *</label>
+                  <input type="text" id="supFalla" class="input-ctrl" placeholder="Ej. No enciende, va lenta o falla batería" />
+                </div>
+
+                <div>
+                  <label class="field-label" for="supPhone">Tu WhatsApp (solo números) *</label>
+                  <div class="phone-group">
+                    <select id="supCode" class="select-ctrl" aria-label="Código de país Soporte">
+                      <option value="1" selected>🇺🇸 +1</option>
+                      <option value="58">🇻🇪 +58</option>
+                      <option value="57">🇨🇴 +57</option>
+                      <option value="56">🇨🇱 +56</option>
+                      <option value="54">🇦🇷 +54</option>
+                      <option value="51">🇵🇪 +51</option>
+                      <option value="593">🇪🇨 +593</option>
+                    </select>
+                    <input type="tel" id="supPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 3051234567" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-primary" id="btnSubmitSupport" style="width:100%;">Solicitar Contacto y Cotizar</button>
+              <div class="form-feedback" id="supFeedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>⚡ Respuesta rápida</strong>
+            <span>Te respondemos al WhatsApp registrado para cotizar o atender en minutos.</span>
+          </div>
+          <div class="trust-item">
+            <strong>🛡️ Proceso claro</strong>
+            <span>Coordinamos contigo paso a paso antes de iniciar cualquier trabajo.</span>
+          </div>
+          <div class="trust-item">
+            <strong>🎧 Soporte Directo 24/7</strong>
+            <span>Acompañamiento por Automatizaciones KS para tu negocio y tus equipos.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS, MISIÓN Y VISIÓN -->
+    <section class="identity-section" id="quienes-somos">
+      <div class="container">
+        <div class="identity-grid">
+          <article class="id-card">
+            <span class="id-tag">Quiénes somos</span>
+            <h3>Soluciones reales para negocios en movimiento</h3>
+            <p>
+              En Automatizaciones KS construimos sitios web, aplicaciones Android sincronizadas y automatizaciones adaptadas a cómo trabaja cada emprendedor, conectando pedidos, inventario, balances, agenda, comprobantes y atención sin enredos.
+            </p>
+          </article>
+
+          <article class="id-card">
+            <span class="id-tag">Misión</span>
+            <h3>Devolver horas valiosas a quien emprende</h3>
+            <p>
+              Liberar el tiempo que se pierde buscando datos, revisando inventarios a mano o respondiendo tarde, mediante sistemas en tiempo real para que puedas crecer, aprender cosas nuevas y disfrutar tu vida.
+            </p>
+          </article>
+
+          <article class="id-card">
+            <span class="id-tag">Visión</span>
+            <h3>Operación ágil y clara desde cualquier lugar</h3>
+            <p>
+              Hacer que cualquier negocio o emprendimiento —desde una tienda con catálogo hasta servicios digitales y soporte técnico— opere con orden, alertas instantáneas y herramientas que evolucionan contigo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrand">Automatizaciones KS</strong> — Web + App Android · Cotizaciones y Servicios Digitales
+      </div>
+      <div id="footerStatus">Estado: Conectando...</div>
+    </div>
+  </footer>
+  <!-- MODAL RASTREAR SOLICITUD -->
+  <div class="modal-backdrop" id="modalTrack" aria-hidden="true">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <h3>🔎 Rastrear mi Solicitud</h3>
+        <button type="button" class="modal-close" data-close="modalTrack">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+        Ingresa el código generado al enviar tu cotización (ej. <strong>COT-261214-180500</strong>).
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="trackCodeInput" class="input-ctrl" placeholder="Ej. COT-261214-180500" />
+        <button type="button" class="btn btn-primary" id="btnSearchTrack">Buscar</button>
+      </div>
+      <div id="trackResult" class="track-card"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL ADMIN -->
+  <div class="modal-backdrop" id="modalAdmin" aria-hidden="true">
+    <div class="modal-box" style="max-width:980px;">
+      <div class="modal-head">
+        <h3>🔒 Panel Interno — Automatizaciones KS</h3>
+        <button type="button" class="modal-close" data-close="modalAdmin">✕</button>
+      </div>
+
+      <div id="adminLoginView">
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+          Ingresa tu PIN de administración para gestionar cotizaciones y estados de construcción.
+        </p>
+        <div style="display:flex; gap:8px; max-width:380px;">
+          <input type="password" id="adminPinInput" class="input-ctrl" placeholder="PIN de acceso" />
+          <button type="button" class="btn btn-primary" id="btnAdminLogin">Entrar</button>
+        </div>
+        <div class="form-feedback" id="adminLoginFeedback"></div>
+      </div>
+
+      <div id="adminDashboardView" style="display:none;">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="tabSolicitudes">📋 Cotizaciones y Pedidos</button>
+          <button type="button" class="admin-tab" data-tab="tabConfig">⚙️ Ajustes del Portal</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnAdminRefresh" style="margin-left:auto;">🔄 Actualizar</button>
+        </div>
+
+        <div id="tabSolicitudes" class="admin-panel active">
+          <div class="filter-bar" id="statusFilters">
+            <button type="button" class="filter-pill active" data-status="TODOS">Todos</button>
+            <button type="button" class="filter-pill" data-status="NUEVA COTIZACIÓN">Nueva Cotización</button>
+            <button type="button" class="filter-pill" data-status="COTIZADO">Cotizado</button>
+            <button type="button" class="filter-pill" data-status="ACORDADO PARA CONSTRUCCIÓN">Acordado para Construcción</button>
+            <button type="button" class="filter-pill" data-status="EN CONSTRUCCIÓN">En Construcción</button>
+            <button type="button" class="filter-pill" data-status="COMPLETADO">Completado</button>
+            <button type="button" class="filter-pill" data-status="CANCELADO">Cancelado</button>
+          </div>
+          <div id="adminOrdersList" class="orders-list"></div>
+        </div>
+
+        <div id="tabConfig" class="admin-panel" style="display:none;">
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="cfgNombre">Nombre del Portal</label>
+              <input type="text" id="cfgNombre" class="input-ctrl" />
+            </div>
+            <div>
+              <label class="field-label" for="cfgWhatsapp">WhatsApp Principal (sin +)</label>
+              <input type="text" id="cfgWhatsapp" class="input-ctrl digits-only" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="cfgSubtitulo">Subtítulo Hero</label>
+            <input type="text" id="cfgSubtitulo" class="input-ctrl" />
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnSaveConfig">💾 Guardar Cambios</button>
+          <div class="form-feedback" id="cfgFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+    }
+
+    .track-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .track-card.visible {
+      display: block;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--primary);
+      color: #67E8F9;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      background: #0B1120;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #041019;
+      border-color: var(--primary);
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(6, 182, 212, 0.16);
+      color: #67E8F9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    .order-detail {
+      font-size: 0.83rem;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .order-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyY9G5ikplR36BvhHbjBIQy2fgKbcDOTO05F3ECCwzY9KGC74qYZ9nsUulbqp-zN-2Q2Q/exec';
+    const DEFAULT_WHATSAPP = '584241913036';
+
+    const DEFAULT_STATES = [
+      'NUEVA COTIZACIÓN',
+      'COTIZADO',
+      'ACORDADO PARA CONSTRUCCIÓN',
+      'EN CONSTRUCCIÓN',
+      'COMPLETADO',
+      'CANCELADO'
+    ];
+
+    const SERVICE_CATALOG_NAMES = [
+      'Catálogo + Carrito',
+      'Dominio Personalizado',
+      'App Android de Control',
+      'Cruce de Inventario',
+      'Cruce de Balances',
+      'Facturación, Recibos y Guías',
+      'Agenda y Calendario',
+      'Usuarios, Estadísticas y < 1 Min'
+    ];
+
+    const state = {
+      config: {
+        nombre_tienda: 'Automatizaciones KS',
+        subtitulo_tienda: '',
+        entregas_linea: 'Atención personalizada • Control en tiempo real • Soporte Directo 24/7',
+        whatsapp_numero: DEFAULT_WHATSAPP,
+        estados_cotizacion: DEFAULT_STATES
+      },
+      selectedPlan: '1 Mes',
+      adminPin: '',
+      adminOrders: [],
+      activeFilter: 'TODOS'
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    /* FORZAR SOLO NÚMEROS EN CAMPOS .digits-only */
+    document.querySelectorAll('.digits-only').forEach(inp => {
+      inp.addEventListener('input', () => {
+        inp.value = inp.value.replace(/\D/g, '');
+      });
+    });
+
+    async function apiGet(params) {
+      const url = new URL(API_URL);
+      Object.keys(params).forEach(k => url.searchParams.set(k, params[k]));
+      const res = await fetch(url.toString(), { method: 'GET' });
+      return res.json();
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function getWhatsappDestino() {
+      const raw = String(state.config.whatsapp_numero || DEFAULT_WHATSAPP).replace(/\D/g, '');
+      return raw || DEFAULT_WHATSAPP;
+    }
+
+    function buildPhone(codeElId, phoneElId) {
+      const code = String($(codeElId).value || '').replace(/\D/g, '');
+      const local = String($(phoneElId).value || '').replace(/\D/g, '').replace(/^0+/, '');
+      if (!code || local.length < 6) {
+        return { error: 'Ingresa tu número de WhatsApp válido (solo números).' };
+      }
+      return {
+        full: code + local,
+        display: '+' + code + ' ' + local
+      };
+    }
+
+    function openWhatsappMessage(text) {
+      const wa = getWhatsappDestino();
+      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    }
+
+    /* SIMULACIÓN EN VIVO: CUADRÍCULAS SIN MARCAR + LLENADO ALEATORIO (50% VELOCIDAD) + CHAT DE 8 MENSAJES */
+    (function initTwoAnimations() {
+      const box = $('demoPortalBox');
+      const cursor = $('demoCursor');
+      const quadTiles = Array.from(document.querySelectorAll('#demoMiniQuads .demo-quad-tile'));
+      const fieldName = $('demoFieldName');
+      const fieldPhone = $('demoFieldPhone');
+      const fieldBusiness = $('demoFieldBusiness');
+      const sendBtn = $('demoSendBtn');
+      const statusText = $('demoStatusText');
+      const runCounter = $('demoRunCounter');
+      const waThread = $('demoWaThread');
+      const waMeta = $('demoWaMeta');
+      const btnPause = $('btnDemoPause');
+      const btnRestart = $('btnDemoRestart');
+
+      const waBubbles = [
+        $('waMsg1'),
+        $('waMsg2'),
+        $('waMsg3'),
+        $('waMsg4'),
+        $('waMsg5'),
+        $('waMsg6'),
+        $('waMsg7'),
+        $('waMsg8')
+      ];
+
+      if (!box || !cursor || quadTiles.length === 0) return;
+
+      const SCENARIOS = [
+        {
+          nombre: 'Mariana Gómez',
+          telefono: '+58 4129845120',
+          empresa: 'Lavandería Express Burbujas',
+          chat: [
+            '1. Hola, acabo de enviar mi solicitud desde la web de Automatizaciones KS.',
+            '2. ¡Hola Mariana! Qué gusto saludarte, recibimos tu petición al instante en nuestra App Android.',
+            '3. Cuéntanos un poco sobre tu empresa y qué servicio o flujo necesitas automatizar.',
+            '4. Tengo una lavandería y necesito controlar entregas por lotes, recibos y avisos de retiro.',
+            '5. Perfecto, nuestro sistema integra agenda de entregas, recibos digitales y alertas en tiempo real.',
+            '6. ¿También puedo ver los balances diarios y métodos de pago desde mi celular?',
+            '7. Sí, todo queda sincronizado en vivo con cruce de caja y reportes listos.',
+            '8. Excelente, coordinemos hoy mismo para activar mi catálogo y panel de control.'
+          ]
+        },
+        {
+          nombre: 'Andrés Castellanos',
+          telefono: '+57 3104567891',
+          empresa: 'Restaurante Brasa & Sazón',
+          chat: [
+            '1. Hola, envié mis datos desde el portal para cotizar el sistema web + app.',
+            '2. ¡Hola Andrés! Te respondemos en menos de 1 minuto. Ya vimos tu solicitud.',
+            '3. ¿De qué trata tu empresa y qué área te gustaría agilizar primero?',
+            '4. Es un restaurante con alta demanda y queremos pedidos por carrito sin mensajes sueltos.',
+            '5. Ideal: tus clientes arman su pedido con variantes y te llega la alerta directa al teléfono.',
+            '6. ¿Incluye control de insumos en inventario y emisión de guías para motorizados?',
+            '7. Así es, cruza el inventario automático y genera guías de despacho al instante.',
+            '8. Genial, me interesa arrancar con dominio propio y la app de control.'
+          ]
+        },
+        {
+          nombre: 'Valeria Paredes',
+          telefono: '+1 3057894321',
+          empresa: 'Supermercado La Esquina Fresh',
+          chat: [
+            '1. Hola, acabo de registrar mi solicitud para Automatizaciones KS.',
+            '2. ¡Hola Valeria! Bienvenida, ya tenemos tu solicitud en pantalla.',
+            '3. ¿Cuál es el giro de tu empresa y qué servicio estás buscando?',
+            '4. Administro un supermercado y necesitamos cruzar inventario en tiempo real con ventas web.',
+            '5. Con nuestro sistema cada pedido descuenta stock al momento y evita vender sin existencia.',
+            '6. ¿Podemos manejar distintos usuarios para cajeros y supervisores con estadísticas?',
+            '7. Claro, defines roles por usuario y ves métricas de ventas y balances en vivo.',
+            '8. Eso es justo lo que buscábamos para ordenar todas las sucursales.'
+          ]
+        },
+        {
+          nombre: 'Roberto Silva',
+          telefono: '+58 4147723098',
+          empresa: 'Envíos y Domicilios Rápidos RS',
+          chat: [
+            '1. Hola, acabo de hacer una petición desde su web para automatizar mi operación.',
+            '2. ¡Hola Roberto! Recibido al instante, gracias por escribirnos.',
+            '3. Cuéntanos sobre tu empresa y qué servicio requieres implementar.',
+            '4. Ofrezco servicio de domicilios y necesito agendar rutas, guías de entrega y cobros.',
+            '5. Nuestro módulo de agenda, guías de despacho y cruce de balances se adapta perfecto.',
+            '6. ¿Los clientes pueden solicitar el domicilio desde la web con su propio dominio?',
+            '7. Sí, entran a tu enlace con SSL, solicitan el envío y recibes la notificación en < 1 min.',
+            '8. Perfecto, enviemos los detalles para ponerlo en marcha esta semana.'
+          ]
+        }
+      ];
+
+      const MAX_RUNS = 2;
+      let currentRun = 0;
+      let running = true;
+      let timers = [];
+      let usedIndices = [];
+
+      function pickRandomScenario() {
+        if (usedIndices.length >= SCENARIOS.length) usedIndices = [];
+        const available = SCENARIOS.map((_, i) => i).filter(i => !usedIndices.includes(i));
+        const chosen = available[Math.floor(Math.random() * available.length)];
+        usedIndices.push(chosen);
+        return SCENARIOS[chosen];
+      }
+
+      function clearAllTimers() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+      }
+
+      function schedule(fn, delay) {
+        const id = setTimeout(() => {
+          if (running) fn();
+        }, delay);
+        timers.push(id);
+      }
+
+      function moveCursorTo(targetEl, offsetX, offsetY) {
+        if (!targetEl) return;
+        const boxRect = box.getBoundingClientRect();
+        const elRect = targetEl.getBoundingClientRect();
+        const x = Math.max(8, (elRect.left - boxRect.left) + (offsetX || 18));
+        const y = Math.max(8, (elRect.top - boxRect.top) + (offsetY || 14));
+        cursor.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+      }
+
+      function triggerClick() {
+        cursor.classList.add('click-pulse');
+        setTimeout(() => cursor.classList.remove('click-pulse'), 220);
+      }
+
+      /* Llenado pausado (50% de velocidad: 100ms por carácter) */
+      function typeText(el, fullText, speed, done) {
+        el.textContent = '';
+        el.classList.add('typing-active');
+        let i = 0;
+        function step() {
+          if (!running) return;
+          if (i < fullText.length) {
+            el.textContent += fullText.charAt(i);
+            i++;
+            const id = setTimeout(step, speed);
+            timers.push(id);
+          } else {
+            el.classList.remove('typing-active');
+            if (done) done();
+          }
+        }
+        step();
+      }
+
+      function resetScene(runNum) {
+        quadTiles.forEach(t => t.classList.remove('hover-inspect'));
+        fieldName.textContent = 'Nombre...';
+        fieldPhone.textContent = 'WhatsApp...';
+        fieldBusiness.textContent = 'Empresa o necesidad...';
+        fieldName.classList.remove('typing-active');
+        fieldPhone.classList.remove('typing-active');
+        fieldBusiness.classList.remove('typing-active');
+        sendBtn.textContent = 'Enviar Solicitud de Cotización';
+        waBubbles.forEach(b => {
+          if (b) {
+            b.classList.remove('show');
+            b.textContent = '';
+          }
+        });
+        waMeta.textContent = 'Esperando envío de la solicitud...';
+        if (runCounter) runCounter.textContent = 'Ciclo ' + runNum + ' / ' + MAX_RUNS;
+        statusText.textContent = 'Simulación ' + runNum + ' de ' + MAX_RUNS + ': Mostrando las 4 cuadrículas integradas...';
+        cursor.style.transform = 'translate(24px, 24px)';
+      }
+
+      function runCycle(runNum) {
+        clearAllTimers();
+        currentRun = runNum;
+        resetScene(runNum);
+
+        const scenario = pickRandomScenario();
+
+        /* Recorrido breve por las 4 cuadrículas sin marcarlas */
+        quadTiles.forEach((tile, idx) => {
+          const t = 400 + idx * 650;
+          schedule(() => {
+            quadTiles.forEach(x => x.classList.remove('hover-inspect'));
+            tile.classList.add('hover-inspect');
+            moveCursorTo(tile, 32, 18);
+          }, t);
+        });
+
+        const formStart = 400 + quadTiles.length * 650 + 250;
+
+        schedule(() => {
+          quadTiles.forEach(x => x.classList.remove('hover-inspect'));
+          statusText.textContent = 'Simulación ' + runNum + ' de ' + MAX_RUNS + ': Llenando datos de ' + scenario.empresa + '...';
+          moveCursorTo(fieldName, 26, 12);
+        }, formStart);
+
+        schedule(() => {
+          typeText(fieldName, scenario.nombre, 100, () => {
+            schedule(() => {
+              moveCursorTo(fieldPhone, 26, 12);
+            }, 350);
+
+            schedule(() => {
+              typeText(fieldPhone, scenario.telefono, 100, () => {
+                schedule(() => {
+                  moveCursorTo(fieldBusiness, 26, 12);
+                }, 350);
+
+                schedule(() => {
+                  typeText(fieldBusiness, scenario.empresa, 100, () => {
+                    schedule(() => {
+                      moveCursorTo(sendBtn, 120, 12);
+                      statusText.textContent = 'Simulación ' + runNum + ' de ' + MAX_RUNS + ': Enviando petición...';
+                    }, 400);
+
+                    schedule(() => {
+                      triggerClick();
+                      sendBtn.textContent = '✓ Solicitud Enviada';
+                      statusText.textContent = 'Simulación ' + runNum + ' de ' + MAX_RUNS + ': Conversación por WhatsApp en curso...';
+                      waMeta.textContent = 'Atendiendo en vivo a ' + scenario.nombre + ' (' + scenario.empresa + ')';
+
+                      /* Mostrar los 8 mensajes de la conversación secuencialmente */
+                      scenario.chat.forEach((line, msgIdx) => {
+                        schedule(() => {
+                          const bubble = waBubbles[msgIdx];
+                          if (bubble) {
+                            bubble.textContent = line;
+                            bubble.classList.add('show');
+                            if (waThread) waThread.scrollTop = waThread.scrollHeight;
+                          }
+                          if (msgIdx === scenario.chat.length - 1) {
+                            waMeta.textContent = '8 mensajes completados · Cotización coordinada en < 1 min';
+                            schedule(() => {
+                              if (currentRun < MAX_RUNS) {
+                                runCycle(currentRun + 1);
+                              } else {
+                                running = false;
+                                if (btnPause) btnPause.textContent = '▶ Reanudar';
+                                statusText.textContent = 'Simulación completada (2 de 2). Pulsa "Repetir" si deseas ver otro caso aleatorio.';
+                              }
+                            }, 2400);
+                          }
+                        }, msgIdx * 1050);
+                      });
+                    }, 1050);
+                  });
+                }, 800);
+              });
+            }, 800);
+          });
+        }, formStart + 600);
+      }
+
+      if (btnPause) {
+        btnPause.addEventListener('click', () => {
+          running = !running;
+          btnPause.textContent = running ? '⏸ Pausar' : '▶ Reanudar';
+          if (running) {
+            const nextRun = currentRun >= MAX_RUNS ? 1 : Math.max(1, currentRun);
+            runCycle(nextRun);
+          } else {
+            clearAllTimers();
+          }
+        });
+      }
+
+      if (btnRestart) {
+        btnRestart.addEventListener('click', () => {
+          running = true;
+          if (btnPause) btnPause.textContent = '⏸ Pausar';
+          runCycle(1);
+        });
+      }
+
+      runCycle(1);
+    })();
+
+    function applyConfigToUI() {
+      const c = state.config;
+      $('brandName').textContent = c.nombre_tienda || 'Automatizaciones KS';
+      $('footerBrand').textContent = c.nombre_tienda || 'Automatizaciones KS';
+      if (c.subtitulo_tienda) $('heroSubtitle').textContent = c.subtitulo_tienda;
+      if (c.entregas_linea) $('heroEntregaLine').textContent = c.entregas_linea;
+      if (c.logo_url) {
+        $('brandBadge').innerHTML = '<img src="' + c.logo_url + '" alt="Logo" />';
+      }
+      const wa = getWhatsappDestino();
+      $('navWhatsappBtn').href = 'https://wa.me/' + wa;
+      $('footerStatus').textContent = 'Estado: ' + (c.estado_tienda || 'ACTIVO') + ' · Portal listo para cotizar';
+    }
+
+    async function loadInitialCatalog() {
+      try {
+        const data = await apiGet({ action: 'getCatalogo' });
+        if (data && data.ok && data.config) {
+          state.config = Object.assign({}, state.config, data.config);
+          applyConfigToUI();
+        }
+      } catch (_) {
+        $('footerStatus').textContent = 'Estado: Listo para cotizar por WhatsApp';
+      }
+    }
+
+    $('countryCode').addEventListener('change', () => {
+      $('customCodeWrap').style.display = $('countryCode').value === 'other' ? 'block' : 'none';
+    });
+
+    /* 1. COTIZAR SISTEMA WEB + APP */
+    $('btnSubmitQuote').addEventListener('click', async () => {
+      const fb = $('quoteFeedback');
+      const nombre = $('clientName').value.trim();
+      if (!nombre) {
+        fb.innerHTML = '<span class="fb-err">Por favor ingresa tu nombre.</span>';
+        $('clientName').focus();
+        return;
+      }
+
+      let code = $('countryCode').value;
+      if (code === 'other') code = $('customCountryCode').value.replace(/\D/g, '');
+      const localPhone = $('clientPhone').value.replace(/\D/g, '').replace(/^0+/, '');
+      if (!code || localPhone.length < 6) {
+        fb.innerHTML = '<span class="fb-err">Ingresa tu número de WhatsApp válido (solo números).</span>';
+        $('clientPhone').focus();
+        return;
+      }
+
+      const fullPhone = code + localPhone;
+      const displayPhone = '+' + code + ' ' + localPhone;
+      const email = $('clientEmail').value.trim();
+      const businessInfo = $('businessInfo').value.trim();
+      const notes = $('quoteNotes').value.trim();
+
+      const btn = $('btnSubmitQuote');
+      btn.disabled = true;
+      btn.textContent = 'Preparando cotización...';
+      fb.textContent = '';
+
+      const detallePartes = [];
+      if (businessInfo) detallePartes.push('Emprendimiento: ' + businessInfo);
+      if (email) detallePartes.push('Correo: ' + email);
+      if (notes) detallePartes.push('Requerimientos: ' + notes);
+
+      let codeRef = '';
+      try {
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'COTIZACION',
+          cliente_nombre: nombre,
+          cliente_telefono: fullPhone,
+          modalidad_entrega: 'Reunión Online / Entrega Digital',
+          metodo_pago: 'Por cotizar',
+          detalle_items: detallePartes.join(' | ') || 'Consulta sistema web + app',
+          items: SERVICE_CATALOG_NAMES.map((mod, idx) => ({
+            id: 'SRV-' + (idx + 1),
+            nombre: mod,
+            cantidad: 1,
+            precio_usd: 0,
+            sin_stock: true
+          })),
+          total_usd: 0
+        });
+        if (res && res.ok && res.id_pedido) {
+          codeRef = res.id_pedido;
+          fb.innerHTML = '<span class="fb-ok">✅ Solicitud registrada (<strong>' + codeRef + '</strong>). Abriendo WhatsApp...</span>';
+        }
+      } catch (_) {}
+
+      const msg =
+        'Hola, deseo cotizar contigo un sistema web + app:\n' +
+        (codeRef ? '• Código: ' + codeRef + '\n' : '') +
+        '• Nombre: ' + nombre + '\n' +
+        '• WhatsApp: ' + displayPhone + '\n' +
+        (email ? '• Correo/Gmail: ' + email + '\n' : '') +
+        (businessInfo ? '• Emprendimiento: ' + businessInfo + '\n' : '') +
+        (notes ? '• Detalle: ' + notes : '• Detalle: Consulta general sobre funciones y servicios');
+
+      $('quoteNotes').value = '';
+      btn.disabled = false;
+      btn.textContent = 'Cotizar por WhatsApp';
+      openWhatsappMessage(msg);
+    });
+
+    /* 2. COTIZAR RECARGA ZINLI */
+    $('btnSubmitZinli').addEventListener('click', async () => {
+      const fb = $('zinliFeedback');
+      const monto = parseFloat($('zinliMonto').value);
+      const phone = buildPhone('zinliCode', 'zinliPhone');
+      const correo = $('zinliCorreo').value.trim();
+
+      if (isNaN(monto) || monto <= 0) {
+        fb.innerHTML = '<span class="fb-err">Indica el monto en USD que deseas cotizar para Zinli.</span>';
+        $('zinliMonto').focus();
+        return;
+      }
+      if (phone.error) {
+        fb.innerHTML = '<span class="fb-err">' + phone.error + '</span>';
+        $('zinliPhone').focus();
+        return;
+      }
+
+      const btn = $('btnSubmitZinli');
+      btn.disabled = true;
+      btn.textContent = 'Abriendo WhatsApp...';
+      fb.textContent = '';
+
+      let codeRef = '';
+      try {
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'ZINLI',
+          cliente_nombre: 'Cliente Zinli (' + phone.display + ')',
+          cliente_telefono: phone.full,
+          modalidad_entrega: 'Entrega Digital Inmediata',
+          metodo_pago: 'Por cotizar',
+          items: [{
+            id: 'SRV-ZINLI',
+            nombre: 'Cotización Recarga Zinli ($' + monto.toFixed(2) + ' USD)',
+            detalle: correo ? ('Correo Zinli: ' + correo) : '',
+            cantidad: 1,
+            precio_usd: 0,
+            sin_stock: true
+          }],
+          total_usd: 0
+        });
+        if (res && res.ok && res.id_pedido) codeRef = res.id_pedido;
+      } catch (_) {}
+
+      const msg =
+        'Hola, deseo cotizar contigo el precio de la recarga Zinli por el monto de $' + monto.toFixed(2) + ' USD.\n' +
+        '• Mi WhatsApp: ' + phone.display +
+        (correo ? '\n• Correo Zinli: ' + correo : '') +
+        (codeRef ? '\n• Código: ' + codeRef : '');
+
+      fb.innerHTML = '<span class="fb-ok">✅ Abriendo WhatsApp para cotizar Zinli...</span>';
+      $('zinliMonto').value = '';
+      btn.disabled = false;
+      btn.textContent = 'Cotizar Recarga Zinli';
+      openWhatsappMessage(msg);
+    });
+
+    /* 3. COTIZAR XBOX GAME PASS ULTIMATE (1 MES PRINCIPAL, VENEZUELA / COLOMBIA) */
+    document.querySelectorAll('#gamepassPlans .plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gamepassPlans .plan-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.selectedPlan = btn.dataset.plan || '1 Mes';
+      });
+    });
+
+    $('gpCountry').addEventListener('change', () => {
+      $('gpCode').value = $('gpCountry').value === 'Colombia' ? '57' : '58';
+    });
+
+    $('btnSubmitGamePass').addEventListener('click', async () => {
+      const fb = $('gpFeedback');
+      const pais = $('gpCountry').value;
+      const phone = buildPhone('gpCode', 'gpPhone');
+
+      if (phone.error) {
+        fb.innerHTML = '<span class="fb-err">' + phone.error + '</span>';
+        $('gpPhone').focus();
+        return;
+      }
+
+      const btn = $('btnSubmitGamePass');
+      btn.disabled = true;
+      btn.textContent = 'Abriendo WhatsApp...';
+      fb.textContent = '';
+
+      let codeRef = '';
+      try {
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'GAMEPASS',
+          cliente_nombre: 'Cliente Game Pass (' + pais + ')',
+          cliente_telefono: phone.full,
+          modalidad_entrega: 'Entrega Digital (' + pais + ')',
+          metodo_pago: 'Por cotizar',
+          items: [{
+            id: 'SRV-XGP',
+            nombre: 'Cotización Xbox Game Pass Ultimate (' + state.selectedPlan + ')',
+            detalle: 'País: ' + pais + ' | WhatsApp: ' + phone.display,
+            cantidad: 1,
+            precio_usd: 0,
+            sin_stock: true
+          }],
+          total_usd: 0
+        });
+        if (res && res.ok && res.id_pedido) codeRef = res.id_pedido;
+      } catch (_) {}
+
+      const msg =
+        'Hola, deseo cotizar contigo Xbox Game Pass Ultimate (' + state.selectedPlan + ') para ' + pais + '.\n' +
+        '• Mi WhatsApp: ' + phone.display +
+        (codeRef ? '\n• Código: ' + codeRef : '');
+
+      fb.innerHTML = '<span class="fb-ok">✅ Abriendo WhatsApp para cotizar Game Pass...</span>';
+      btn.disabled = false;
+      btn.textContent = 'Cotizar Game Pass';
+      openWhatsappMessage(msg);
+    });
+
+    /* 4. SOPORTE DE EQUIPOS Y COMPUTADORAS */
+    $('btnSubmitSupport').addEventListener('click', async () => {
+      const fb = $('supFeedback');
+      const modelo = $('supModelo').value.trim();
+      const falla = $('supFalla').value.trim();
+      const phone = buildPhone('supCode', 'supPhone');
+
+      if (!modelo) {
+        fb.innerHTML = '<span class="fb-err">Indica el modelo del equipo o computadora.</span>';
+        $('supModelo').focus();
+        return;
+      }
+      if (!falla) {
+        fb.innerHTML = '<span class="fb-err">Describe brevemente la falla del equipo.</span>';
+        $('supFalla').focus();
+        return;
+      }
+      if (phone.error) {
+        fb.innerHTML = '<span class="fb-err">' + phone.error + '</span>';
+        $('supPhone').focus();
+        return;
+      }
+
+      const btn = $('btnSubmitSupport');
+      btn.disabled = true;
+      btn.textContent = 'Abriendo WhatsApp...';
+      fb.textContent = '';
+
+      let codeRef = '';
+      try {
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'SOPORTE',
+          cliente_nombre: 'Soporte ' + modelo,
+          cliente_telefono: phone.full,
+          modalidad_entrega: 'Soporte de Equipos y Computadoras',
+          metodo_pago: 'Por cotizar',
+          items: [{
+            id: 'SRV-SUP',
+            nombre: 'Soporte Técnico: ' + modelo,
+            detalle: 'Falla: ' + falla + ' | WhatsApp: ' + phone.display,
+            cantidad: 1,
+            precio_usd: 0,
+            sin_stock: true
+          }],
+          total_usd: 0
+        });
+        if (res && res.ok && res.id_pedido) codeRef = res.id_pedido;
+      } catch (_) {}
+
+      const msg =
+        'Hola, deseo cotizar soporte para mi equipo/computadora:\n' +
+        '• Modelo: ' + modelo + '\n' +
+        '• Falla: ' + falla + '\n' +
+        '• Mi WhatsApp: ' + phone.display +
+        (codeRef ? '\n• Código: ' + codeRef : '');
+
+      fb.innerHTML = '<span class="fb-ok">✅ Solicitud registrada. Te contactamos en unos minutos por WhatsApp...</span>';
+      $('supModelo').value = '';
+      $('supFalla').value = '';
+      btn.disabled = false;
+      btn.textContent = 'Solicitar Contacto y Cotizar';
+      openWhatsappMessage(msg);
+    });
+
+    /* MODALES OPEN / CLOSE */
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+
+    $('btnOpenTrack').addEventListener('click', () => openModal('modalTrack'));
+    $('btnOpenAdmin').addEventListener('click', () => openModal('modalAdmin'));
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    /* TRACKING */
+    $('btnSearchTrack').addEventListener('click', async () => {
+      const code = $('trackCodeInput').value.trim().toUpperCase();
+      const box = $('trackResult');
+      if (!code) return;
+      box.classList.add('visible');
+      box.innerHTML = 'Buscando solicitud...';
+
+      try {
+        const res = await apiGet({ action: 'consultarPedido', id_pedido: code });
+        if (!res.ok) {
+          box.innerHTML = '<span class="fb-err">' + res.error + '</span>';
+        } else {
+          const p = res.pedido;
+          box.innerHTML =
+            '<div style="display:flex; justify-content:space-between; margin-bottom:6px;">' +
+              '<strong>' + p.id_pedido + '</strong>' +
+              '<span class="badge-status">' + p.estado + '</span>' +
+            '</div>' +
+            '<div><strong>Cliente:</strong> ' + p.cliente_nombre + '</div>' +
+            '<div><strong>Detalle:</strong> ' + p.detalle_items + '</div>';
+        }
+      } catch (_) {
+        box.innerHTML = '<span class="fb-err">Error consultando el código.</span>';
+      }
+    });
+
+    /* PANEL ADMIN */
+    function renderAdminOrders() {
+      const list = $('adminOrdersList');
+      const filtered = state.activeFilter === 'TODOS'
+        ? state.adminOrders
+        : state.adminOrders.filter(o => String(o.estado || '').toUpperCase() === state.activeFilter);
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div style="color:var(--muted); font-size:0.86rem;">No hay solicitudes en este estado.</div>';
+        return;
+      }
+
+      const statesList = Array.isArray(state.config.estados_cotizacion) && state.config.estados_cotizacion.length
+        ? state.config.estados_cotizacion
+        : DEFAULT_STATES;
+
+      list.innerHTML = filtered.map(o => {
+        const optionsHtml = statesList.map(st =>
+          '<option value="' + st + '" ' + (String(o.estado).toUpperCase() === st ? 'selected' : '') + '>' + st + '</option>'
+        ).join('');
+
+        const waBtn = o.cliente_telefono
+          ? '<a class="btn btn-whatsapp btn-sm" href="https://wa.me/' + o.cliente_telefono + '" target="_blank" rel="noopener">💬 Responder WhatsApp</a>'
+          : '';
+
+        return (
+          '<div class="order-item">' +
+            '<div class="order-top">' +
+              '<div>' +
+                '<strong>' + o.id_pedido + '</strong> · ' + o.cliente_nombre +
+                (o.cliente_telefono ? ' <span style="color:var(--muted); font-size:0.8rem;">(+' + o.cliente_telefono + ')</span>' : '') +
+              '</div>' +
+              '<span class="badge-status">' + o.estado + '</span>' +
+            '</div>' +
+            '<div class="order-detail">' + o.detalle_items + '</div>' +
+            '<div class="order-actions">' +
+              '<select class="select-ctrl" style="max-width:250px; padding:6px 10px; font-size:0.8rem;" data-order-id="' + o.id_pedido + '">' +
+                optionsHtml +
+              '</select>' +
+              waBtn +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      list.querySelectorAll('select[data-order-id]').forEach(sel => {
+        sel.addEventListener('change', async () => {
+          const idPedido = sel.dataset.orderId;
+          const nuevoEstado = sel.value;
+          sel.disabled = true;
+          try {
+            const res = await apiPost({
+              action: 'actualizarEstadoPedido',
+              pin: state.adminPin,
+              id_pedido: idPedido,
+              estado: nuevoEstado
+            });
+            if (res.ok) {
+              const target = state.adminOrders.find(x => x.id_pedido === idPedido);
+              if (target) target.estado = nuevoEstado;
+              renderAdminOrders();
+            }
+          } finally {
+            sel.disabled = false;
+          }
+        });
+      });
+    }
+
+    function populateAdminConfigForm() {
+      const c = state.config;
+      $('cfgNombre').value = c.nombre_tienda || 'Automatizaciones KS';
+      $('cfgWhatsapp').value = c.whatsapp_numero || DEFAULT_WHATSAPP;
+      $('cfgSubtitulo').value = c.subtitulo_tienda || '';
+    }
+
+    async function loadAdminData() {
+      const fb = $('adminLoginFeedback');
+      fb.textContent = 'Cargando datos...';
+      try {
+        const res = await apiGet({ action: 'getAdminData', pin: state.adminPin });
+        if (!res.ok) {
+          fb.innerHTML = '<span class="fb-err">' + (res.error || 'PIN inválido') + '</span>';
+          return;
+        }
+        fb.textContent = '';
+        state.config = Object.assign({}, state.config, res.config || {});
+        state.adminOrders = Array.isArray(res.pedidos) ? res.pedidos : [];
+        applyConfigToUI();
+        populateAdminConfigForm();
+        renderAdminOrders();
+        $('adminLoginView').style.display = 'none';
+        $('adminDashboardView').style.display = 'block';
+      } catch (_) {
+        fb.innerHTML = '<span class="fb-err">Error conectando con Google Apps Script.</span>';
+      }
+    }
+
+    $('btnAdminLogin').addEventListener('click', () => {
+      state.adminPin = $('adminPinInput').value.trim();
+      if (!state.adminPin) return;
+      loadAdminData();
+    });
+
+    $('btnAdminRefresh').addEventListener('click', loadAdminData);
+
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        $('tabSolicitudes').style.display = tab.dataset.tab === 'tabSolicitudes' ? 'block' : 'none';
+        $('tabConfig').style.display = tab.dataset.tab === 'tabConfig' ? 'block' : 'none';
+      });
+    });
+
+    document.querySelectorAll('#statusFilters .filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#statusFilters .filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        state.activeFilter = pill.dataset.status;
+        renderAdminOrders();
+      });
+    });
+
+    $('btnSaveConfig').addEventListener('click', async () => {
+      const fb = $('cfgFeedback');
+      fb.textContent = 'Guardando...';
+      try {
+        const res = await apiPost({
+          action: 'guardarConfig',
+          pin: state.adminPin,
+          config: {
+            nombre_tienda: $('cfgNombre').value.trim(),
+            whatsapp_numero: $('cfgWhatsapp').value.replace(/\D/g, '') || DEFAULT_WHATSAPP,
+            subtitulo_tienda: $('cfgSubtitulo').value.trim()
+          }
+        });
+        if (res.ok) {
+          fb.innerHTML = '<span class="fb-ok">✅ Configuración actualizada.</span>';
+          await loadInitialCatalog();
+        } else {
+          fb.innerHTML = '<span class="fb-err">' + (res.error || 'Error guardando') + '</span>';
+        }
+      } catch (_) {
+        fb.innerHTML = '<span class="fb-err">Error de conexión.</span>';
+      }
+    });
+
+    loadInitialCatalog();
+  </script>
+</body>
+</html>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.16), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #041019;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
+      overflow: hidden;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-btn-link:hover {
+      color: var(--text);
+    }
+
+    .nav-btn-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #031018;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.28);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-whatsapp {
+      background: #16A34A;
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.13);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #67E8F9;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), #60A5FA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* MOCKUP LAPTOP + PHONE */
+    .device-stage {
+      position: relative;
+      padding: 12px 16px 24px 0;
+    }
+
+    .laptop-frame {
+      background: #1E293B;
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px 16px 8px 8px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .laptop-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot.r { background: #EF4444; }
+    .dot.y { background: #F59E0B; }
+    .dot.g { background: #10B981; }
+
+    .laptop-screen {
+      background: #0F172A;
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .mini-store-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-item {
+      background: #172033;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 0.72rem;
+    }
+
+    .mini-thumb {
+      height: 44px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(59, 130, 246, 0.22));
+      margin-bottom: 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #BAE6FD;
+    }
+
+    .mini-sync-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6EE7B7;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .laptop-base {
+      height: 10px;
+      background: linear-gradient(180deg, #334155, #1E293B);
+      border-radius: 0 0 14px 14px;
+      margin: 0 -14px;
+    }
+
+    .phone-float {
+      position: relative;
+      margin-top: -46px;
+      margin-left: auto;
+      width: min(265px, 86%);
+      background: #0F172A;
+      border: 2px solid rgba(6, 182, 212, 0.45);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .phone-notif {
+      background: #172033;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 0.76rem;
+    }
+
+    .phone-notif-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #67E8F9;
+      margin-bottom: 4px;
+    }
+
+    .phone-notif p {
+      color: #E2E8F0;
+      font-size: 0.73rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+
     /* SOLO 2 ANIMACIONES: 1) RECORRIDO EN CUADRÍCULAS + 2) LLENADO LENTO (50%) Y WHATSAPP < 1 MIN */
     .demo-portal-section {
       padding: 6px 0 24px;
