@@ -377,7 +377,7 @@
       margin: 0;
     }
 
-    /* ANIMACIÓN 1 (CUADRÍCULAS + DATOS) Y ANIMACIÓN 2 (WHATSAPP 8 MENSAJES CADA 2s) */
+    /* ANIMACIÓN 1 (CUADRÍCULAS + DATOS) Y ANIMACIÓN 2 (WHATSAPP 8 MENSAJES PAUSADOS + SONIDO) */
     .demo-portal-section {
       padding: 6px 0 24px;
     }
@@ -518,7 +518,7 @@
       z-index: 10;
       pointer-events: none;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .demo-cursor.click-pulse svg {
@@ -558,7 +558,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 295px;
+      max-height: 310px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -572,7 +572,7 @@
       display: none;
       opacity: 0;
       transform: translateY(8px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .demo-bubble.show {
@@ -1088,7 +1088,7 @@
       </div>
     </section>
 
-    <!-- SOLO 2 ANIMACIONES AL ABRIR: 1) CUADRÍCULAS SIN MARCAR + LLENADO LENTO (50%) 2) WHATSAPP 8 MENSAJES CADA 2s -->
+    <!-- SOLO 2 ANIMACIONES AL ABRIR: 1) CUADRÍCULAS SIN MARCAR + LLENADO PAUSADO 2) WHATSAPP 8 MENSAJES + SONIDO -->
     <section class="demo-portal-section" id="simulador-live">
       <div class="container">
         <div class="card">
@@ -1101,13 +1101,14 @@
             </div>
             <div class="demo-controls">
               <span style="font-size:0.78rem; color:var(--muted);" id="demoRunCounter">Ciclo 1 / 2</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDemoSound">🔊 Sonido: ON</button>
               <button type="button" class="btn btn-secondary btn-sm" id="btnDemoPause">⏸ Pausar</button>
               <button type="button" class="btn btn-primary btn-sm" id="btnDemoRestart">↻ Repetir</button>
             </div>
           </div>
 
           <div class="demo-stage-grid">
-            <!-- ANIMACIÓN 1: CUADRÍCULAS SIN MARCAR + CURSOR + LLENADO ALEATORIO AL 50% -->
+            <!-- ANIMACIÓN 1: CUADRÍCULAS SIN MARCAR + CURSOR + LLENADO ALEATORIO PAUSADO -->
             <div class="demo-portal-box" id="demoPortalBox">
               <div class="demo-cursor" id="demoCursor" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6">
@@ -1148,7 +1149,7 @@
               <button type="button" class="demo-send-btn" id="demoSendBtn">Enviar Solicitud de Cotización</button>
             </div>
 
-            <!-- ANIMACIÓN 2: CONVERSACIÓN DE 8 MENSAJES POR WHATSAPP (1 CADA 2 SEGUNDOS) -->
+            <!-- ANIMACIÓN 2: CONVERSACIÓN DE 8 MENSAJES POR WHATSAPP -->
             <div class="demo-wa-box">
               <div class="demo-wa-header">
                 <span>💬 WhatsApp · Contacto &lt; 1 min</span>
@@ -1877,7 +1878,7 @@
       window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     }
 
-    /* SIMULACIÓN EN VIVO: CUADRÍCULAS SIN MARCAR + LLENADO ALEATORIO (50% VELOCIDAD) + CHAT DE 8 MENSAJES CADA 2s */
+    /* SIMULACIÓN EN VIVO: CUADRÍCULAS SIN MARCAR + LLENADO PAUSADO + CHAT DE 8 MENSAJES (3.4s) + SONIDO WHATSAPP */
     (function initTwoAnimations() {
       const box = $('demoPortalBox');
       const cursor = $('demoCursor');
@@ -1890,6 +1891,7 @@
       const runCounter = $('demoRunCounter');
       const waThread = $('demoWaThread');
       const waMeta = $('demoWaMeta');
+      const btnSound = $('btnDemoSound');
       const btnPause = $('btnDemoPause');
       const btnRestart = $('btnDemoRestart');
 
@@ -1905,6 +1907,78 @@
       ];
 
       if (!box || !cursor || quadTiles.length === 0) return;
+
+      /* SINTETIZADOR DE SONIDO TIPO NOTIFICACIÓN DE WHATSAPP (WEB AUDIO API) */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (_) {}
+      }
+
+      ['click', 'touchstart', 'keydown'].forEach(evt => {
+        document.addEventListener(evt, ensureAudioContext, { once: true, passive: true });
+      });
+
+      function playWhatsappSound(isVendor) {
+        if (!soundEnabled) return;
+        try {
+          ensureAudioContext();
+          if (!audioCtx || audioCtx.state !== 'running') return;
+
+          const now = audioCtx.currentTime;
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+
+          if (isVendor) {
+            /* Doble tono ascendente tipo mensaje entrante de WhatsApp */
+            osc1.frequency.setValueAtTime(587.33, now);       // D5
+            osc1.frequency.setValueAtTime(880.00, now + 0.09); // A5
+            osc2.frequency.setValueAtTime(1174.66, now + 0.09);
+          } else {
+            /* Pop suave tipo mensaje enviado */
+            osc1.frequency.setValueAtTime(440.00, now);        // A4
+            osc1.frequency.exponentialRampToValueAtTime(659.25, now + 0.11); // E5
+            osc2.frequency.setValueAtTime(659.25, now);
+          }
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.25);
+          osc2.stop(now + 0.25);
+        } catch (_) {}
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          btnSound.textContent = soundEnabled ? '🔊 Sonido: ON' : '🔇 Sonido: OFF';
+          if (soundEnabled) {
+            ensureAudioContext();
+            playWhatsappSound(true);
+          }
+        });
+      }
 
       const SCENARIOS = [
         {
@@ -2006,10 +2080,10 @@
 
       function triggerClick() {
         cursor.classList.add('click-pulse');
-        setTimeout(() => cursor.classList.remove('click-pulse'), 220);
+        setTimeout(() => cursor.classList.remove('click-pulse'), 240);
       }
 
-      /* Llenado pausado (50% de velocidad: 100ms por carácter) */
+      /* Llenado más pausado (130ms por carácter) */
       function typeText(el, fullText, speed, done) {
         el.textContent = '';
         el.classList.add('typing-active');
@@ -2057,9 +2131,9 @@
 
         const scenario = pickRandomScenario();
 
-        /* Recorrido breve por las 4 cuadrículas sin marcarlas */
+        /* Recorrido pausado por las 4 cuadrículas sin marcarlas */
         quadTiles.forEach((tile, idx) => {
-          const t = 400 + idx * 650;
+          const t = 500 + idx * 850;
           schedule(() => {
             quadTiles.forEach(x => x.classList.remove('hover-inspect'));
             tile.classList.add('hover-inspect');
@@ -2067,7 +2141,7 @@
           }, t);
         });
 
-        const formStart = 400 + quadTiles.length * 650 + 250;
+        const formStart = 500 + quadTiles.length * 850 + 350;
 
         schedule(() => {
           quadTiles.forEach(x => x.classList.remove('hover-inspect'));
@@ -2076,39 +2150,42 @@
         }, formStart);
 
         schedule(() => {
-          typeText(fieldName, scenario.nombre, 100, () => {
+          typeText(fieldName, scenario.nombre, 130, () => {
             schedule(() => {
               moveCursorTo(fieldPhone, 26, 12);
-            }, 350);
+            }, 450);
 
             schedule(() => {
-              typeText(fieldPhone, scenario.telefono, 100, () => {
+              typeText(fieldPhone, scenario.telefono, 130, () => {
                 schedule(() => {
                   moveCursorTo(fieldBusiness, 26, 12);
-                }, 350);
+                }, 450);
 
                 schedule(() => {
-                  typeText(fieldBusiness, scenario.empresa, 100, () => {
+                  typeText(fieldBusiness, scenario.empresa, 130, () => {
                     schedule(() => {
                       moveCursorTo(sendBtn, 120, 12);
                       statusText.textContent = 'Simulación ' + runNum + ' de ' + MAX_RUNS + ': Enviando petición...';
-                    }, 400);
+                    }, 500);
 
                     schedule(() => {
                       triggerClick();
                       sendBtn.textContent = '✓ Solicitud Enviada';
-                      statusText.textContent = 'Simulación ' + runNum + ' de ' + MAX_RUNS + ': Conversación por WhatsApp (2s entre mensajes)...';
+                      statusText.textContent = 'Simulación ' + runNum + ' de ' + MAX_RUNS + ': Conversación pausada por WhatsApp...';
                       waMeta.textContent = 'Atendiendo en vivo a ' + scenario.nombre + ' (' + scenario.empresa + ')';
 
-                      /* 2 segundos (2000ms) entre cada mensaje de administrador y cliente */
+                      /* 3.4 segundos (3400ms) entre cada mensaje + sonido de notificación WhatsApp */
                       scenario.chat.forEach((line, msgIdx) => {
                         schedule(() => {
                           const bubble = waBubbles[msgIdx];
+                          const isVendor = (msgIdx % 2 === 1);
                           if (bubble) {
                             bubble.textContent = line;
                             bubble.classList.add('show');
                             if (waThread) waThread.scrollTop = waThread.scrollHeight;
                           }
+                          playWhatsappSound(isVendor);
+
                           if (msgIdx === scenario.chat.length - 1) {
                             waMeta.textContent = 'Cotización enviada por WhatsApp · Conversación finalizada';
                             schedule(() => {
@@ -2119,21 +2196,22 @@
                                 if (btnPause) btnPause.textContent = '▶ Reanudar';
                                 statusText.textContent = 'Simulación completada (2 de 2). Pulsa "Repetir" si deseas ver otro caso aleatorio.';
                               }
-                            }, 2800);
+                            }, 4000);
                           }
-                        }, msgIdx * 2000);
+                        }, msgIdx * 3400);
                       });
-                    }, 1050);
+                    }, 1250);
                   });
-                }, 800);
+                }, 900);
               });
-            }, 800);
+            }, 900);
           });
-        }, formStart + 600);
+        }, formStart + 700);
       }
 
       if (btnPause) {
         btnPause.addEventListener('click', () => {
+          ensureAudioContext();
           running = !running;
           btnPause.textContent = running ? '⏸ Pausar' : '▶ Reanudar';
           if (running) {
@@ -2147,6 +2225,7 @@
 
       if (btnRestart) {
         btnRestart.addEventListener('click', () => {
+          ensureAudioContext();
           running = true;
           if (btnPause) btnPause.textContent = '⏸ Pausar';
           runCycle(1);
