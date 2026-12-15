@@ -413,26 +413,21 @@
       margin-bottom: 18px;
     }
 
-    .module-chip {
+    .service-window {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 13px;
+      gap: 10px;
+      padding: 14px;
       border-radius: 13px;
       background: var(--bg-elevated);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-      user-select: none;
     }
 
-    .module-chip:hover {
+    .service-window:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      background: rgba(23, 32, 51, 0.96);
       transform: translateY(-1px);
-    }
-
-    .module-chip.selected {
-      background: rgba(6, 182, 212, 0.12);
-      border-color: rgba(6, 182, 212, 0.58);
     }
 
     .module-visual {
@@ -446,8 +441,8 @@
     }
 
     .module-visual svg {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       stroke: #67E8F9;
       fill: none;
       stroke-width: 1.8;
@@ -455,33 +450,19 @@
       stroke-linejoin: round;
     }
 
-    .module-top-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .module-chip input[type="checkbox"] {
-      margin-top: 3px;
-      accent-color: var(--primary);
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
     .module-title {
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       display: block;
       color: var(--text);
+      margin-bottom: 4px;
     }
 
     .module-sub {
-      font-size: 0.75rem;
+      font-size: 0.77rem;
       color: var(--muted);
       display: block;
-      margin-top: 3px;
-      line-height: 1.38;
+      line-height: 1.45;
     }
 
     .client-box {
@@ -822,7 +803,7 @@
           <div class="pill-alert">⚡ ALERTAS DE PEDIDOS EN &lt; 1 MINUTO</div>
           <h1>TU NEGOCIO EN TIEMPO REAL: <span>WEB + APP ANDROID</span></h1>
           <p id="heroSubtitle">
-            Por Automatizaciones KS: Diseñamos tu catálogo web con carrito para ventas, dominio propio, cruce de inventario y balances, gestión de usuarios, estadísticas en tiempo real y app Android sincronizada para recibir alertas al instante.
+            Por Automatizaciones KS: Diseñamos tu catálogo web con carrito para ventas, dominio propio, cruce de inventario y balances, facturación y guías, agenda de la entidad, gestión de usuarios, estadísticas en tiempo real y app Android sincronizada para recibir alertas al instante.
           </p>
           <div class="hero-cta">
             <a href="#constructor" class="btn btn-primary">Cotizar mi Sistema Web + App</a>
@@ -855,8 +836,8 @@
                   <div>Cruce Inventario</div>
                 </div>
                 <div class="mini-item">
-                  <div class="mini-thumb">STATS</div>
-                  <div>Balances y Roles</div>
+                  <div class="mini-thumb">AGENDA</div>
+                  <div>Facturas + Calendario</div>
                 </div>
               </div>
               <div class="mini-sync-bar">
@@ -885,122 +866,122 @@
       <div class="container">
         <div class="card">
           <div class="card-header">
-            <h2>ARMA TU SISTEMA A MEDIDA — FUNCIONES Y PROPIEDADES</h2>
-            <p>Explora lo que incluye cada función y marca las que deseas cotizar para tu negocio.</p>
+            <h2>ARMA TU SISTEMA A MEDIDA — FUNCIONES Y SERVICIOS</h2>
+            <p>Conoce todo lo que incluye cada servicio y cuéntanos qué necesitas para cotizar tu sistema a medida.</p>
           </div>
 
           <div class="modules-grid" id="modulesList">
             <!-- 1. Catálogo con Carrito de Compras -->
-            <label class="module-chip selected">
+            <div class="service-window">
               <div class="module-visual">
                 <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.2 11h10.6l2-8H6.2"/></svg>
               </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="Catálogo Web con Carrito de Compras para Productos" checked />
-                <span>
-                  <span class="module-title">Catálogo + Carrito</span>
-                  <span class="module-sub">Ideal para empresas que venden productos; el cliente arma su pedido y lo envía ordenado.</span>
+              <div>
+                <span class="module-title">Catálogo + Carrito</span>
+                <span class="module-sub">
+                  Ideal para empresas que venden productos; el cliente arma su pedido con cantidades y variantes desde móvil o PC.
+                  Genera resúmenes claros y ordenados para atender más rápido sin depender de mensajes sueltos.
                 </span>
               </div>
-            </label>
+            </div>
 
             <!-- 2. Dominio Personalizado (SSL + Redirecciones) -->
-            <label class="module-chip selected">
+            <div class="service-window">
               <div class="module-visual">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
               </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="Dominio Personalizado, SSL Automático y Redirecciones" checked />
-                <span>
-                  <span class="module-title">Dominio Personalizado</span>
-                  <span class="module-sub">Tu marca en su propio dominio con HTTPS automático, subdominios y redirecciones limpias.</span>
+              <div>
+                <span class="module-title">Dominio Personalizado</span>
+                <span class="module-sub">
+                  Publica tu marca en su propio dominio con certificado HTTPS automático, subdominios y redirecciones limpias.
+                  Proyecta mayor confianza y orden en cada enlace compartido con clientes, aliados o campañas.
                 </span>
               </div>
-            </label>
+            </div>
 
             <!-- 3. App Android de Control -->
-            <label class="module-chip selected">
+            <div class="service-window">
               <div class="module-visual">
                 <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M10 6h4"/></svg>
               </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="App Android de Control (Alertas en Tiempo Real < 1 min)" checked />
-                <span>
-                  <span class="module-title">App Android de Control</span>
-                  <span class="module-sub">Recibe alertas inmediatas cuando entra un pedido o solicitud y gestiona desde tu celular.</span>
+              <div>
+                <span class="module-title">App Android de Control</span>
+                <span class="module-sub">
+                  Recibe alertas inmediatas cuando entra un pedido o solicitud y revisa movimientos desde tu celular Android.
+                  Mantén el control operativo en movimiento sin tener que estar pegado al computador todo el día.
                 </span>
               </div>
-            </label>
+            </div>
 
             <!-- 4. Cruce de Inventario -->
-            <label class="module-chip selected">
+            <div class="service-window">
               <div class="module-visual">
                 <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
               </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="Inventario y Cruce de Stock en Tiempo Real" checked />
-                <span>
-                  <span class="module-title">Cruce de Inventario</span>
-                  <span class="module-sub">Control de existencias, variantes y actualización sincronizada al registrar movimientos.</span>
+              <div>
+                <span class="module-title">Cruce de Inventario</span>
+                <span class="module-sub">
+                  Controla existencias, lotes, entradas y salidas con actualización sincronizada al registrar movimientos.
+                  Evita vender sin stock y detecta a tiempo qué productos requieren reposición o ajuste.
                 </span>
               </div>
-            </label>
+            </div>
 
             <!-- 5. Cruce de Balances -->
-            <label class="module-chip">
+            <div class="service-window">
               <div class="module-visual">
                 <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M6 14h12M8 19h8"/></svg>
               </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="Cruce de Balances, Ingresos y Control de Caja" />
-                <span>
-                  <span class="module-title">Cruce de Balances</span>
-                  <span class="module-sub">Compara pedidos, cobros, métodos de pago y egresos para tener claridad financiera.</span>
+              <div>
+                <span class="module-title">Cruce de Balances</span>
+                <span class="module-sub">
+                  Concilia pedidos, cobros por distintos métodos de pago y egresos operativos en una vista clara.
+                  Facilita el seguimiento de caja, rentabilidad y cuadres diarios o mensuales sin hojas dispersas.
                 </span>
               </div>
-            </label>
+            </div>
 
-            <!-- 6. Gestión de Usuarios -->
-            <label class="module-chip">
+            <!-- 6. Facturación, Recibos, Guías y Facturas -->
+            <div class="service-window">
               <div class="module-visual">
-                <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M16 19a4.5 4.5 0 0 1 5-4.4"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
               </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="Gestión de Usuarios, Roles y Controles de Acceso" />
-                <span>
-                  <span class="module-title">Gestión de Usuarios</span>
-                  <span class="module-sub">Define roles, permisos y controles internos para tu equipo de trabajo.</span>
+              <div>
+                <span class="module-title">Facturación, Recibos y Guías</span>
+                <span class="module-sub">
+                  Organiza la emisión y registro de facturas, recibos de cobro y guías de despacho o entrega.
+                  Vincula cada comprobante con su cliente y movimiento para auditar entregas y pagos fácilmente.
                 </span>
               </div>
-            </label>
+            </div>
 
-            <!-- 7. Estadísticas e Historial -->
-            <label class="module-chip">
+            <!-- 7. Gestión de Agenda y Calendario de la Entidad -->
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h4"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Agenda y Calendario</span>
+                <span class="module-sub">
+                  Administra el calendario de la entidad para citas, reservas, turnos, visitas o despachos programados.
+                  Evita choques de horario y mantén a tu equipo alineado con las actividades del día y la semana.
+                </span>
+              </div>
+            </div>
+
+            <!-- 8. Gestión de Usuarios, Estadísticas y Primer Contacto -->
+            <div class="service-window">
               <div class="module-visual">
                 <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-2"/></svg>
               </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="Estadísticas, Historial y Respaldo en Sheets/Drive" />
-                <span>
-                  <span class="module-title">Estadísticas e Historial</span>
-                  <span class="module-sub">Consulta métricas de actividad, registros anteriores y respaldo ordenado en hojas y Drive.</span>
+              <div>
+                <span class="module-title">Usuarios, Estadísticas y &lt; 1 Min</span>
+                <span class="module-sub">
+                  Define roles y permisos por usuario, consulta estadísticas e historial y responde en &lt; 1 minuto.
+                  Todo respaldado de forma ordenada con avisos directos para operar con agilidad desde cualquier lugar.
                 </span>
               </div>
-            </label>
-
-            <!-- 8. Respuesta en Primer Contacto < 1 min -->
-            <label class="module-chip">
-              <div class="module-visual">
-                <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-              </div>
-              <div class="module-top-row">
-                <input type="checkbox" value="Respuesta en Primer Contacto (< 1 min) y Avisos WhatsApp" />
-                <span>
-                  <span class="module-title">Primer Contacto &lt; 1 Min</span>
-                  <span class="module-sub">Flujo ágil para responder rápido en el primer contacto y enviar resumen directo a WhatsApp.</span>
-                </span>
-              </div>
-            </label>
+            </div>
           </div>
 
           <!-- DATOS DEL CLIENTE Y EMPRENDIMIENTO -->
@@ -1053,7 +1034,7 @@
 
           <div style="margin-bottom:14px;">
             <label class="field-label" for="quoteNotes">Cuéntanos por escrito qué necesitas (opcional)</label>
-            <textarea id="quoteNotes" class="textarea-ctrl" placeholder="Ej: Quiero un catálogo con carrito de compras, control de inventario, balances y que me avise al llegar un pedido..."></textarea>
+            <textarea id="quoteNotes" class="textarea-ctrl" placeholder="Ej: Necesito catálogo con carrito, facturación/recibos/guías, agenda de la entidad, inventario y balances..."></textarea>
           </div>
 
           <button type="button" class="btn btn-primary" id="btnSubmitQuote" style="width:100%;">
@@ -1230,7 +1211,7 @@
             <span class="id-tag">Quiénes somos</span>
             <h3>Soluciones reales para negocios en movimiento</h3>
             <p>
-              En Automatizaciones KS construimos sitios web, aplicaciones Android sincronizadas y automatizaciones adaptadas a cómo trabaja cada emprendedor, conectando pedidos, inventario, balances y atención sin enredos.
+              En Automatizaciones KS construimos sitios web, aplicaciones Android sincronizadas y automatizaciones adaptadas a cómo trabaja cada emprendedor, conectando pedidos, inventario, balances, agenda, comprobantes y atención sin enredos.
             </p>
           </article>
 
@@ -1510,6 +1491,17 @@
       'CANCELADO'
     ];
 
+    const SERVICE_CATALOG_NAMES = [
+      'Catálogo + Carrito',
+      'Dominio Personalizado',
+      'App Android de Control',
+      'Cruce de Inventario',
+      'Cruce de Balances',
+      'Facturación, Recibos y Guías',
+      'Agenda y Calendario',
+      'Usuarios, Estadísticas y < 1 Min'
+    ];
+
     const state = {
       config: {
         nombre_tienda: 'Automatizaciones KS',
@@ -1597,13 +1589,6 @@
       }
     }
 
-    document.querySelectorAll('#modulesList .module-chip').forEach(chip => {
-      const cb = chip.querySelector('input[type="checkbox"]');
-      cb.addEventListener('change', () => {
-        chip.classList.toggle('selected', cb.checked);
-      });
-    });
-
     $('countryCode').addEventListener('change', () => {
       $('customCodeWrap').style.display = $('countryCode').value === 'other' ? 'block' : 'none';
     });
@@ -1631,14 +1616,7 @@
       const displayPhone = '+' + code + ' ' + localPhone;
       const email = $('clientEmail').value.trim();
       const businessInfo = $('businessInfo').value.trim();
-      const selectedModules = Array.from(document.querySelectorAll('#modulesList input[type="checkbox"]:checked'))
-        .map(cb => cb.value);
       const notes = $('quoteNotes').value.trim();
-
-      if (selectedModules.length === 0 && !notes && !businessInfo) {
-        fb.innerHTML = '<span class="fb-err">Selecciona al menos una función o cuéntanos tu emprendimiento para cotizar.</span>';
-        return;
-      }
 
       const btn = $('btnSubmitQuote');
       btn.disabled = true;
@@ -1659,9 +1637,9 @@
           cliente_telefono: fullPhone,
           modalidad_entrega: 'Reunión Online / Entrega Digital',
           metodo_pago: 'Por cotizar',
-          detalle_items: detallePartes.join(' | '),
-          items: selectedModules.map((mod, idx) => ({
-            id: 'MOD-' + (idx + 1),
+          detalle_items: detallePartes.join(' | ') || 'Consulta sistema web + app',
+          items: SERVICE_CATALOG_NAMES.map((mod, idx) => ({
+            id: 'SRV-' + (idx + 1),
             nombre: mod,
             cantidad: 1,
             precio_usd: 0,
@@ -1682,8 +1660,7 @@
         '• WhatsApp: ' + displayPhone + '\n' +
         (email ? '• Correo/Gmail: ' + email + '\n' : '') +
         (businessInfo ? '• Emprendimiento: ' + businessInfo + '\n' : '') +
-        '• Funciones: ' + (selectedModules.join(', ') || 'A medida') + '\n' +
-        (notes ? '• Detalle: ' + notes : '');
+        (notes ? '• Detalle: ' + notes : '• Detalle: Consulta general sobre funciones y servicios');
 
       $('quoteNotes').value = '';
       btn.disabled = false;
