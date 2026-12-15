@@ -246,7 +246,7 @@
       color: var(--muted);
     }
 
-    /* MOCKUP LAPTOP + PHONE + ANIMACIONES */
+    /* MOCKUP LAPTOP + PHONE */
     .device-stage {
       position: relative;
       padding: 12px 16px 24px 0;
@@ -308,14 +308,6 @@
       border-radius: 9px;
       padding: 8px;
       font-size: 0.72rem;
-      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .mini-item.pulse-active {
-      border-color: var(--primary);
-      background: rgba(6, 182, 212, 0.18);
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
     }
 
     .mini-thumb {
@@ -342,21 +334,6 @@
       font-weight: 700;
     }
 
-    .live-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10B981;
-      margin-right: 6px;
-      animation: livePulse 1.1s infinite;
-    }
-
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      50% { opacity: 0.45; transform: scale(1.4); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-    }
-
     .laptop-base {
       height: 10px;
       background: linear-gradient(180deg, #334155, #1E293B);
@@ -368,32 +345,20 @@
       position: relative;
       margin-top: -46px;
       margin-left: auto;
-      width: min(275px, 88%);
+      width: min(265px, 86%);
       background: #0F172A;
-      border: 2px solid rgba(6, 182, 212, 0.55);
+      border: 2px solid rgba(6, 182, 212, 0.45);
       border-radius: 22px;
       padding: 12px;
       box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65);
-      animation: phoneFloatBob 3.2s ease-in-out infinite;
-    }
-
-    @keyframes phoneFloatBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
     }
 
     .phone-notif {
       background: #172033;
-      border: 1px solid rgba(6, 182, 212, 0.45);
+      border: 1px solid rgba(6, 182, 212, 0.4);
       border-radius: 14px;
       padding: 10px;
       font-size: 0.76rem;
-      animation: notifPop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes notifPop {
-      0% { opacity: 0.25; transform: translateY(8px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .phone-notif-title {
@@ -412,147 +377,214 @@
       margin: 0;
     }
 
-    /* SIMULADOR ANIMADO DE AUTOMATIZACIÓN */
-    .sim-section {
+    /* SOLO 2 ANIMACIONES: 1) PORTAL CON CURSOR + 2) WHATSAPP < 1 MIN */
+    .demo-portal-section {
       padding: 6px 0 24px;
     }
 
-    .sim-top-bar {
+    .demo-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .sim-tabs {
+    .demo-controls {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      align-items: center;
     }
 
-    .sim-tab {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .sim-tab.active {
-      background: rgba(6, 182, 212, 0.18);
-      border-color: var(--primary);
-      color: #67E8F9;
-      box-shadow: 0 0 18px rgba(6, 182, 212, 0.2);
-    }
-
-    .sim-flow-grid {
+    .demo-stage-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
+      align-items: stretch;
     }
 
-    .sim-step-card {
-      background: var(--bg-elevated);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 13px;
-      padding: 14px;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .demo-portal-box {
       position: relative;
+      background: #0F172A;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 16px;
       overflow: hidden;
     }
 
-    .sim-step-card.active-step {
-      border-color: var(--primary);
-      background: linear-gradient(160deg, rgba(6, 182, 212, 0.22), rgba(59, 130, 246, 0.14));
-      box-shadow: 0 14px 32px rgba(6, 182, 212, 0.28);
-      transform: translateY(-6px) scale(1.02);
-    }
-
-    .sim-step-card.active-step::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.14) 50%, transparent 75%);
-      animation: shimmerSweep 1.6s infinite;
-      pointer-events: none;
-    }
-
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    .sim-step-card.done-step {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.06);
-    }
-
-    .sim-step-num {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #67E8F9;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
+    .demo-portal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .sim-badge-live {
-      background: rgba(6, 182, 212, 0.25);
-      border: 1px solid rgba(6, 182, 212, 0.6);
-      color: #A5F3FC;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      animation: badgePulse 1.2s infinite;
-    }
-
-    @keyframes badgePulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
-
-    .sim-step-card h4 {
-      font-size: 0.92rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .sim-step-card p {
       font-size: 0.78rem;
       color: var(--muted);
-      line-height: 1.42;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
-    .sim-progress-track {
-      height: 7px;
-      background: rgba(148, 163, 184, 0.16);
+    .demo-cart-pill {
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67E8F9;
+      padding: 3px 10px;
       border-radius: 999px;
-      overflow: hidden;
-      position: relative;
+      font-weight: 800;
+      font-size: 0.75rem;
     }
 
-    .sim-progress-fill {
+    .demo-product-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #172033;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .demo-product-card.is-selected {
+      border-color: var(--primary);
+      background: rgba(6, 182, 212, 0.14);
+    }
+
+    .demo-add-btn {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #031018;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .demo-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .demo-field {
+      background: #0B1120;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      min-height: 34px;
+      color: #F8FAFC;
+      transition: border-color 0.25s ease;
+    }
+
+    .demo-field.typing-active {
+      border-color: #38BDF8;
+    }
+
+    .demo-send-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #031018;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .demo-cursor {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      width: 22px;
+      height: 22px;
+      z-index: 10;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demo-cursor.click-pulse svg {
+      transform: scale(0.82);
+    }
+
+    .demo-cursor svg {
+      width: 100%;
       height: 100%;
-      width: 25%;
-      background: linear-gradient(90deg, var(--primary), #38BDF8, var(--accent));
-      background-size: 200% 100%;
-      animation: barFlow 1.8s linear infinite;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.15s ease;
     }
 
-    @keyframes barFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+    .demo-wa-box {
+      background: #0F172A;
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-wa-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #4ADE80;
+    }
+
+    .demo-wa-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 155px;
+    }
+
+    .demo-bubble {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .demo-bubble.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .demo-bubble.client-msg {
+      align-self: flex-end;
+      background: #1E293B;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #E2E8F0;
+    }
+
+    .demo-bubble.vendor-msg {
+      align-self: flex-start;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #DCFCE7;
+      animation: waAlertGlow 1.6s ease-in-out infinite;
+    }
+
+    @keyframes waAlertGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35); }
+      50% { box-shadow: 0 0 16px 2px rgba(74, 222, 128, 0.18); }
+    }
+
+    .demo-wa-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
     }
 
     /* CONSTRUCTOR SECTION */
@@ -933,16 +965,16 @@
     }
 
     @media (max-width: 1020px) {
-      .modules-grid,
-      .sim-flow-grid {
+      .modules-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 920px) {
       .hero-grid,
+      .demo-stage-grid,
+      .demo-fields-grid,
       .modules-grid,
-      .sim-flow-grid,
       .other-grid,
       .identity-grid,
       .trust-strip,
@@ -1005,24 +1037,24 @@
             <div class="laptop-screen">
               <div class="mini-store-top">
                 <span>panel.automatizacionesks.com</span>
-                <span id="heroSimLabel"><span class="live-dot"></span>Flujo activo</span>
+                <span>En tiempo real</span>
               </div>
               <div class="mini-grid">
-                <div class="mini-item pulse-active" id="heroNode1">
+                <div class="mini-item">
                   <div class="mini-thumb">CATÁLOGO</div>
                   <div>Carrito + Web</div>
                 </div>
-                <div class="mini-item" id="heroNode2">
+                <div class="mini-item">
                   <div class="mini-thumb">STOCK</div>
                   <div>Inventario + Caja</div>
                 </div>
-                <div class="mini-item" id="heroNode3">
+                <div class="mini-item">
                   <div class="mini-thumb">AGENDA</div>
                   <div>Guías + Calendario</div>
                 </div>
               </div>
               <div class="mini-sync-bar">
-                <span><span class="live-dot"></span>Primer contacto &lt; 1 min</span>
+                <span>Primer contacto &lt; 1 min</span>
                 <span>Sheets + Drive</span>
               </div>
             </div>
@@ -1030,39 +1062,85 @@
           <div class="laptop-base"></div>
 
           <div class="phone-float">
-            <div class="phone-notif" id="heroPhoneNotif">
+            <div class="phone-notif">
               <div class="phone-notif-title">
-                <span id="heroNotifTitle">🔔 NUEVO PEDIDO #KS-208</span>
+                <span>🔔 NUEVO PEDIDO #KS-208</span>
                 <span>&lt; 1m</span>
               </div>
-              <p id="heroNotifBody">Carrito recibido, stock descontado y alerta enviada a tu app Android.</p>
+              <p>Carrito recibido, stock descontado y alerta enviada a tu app Android.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SIMULADOR ANIMADO DE AUTOMATIZACIÓN -->
-    <section class="sim-section" id="simulador-live">
+    <!-- SOLO 2 ANIMACIONES AL ABRIR: 1) PORTAL CON CURSOR + 2) CONTACTO POR WHATSAPP < 1 MIN -->
+    <section class="demo-portal-section" id="simulador-live">
       <div class="container">
         <div class="card">
-          <div class="sim-top-bar">
+          <div class="demo-top">
             <div>
-              <h2>EJEMPLO DE AUTOMATIZACIÓN EN TIEMPO REAL</h2>
-              <p style="color:var(--muted); font-size:0.88rem;">Observa cómo se conectan los pasos automáticamente y cambia entre escenarios de negocio.</p>
+              <h2>AUTOMATIZACIÓN EN VIVO: DEL PEDIDO AL WHATSAPP EN &lt; 1 MIN</h2>
+              <p style="color:var(--muted); font-size:0.88rem;" id="demoStatusText">
+                Paso 1: Usuario moviendo el cursor hacia el producto...
+              </p>
             </div>
-            <div class="sim-tabs" id="simScenarioTabs">
-              <button type="button" class="sim-tab active" data-scenario="tienda">🛒 Tienda con Carrito</button>
-              <button type="button" class="sim-tab" data-scenario="agenda">📅 Agenda + Facturación</button>
-              <button type="button" class="sim-tab" data-scenario="operacion">📊 Inventario + Balances</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="btnToggleSimAnim">⏸ Pausar</button>
+            <div class="demo-controls">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDemoPause">⏸ Pausar</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnDemoRestart">↻ Repetir</button>
             </div>
           </div>
 
-          <div class="sim-flow-grid" id="simStepsGrid"></div>
+          <div class="demo-stage-grid">
+            <!-- ANIMACIÓN 1: PORTAL CON CURSOR MOVIÉNDOSE Y LLENANDO DATOS -->
+            <div class="demo-portal-box" id="demoPortalBox">
+              <div class="demo-cursor" id="demoCursor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6">
+                  <path d="M4 2l15 10-6.5 1.8L16 20l-3.2 1.4-3.4-6.3L4 19V2z" />
+                </svg>
+              </div>
 
-          <div class="sim-progress-track" aria-hidden="true">
-            <div class="sim-progress-fill" id="simProgressFill"></div>
+              <div class="demo-portal-header">
+                <span>automatizacionesks.com · Catálogo</span>
+                <span class="demo-cart-pill" id="demoCartBadge">🛒 Carrito: 0</span>
+              </div>
+
+              <div class="demo-product-card" id="demoProductCard">
+                <div>
+                  <strong style="font-size:0.86rem; display:block;">Web + App Android Sincronizada</strong>
+                  <span style="font-size:0.75rem; color:var(--muted);">Inventario + Alertas en &lt; 1 min</span>
+                </div>
+                <button type="button" class="demo-add-btn" id="demoAddBtn">+ Agregar</button>
+              </div>
+
+              <div class="demo-fields-grid">
+                <div class="demo-field" id="demoFieldName">Nombre...</div>
+                <div class="demo-field" id="demoFieldPhone">+1 WhatsApp...</div>
+              </div>
+
+              <button type="button" class="demo-send-btn" id="demoSendBtn">Enviar Pedido</button>
+            </div>
+
+            <!-- ANIMACIÓN 2: CONTACTO POR WHATSAPP EN < 1 MIN -->
+            <div class="demo-wa-box">
+              <div class="demo-wa-header">
+                <span>💬 WhatsApp · Respuesta &lt; 1 min</span>
+                <span style="font-size:0.72rem; color:#86EFAC;">EN LÍNEA</span>
+              </div>
+
+              <div class="demo-wa-thread">
+                <div class="demo-bubble client-msg" id="demoBubbleClient">
+                  Hola, acabo de pedir <strong>Web + App Android</strong> a nombre de Carlos Mendoza (+1 3051234567).
+                </div>
+                <div class="demo-bubble vendor-msg" id="demoBubbleVendor">
+                  ¡Hola Carlos! Recibimos tu pedido al instante. Soy del equipo de Automatizaciones KS, te contacto en menos de 1 minuto para coordinar.
+                </div>
+              </div>
+
+              <div class="demo-wa-meta" id="demoWaMeta">
+                Esperando envío del pedido desde la web...
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1709,90 +1787,6 @@
       'Usuarios, Estadísticas y < 1 Min'
     ];
 
-    const SIM_SCENARIOS = {
-      tienda: {
-        notifTitle: '🔔 NUEVO PEDIDO #KS-208',
-        notifBody: 'Carrito recibido, stock descontado y alerta enviada a tu app Android.',
-        heroNode: 1,
-        steps: [
-          {
-            tag: 'Paso 1 · Web',
-            title: 'Pedido desde Carrito',
-            desc: 'El cliente selecciona productos, cantidades y confirma su compra desde su teléfono o PC.'
-          },
-          {
-            tag: 'Paso 2 · Stock',
-            title: 'Cruce de Inventario',
-            desc: 'El sistema descuenta existencias automáticamente y verifica disponibilidad sin errores.'
-          },
-          {
-            tag: 'Paso 3 · Documentos',
-            title: 'Recibo y Guía Lista',
-            desc: 'Se genera el recibo de cobro, la factura o guía de despacho vinculada al cliente.'
-          },
-          {
-            tag: 'Paso 4 · App < 1m',
-            title: 'Alerta en App Android',
-            desc: 'Recibes la notificación al instante en tu móvil para despachar y cerrar la venta.'
-          }
-        ]
-      },
-      agenda: {
-        notifTitle: '📅 CITA + FACTURA #AG-412',
-        notifBody: 'Horario reservado en calendario de la entidad y recibo generado al cliente.',
-        heroNode: 3,
-        steps: [
-          {
-            tag: 'Paso 1 · Reserva',
-            title: 'Agenda de la Entidad',
-            desc: 'El cliente o asesor selecciona fecha y bloque disponible sin choques de horario.'
-          },
-          {
-            tag: 'Paso 2 · Validación',
-            title: 'Asignación y Roles',
-            desc: 'Se asigna responsable según permisos de usuario y se registra el historial operativo.'
-          },
-          {
-            tag: 'Paso 3 · Facturación',
-            title: 'Emisión de Comprobante',
-            desc: 'Se prepara la factura, recibo o guía asociada al servicio agendado.'
-          },
-          {
-            tag: 'Paso 4 · Seguimiento',
-            title: 'Recordatorio y Alerta',
-            desc: 'Confirmación rápida al cliente y aviso inmediato en tu panel y app Android.'
-          }
-        ]
-      },
-      operacion: {
-        notifTitle: '📊 BALANCE + STOCK OK',
-        notifBody: 'Cruce diario conciliado: ingresos, egresos y reposición de inventario al día.',
-        heroNode: 2,
-        steps: [
-          {
-            tag: 'Paso 1 · Movimientos',
-            title: 'Registro Unificado',
-            desc: 'Cada venta, cobro o compra de mercancía queda centralizada en tiempo real.'
-          },
-          {
-            tag: 'Paso 2 · Finanzas',
-            title: 'Cruce de Balances',
-            desc: 'Compara ingresos por método de pago contra egresos para ver utilidad real.'
-          },
-          {
-            tag: 'Paso 3 · Control',
-            title: 'Auditoría y Estadísticas',
-            desc: 'Visualiza métricas históricas, movimientos por usuario y respaldo ordenado.'
-          },
-          {
-            tag: 'Paso 4 · Acción',
-            title: 'Aviso de Reposición',
-            desc: 'Alerta preventiva cuando un artículo baja del mínimo para reponer a tiempo.'
-          }
-        ]
-      }
-    };
-
     const state = {
       config: {
         nombre_tienda: 'Automatizaciones KS',
@@ -1802,10 +1796,6 @@
         estados_cotizacion: DEFAULT_STATES
       },
       selectedPlan: '1 Mes',
-      simScenario: 'tienda',
-      simStepIndex: 0,
-      simRunning: true,
-      simTimer: null,
       adminPin: '',
       adminOrders: [],
       activeFilter: 'TODOS'
@@ -1858,82 +1848,164 @@
       window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     }
 
-    /* SIMULADOR ANIMADO EN VIVO */
-    function renderSimulator() {
-      const sc = SIM_SCENARIOS[state.simScenario] || SIM_SCENARIOS.tienda;
-      const grid = $('simStepsGrid');
+    /* SOLO 2 ANIMACIONES AL ABRIR: 1) PORTAL CON CURSOR + 2) WHATSAPP < 1 MIN */
+    (function initTwoAnimations() {
+      const box = $('demoPortalBox');
+      const cursor = $('demoCursor');
+      const productCard = $('demoProductCard');
+      const addBtn = $('demoAddBtn');
+      const cartBadge = $('demoCartBadge');
+      const fieldName = $('demoFieldName');
+      const fieldPhone = $('demoFieldPhone');
+      const sendBtn = $('demoSendBtn');
+      const statusText = $('demoStatusText');
+      const bubbleClient = $('demoBubbleClient');
+      const bubbleVendor = $('demoBubbleVendor');
+      const waMeta = $('demoWaMeta');
+      const btnPause = $('btnDemoPause');
+      const btnRestart = $('btnDemoRestart');
 
-      grid.innerHTML = sc.steps.map((st, idx) => {
-        const isActive = idx === state.simStepIndex;
-        const isDone = idx < state.simStepIndex;
-        const cls = 'sim-step-card' + (isActive ? ' active-step' : (isDone ? ' done-step' : ''));
-        const badge = isActive
-          ? '<span class="sim-badge-live">● EN VIVO</span>'
-          : (isDone ? '✓ LISTO' : 'SIGUIENTE');
-        return (
-          '<div class="' + cls + '" data-sim-step="' + idx + '" style="cursor:pointer;">' +
-            '<div class="sim-step-num">' +
-              '<span>' + st.tag + '</span>' +
-              '<span>' + badge + '</span>' +
-            '</div>' +
-            '<h4>' + st.title + '</h4>' +
-            '<p>' + st.desc + '</p>' +
-          '</div>'
-        );
-      }).join('');
+      if (!box || !cursor) return;
 
-      grid.querySelectorAll('[data-sim-step]').forEach(card => {
-        card.addEventListener('click', () => {
-          state.simStepIndex = Number(card.dataset.simStep) || 0;
-          renderSimulator();
-        });
-      });
+      let running = true;
+      let timers = [];
 
-      const pct = ((state.simStepIndex + 1) / sc.steps.length) * 100;
-      $('simProgressFill').style.width = pct + '%';
+      function clearAllTimers() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+      }
 
-      /* Sincronizar también la tarjeta visual del Hero */
-      [1, 2, 3].forEach(n => {
-        const el = $('heroNode' + n);
-        if (el) el.classList.toggle('pulse-active', n === sc.heroNode);
-      });
-      $('heroNotifTitle').textContent = sc.notifTitle;
-      $('heroNotifBody').textContent = sc.notifBody;
-    }
+      function schedule(fn, delay) {
+        const id = setTimeout(() => {
+          if (running) fn();
+        }, delay);
+        timers.push(id);
+      }
 
-    function startSimulatorLoop() {
-      if (state.simTimer) clearInterval(state.simTimer);
-      state.simTimer = setInterval(() => {
-        if (!state.simRunning) return;
-        const keys = Object.keys(SIM_SCENARIOS);
-        if (state.simStepIndex < 3) {
-          state.simStepIndex += 1;
-        } else {
-          state.simStepIndex = 0;
-          const nextIdx = (keys.indexOf(state.simScenario) + 1) % keys.length;
-          state.simScenario = keys[nextIdx];
-          document.querySelectorAll('#simScenarioTabs .sim-tab').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.scenario === state.simScenario);
-          });
+      function moveCursorTo(targetEl, offsetX = 16, offsetY = 12) {
+        if (!targetEl) return;
+        const boxRect = box.getBoundingClientRect();
+        const elRect = targetEl.getBoundingClientRect();
+        const x = Math.max(8, (elRect.left - boxRect.left) + offsetX);
+        const y = Math.max(8, (elRect.top - boxRect.top) + offsetY);
+        cursor.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+      }
+
+      function triggerClick() {
+        cursor.classList.add('click-pulse');
+        setTimeout(() => cursor.classList.remove('click-pulse'), 220);
+      }
+
+      function typeText(el, fullText, speed, done) {
+        el.textContent = '';
+        el.classList.add('typing-active');
+        let i = 0;
+        function step() {
+          if (!running) return;
+          if (i < fullText.length) {
+            el.textContent += fullText.charAt(i);
+            i++;
+            const id = setTimeout(step, speed);
+            timers.push(id);
+          } else {
+            el.classList.remove('typing-active');
+            if (done) done();
+          }
         }
-        renderSimulator();
-      }, 2000);
-    }
+        step();
+      }
 
-    document.querySelectorAll('#simScenarioTabs .sim-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('#simScenarioTabs .sim-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        state.simScenario = tab.dataset.scenario || 'tienda';
-        state.simStepIndex = 0;
-        renderSimulator();
-      });
-    });
+      function resetScene() {
+        productCard.classList.remove('is-selected');
+        addBtn.textContent = '+ Agregar';
+        cartBadge.textContent = '🛒 Carrito: 0';
+        fieldName.textContent = 'Nombre...';
+        fieldPhone.textContent = '+1 WhatsApp...';
+        fieldName.classList.remove('typing-active');
+        fieldPhone.classList.remove('typing-active');
+        sendBtn.textContent = 'Enviar Pedido';
+        bubbleClient.classList.remove('show');
+        bubbleVendor.classList.remove('show');
+        waMeta.textContent = 'Esperando envío del pedido desde la web...';
+        statusText.textContent = 'Paso 1: Usuario moviendo el cursor hacia el producto...';
+        cursor.style.transform = 'translate(24px, 24px)';
+      }
 
-    $('btnToggleSimAnim').addEventListener('click', () => {
-      state.simRunning = !state.simRunning;
-      $('btnToggleSimAnim').textContent = state.simRunning ? '⏸ Pausar' : '▶ Reanudar';
-    });
+      function runCycle() {
+        clearAllTimers();
+        resetScene();
+
+        schedule(() => {
+          moveCursorTo(addBtn, 18, 10);
+        }, 350);
+
+        schedule(() => {
+          triggerClick();
+          productCard.classList.add('is-selected');
+          addBtn.textContent = '✓ Agregado';
+          cartBadge.textContent = '🛒 Carrito: 1';
+          statusText.textContent = 'Paso 2: Producto agregado al carrito. Llenando datos...';
+        }, 1150);
+
+        schedule(() => {
+          moveCursorTo(fieldName, 24, 12);
+        }, 1700);
+
+        schedule(() => {
+          typeText(fieldName, 'Carlos Mendoza', 50, () => {
+            schedule(() => {
+              moveCursorTo(fieldPhone, 24, 12);
+            }, 250);
+
+            schedule(() => {
+              typeText(fieldPhone, '+1 3051234567', 50, () => {
+                schedule(() => {
+                  moveCursorTo(sendBtn, 110, 12);
+                  statusText.textContent = 'Paso 3: Enviando pedido...';
+                }, 300);
+
+                schedule(() => {
+                  triggerClick();
+                  sendBtn.textContent = '✓ Pedido Enviado';
+                  statusText.textContent = 'Paso 4: Admin/Vendedor contactando por WhatsApp en < 1 min...';
+
+                  bubbleClient.classList.add('show');
+                  waMeta.textContent = 'Pedido recibido · Alerta enviada al vendedor';
+
+                  schedule(() => {
+                    bubbleVendor.classList.add('show');
+                    waMeta.textContent = 'Respondido por WhatsApp en < 1 minuto';
+                  }, 850);
+                }, 950);
+              });
+            }, 650);
+          });
+        }, 2250);
+
+        schedule(() => {
+          runCycle();
+        }, 8200);
+      }
+
+      if (btnPause) {
+        btnPause.addEventListener('click', () => {
+          running = !running;
+          btnPause.textContent = running ? '⏸ Pausar' : '▶ Reanudar';
+          if (running) runCycle();
+          else clearAllTimers();
+        });
+      }
+
+      if (btnRestart) {
+        btnRestart.addEventListener('click', () => {
+          running = true;
+          if (btnPause) btnPause.textContent = '⏸ Pausar';
+          runCycle();
+        });
+      }
+
+      runCycle();
+    })();
 
     function applyConfigToUI() {
       const c = state.config;
@@ -2411,8 +2483,6 @@
       }
     });
 
-    renderSimulator();
-    startSimulatorLoop();
     loadInitialCatalog();
   </script>
 </body>
