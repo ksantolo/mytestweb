@@ -1456,13 +1456,13 @@
             <div>
               <div class="svc-banner">XBOX GAME PASS ULTIMATE</div>
               <h3>COTIZAR 1 MES (VENEZUELA / COLOMBIA)</h3>
-              <p>Completa tus datos y en breve momento te cotizaremos (muchas veces el plan de 1 mes no excede los $18 USD).</p>
+              <p>Completa tus datos y en breve momento te cotizaremos (muchas veces el plan de 1 mes no excede los $15 USD).</p>
 
               <div class="field-stack">
                 <div class="plan-selector" id="gamepassPlans">
                   <button type="button" class="plan-btn active" data-plan="1 Mes">
                     <strong>Cotizar 1 Mes</strong>
-                    <span>Ref. ≤ $18 USD</span>
+                    <span>Ref. ≤ $15 USD</span>
                   </button>
                   <button type="button" class="plan-btn" data-plan="3 Meses">
                     <strong>Cotizar 3 Meses</strong>
@@ -2407,7 +2407,7 @@
       fb.textContent = '';
 
       const notaReferencia = state.selectedPlan === '1 Mes'
-        ? 'En breve momento te cotizaremos (muchas veces el Game Pass de 1 mes no excede los $18 USD).'
+        ? 'En breve momento te cotizaremos (muchas veces el Game Pass de 1 mes no excede los $15 USD).'
         : 'En breve momento te cotizaremos el plan de ' + state.selectedPlan + '.';
 
       let codeRef = '';
@@ -2422,7 +2422,7 @@
           items: [{
             id: 'SRV-XGP',
             nombre: 'Cotización Xbox Game Pass Ultimate (' + state.selectedPlan + ')',
-            detalle: 'País: ' + pais + ' | WhatsApp: ' + phone.display + (state.selectedPlan === '1 Mes' ? ' | Ref. ≤ $18 USD' : ''),
+            detalle: 'País: ' + pais + ' | WhatsApp: ' + phone.display + (state.selectedPlan === '1 Mes' ? ' | Ref. ≤ $15 USD' : ''),
             cantidad: 1,
             precio_usd: 0,
             sin_stock: true
