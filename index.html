@@ -1962,7 +1962,7 @@
         return {
           pts: pts,
           progress: (idx * 0.19) % 1,
-          speed: 0.0028 + (idx % 4) * 0.00055
+          speed: 0.0028 + (idx % 4) * 0.001
         };
       });
 
@@ -2131,7 +2131,7 @@
         }
 
         // Rotación lenta continua
-        rotY += 0.0018;
+        rotY += 0.0025;
         requestAnimationFrame(render);
       }
 
