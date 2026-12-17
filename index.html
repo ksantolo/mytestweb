@@ -82,7 +82,7 @@
     }
     .nav-link:hover, .nav-link.active { color: var(--texto); border-bottom-color: var(--verde); }
 
-    /* HERO CON PORTADA DESDE DRIVE O LOCAL */
+    /* HERO CON PORTADA */
     .hero-wrap {
       position: relative; overflow: hidden; color: #FFFFFF;
       background-color: #1F2421;
@@ -547,7 +547,7 @@
         <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
       </div>
 
-      <!-- TAB 1: CATÁLOGO, PORTADA Y 3 FOTOS POR PRODUCTO -->
+      <!-- TAB 1: CATÁLOGO, PORTADA Y SUBIDA UNIFICADA DE 3 FOTOS -->
       <div class="admin-panel active" id="tabCatalogo">
         <div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
           <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada Principal (se guarda en Google Drive)</div>
@@ -599,22 +599,41 @@
           </div>
 
           <div class="field">
-            <label>Fotos del Producto (hasta 3 fotos guardadas en Google Drive para el carrusel)</label>
+            <label>Fotos del Producto (sube hasta 3 fotos juntas en un solo clic)</label>
+            <div style="background:#FFFFFF; border:1.5px dashed var(--verde); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--verde);">Subir 1, 2 o 3 fotos a la vez a Google Drive</div>
+                <div style="font-size:11.5px; color:var(--texto-suave);">Funciona igual para productos nuevos o al editar uno ya cargado.</div>
+              </div>
+              <input type="file" id="prodFotosMultiples" accept="image/*" multiple onchange="subirTresFotosDeUnaVez(this)" style="max-width:280px; font-size:12px; padding:6px; background:#F4F7F5; border:1px solid #C9D8CC; border-radius:8px; cursor:pointer;" />
+            </div>
+
             <div class="grid-3">
-              <div class="photo-slot">
-                <div class="photo-slot-preview" id="prevImg1">Foto 1 (Principal)</div>
-                <input type="file" accept="image/*" onchange="subirFotoDrive(this, 1)" style="font-size:11px; padding:5px;" />
-                <input type="text" id="prodImagen1" placeholder="URL Foto 1 (Drive)" oninput="actualizarPrevSlot(1)" />
+              <div class="photo-slot" id="slotCard1">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <span class="badge b-in" id="badgeSlot1">PORTADA (1)</span>
+                  <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button>
+                </div>
+                <div class="photo-slot-preview" id="prevImg1">Foto 1 (Portada)</div>
+                <input type="hidden" id="prodImagen1" />
               </div>
-              <div class="photo-slot">
+
+              <div class="photo-slot" id="slotCard2">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <span class="badge b-warn" id="badgeSlot2">FOTO 2</span>
+                  <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(2)">Hacer Portada</button>
+                </div>
                 <div class="photo-slot-preview" id="prevImg2">Foto 2 (Carrusel)</div>
-                <input type="file" accept="image/*" onchange="subirFotoDrive(this, 2)" style="font-size:11px; padding:5px;" />
-                <input type="text" id="prodImagen2" placeholder="URL Foto 2 (Drive)" oninput="actualizarPrevSlot(2)" />
+                <input type="hidden" id="prodImagen2" />
               </div>
-              <div class="photo-slot">
+
+              <div class="photo-slot" id="slotCard3">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <span class="badge b-warn" id="badgeSlot3">FOTO 3</span>
+                  <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(3)">Hacer Portada</button>
+                </div>
                 <div class="photo-slot-preview" id="prevImg3">Foto 3 (Carrusel)</div>
-                <input type="file" accept="image/*" onchange="subirFotoDrive(this, 3)" style="font-size:11px; padding:5px;" />
-                <input type="text" id="prodImagen3" placeholder="URL Foto 3 (Drive)" oninput="actualizarPrevSlot(3)" />
+                <input type="hidden" id="prodImagen3" />
               </div>
             </div>
           </div>
@@ -686,8 +705,9 @@
       </div>
     </div>
   </div>
+
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzFIV_XZzCQBTh9NWm1ZQh0Hn0iCtyIjQH6mOEatyPe-CX2hWTpnDrRrMgsMW25F5I/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwxoXTSlg7c5bEwFcsLfrJ62s56q1gRU0shEszksP7tojsbN5L3IVgJL_Wt1FGWiB0S/exec";
     const WA_EMPRESA = "34647512551";
 
     const COLORES_HEX = {
@@ -723,7 +743,6 @@
       });
     }
 
-    // Optimiza la imagen en el navegador antes de enviarla a Google Drive
     function prepararImagenParaDrive(file, maxLado = 1400, calidad = 0.86) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -761,7 +780,6 @@
             }
           };
           img.onerror = () => {
-            // Respaldo directo si el navegador no decodifica en canvas (ej. AVIF antiguo)
             resolve({
               base64: dataUrl.split(",")[1] || "",
               mimeType: file.type || "image/jpeg",
@@ -1287,7 +1305,88 @@
     function actualizarPrevSlot(num) {
       const url = (document.getElementById(`prodImagen${num}`).value || "").trim();
       const box = document.getElementById(`prevImg${num}`);
-      box.innerHTML = url ? `<img src="${esc(url)}" alt="Foto ${num}" />` : `Foto ${num}${num === 1 ? " (Principal)" : " (Carrusel)"}`;
+      const badge = document.getElementById(`badgeSlot${num}`);
+      if (box) {
+        box.innerHTML = url
+          ? `<img src="${esc(url)}" alt="Foto ${num}" />`
+          : `Foto ${num}${num === 1 ? " (Portada)" : " (Carrusel)"}`;
+      }
+      if (badge) {
+        if (num === 1) {
+          badge.className = "badge b-in";
+          badge.textContent = "PORTADA (1)";
+        } else {
+          badge.className = "badge b-warn";
+          badge.textContent = `FOTO ${num}`;
+        }
+      }
+    }
+
+    function refrescarTodosLosSlots() {
+      [1, 2, 3].forEach(actualizarPrevSlot);
+    }
+
+    function rotarPortadaProducto(slotElegido) {
+      const urls = [
+        (document.getElementById("prodImagen1").value || "").trim(),
+        (document.getElementById("prodImagen2").value || "").trim(),
+        (document.getElementById("prodImagen3").value || "").trim()
+      ];
+      const idx = slotElegido - 1;
+      if (idx < 0 || idx >= urls.length) return;
+
+      const rotado = [...urls.slice(idx), ...urls.slice(0, idx)];
+      const noVacias = rotado.filter(Boolean);
+      const vacias = rotado.filter(u => !u);
+      const finalUrls = [...noVacias, ...vacias].slice(0, 3);
+
+      document.getElementById("prodImagen1").value = finalUrls[0] || "";
+      document.getElementById("prodImagen2").value = finalUrls[1] || "";
+      document.getElementById("prodImagen3").value = finalUrls[2] || "";
+      refrescarTodosLosSlots();
+
+      const msg = document.getElementById("msgAdminProd");
+      if (msg) {
+        msg.className = "status-msg ok";
+        msg.textContent = "Portada rotada. Pulsa 'Guardar Producto' para aplicar.";
+      }
+    }
+
+    async function subirTresFotosDeUnaVez(input) {
+      const files = Array.from((input && input.files) || []).slice(0, 3);
+      if (!files.length) return;
+
+      const msg = document.getElementById("msgAdminProd");
+      if (msg) {
+        msg.className = "status-msg ok";
+        msg.textContent = `Subiendo ${files.length} foto(s) a Google Drive...`;
+      }
+
+      try {
+        const urlsSubidas = [];
+        for (let i = 0; i < files.length; i++) {
+          if (msg) msg.textContent = `Subiendo foto ${i + 1} de ${files.length} a Google Drive...`;
+          const url = await subirArchivoBase64(files[i], 1200);
+          urlsSubidas.push(url);
+        }
+
+        for (let i = 0; i < urlsSubidas.length; i++) {
+          document.getElementById(`prodImagen${i + 1}`).value = urlsSubidas[i];
+        }
+        refrescarTodosLosSlots();
+
+        if (msg) {
+          msg.className = "status-msg ok";
+          msg.textContent = `${urlsSubidas.length} foto(s) subidas a Drive. Usa 'Hacer Portada' para elegir la principal y pulsa 'Guardar Producto'.`;
+        }
+      } catch (err) {
+        if (msg) {
+          msg.className = "status-msg err";
+          msg.textContent = "Error subiendo fotos: " + err.message;
+        }
+      } finally {
+        input.value = "";
+      }
     }
 
     async function subirPortadaDrive(input) {
@@ -1320,23 +1419,6 @@
         msg.className = "status-msg err";
         msg.textContent = "Error: " + err.message;
       }
-    }
-
-    async function subirFotoDrive(input, slotNum) {
-      const file = input.files[0];
-      if (!file) return;
-      const msg = document.getElementById("msgAdminProd");
-      msg.className = "status-msg ok";
-      msg.textContent = `Optimizando y subiendo Foto ${slotNum} a Google Drive...`;
-      try {
-        const url = await subirArchivoBase64(file, 1200);
-        document.getElementById(`prodImagen${slotNum}`).value = url;
-        actualizarPrevSlot(slotNum);
-        msg.textContent = `Foto ${slotNum} guardada en Drive. Pulsa 'Guardar Producto'.`;
-      } catch (err) {
-        msg.className = "status-msg err";
-        msg.textContent = "Error: " + err.message;
-      } finally { input.value = ""; }
     }
 
     function renderAdminTodo() {
@@ -1472,14 +1554,14 @@
       document.getElementById("prodImagen1").value = p.imagen_url || "";
       document.getElementById("prodImagen2").value = p.imagen_url2 || "";
       document.getElementById("prodImagen3").value = p.imagen_url3 || "";
-      [1, 2, 3].forEach(actualizarPrevSlot);
+      refrescarTodosLosSlots();
     }
 
     function limpiarFormProd() {
       ["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen1","prodImagen2","prodImagen3"]
         .forEach(id => document.getElementById(id).value = "");
       document.getElementById("prodColores").value = "Blanco, Gris, Antracita, Óxido";
-      [1, 2, 3].forEach(actualizarPrevSlot);
+      refrescarTodosLosSlots();
     }
 
     async function guardarProductoAdmin() {
@@ -1552,6 +1634,7 @@
     function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
 
     window.addEventListener("resize", aplicarPortadaHero);
+    refrescarTodosLosSlots();
     cargarCatalogo();
   </script>
 </body>
