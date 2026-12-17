@@ -17,6 +17,7 @@
       --borde: #E3E7E4;
       --peligro: #C63D5A;
       --exito: #1F8A5B;
+      --ancho-page: 1380px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -31,26 +32,26 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     }
     .header-top {
-      max-width: 1200px; margin: 0 auto; padding: 12px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
     .brand:hover .brand-name { color: var(--verde); }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--borde);
+      width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--borde);
       background: #F4F6F4; display: flex; align-items: center; justify-content: center;
       color: var(--verde); font-weight: 800; font-size: 14px; flex-shrink: 0;
     }
-    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; color: var(--texto); line-height: 1.15; transition: color 0.15s; }
+    .brand-name { font-size: 15.5px; font-weight: 800; letter-spacing: 0.4px; color: var(--texto); line-height: 1.15; transition: color 0.15s; }
     .brand-sub { font-size: 11px; color: var(--texto-suave); font-weight: 600; }
 
-    .header-search { flex: 1; max-width: 440px; min-width: 200px; position: relative; }
+    .header-search { flex: 1; max-width: 520px; min-width: 210px; position: relative; }
     .header-search input {
-      width: 100%; padding: 9px 14px 9px 36px; border-radius: 999px;
+      width: 100%; padding: 10px 16px 10px 38px; border-radius: 999px;
       border: 1px solid var(--borde); background: #F5F6F5; font-size: 13px; color: var(--texto); outline: none;
     }
     .header-search input:focus { background: var(--blanco); border-color: var(--verde); }
-    .header-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); pointer-events: none; }
+    .header-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); pointer-events: none; }
 
     .header-utils { display: flex; align-items: center; gap: 12px; }
     .header-phone {
@@ -72,8 +73,8 @@
 
     .header-nav { border-top: 1px solid #F0F2F0; background: var(--blanco); }
     .header-nav-inner {
-      max-width: 1200px; margin: 0 auto; padding: 0 18px;
-      display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none;
+      max-width: var(--ancho-page); margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 24px; overflow-x: auto; scrollbar-width: none;
     }
     .header-nav-inner::-webkit-scrollbar { display: none; }
     .nav-link {
@@ -86,27 +87,27 @@
     .hero-wrap {
       position: relative; overflow: hidden; color: #FFFFFF;
       background-color: #1F2421;
-      background-image: linear-gradient(95deg, rgba(22, 26, 24, 0.92) 0%, rgba(26, 31, 28, 0.76) 46%, rgba(26, 31, 28, 0.18) 100%), url('portada.jpg');
+      background-image: linear-gradient(95deg, rgba(22, 26, 24, 0.9) 0%, rgba(26, 31, 28, 0.72) 45%, rgba(26, 31, 28, 0.14) 100%), url('portada.jpg');
       background-size: cover;
       background-position: center center;
     }
     .hero-inner {
-      max-width: 1200px; margin: 0 auto; padding: 58px 18px; position: relative; z-index: 2;
+      max-width: var(--ancho-page); margin: 0 auto; padding: 62px 24px; position: relative; z-index: 2;
       display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
     }
     @media (max-width: 820px) {
       .hero-wrap {
-        background-image: linear-gradient(180deg, rgba(22, 26, 24, 0.82) 0%, rgba(22, 26, 24, 0.65) 100%), url('portada.jpg');
+        background-image: linear-gradient(180deg, rgba(22, 26, 24, 0.8) 0%, rgba(22, 26, 24, 0.62) 100%), url('portada.jpg');
       }
       .hero-inner { grid-template-columns: 1fr; padding: 36px 16px; }
     }
-    .hero-title { font-size: 36px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+    .hero-title { font-size: 38px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
     @media (max-width: 600px) { .hero-title { font-size: 25px; } }
-    .hero-desc { font-size: 14.5px; color: rgba(255,255,255,0.92); line-height: 1.55; max-width: 520px; margin-bottom: 22px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+    .hero-desc { font-size: 15px; color: rgba(255,255,255,0.92); line-height: 1.55; max-width: 560px; margin-bottom: 22px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
     .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
     .hero-trust {
-      display: grid; grid-template-columns: repeat(2, minmax(150px, 220px)); gap: 10px 18px;
-      font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 600;
+      display: grid; grid-template-columns: repeat(2, minmax(150px, 230px)); gap: 10px 18px;
+      font-size: 12px; color: rgba(255,255,255,0.92); font-weight: 600;
     }
 
     /* BOTONES */
@@ -129,26 +130,27 @@
     /* BARRA DE CATEGORÍAS RÁPIDAS */
     .quick-cats-bar { background: var(--blanco); border-bottom: 1px solid var(--borde); }
     .quick-cats-inner {
-      max-width: 1200px; margin: 0 auto; padding: 12px 18px;
+      max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
       display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none;
     }
     .quick-cats-inner::-webkit-scrollbar { display: none; }
     .qcat-btn {
       background: transparent; border: 1px solid transparent; border-radius: 10px;
-      padding: 8px 13px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave);
+      padding: 8px 14px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave);
       cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
     }
     .qcat-btn:hover { background: #F4F6F4; color: var(--texto); }
     .qcat-btn.active { background: #EDF2EE; color: var(--verde); border-color: #C9D8CC; }
 
-    /* CONTENEDOR Y GRILLA */
-    .container { max-width: 1200px; margin: 28px auto; padding: 0 18px; }
+    /* CONTENEDOR Y GRILLA ANCHA */
+    .container { max-width: var(--ancho-page); margin: 28px auto; padding: 0 24px; }
+    @media (max-width: 600px) { .container { padding: 0 14px; } }
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-    .section-title { font-size: 21px; font-weight: 800; color: var(--texto); }
+    .section-title { font-size: 22px; font-weight: 800; color: var(--texto); }
     .section-sub { font-size: 13px; color: var(--texto-suave); margin-top: 2px; }
 
-    .grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 1024px) { .grid-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 1120px) { .grid-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 720px) { .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
     @media (max-width: 440px) { .grid-productos { grid-template-columns: 1fr; } }
 
@@ -159,12 +161,12 @@
     }
     .p-card:hover { box-shadow: 0 10px 24px rgba(24, 32, 26, 0.08); transform: translateY(-2px); }
 
-    /* CARRUSEL ESTILO INSTAGRAM */
+    /* CARRUSEL ESTILO INSTAGRAM CON ALTA NITIDEZ */
     .ig-carousel {
-      width: 100%; aspect-ratio: 4 / 3; background: #ECEEEB; position: relative; overflow: hidden;
+      width: 100%; aspect-ratio: 4 / 3; background: #F3F4F3; position: relative; overflow: hidden;
     }
     .ig-carousel.modal-carousel {
-      aspect-ratio: 4 / 3; max-height: 320px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--borde);
+      aspect-ratio: 4 / 3; max-height: 380px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--borde);
     }
     .ig-track {
       display: flex; gap: 0; width: 100%; height: 100%;
@@ -180,7 +182,8 @@
       display: flex; align-items: center; justify-content: center;
     }
     .ig-slide img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      display: block; image-rendering: -webkit-optimize-contrast;
       user-select: none; -webkit-user-drag: none;
     }
     .ig-dots {
@@ -240,9 +243,9 @@
       padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
     }
     .b2b-banner h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
-    .b2b-banner p { font-size: 13.5px; color: var(--texto-suave); max-width: 580px; line-height: 1.5; }
+    .b2b-banner p { font-size: 13.5px; color: var(--texto-suave); max-width: 620px; line-height: 1.5; }
 
-    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
     .tip-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
     .tip-tag { font-size: 10.5px; font-weight: 800; color: var(--verde); text-transform: uppercase; letter-spacing: 0.6px; }
     .tip-card h3 { font-size: 14.5px; font-weight: 800; margin: 6px 0; }
@@ -250,21 +253,21 @@
 
     .footer-box {
       margin-top: 32px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
-      padding: 22px 20px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
+      padding: 22px 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
     }
     @media (max-width: 760px) { .footer-box { grid-template-columns: 1fr; } }
 
-    /* MODALES */
+    /* MODALES MÁS ANCHOS */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(20, 24, 22, 0.56);
       display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 560px;
-      max-height: 92vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 640px;
+      max-height: 92vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
     }
-    .modal-box.wide { max-width: 1120px; width: 95vw; }
+    .modal-box.wide { max-width: 1320px; width: 96vw; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); gap: 10px; }
     .modal-head h3 { font-size: 17px; font-weight: 800; }
 
@@ -289,8 +292,8 @@
     .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
 
     .photo-slot {
@@ -298,7 +301,7 @@
       display: flex; flex-direction: column; gap: 6px;
     }
     .photo-slot-preview {
-      width: 100%; height: 96px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
+      width: 100%; height: 120px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
       display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texto-suave);
     }
     .photo-slot-preview img { width: 100%; height: 100%; object-fit: cover; }
@@ -564,7 +567,12 @@
           <div class="status-msg" id="msgAdminPortada"></div>
         </div>
 
-        <div style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
+        <div id="editorProductoBox" style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <strong id="modoEditorLabel" style="font-size:13.5px; color:var(--verde);">Nuevo Producto / Edición</strong>
+            <span id="soloFotosBadge" class="badge b-warn" style="display:none;">Modo Edición de Fotos (conserva precio, costo y stock)</span>
+          </div>
+
           <div class="grid-2">
             <div class="field"><label>ID (vacío = nuevo)</label><input type="text" id="prodId" placeholder="Automático" /></div>
             <div class="field">
@@ -705,7 +713,6 @@
       </div>
     </div>
   </div>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzFIV_XZzCQBTh9NWm1ZQh0Hn0iCtyIjQH6mOEatyPe-CX2hWTpnDrRrMgsMW25F5I/exec";
     const WA_EMPRESA = "34647512551";
@@ -716,6 +723,7 @@
       "beige medio": "#B9AD99",
       "antracita": "#3A3B3C",
       "oxido": "#8B4A2B",
+      "óxido": "#8B4A2B",
       "acero corten": "#8B4A2B",
       "azul": "#1B3B73",
       "negro": "#1D1F1E"
@@ -743,7 +751,7 @@
       });
     }
 
-    function prepararImagenParaDrive(file, maxLado = 1400, calidad = 0.86) {
+    function prepararImagenParaDrive(file, maxLado = 2048, calidad = 0.94) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
@@ -763,13 +771,17 @@
               canvas.width = w;
               canvas.height = h;
               const ctx = canvas.getContext("2d");
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = "high";
               ctx.drawImage(img, 0, 0, w, h);
 
-              const isPng = file.type === "image/png";
-              const outMime = isPng ? "image/png" : "image/jpeg";
+              const esPng = file.type === "image/png";
+              const esWebp = file.type === "image/webp";
+              const outMime = esPng ? "image/png" : (esWebp ? "image/webp" : "image/jpeg");
+              const extSalida = esPng ? ".png" : (esWebp ? ".webp" : ".jpg");
               const outDataUrl = canvas.toDataURL(outMime, calidad);
               const base64 = outDataUrl.split(",")[1] || "";
-              const cleanName = (file.name || "imagen").replace(/\.[^.]+$/, "") + (isPng ? ".png" : ".jpg");
+              const cleanName = (file.name || "imagen").replace(/\.[^.]+$/, "") + extSalida;
               resolve({ base64, mimeType: outMime, fileName: cleanName });
             } catch (_) {
               resolve({
@@ -792,8 +804,8 @@
       });
     }
 
-    async function subirArchivoBase64(file, maxLado = 1400) {
-      const prep = await prepararImagenParaDrive(file, maxLado, 0.86);
+    async function subirArchivoBase64(file, maxLado = 2048) {
+      const prep = await prepararImagenParaDrive(file, maxLado, 0.94);
       if (!prep.base64) throw new Error("El archivo está vacío.");
       const data = await postAppsScript({
         action: "subirImagen",
@@ -875,7 +887,7 @@
     }
 
     const CATALOGO_10 = [
-      { id: "mac1", categoria: "Terrazas & Áticos", nombre: "Jardinera Rectangular Hormigón Ámbar", material: "Hormigón Alveolar", detalle: "Ideal para delimitar terrazas, áticos y barandillas con máxima estabilidad frente al viento.", ancho_cm: 40, alto_cm: 50, largo_cm: 120, colores: ["Gris", "Óxido", "Antracita", "Blanco"], costo_eur: 72, precio_eur: 145, stock: 12, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "rectangular", activo: true },
+      { id: "mac1", categoria: "Terrazas & Áticos", nombre: "Jardinera Rectangular Hormigón Ámbar", material: "Hormigón Alveolar", detalle: "Ideal para delimitar terrazas, áticos y barandillas con máxima estabilidad frente al viento.", ancho_cm: 40, alto_cm: 50, largo_cm: 120, colores: ["Gris", "Óxido", "Antracita", "Blanco"], costo_eur: 72, precio_eur: 145, stock: 12, imagen_url: "p11.webp", imagen_url2: "p12.webp", imagen_url3: "p13.webp", forma_svg: "rectangular", activo: true },
       { id: "mac2", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Esmeralda Corten", material: "Hormigón Acabado Óxido", detalle: "Cubo arquitectónico de gran porte para entradas de chalets, patios y fachadas modernas.", ancho_cm: 80, alto_cm: 80, largo_cm: 80, colores: ["Óxido", "Antracita", "Gris", "Negro"], costo_eur: 110, precio_eur: 210, stock: 8, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cubo", activo: true },
       { id: "mac3", categoria: "Interiores & Oficinas", nombre: "Macetero Cilíndrico XL Zircón Blanco", material: "Hormigón Blanco Pulido", detalle: "Diseño cilíndrico recto y luminoso, perfecto para halls, oficinas y porches.", ancho_cm: 70, alto_cm: 90, largo_cm: 70, colores: ["Blanco", "Gris", "Beige Medio", "Antracita"], costo_eur: 62, precio_eur: 125, stock: 15, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cilindro", activo: true },
       { id: "mac4", categoria: "Jardineras Modulares", nombre: "Jardinera Modular Carey para Fachadas", material: "Hormigón Arquitectónico", detalle: "Sistema modular continuo para cerramientos de hostelería, comunidades y fachadas comerciales.", ancho_cm: 45, alto_cm: 50, largo_cm: 150, colores: ["Antracita", "Gris", "Óxido", "Blanco"], costo_eur: 95, precio_eur: 185, stock: 10, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "modular", activo: true },
@@ -896,7 +908,8 @@
       categoriaActiva: "Todos",
       carrito: [],
       prodModal: null,
-      colorSel: ""
+      colorSel: "",
+      editandoSoloFotos: false
     };
 
     const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -921,8 +934,8 @@
       const url = (state.config && state.config.portada_url && String(state.config.portada_url).trim()) || "portada.jpg";
       const isMobile = window.innerWidth <= 820;
       const grad = isMobile
-        ? "linear-gradient(180deg, rgba(22, 26, 24, 0.82) 0%, rgba(22, 26, 24, 0.65) 100%)"
-        : "linear-gradient(95deg, rgba(22, 26, 24, 0.92) 0%, rgba(26, 31, 28, 0.76) 46%, rgba(26, 31, 28, 0.18) 100%)";
+        ? "linear-gradient(180deg, rgba(22, 26, 24, 0.8) 0%, rgba(22, 26, 24, 0.62) 100%)"
+        : "linear-gradient(95deg, rgba(22, 26, 24, 0.9) 0%, rgba(26, 31, 28, 0.72) 45%, rgba(26, 31, 28, 0.14) 100%)";
       hero.style.backgroundImage = `${grad}, url('${url}')`;
     }
 
@@ -1027,7 +1040,18 @@
         const data = await res.json();
         if (data.ok) {
           if (data.config) state.config = { ...state.config, ...data.config };
-          state.productos = (Array.isArray(data.productos) && data.productos.length > 0) ? data.productos : CATALOGO_10.slice();
+          if (Array.isArray(data.productos) && data.productos.length > 0) {
+            // Fusiona por ID para conservar los 10 productos base si la hoja tiene menos filas
+            const porId = new Map();
+            CATALOGO_10.forEach(base => porId.set(String(base.id), { ...base }));
+            data.productos.forEach(srv => {
+              const prev = porId.get(String(srv.id));
+              porId.set(String(srv.id), prev ? { ...prev, ...srv } : srv);
+            });
+            state.productos = Array.from(porId.values());
+          } else {
+            state.productos = CATALOGO_10.slice();
+          }
         } else {
           state.productos = CATALOGO_10.slice();
         }
@@ -1282,7 +1306,17 @@
         const data = await res.json();
         if (data.ok) {
           if (data.config) state.config = { ...state.config, ...data.config };
-          if (Array.isArray(data.productos) && data.productos.length > 0) state.productos = data.productos;
+          if (Array.isArray(data.productos) && data.productos.length > 0) {
+            const porId = new Map();
+            CATALOGO_10.forEach(base => porId.set(String(base.id), { ...base }));
+            data.productos.forEach(srv => {
+              const prev = porId.get(String(srv.id));
+              porId.set(String(srv.id), prev ? { ...prev, ...srv } : srv);
+            });
+            state.productos = Array.from(porId.values());
+          } else {
+            state.productos = CATALOGO_10.slice();
+          }
           state.pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
           state.movimientos = Array.isArray(data.movimientos) ? data.movimientos : [];
           state.compras = Array.isArray(data.compras) ? data.compras : [];
@@ -1366,7 +1400,7 @@
         const urlsSubidas = [];
         for (let i = 0; i < files.length; i++) {
           if (msg) msg.textContent = `Subiendo foto ${i + 1} de ${files.length} a Google Drive...`;
-          const url = await subirArchivoBase64(files[i], 1200);
+          const url = await subirArchivoBase64(files[i], 2048);
           urlsSubidas.push(url);
         }
 
@@ -1396,7 +1430,7 @@
       msg.className = "status-msg ok";
       msg.textContent = "Optimizando y subiendo portada a Google Drive...";
       try {
-        const url = await subirArchivoBase64(file, 1600);
+        const url = await subirArchivoBase64(file, 2048);
         document.getElementById("cfgPortadaUrl").value = url;
         await guardarPortadaAdmin();
       } catch (err) {
@@ -1437,7 +1471,8 @@
             <td><b>${fmtEur(venta)}</b></td>
             <td style="font-weight:800; color:${margen >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(margen)}</td>
             <td><b>${Number(p.stock) || 0}</b></td>
-            <td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-green btn-sm" onclick="editarSoloFotosAdmin('${esc(p.id)}')">Solo Fotos</button>
               <button class="btn btn-light btn-sm" onclick="editarProdAdmin('${esc(p.id)}')">Editar</button>
               <button class="btn btn-danger btn-sm" onclick="eliminarProdAdmin('${esc(p.id)}')">Eliminar</button>
             </td>
@@ -1521,7 +1556,7 @@
               <td><span class="badge b-warn">${esc(p.estado)}</span></td>
             </tr>`;
         }).join("")
-        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas aún.</td></tr>`;
+        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas todavía.</td></tr>`;
 
       document.getElementById("balComprasBody").innerHTML = state.compras.length
         ? state.compras.map(c => `
@@ -1536,9 +1571,24 @@
         : `<tr><td colspan="6" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin lotes registrados todavía.</td></tr>`;
     }
 
+    function editarSoloFotosAdmin(id) {
+      const p = state.productos.find(x => String(x.id) === String(id));
+      if (!p) return;
+      state.editandoSoloFotos = true;
+      document.getElementById("modoEditorLabel").textContent = `Editando Fotos de: ${p.nombre} (${p.id})`;
+      document.getElementById("soloFotosBadge").style.display = "inline-block";
+      editarProdAdmin(id);
+      const multiInput = document.getElementById("prodFotosMultiples");
+      if (multiInput) multiInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     function editarProdAdmin(id) {
       const p = state.productos.find(x => String(x.id) === String(id));
       if (!p) return;
+      if (!state.editandoSoloFotos) {
+        document.getElementById("modoEditorLabel").textContent = `Editando Producto: ${p.nombre} (${p.id})`;
+        document.getElementById("soloFotosBadge").style.display = "none";
+      }
       document.getElementById("prodId").value = p.id;
       document.getElementById("prodCategoria").value = p.categoria || "Terrazas & Áticos";
       document.getElementById("prodNombre").value = p.nombre || "";
@@ -1558,6 +1608,9 @@
     }
 
     function limpiarFormProd() {
+      state.editandoSoloFotos = false;
+      document.getElementById("modoEditorLabel").textContent = "Nuevo Producto / Edición";
+      document.getElementById("soloFotosBadge").style.display = "none";
       ["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen1","prodImagen2","prodImagen3"]
         .forEach(id => document.getElementById(id).value = "");
       document.getElementById("prodColores").value = "Blanco, Gris, Antracita, Óxido";
@@ -1566,24 +1619,36 @@
 
     async function guardarProductoAdmin() {
       const msg = document.getElementById("msgAdminProd");
-      const prod = {
-        id: document.getElementById("prodId").value.trim(),
-        categoria: document.getElementById("prodCategoria").value,
-        nombre: document.getElementById("prodNombre").value.trim(),
-        material: document.getElementById("prodMaterial").value.trim(),
-        ancho_cm: parseFloat(document.getElementById("prodAncho").value) || 0,
-        alto_cm: parseFloat(document.getElementById("prodAlto").value) || 0,
-        largo_cm: parseFloat(document.getElementById("prodLargo").value) || 0,
-        costo_eur: parseFloat(document.getElementById("prodCosto").value) || 0,
-        precio_eur: parseFloat(document.getElementById("prodPrecio").value) || 0,
-        stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
-        colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
-        detalle: document.getElementById("prodDetalle").value.trim(),
-        imagen_url: document.getElementById("prodImagen1").value.trim(),
-        imagen_url2: document.getElementById("prodImagen2").value.trim(),
-        imagen_url3: document.getElementById("prodImagen3").value.trim(),
-        activo: true
-      };
+      const idVal = document.getElementById("prodId").value.trim();
+      const original = idVal ? state.productos.find(x => String(x.id) === idVal) : null;
+
+      const prod = state.editandoSoloFotos && original
+        ? {
+            ...original,
+            imagen_url: document.getElementById("prodImagen1").value.trim(),
+            imagen_url2: document.getElementById("prodImagen2").value.trim(),
+            imagen_url3: document.getElementById("prodImagen3").value.trim(),
+            activo: true
+          }
+        : {
+            id: idVal,
+            categoria: document.getElementById("prodCategoria").value,
+            nombre: document.getElementById("prodNombre").value.trim(),
+            material: document.getElementById("prodMaterial").value.trim(),
+            ancho_cm: parseFloat(document.getElementById("prodAncho").value) || 0,
+            alto_cm: parseFloat(document.getElementById("prodAlto").value) || 0,
+            largo_cm: parseFloat(document.getElementById("prodLargo").value) || 0,
+            costo_eur: parseFloat(document.getElementById("prodCosto").value) || 0,
+            precio_eur: parseFloat(document.getElementById("prodPrecio").value) || 0,
+            stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
+            colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
+            detalle: document.getElementById("prodDetalle").value.trim(),
+            imagen_url: document.getElementById("prodImagen1").value.trim(),
+            imagen_url2: document.getElementById("prodImagen2").value.trim(),
+            imagen_url3: document.getElementById("prodImagen3").value.trim(),
+            activo: true
+          };
+
       if (!prod.nombre) {
         msg.className = "status-msg err";
         msg.textContent = "Escribe el nombre del producto.";
@@ -1593,7 +1658,7 @@
         const data = await postAppsScript({ action: "guardarProducto", producto: prod });
         if (!data.ok) throw new Error(data.error || "No se pudo guardar");
         msg.className = "status-msg ok";
-        msg.textContent = `Producto guardado (${data.id}). Stock actual: ${data.stock_nuevo}.`;
+        msg.textContent = `Producto guardado (${data.id}). Todos los demás productos se mantienen intactos.`;
         limpiarFormProd();
         await recargarAdmin();
       } catch (err) {
