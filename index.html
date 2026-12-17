@@ -17,7 +17,6 @@
       --borde: #E3E7E4;
       --peligro: #C63D5A;
       --exito: #1F8A5B;
-      --aviso: #B7791F;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -83,27 +82,31 @@
     }
     .nav-link:hover, .nav-link.active { color: var(--texto); border-bottom-color: var(--verde); }
 
-    /* HERO BANNER OSCURO CON ESCENA ARQUITECTÓNICA INTEGRADA */
+    /* HERO CON PORTADA REAL */
     .hero-wrap {
-      background: linear-gradient(95deg, #1E2120 0%, #262A28 52%, rgba(36, 40, 38, 0.78) 100%);
-      color: #FFFFFF; position: relative; overflow: hidden;
-    }
-    .hero-bg-svg {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 0.42; pointer-events: none;
+      position: relative; overflow: hidden; color: #FFFFFF;
+      background-color: #1F2421;
+      background-image: linear-gradient(95deg, rgba(22, 26, 24, 0.92) 0%, rgba(26, 31, 28, 0.76) 46%, rgba(26, 31, 28, 0.18) 100%), url('portada.jpg');
+      background-size: cover;
+      background-position: center center;
     }
     .hero-inner {
-      max-width: 1200px; margin: 0 auto; padding: 52px 18px; position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 58px 18px; position: relative; z-index: 2;
       display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
     }
-    @media (max-width: 820px) { .hero-inner { grid-template-columns: 1fr; padding: 34px 16px; } }
-    .hero-title { font-size: 35px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3px; }
+    @media (max-width: 820px) {
+      .hero-wrap {
+        background-image: linear-gradient(180deg, rgba(22, 26, 24, 0.82) 0%, rgba(22, 26, 24, 0.65) 100%), url('portada.jpg');
+      }
+      .hero-inner { grid-template-columns: 1fr; padding: 36px 16px; }
+    }
+    .hero-title { font-size: 36px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
     @media (max-width: 600px) { .hero-title { font-size: 25px; } }
-    .hero-desc { font-size: 14.5px; color: rgba(255,255,255,0.88); line-height: 1.55; max-width: 520px; margin-bottom: 22px; }
+    .hero-desc { font-size: 14.5px; color: rgba(255,255,255,0.92); line-height: 1.55; max-width: 520px; margin-bottom: 22px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
     .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
     .hero-trust {
       display: grid; grid-template-columns: repeat(2, minmax(150px, 220px)); gap: 10px 18px;
-      font-size: 12px; color: rgba(255,255,255,0.86); font-weight: 600;
+      font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 600;
     }
 
     /* BOTONES */
@@ -116,8 +119,8 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-green { background: var(--verde); color: #FFFFFF; }
     .btn-green:hover { background: var(--verde-hover); }
-    .btn-outline-white { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.55); }
-    .btn-outline-white:hover { background: rgba(255,255,255,0.12); }
+    .btn-outline-white { background: rgba(0,0,0,0.22); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.65); }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.16); }
     .btn-light { background: #F1F3F2; color: var(--texto); border: 1px solid var(--borde); }
     .btn-light:hover { background: #E5E9E6; }
     .btn-danger { background: #FDECEF; color: var(--peligro); }
@@ -155,18 +158,67 @@
       transition: box-shadow 0.2s, transform 0.15s;
     }
     .p-card:hover { box-shadow: 0 10px 24px rgba(24, 32, 26, 0.08); transform: translateY(-2px); }
-    .p-img {
-      width: 100%; aspect-ratio: 4 / 3; background: #EFEFEF; position: relative;
-      display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in;
+
+    /* CARRUSEL ESTILO INSTAGRAM (TÁCTIL + PUNTOS + FLECHAS) */
+    .ig-carousel {
+      width: 100%; aspect-ratio: 4 / 3; background: #ECEEEB; position: relative; overflow: hidden;
     }
-    .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
-    .p-img:hover img { transform: scale(1.03); }
+    .ig-carousel.modal-carousel {
+      aspect-ratio: 4 / 3; max-height: 320px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--borde);
+    }
+    .ig-track {
+      display: flex; gap: 0; width: 100%; height: 100%;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; cursor: grab;
+    }
+    .ig-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+    .ig-track::-webkit-scrollbar { display: none; }
+    .ig-slide {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      scroll-snap-align: center; scroll-snap-stop: always;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ig-slide img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .ig-dots {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 5px; z-index: 4;
+      background: rgba(20, 24, 22, 0.36); backdrop-filter: blur(4px);
+      padding: 4px 8px; border-radius: 999px;
+    }
+    .ig-dot {
+      width: 6px; height: 6px; border-radius: 999px; border: none; padding: 0;
+      background: rgba(255, 255, 255, 0.52); cursor: pointer; transition: all 0.2s ease;
+    }
+    .ig-dot.active { width: 14px; background: #FFFFFF; }
+    .ig-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: rgba(24, 28, 26, 0.52); color: #FFFFFF; font-size: 16px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      opacity: 0; transition: opacity 0.18s, background 0.15s;
+    }
+    .ig-carousel:hover .ig-nav, .ig-carousel.modal-carousel .ig-nav { opacity: 1; }
+    .ig-nav:hover { background: var(--verde); }
+    .ig-nav.prev { left: 7px; }
+    .ig-nav.next { right: 7px; }
+    .ig-counter {
+      position: absolute; top: 8px; left: 8px; z-index: 4;
+      background: rgba(20, 24, 22, 0.65); color: #FFFFFF;
+      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; pointer-events: none;
+    }
+    @media (hover: none) { .ig-nav { display: none; } }
+
     .p-stock-pill {
-      position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.92);
+      position: absolute; top: 8px; right: 8px; z-index: 4; background: rgba(255,255,255,0.92);
       color: var(--texto); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      border: 1px solid var(--borde);
+      border: 1px solid var(--borde); pointer-events: none;
     }
     .p-stock-pill.out { background: #FDECEF; color: var(--peligro); border-color: #F5C2CE; }
+
     .p-body { padding: 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
     .p-title { font-size: 13.5px; font-weight: 800; color: var(--texto); line-height: 1.3; cursor: pointer; }
     .p-mat { font-size: 11.5px; color: var(--texto-suave); font-weight: 600; }
@@ -239,6 +291,18 @@
     .admin-panel.active { display: block; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .photo-slot {
+      background: #FFFFFF; border: 1px solid var(--borde); border-radius: 10px; padding: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .photo-slot-preview {
+      width: 100%; height: 90px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texto-suave);
+    }
+    .photo-slot-preview img { width: 100%; height: 100%; object-fit: cover; }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .kpi-card { background: #F8FAF8; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
     .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--texto-suave); }
@@ -303,26 +367,8 @@
     </nav>
   </header>
 
-  <!-- HERO OSCURO CON ILUSTRACIÓN ARQUITECTÓNICA INTEGRADA -->
-  <section class="hero-wrap">
-    <svg class="hero-bg-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3A403D"/><stop offset="100%" stop-color="#1E2220"/></linearGradient>
-      </defs>
-      <rect width="1200" height="420" fill="url(#sky)"/>
-      <rect x="640" y="30" width="520" height="310" fill="#D8D4CC" opacity="0.22"/>
-      <rect x="680" y="60" width="180" height="240" fill="#232826" opacity="0.55"/>
-      <rect x="890" y="60" width="210" height="240" fill="#232826" opacity="0.55"/>
-      <rect x="0" y="320" width="1200" height="100" fill="#B5B1A8" opacity="0.25"/>
-      <!-- Jardineras en perspectiva -->
-      <rect x="690" y="255" width="130" height="80" rx="3" fill="#9A9D99"/>
-      <rect x="840" y="245" width="120" height="90" rx="3" fill="#7D4930"/>
-      <rect x="980" y="260" width="145" height="75" rx="3" fill="#464A48"/>
-      <ellipse cx="755" cy="240" rx="52" ry="30" fill="#4C6B4E"/>
-      <ellipse cx="900" cy="230" rx="48" ry="34" fill="#3B593E"/>
-      <ellipse cx="1052" cy="245" rx="58" ry="28" fill="#547555"/>
-    </svg>
-
+  <!-- HERO CON PORTADA -->
+  <section class="hero-wrap" id="heroPortada">
     <div class="hero-inner">
       <div>
         <h1 class="hero-title">Maceteros de Gran Formato para Todo Tipo de Inmuebles</h1>
@@ -349,12 +395,12 @@
     <div class="quick-cats-inner" id="catsRow"></div>
   </div>
 
-  <!-- CATÁLOGO DE 10 PRODUCTOS -->
+  <!-- CATÁLOGO DE PRODUCTOS -->
   <main class="container" id="catalogo">
     <div class="section-head">
       <div>
         <h2 class="section-title">Destacados para Propiedades</h2>
-        <p class="section-sub">Medidas exactas (Ancho × Alto × Largo), stock en tiempo real y pedido directo.</p>
+        <p class="section-sub">Desliza las fotos de cada macetero, consulta sus medidas exactas (Ancho × Alto × Largo) y añade a tu pedido.</p>
       </div>
     </div>
 
@@ -421,7 +467,7 @@
     </footer>
   </main>
 
-  <!-- MODAL DETALLE DE PRODUCTO -->
+  <!-- MODAL DETALLE DE PRODUCTO (CON CARRUSEL TÁCTIL INSTAGRAM) -->
   <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
     <div class="modal-box">
       <div class="modal-head">
@@ -431,9 +477,8 @@
         </div>
         <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalProducto')">✕</button>
       </div>
-      <div style="width:100%; max-height:250px; overflow:hidden; border-radius:10px; margin-bottom:12px; background:#F2F4F2;">
-        <img id="mpImg" src="" alt="" style="width:100%; max-height:250px; object-fit:cover; display:block;" />
-      </div>
+
+      <div id="mpCarouselSlot"></div>
       <div id="mpDims" class="p-dims" style="margin-bottom:10px;"></div>
       <p id="mpDetalle" style="font-size:13px; color:var(--texto-suave); line-height:1.5; margin-bottom:12px;"></p>
 
@@ -502,8 +547,23 @@
         <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
       </div>
 
-      <!-- TAB 1: CATÁLOGO Y PRECIOS -->
+      <!-- TAB 1: CATÁLOGO, PORTADA Y 3 FOTOS POR PRODUCTO -->
       <div class="admin-panel active" id="tabCatalogo">
+        <div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Imagen de Portada Principal (Hero)</div>
+          <div class="grid-2" style="align-items:end;">
+            <div class="field" style="margin-bottom:0;">
+              <label>Subir portada a Google Drive (o guarda tu foto como <b>portada.jpg</b> en GitHub)</label>
+              <input type="file" accept="image/*" onchange="subirPortadaDrive(this)" />
+            </div>
+            <div class="field" style="margin-bottom:0; display:flex; gap:6px;">
+              <input type="text" id="cfgPortadaUrl" placeholder="URL de portada (vacío usa portada.jpg)" />
+              <button type="button" class="btn btn-green btn-sm" onclick="guardarPortadaAdmin()">Guardar</button>
+            </div>
+          </div>
+          <div class="status-msg" id="msgAdminPortada"></div>
+        </div>
+
         <div style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
           <div class="grid-2">
             <div class="field"><label>ID (vacío = nuevo)</label><input type="text" id="prodId" placeholder="Automático" /></div>
@@ -539,9 +599,24 @@
           </div>
 
           <div class="field">
-            <label>Foto del Producto (opcional: subir a Drive o dejar vacío para usar ilustración integrada)</label>
-            <input type="file" accept="image/*" onchange="subirFotoDrive(this)" />
-            <input type="text" id="prodImagen" placeholder="URL de imagen (opcional)" style="margin-top:6px;" />
+            <label>Fotos del Producto (hasta 3 fotos para el carrusel táctil estilo Instagram)</label>
+            <div class="grid-3">
+              <div class="photo-slot">
+                <div class="photo-slot-preview" id="prevImg1">Foto 1 (Principal)</div>
+                <input type="file" accept="image/*" onchange="subirFotoDrive(this, 1)" style="font-size:11px; padding:5px;" />
+                <input type="text" id="prodImagen1" placeholder="URL Foto 1" oninput="actualizarPrevSlot(1)" />
+              </div>
+              <div class="photo-slot">
+                <div class="photo-slot-preview" id="prevImg2">Foto 2 (Carrusel)</div>
+                <input type="file" accept="image/*" onchange="subirFotoDrive(this, 2)" style="font-size:11px; padding:5px;" />
+                <input type="text" id="prodImagen2" placeholder="URL Foto 2" oninput="actualizarPrevSlot(2)" />
+              </div>
+              <div class="photo-slot">
+                <div class="photo-slot-preview" id="prevImg3">Foto 3 (Carrusel)</div>
+                <input type="file" accept="image/*" onchange="subirFotoDrive(this, 3)" style="font-size:11px; padding:5px;" />
+                <input type="text" id="prodImagen3" placeholder="URL Foto 3" oninput="actualizarPrevSlot(3)" />
+              </div>
+            </div>
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -554,7 +629,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>ID</th><th>Producto</th><th>Medidas (An×Al×La)</th><th>Costo (€)</th><th>Venta (€)</th><th>Margen</th><th>Stock</th><th>Acciones</th></tr>
+              <tr><th>ID</th><th>Producto</th><th>Medidas (An×Al×La)</th><th>Fotos</th><th>Costo (€)</th><th>Venta (€)</th><th>Margen</th><th>Stock</th><th>Acciones</th></tr>
             </thead>
             <tbody id="adminProdBody"></tbody>
           </table>
@@ -611,6 +686,7 @@
       </div>
     </div>
   </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwHmjUyBV0Vn-VLO6w36p5ooF0tWkx9bRDTnQJ_eHj8uzkWeUmjIJsH-PZ0sqAtpReZ/exec";
     const WA_EMPRESA = "34647512551";
@@ -632,9 +708,15 @@
       "Envío Nacional Paletizado": 55
     };
 
-    function generarSvgMacetero(forma, colorBase) {
+    function generarSvgMacetero(forma, colorBase, varianteFondo = 0) {
       const c1 = colorBase || "#9A9D99";
       const c2 = colorBase === "#F4F4F2" ? "#DCDFD9" : (colorBase === "#8B4A2B" ? "#6B351C" : "#2B2F2D");
+      const fondos = [
+        ["#ECEEEB", "#E2E5E1", "#CFD4CE"],
+        ["#F2EFE9", "#E6E0D6", "#D4CCC0"],
+        ["#E9ECEF", "#DCE2E7", "#C8D0D7"]
+      ];
+      const f = fondos[varianteFondo % fondos.length];
       let pieza = "";
 
       if (forma === "rectangular") {
@@ -681,13 +763,13 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ECEEEB"/>
-            <stop offset="68%" stop-color="#E2E5E1"/>
-            <stop offset="100%" stop-color="#CFD4CE"/>
+            <stop offset="0%" stop-color="${f[0]}"/>
+            <stop offset="68%" stop-color="${f[1]}"/>
+            <stop offset="100%" stop-color="${f[2]}"/>
           </linearGradient>
         </defs>
         <rect width="400" height="300" fill="url(#bg)"/>
-        <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.45"/>
+        <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.4"/>
         <ellipse cx="200" cy="244" rx="112" ry="14" fill="#1C201E" opacity="0.18"/>
         ${pieza}
       </svg>`;
@@ -696,69 +778,20 @@
     }
 
     const CATALOGO_10 = [
-      {
-        id: "mac1", categoria: "Terrazas & Áticos", nombre: "Jardinera Rectangular Hormigón Ámbar",
-        material: "Hormigón Alveolar", detalle: "Ideal para delimitar terrazas, áticos y barandillas con máxima estabilidad frente al viento.",
-        ancho_cm: 40, alto_cm: 50, largo_cm: 120, colores: ["Gris", "Blanco", "Antracita", "Óxido"],
-        costo_eur: 72, precio_eur: 145, stock: 12, imagen_url: "", forma_svg: "rectangular", color_svg: "#9A9D99", activo: true
-      },
-      {
-        id: "mac2", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Esmeralda Corten",
-        material: "Hormigón Acabado Óxido", detalle: "Cubo arquitectónico de gran porte para entradas de chalets, patios y fachadas modernas.",
-        ancho_cm: 80, alto_cm: 80, largo_cm: 80, colores: ["Óxido", "Antracita", "Gris", "Negro"],
-        costo_eur: 110, precio_eur: 210, stock: 8, imagen_url: "", forma_svg: "cubo", color_svg: "#8B4A2B", activo: true
-      },
-      {
-        id: "mac3", categoria: "Interiores & Oficinas", nombre: "Macetero Cilíndrico XL Zircón Blanco",
-        material: "Hormigón Blanco Pulido", detalle: "Diseño cilíndrico recto y luminoso, perfecto para halls, oficinas y porches.",
-        ancho_cm: 70, alto_cm: 90, largo_cm: 70, colores: ["Blanco", "Gris", "Beige Medio", "Antracita"],
-        costo_eur: 62, precio_eur: 125, stock: 15, imagen_url: "", forma_svg: "cilindro", color_svg: "#F4F4F2", activo: true
-      },
-      {
-        id: "mac4", categoria: "Jardineras Modulares", nombre: "Jardinera Modular Carey para Fachadas",
-        material: "Hormigón Arquitectónico", detalle: "Sistema modular continuo para cerramientos de hostelería, comunidades y fachadas comerciales.",
-        ancho_cm: 45, alto_cm: 50, largo_cm: 150, colores: ["Antracita", "Gris", "Blanco", "Negro"],
-        costo_eur: 95, precio_eur: 185, stock: 10, imagen_url: "", forma_svg: "modular", color_svg: "#3A3B3C", activo: true
-      },
-      {
-        id: "mac5", categoria: "Accesos & Fachadas", nombre: "Macetero Cónico Alto Ónix",
-        material: "Hormigón Reforzado", detalle: "Estilizado macetero cónico de 90 cm de altura para enmarcar puertas principales y piscinas.",
-        ancho_cm: 58, alto_cm: 90, largo_cm: 58, colores: ["Gris", "Antracita", "Blanco", "Óxido"],
-        costo_eur: 78, precio_eur: 155, stock: 9, imagen_url: "", forma_svg: "conico", color_svg: "#6E7370", activo: true
-      },
-      {
-        id: "mac6", categoria: "Terrazas & Áticos", nombre: "Jardinera Compacta Azabache",
-        material: "Hormigón Aligerado", detalle: "Formato compacto pensado para balcones, pasillos y terrazas urbanas con limitación de peso.",
-        ancho_cm: 35, alto_cm: 40, largo_cm: 80, colores: ["Antracita", "Blanco", "Gris"],
-        costo_eur: 48, precio_eur: 98, stock: 18, imagen_url: "", forma_svg: "rectangular", color_svg: "#474B49", activo: true
-      },
-      {
-        id: "mac7", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Diamante 60",
-        material: "Hormigón Arquitectónico", detalle: "Proporción equilibrada para arbustos, olivos jóvenes y proyectos de paisajismo residencial.",
-        ancho_cm: 60, alto_cm: 60, largo_cm: 60, colores: ["Beige Medio", "Blanco", "Gris", "Antracita"],
-        costo_eur: 68, precio_eur: 138, stock: 11, imagen_url: "", forma_svg: "cubo", color_svg: "#B9AD99", activo: true
-      },
-      {
-        id: "mac8", categoria: "Interiores & Oficinas", nombre: "Macetero Redondo Rubí",
-        material: "Hormigón Liso", detalle: "Boca ancha ideal para plantas frondosas de interior o patios con luz natural.",
-        ancho_cm: 60, alto_cm: 55, largo_cm: 60, colores: ["Blanco", "Beige Medio", "Gris", "Negro"],
-        costo_eur: 54, precio_eur: 112, stock: 14, imagen_url: "", forma_svg: "cilindro", color_svg: "#A3A7A2", activo: true
-      },
-      {
-        id: "mac9", categoria: "Accesos & Fachadas", nombre: "Macetero Piramidal Ágata",
-        material: "Hormigón Reforzado", detalle: "Base cuadrada con caída elegante, ideal para entradas de hoteles, oficinas y viviendas.",
-        ancho_cm: 45, alto_cm: 85, largo_cm: 45, colores: ["Negro", "Antracita", "Blanco", "Óxido"],
-        costo_eur: 70, precio_eur: 142, stock: 7, imagen_url: "", forma_svg: "conico", color_svg: "#2D302E", activo: true
-      },
-      {
-        id: "mac10", categoria: "Jardineras Modulares", nombre: "Jardinera Separadora Turquesa",
-        material: "Hormigón Texturizado", detalle: "Jardinera robusta para separación de terrazas de restaurantes y zonas comunes.",
-        ancho_cm: 40, alto_cm: 55, largo_cm: 100, colores: ["Óxido", "Gris", "Antracita", "Blanco"],
-        costo_eur: 80, precio_eur: 160, stock: 10, imagen_url: "", forma_svg: "modular", color_svg: "#8B4A2B", activo: true
-      }
+      { id: "mac1", categoria: "Terrazas & Áticos", nombre: "Jardinera Rectangular Hormigón Ámbar", material: "Hormigón Alveolar", detalle: "Ideal para delimitar terrazas, áticos y barandillas con máxima estabilidad frente al viento.", ancho_cm: 40, alto_cm: 50, largo_cm: 120, colores: ["Gris", "Óxido", "Antracita", "Blanco"], costo_eur: 72, precio_eur: 145, stock: 12, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "rectangular", activo: true },
+      { id: "mac2", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Esmeralda Corten", material: "Hormigón Acabado Óxido", detalle: "Cubo arquitectónico de gran porte para entradas de chalets, patios y fachadas modernas.", ancho_cm: 80, alto_cm: 80, largo_cm: 80, colores: ["Óxido", "Antracita", "Gris", "Negro"], costo_eur: 110, precio_eur: 210, stock: 8, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cubo", activo: true },
+      { id: "mac3", categoria: "Interiores & Oficinas", nombre: "Macetero Cilíndrico XL Zircón Blanco", material: "Hormigón Blanco Pulido", detalle: "Diseño cilíndrico recto y luminoso, perfecto para halls, oficinas y porches.", ancho_cm: 70, alto_cm: 90, largo_cm: 70, colores: ["Blanco", "Gris", "Beige Medio", "Antracita"], costo_eur: 62, precio_eur: 125, stock: 15, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cilindro", activo: true },
+      { id: "mac4", categoria: "Jardineras Modulares", nombre: "Jardinera Modular Carey para Fachadas", material: "Hormigón Arquitectónico", detalle: "Sistema modular continuo para cerramientos de hostelería, comunidades y fachadas comerciales.", ancho_cm: 45, alto_cm: 50, largo_cm: 150, colores: ["Antracita", "Gris", "Óxido", "Blanco"], costo_eur: 95, precio_eur: 185, stock: 10, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "modular", activo: true },
+      { id: "mac5", categoria: "Accesos & Fachadas", nombre: "Macetero Cónico Alto Ónix", material: "Hormigón Reforzado", detalle: "Estilizado macetero cónico de 90 cm de altura para enmarcar puertas principales y piscinas.", ancho_cm: 58, alto_cm: 90, largo_cm: 58, colores: ["Gris", "Antracita", "Blanco", "Óxido"], costo_eur: 78, precio_eur: 155, stock: 9, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "conico", activo: true },
+      { id: "mac6", categoria: "Terrazas & Áticos", nombre: "Jardinera Compacta Azabache", material: "Hormigón Aligerado", detalle: "Formato compacto pensado para balcones, pasillos y terrazas urbanas con limitación de peso.", ancho_cm: 35, alto_cm: 40, largo_cm: 80, colores: ["Antracita", "Blanco", "Gris"], costo_eur: 48, precio_eur: 98, stock: 18, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "rectangular", activo: true },
+      { id: "mac7", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Diamante 60", material: "Hormigón Arquitectónico", detalle: "Proporción equilibrada para arbustos, olivos jóvenes y proyectos de paisajismo residencial.", ancho_cm: 60, alto_cm: 60, largo_cm: 60, colores: ["Beige Medio", "Blanco", "Gris", "Antracita"], costo_eur: 68, precio_eur: 138, stock: 11, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cubo", activo: true },
+      { id: "mac8", categoria: "Interiores & Oficinas", nombre: "Macetero Redondo Rubí", material: "Hormigón Liso", detalle: "Boca ancha ideal para plantas frondosas de interior o patios con luz natural.", ancho_cm: 60, alto_cm: 55, largo_cm: 60, colores: ["Blanco", "Beige Medio", "Gris", "Negro"], costo_eur: 54, precio_eur: 112, stock: 14, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cilindro", activo: true },
+      { id: "mac9", categoria: "Accesos & Fachadas", nombre: "Macetero Piramidal Ágata", material: "Hormigón Reforzado", detalle: "Base cuadrada con caída elegante, ideal para entradas de hoteles, oficinas y viviendas.", ancho_cm: 45, alto_cm: 85, largo_cm: 45, colores: ["Negro", "Antracita", "Blanco", "Óxido"], costo_eur: 70, precio_eur: 142, stock: 7, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "conico", activo: true },
+      { id: "mac10", categoria: "Jardineras Modulares", nombre: "Jardinera Separadora Turquesa", material: "Hormigón Texturizado", detalle: "Jardinera robusta para separación de terrazas de restaurantes y zonas comunes.", ancho_cm: 40, alto_cm: 55, largo_cm: 100, colores: ["Óxido", "Gris", "Antracita", "Blanco"], costo_eur: 80, precio_eur: 160, stock: 10, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "modular", activo: true }
     ];
 
     let state = {
+      config: { portada_url: "" },
       productos: [],
       pedidos: [],
       movimientos: [],
@@ -774,11 +807,118 @@
     const fmtEur = n => Number(n || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     const hexColor = c => COLORES_HEX[norm(c)] || "#8E9490";
 
-    function obtenerImagenProducto(p) {
-      if (p && p.imagen_url && String(p.imagen_url).trim()) return p.imagen_url;
+    function obtenerFotosProducto(p) {
+      const reales = [p.imagen_url, p.imagen_url2, p.imagen_url3]
+        .map(u => String(u || "").trim())
+        .filter(Boolean);
+      if (reales.length > 0) return reales;
+
       const forma = p.forma_svg || (p.largo_cm > p.ancho_cm * 1.4 ? "rectangular" : (p.alto_cm > p.ancho_cm * 1.2 ? "conico" : "cubo"));
-      const color = p.color_svg || hexColor((Array.isArray(p.colores) && p.colores[0]) || "gris");
-      return generarSvgMacetero(forma, color);
+      const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Gris", "Óxido", "Antracita"];
+      return [0, 1, 2].map(idx => generarSvgMacetero(forma, hexColor(cols[idx % cols.length]), idx));
+    }
+
+    function aplicarPortadaHero() {
+      const hero = document.getElementById("heroPortada");
+      if (!hero) return;
+      const url = (state.config && state.config.portada_url && String(state.config.portada_url).trim()) || "portada.jpg";
+      const isMobile = window.innerWidth <= 820;
+      const grad = isMobile
+        ? "linear-gradient(180deg, rgba(22, 26, 24, 0.82) 0%, rgba(22, 26, 24, 0.65) 100%)"
+        : "linear-gradient(95deg, rgba(22, 26, 24, 0.92) 0%, rgba(26, 31, 28, 0.76) 46%, rgba(26, 31, 28, 0.18) 100%)";
+      hero.style.backgroundImage = `${grad}, url('${url}')`;
+    }
+
+    function construirHtmlCarrusel(fotos, altTexto, idPrefix, opts = {}) {
+      const varias = fotos.length > 1;
+      const extraClass = opts.isModal ? "modal-carousel" : "";
+      const stockPill = opts.stockPillHtml || "";
+      const clickHandler = opts.onClickSlide ? `data-open-prod="${esc(opts.onClickSlide)}"` : "";
+
+      return `
+        <div class="ig-carousel ${extraClass}" data-ig-carousel="${esc(idPrefix)}">
+          ${varias ? `<span class="ig-counter" id="cnt-${esc(idPrefix)}">1 / ${fotos.length}</span>` : ""}
+          ${stockPill}
+          ${varias ? `<button type="button" class="ig-nav prev" aria-label="Anterior" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', -1)">‹</button>` : ""}
+          <div class="ig-track" id="trk-${esc(idPrefix)}" ${clickHandler}>
+            ${fotos.map((u, idx) => `<div class="ig-slide"><img src="${esc(u)}" alt="${esc(altTexto)} ${idx + 1}" loading="lazy" /></div>`).join("")}
+          </div>
+          ${varias ? `<button type="button" class="ig-nav next" aria-label="Siguiente" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', 1)">›</button>` : ""}
+          ${varias ? `<div class="ig-dots" id="dots-${esc(idPrefix)}">
+            ${fotos.map((_, idx) => `<button type="button" class="ig-dot ${idx === 0 ? "active" : ""}" aria-label="Foto ${idx + 1}" onclick="event.stopPropagation();irAFotoCarrusel('${esc(idPrefix)}', ${idx})"></button>`).join("")}
+          </div>` : ""}
+        </div>`;
+    }
+
+    function actualizarPuntosCarrusel(idPrefix, idx) {
+      const dots = document.querySelectorAll(`#dots-${CSS.escape(idPrefix)} .ig-dot`);
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      const cnt = document.getElementById(`cnt-${idPrefix}`);
+      if (cnt && dots.length) cnt.textContent = `${idx + 1} / ${dots.length}`;
+    }
+
+    function irAFotoCarrusel(idPrefix, idx) {
+      const track = document.getElementById(`trk-${idPrefix}`);
+      if (!track) return;
+      const total = track.children.length;
+      if (!total) return;
+      const clamped = Math.max(0, Math.min(total - 1, idx));
+      track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
+      actualizarPuntosCarrusel(idPrefix, clamped);
+    }
+
+    function moverCarrusel(idPrefix, delta) {
+      const track = document.getElementById(`trk-${idPrefix}`);
+      if (!track) return;
+      const total = track.children.length;
+      if (total <= 1) return;
+      const w = track.clientWidth || 1;
+      const cur = Math.round(track.scrollLeft / w);
+      const next = (cur + delta + total) % total;
+      irAFotoCarrusel(idPrefix, next);
+    }
+
+    function activarCarruseles(scopeEl) {
+      const root = scopeEl || document;
+      root.querySelectorAll(".ig-track").forEach(track => {
+        if (track.dataset.bound) return;
+        track.dataset.bound = "1";
+        const idPrefix = track.id.replace(/^trk-/, "");
+
+        track.addEventListener("scroll", () => {
+          const w = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / w);
+          actualizarPuntosCarrusel(idPrefix, idx);
+        }, { passive: true });
+
+        // Soporte de arrastre con mouse en escritorio + clic limpio para abrir producto
+        let isDown = false, moved = false, startX = 0, startScroll = 0;
+        track.addEventListener("pointerdown", e => {
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          isDown = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+          track.classList.add("dragging");
+        });
+        track.addEventListener("pointermove", e => {
+          if (!isDown) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) moved = true;
+          track.scrollLeft = startScroll - dx;
+        });
+        const finishDrag = () => {
+          if (!isDown) return;
+          isDown = false;
+          track.classList.remove("dragging");
+          const w = track.clientWidth || 1;
+          irAFotoCarrusel(idPrefix, Math.round(track.scrollLeft / w));
+        };
+        track.addEventListener("pointerup", finishDrag);
+        track.addEventListener("pointerleave", finishDrag);
+        track.addEventListener("click", () => {
+          if (moved) { moved = false; return; }
+          const prodId = track.dataset.openProd;
+          if (prodId) abrirProducto(prodId);
+        });
+      });
     }
 
     function textoMedidas(p) {
@@ -789,14 +929,16 @@
       try {
         const res = await fetch(`${API_URL}?action=getCatalogo${nocache ? "&nocache=1" : ""}&_t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
-        if (data.ok && Array.isArray(data.productos) && data.productos.length > 0) {
-          state.productos = data.productos;
+        if (data.ok) {
+          if (data.config) state.config = { ...state.config, ...data.config };
+          state.productos = (Array.isArray(data.productos) && data.productos.length > 0) ? data.productos : CATALOGO_10.slice();
         } else {
           state.productos = CATALOGO_10.slice();
         }
       } catch (_) {
         state.productos = CATALOGO_10.slice();
       }
+      aplicarPortadaHero();
       renderCategorias();
       renderCatalogo();
       actualizarBadge();
@@ -825,18 +967,17 @@
       }
 
       grid.innerHTML = list.map(p => {
+        const fotos = obtenerFotosProducto(p);
         const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita"];
         const dots = cols.slice(0, 5).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${hexColor(c)};"></span>`).join("");
         const stock = Number(p.stock) || 0;
         const agotado = stock <= 0;
+        const stockPillHtml = `<span class="p-stock-pill ${agotado ? "out" : ""}">${agotado ? "Agotado" : `Stock: ${stock}`}</span>`;
 
         return `
           <article class="p-card">
             <div>
-              <div class="p-img" onclick="abrirProducto('${esc(p.id)}')">
-                <img src="${obtenerImagenProducto(p)}" alt="${esc(p.nombre)}" loading="lazy" />
-                <span class="p-stock-pill ${agotado ? "out" : ""}">${agotado ? "Agotado" : `Stock: ${stock}`}</span>
-              </div>
+              ${construirHtmlCarrusel(fotos, p.nombre, `card-${p.id}`, { stockPillHtml, onClickSlide: p.id })}
               <div class="p-body">
                 <div class="p-title" onclick="abrirProducto('${esc(p.id)}')">${esc(p.nombre)}</div>
                 <div class="p-mat">${esc(p.material || p.categoria)}</div>
@@ -853,6 +994,8 @@
             </div>
           </article>`;
       }).join("");
+
+      activarCarruseles(grid);
     }
 
     function abrirProducto(id) {
@@ -864,11 +1007,14 @@
 
       document.getElementById("mpTitulo").textContent = p.nombre;
       document.getElementById("mpCategoria").textContent = `${p.categoria} · ${p.material || ""}`;
-      document.getElementById("mpImg").src = obtenerImagenProducto(p);
       document.getElementById("mpDims").textContent = textoMedidas(p);
       document.getElementById("mpDetalle").textContent = p.detalle || "";
       document.getElementById("mpPrecio").textContent = fmtEur(p.precio_eur);
       document.getElementById("mpStock").textContent = Number(p.stock) > 0 ? `Disponible: ${p.stock} uds.` : "Sin stock disponible";
+
+      const slot = document.getElementById("mpCarouselSlot");
+      slot.innerHTML = construirHtmlCarrusel(obtenerFotosProducto(p), p.nombre, "modal-prod", { isModal: true });
+      activarCarruseles(slot);
 
       renderColoresModal(cols);
       const btnAdd = document.getElementById("mpBtnAgregar");
@@ -1043,12 +1189,15 @@
         const res = await fetch(`${API_URL}?action=getAdminData&_t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         if (data.ok) {
+          if (data.config) state.config = { ...state.config, ...data.config };
           if (Array.isArray(data.productos) && data.productos.length > 0) state.productos = data.productos;
           state.pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
           state.movimientos = Array.isArray(data.movimientos) ? data.movimientos : [];
           state.compras = Array.isArray(data.compras) ? data.compras : [];
         }
       } catch (_) {}
+      document.getElementById("cfgPortadaUrl").value = state.config.portada_url || "";
+      aplicarPortadaHero();
       renderCategorias();
       renderCatalogo();
       renderAdminTodo();
@@ -1061,17 +1210,98 @@
       btn.classList.remove("btn-light"); btn.classList.add("btn-green");
     }
 
+    function actualizarPrevSlot(num) {
+      const url = (document.getElementById(`prodImagen${num}`).value || "").trim();
+      const box = document.getElementById(`prevImg${num}`);
+      box.innerHTML = url ? `<img src="${esc(url)}" alt="Foto ${num}" />` : `Foto ${num}${num === 1 ? " (Principal)" : " (Carrusel)"}`;
+    }
+
+    function subirArchivoBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const base64 = String(reader.result).split(",")[1];
+            const res = await fetch(API_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "subirImagen", fileName: file.name, mimeType: file.type || "image/jpeg", base64Data: base64 })
+            });
+            const data = await res.json();
+            if (!data.ok || !data.url) throw new Error(data.error || "Error subiendo imagen");
+            resolve(data.url);
+          } catch (err) { reject(err); }
+        };
+        reader.onerror = () => reject(new Error("No se pudo leer la imagen"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function subirPortadaDrive(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const msg = document.getElementById("msgAdminPortada");
+      msg.className = "status-msg ok";
+      msg.textContent = "Subiendo portada a Google Drive...";
+      try {
+        const url = await subirArchivoBase64(file);
+        document.getElementById("cfgPortadaUrl").value = url;
+        await guardarPortadaAdmin();
+      } catch (err) {
+        msg.className = "status-msg err";
+        msg.textContent = "Error: " + err.message;
+      } finally { input.value = ""; }
+    }
+
+    async function guardarPortadaAdmin() {
+      const msg = document.getElementById("msgAdminPortada");
+      const url = document.getElementById("cfgPortadaUrl").value.trim();
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "guardarConfig", config: { portada_url: url } })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "No se pudo guardar la portada");
+        state.config.portada_url = url;
+        aplicarPortadaHero();
+        msg.className = "status-msg ok";
+        msg.textContent = "Portada actualizada correctamente.";
+      } catch (err) {
+        msg.className = "status-msg err";
+        msg.textContent = "Error: " + err.message;
+      }
+    }
+
+    async function subirFotoDrive(input, slotNum) {
+      const file = input.files[0];
+      if (!file) return;
+      const msg = document.getElementById("msgAdminProd");
+      msg.className = "status-msg ok";
+      msg.textContent = `Subiendo Foto ${slotNum} a Google Drive...`;
+      try {
+        const url = await subirArchivoBase64(file);
+        document.getElementById(`prodImagen${slotNum}`).value = url;
+        actualizarPrevSlot(slotNum);
+        msg.textContent = `Foto ${slotNum} subida a Drive. Pulsa 'Guardar Producto'.`;
+      } catch (err) {
+        msg.className = "status-msg err";
+        msg.textContent = "Error: " + err.message;
+      } finally { input.value = ""; }
+    }
+
     function renderAdminTodo() {
-      // 1. Tabla Catálogo y Precios
+      // 1. Catálogo y Precios
       document.getElementById("adminProdBody").innerHTML = state.productos.map(p => {
         const costo = Number(p.costo_eur) || 0;
         const venta = Number(p.precio_eur) || 0;
         const margen = venta - costo;
+        const numFotos = [p.imagen_url, p.imagen_url2, p.imagen_url3].filter(u => String(u || "").trim()).length;
         return `
           <tr>
             <td><b>${esc(p.id)}</b></td>
             <td><b>${esc(p.nombre)}</b><br/><small style="color:var(--texto-suave);">${esc(p.categoria)}</small></td>
             <td>${p.ancho_cm || 0}×${p.alto_cm || 0}×${p.largo_cm || 0} cm</td>
+            <td>${numFotos > 0 ? `${numFotos}/3` : "Demo"}</td>
             <td>${fmtEur(costo)}</td>
             <td><b>${fmtEur(venta)}</b></td>
             <td style="font-weight:800; color:${margen >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(margen)}</td>
@@ -1083,7 +1313,7 @@
           </tr>`;
       }).join("");
 
-      // 2. Tabla Pedidos y Envíos
+      // 2. Pedidos y Envíos
       document.getElementById("adminPedBody").innerHTML = state.pedidos.length
         ? state.pedidos.map(p => {
           const est = String(p.estado || "PENDIENTE").toUpperCase();
@@ -1113,7 +1343,7 @@
 
       document.getElementById("invKpiGrid").innerHTML = `
         <div class="kpi-card"><div class="kpi-lbl">Unidades en Stock</div><div class="kpi-val">${totalUnidades}</div><div class="kpi-sub">${state.productos.length} modelos activos</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Modelos con Stock Bajo (≤5)</div><div class="kpi-val ${bajoStock > 0 ? "red" : "green"}">${bajoStock}</div><div class="kpi-sub">Revisar reposición</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Stock Bajo (≤5 uds.)</div><div class="kpi-val ${bajoStock > 0 ? "red" : "green"}">${bajoStock}</div><div class="kpi-sub">Revisar reposición</div></div>
         <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Costo)</div><div class="kpi-val">${fmtEur(valorCostoInv)}</div><div class="kpi-sub">Capital inmovilizado</div></div>
         <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Venta)</div><div class="kpi-val green">${fmtEur(valorVentaInv)}</div><div class="kpi-sub">Potencial de facturación</div></div>`;
 
@@ -1193,39 +1423,17 @@
       document.getElementById("prodStock").value = p.stock || 0;
       document.getElementById("prodColores").value = (p.colores || []).join(", ");
       document.getElementById("prodDetalle").value = p.detalle || "";
-      document.getElementById("prodImagen").value = p.imagen_url || "";
+      document.getElementById("prodImagen1").value = p.imagen_url || "";
+      document.getElementById("prodImagen2").value = p.imagen_url2 || "";
+      document.getElementById("prodImagen3").value = p.imagen_url3 || "";
+      [1, 2, 3].forEach(actualizarPrevSlot);
     }
 
     function limpiarFormProd() {
-      ["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen"]
+      ["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen1","prodImagen2","prodImagen3"]
         .forEach(id => document.getElementById(id).value = "");
       document.getElementById("prodColores").value = "Blanco, Gris, Antracita, Óxido";
-    }
-
-    async function subirFotoDrive(input) {
-      const file = input.files[0];
-      if (!file) return;
-      const msg = document.getElementById("msgAdminProd");
-      msg.className = "status-msg ok";
-      msg.textContent = "Subiendo imagen a Google Drive...";
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const base64 = String(reader.result).split(",")[1];
-          const res = await fetch(API_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "subirImagen", fileName: file.name, mimeType: file.type, base64Data: base64 })
-          });
-          const data = await res.json();
-          if (!data.ok) throw new Error(data.error);
-          document.getElementById("prodImagen").value = data.url;
-          msg.textContent = "Imagen subida a Drive. Pulsa 'Guardar Producto'.";
-        } catch (err) {
-          msg.className = "status-msg err";
-          msg.textContent = "Error: " + err.message;
-        }
-      };
-      reader.readAsDataURL(file);
+      [1, 2, 3].forEach(actualizarPrevSlot);
     }
 
     async function guardarProductoAdmin() {
@@ -1243,7 +1451,9 @@
         stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
         colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
         detalle: document.getElementById("prodDetalle").value.trim(),
-        imagen_url: document.getElementById("prodImagen").value.trim(),
+        imagen_url: document.getElementById("prodImagen1").value.trim(),
+        imagen_url2: document.getElementById("prodImagen2").value.trim(),
+        imagen_url3: document.getElementById("prodImagen3").value.trim(),
         activo: true
       };
       if (!prod.nombre) {
@@ -1289,6 +1499,7 @@
 
     function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
 
+    window.addEventListener("resize", aplicarPortadaHero);
     cargarCatalogo();
   </script>
 </body>
