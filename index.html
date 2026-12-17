@@ -4,101 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Maceteros Torrent S.L. — Catálogo de Maceteros de Gran Formato para Inmuebles</title>
+  <title>Maceteros Torrent S.L. — Maceteros de Gran Formato para Inmuebles</title>
   <style>
     :root {
       --verde: #36523C;
-      --verde-hover: #263C2B;
-      --oscuro: #1E211F;
+      --verde-hover: #283E2D;
+      --oscuro: #212523;
       --fondo: #F6F7F6;
       --blanco: #FFFFFF;
-      --texto: #1A1D1B;
-      --texto-suave: #606862;
+      --texto: #1D211F;
+      --texto-suave: #636B66;
       --borde: #E3E7E4;
       --peligro: #C63D5A;
       --exito: #1F8A5B;
-      --ancho-max: 1240px;
+      --aviso: #B7791F;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    
-    body, html {
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden; /* Desactiva scroll vertical general para el efecto de deslizamiento lateral */
-      background: var(--fondo);
-      color: var(--texto);
-    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 60px; }
 
-    /* HEADER SUPERIOR BLANCO ESTILO ARQUITECTÓNICO */
+    /* HEADER SUPERIOR BLANCO */
     .site-header {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
-      height: 115px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     }
     .header-top {
-      max-width: var(--ancho-max);
-      width: 100%;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      max-width: 1200px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .brand:hover .brand-name { color: var(--verde); }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--borde);
+      background: #F4F6F4; display: flex; align-items: center; justify-content: center;
+      color: var(--verde); font-weight: 800; font-size: 14px; flex-shrink: 0;
     }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: #F0F3F0;
-      border: 1.5px solid var(--borde);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--verde);
-    }
-    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-text { line-height: 1.2; }
-    .brand-name { font-size: 14.5px; font-weight: 800; letter-spacing: 0.3px; color: var(--texto); }
-    .brand-sub { font-size: 10.5px; color: var(--texto-suave); font-weight: 600; }
+    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; color: var(--texto); line-height: 1.15; transition: color 0.15s; }
+    .brand-sub { font-size: 11px; color: var(--texto-suave); font-weight: 600; }
 
-    .header-search {
-      flex: 1;
-      max-width: 460px;
-      position: relative;
-    }
+    .header-search { flex: 1; max-width: 440px; min-width: 200px; position: relative; }
     .header-search input {
-      width: 100%;
-      padding: 9px 14px 9px 36px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: #F4F6F4;
-      font-size: 12.5px;
-      color: var(--texto);
-      outline: none;
+      width: 100%; padding: 9px 14px 9px 36px; border-radius: 999px;
+      border: 1px solid var(--borde); background: #F5F6F5; font-size: 13px; color: var(--texto); outline: none;
     }
     .header-search input:focus { background: var(--blanco); border-color: var(--verde); }
-    .header-search svg {
-      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-      color: var(--texto-suave); pointer-events: none;
-    }
+    .header-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); pointer-events: none; }
 
-    .header-utils { display: flex; align-items: center; gap: 14px; }
+    .header-utils { display: flex; align-items: center; gap: 12px; }
     .header-phone {
       display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
       color: var(--texto); text-decoration: none; white-space: nowrap;
@@ -109,463 +64,362 @@
       position: relative; display: inline-flex; align-items: center; justify-content: center;
       padding: 6px; border-radius: 8px;
     }
-    .icon-btn:hover { background: #F2F4F2; color: var(--verde); }
+    .icon-btn:hover { background: #F1F4F2; color: var(--verde); }
     .cart-badge {
       position: absolute; top: 0; right: -2px; background: var(--verde); color: #FFFFFF;
       font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px;
       display: flex; align-items: center; justify-content: center; padding: 0 4px;
     }
 
-    /* BARRA DE NAVEGACIÓN (BOTONES DE CONTROL DE DESLIZAMIENTO) */
-    .header-nav {
-      border-top: 1px solid #F0F2F0;
-      background: var(--blanco);
-    }
+    .header-nav { border-top: 1px solid #F0F2F0; background: var(--blanco); }
     .header-nav-inner {
-      max-width: var(--ancho-max);
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      max-width: 1200px; margin: 0 auto; padding: 0 18px;
+      display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none;
     }
     .header-nav-inner::-webkit-scrollbar { display: none; }
-    .nav-btn {
-      background: transparent; border: none;
+    .nav-link {
       padding: 10px 0; font-size: 13px; font-weight: 600; color: var(--texto-suave);
-      cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
+      text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent;
     }
-    .nav-btn:hover, .nav-btn.active { color: var(--texto); border-bottom-color: var(--verde); font-weight: 700; }
+    .nav-link:hover, .nav-link.active { color: var(--texto); border-bottom-color: var(--verde); }
 
-    /* CONTENEDOR DE DESLIZAMIENTO LATERAL (SLIDING VIEWS) */
-    .viewport-container {
-      width: 100vw;
-      height: calc(100vh - 115px);
-      position: relative;
-      overflow: hidden;
+    /* HERO BANNER OSCURO CON ESCENA ARQUITECTÓNICA INTEGRADA */
+    .hero-wrap {
+      background: linear-gradient(95deg, #1E2120 0%, #262A28 52%, rgba(36, 40, 38, 0.78) 100%);
+      color: #FFFFFF; position: relative; overflow: hidden;
     }
-    .slider-track {
-      display: flex;
-      width: 500vw; /* 5 secciones */
-      height: 100%;
-      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    .hero-bg-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.42; pointer-events: none;
     }
-    .slide-page {
-      width: 100vw;
-      height: 100%;
-      overflow-y: auto;
-      flex-shrink: 0;
-      padding: 24px max(16px, calc((100vw - var(--ancho-max)) / 2));
-      scrollbar-width: thin;
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; padding: 52px 18px; position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 820px) { .hero-inner { grid-template-columns: 1fr; padding: 34px 16px; } }
+    .hero-title { font-size: 35px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3px; }
+    @media (max-width: 600px) { .hero-title { font-size: 25px; } }
+    .hero-desc { font-size: 14.5px; color: rgba(255,255,255,0.88); line-height: 1.55; max-width: 520px; margin-bottom: 22px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hero-trust {
+      display: grid; grid-template-columns: repeat(2, minmax(150px, 220px)); gap: 10px 18px;
+      font-size: 12px; color: rgba(255,255,255,0.86); font-weight: 600;
     }
 
-    /* BOTONES FLOTANTES DE DESLIZAMIENTO LATERAL (FLECHAS) */
-    .slide-arrow {
-      position: fixed; top: 50%; transform: translateY(-50%);
-      width: 44px; height: 44px; border-radius: 50%; background: var(--blanco);
-      border: 1px solid var(--borde); box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 60; transition: all 0.2s;
-    }
-    .slide-arrow:hover { background: var(--verde); color: #FFFFFF; transform: translateY(-50%) scale(1.06); }
-    .slide-prev { left: 16px; }
-    .slide-next { right: 16px; }
-
-    /* SECCIÓN 1: INICIO (HERO & HIGHLIGHTS) */
-    .hero-box {
-      background: linear-gradient(105deg, #1C1F1D 0%, #292E2B 50%, rgba(28, 31, 29, 0.75) 100%),
-                  url('report_fd178f_4.jpg') center/cover no-repeat;
-      color: #FFFFFF; border-radius: 16px; padding: 42px 32px;
-      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center;
-      box-shadow: 0 12px 32px rgba(20, 25, 22, 0.18); margin-bottom: 20px;
-    }
-    @media (max-width: 820px) { .hero-box { grid-template-columns: 1fr; padding: 28px 20px; } }
-    .hero-title { font-size: 34px; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
-    .hero-desc { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 20px; max-width: 520px; }
-    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    /* BOTONES */
     .btn {
-      border: none; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 700;
+      border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.15s;
+      transition: background 0.15s, transform 0.12s, opacity 0.15s;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-green { background: var(--verde); color: #FFFFFF; }
     .btn-green:hover { background: var(--verde-hover); }
     .btn-outline-white { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.55); }
     .btn-outline-white:hover { background: rgba(255,255,255,0.12); }
-    .btn-light { background: #EEF1EF; color: var(--texto); border: 1px solid var(--borde); }
-    .btn-light:hover { background: #E2E6E3; }
+    .btn-light { background: #F1F3F2; color: var(--texto); border: 1px solid var(--borde); }
+    .btn-light:hover { background: #E5E9E6; }
     .btn-danger { background: #FDECEF; color: var(--peligro); }
     .btn-sm { padding: 6px 10px; font-size: 11.5px; }
 
-    .hero-bullets {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 11.5px; color: rgba(255,255,255,0.85);
+    /* BARRA DE CATEGORÍAS RÁPIDAS */
+    .quick-cats-bar { background: var(--blanco); border-bottom: 1px solid var(--borde); }
+    .quick-cats-inner {
+      max-width: 1200px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none;
     }
+    .quick-cats-inner::-webkit-scrollbar { display: none; }
+    .qcat-btn {
+      background: transparent; border: 1px solid transparent; border-radius: 10px;
+      padding: 8px 13px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave);
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .qcat-btn:hover { background: #F4F6F4; color: var(--texto); }
+    .qcat-btn.active { background: #EDF2EE; color: var(--verde); border-color: #C9D8CC; }
 
-    .main-showcase-box {
-      border-radius: 16px; overflow: hidden; border: 1px solid var(--borde); background: var(--blanco);
-      margin-bottom: 20px;
-    }
-    .main-showcase-img {
-      width: 100%; max-height: 360px; object-fit: cover; display: block;
-    }
-    .main-showcase-caption { padding: 14px 18px; font-size: 12.5px; color: var(--texto-suave); display: flex; justify-content: space-between; align-items: center; }
+    /* CONTENEDOR Y GRILLA */
+    .container { max-width: 1200px; margin: 28px auto; padding: 0 18px; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .section-title { font-size: 21px; font-weight: 800; color: var(--texto); }
+    .section-sub { font-size: 13px; color: var(--texto-suave); margin-top: 2px; }
 
-    /* SECCIÓN 2: CATÁLOGO DE 40 PRODUCTOS */
-    .quick-tags-row {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
-      scrollbar-width: none; border-bottom: 1px solid var(--borde);
-    }
-    .quick-tags-row::-webkit-scrollbar { display: none; }
-    .q-tag {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 999px;
-      padding: 6px 12px; font-size: 12px; font-weight: 700; color: var(--texto-suave);
-      cursor: pointer; white-space: nowrap; transition: all 0.15s;
-    }
-    .q-tag:hover { background: #EEF1EF; color: var(--texto); }
-    .q-tag.active { background: #EDF2EE; color: var(--verde); border-color: #C2D5C6; }
-
-    .catalog-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
-    }
-    @media (max-width: 1024px) { .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 720px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-    @media (max-width: 440px) { .catalog-grid { grid-template-columns: 1fr; } }
+    .grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 1024px) { .grid-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+    @media (max-width: 440px) { .grid-productos { grid-template-columns: 1fr; } }
 
     .p-card {
       background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px;
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      transition: box-shadow 0.2s, transform 0.15s; position: relative;
+      transition: box-shadow 0.2s, transform 0.15s;
     }
-    .p-card:hover { box-shadow: 0 8px 22px rgba(25, 32, 28, 0.08); transform: translateY(-2px); }
+    .p-card:hover { box-shadow: 0 10px 24px rgba(24, 32, 26, 0.08); transform: translateY(-2px); }
     .p-img {
       width: 100%; aspect-ratio: 4 / 3; background: #EFEFEF; position: relative;
       display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in;
     }
-    .p-img img { width: 100%; height: 100%; object-fit: cover; }
-    .p-tag-badge {
-      position: absolute; top: 8px; left: 8px; background: rgba(30, 35, 32, 0.78);
-      color: #FFFFFF; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 4px;
+    .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
+    .p-img:hover img { transform: scale(1.03); }
+    .p-stock-pill {
+      position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.92);
+      color: var(--texto); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid var(--borde);
     }
-    .p-code-badge {
-      position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.85);
-      color: var(--texto); font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 4px;
-    }
-    .p-body { padding: 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .p-stock-pill.out { background: #FDECEF; color: var(--peligro); border-color: #F5C2CE; }
+    .p-body { padding: 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
     .p-title { font-size: 13.5px; font-weight: 800; color: var(--texto); line-height: 1.3; cursor: pointer; }
-    .p-detail { font-size: 11.5px; color: var(--texto-suave); line-height: 1.35; }
-    .p-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; }
-    .p-price { font-size: 14.5px; font-weight: 800; color: var(--texto); }
-    .p-dots { display: flex; gap: 3px; align-items: center; }
-    .c-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); display: inline-block; }
-    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 12px 12px; }
-    .p-actions .btn { padding: 7px 5px; font-size: 11px; }
-
-    /* SECCIÓN 3: ASESORÍA & DECORACIÓN */
-    .b2b-card {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; padding: 24px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin-bottom: 20px;
+    .p-mat { font-size: 11.5px; color: var(--texto-suave); font-weight: 600; }
+    .p-dims {
+      font-size: 11px; color: var(--verde); font-weight: 700; background: #F0F4F1;
+      padding: 4px 8px; border-radius: 6px; display: inline-block; margin-top: 2px;
     }
-    @media (max-width: 760px) { .b2b-card { grid-template-columns: 1fr; } }
-    .b2b-img { width: 100%; border-radius: 12px; max-height: 260px; object-fit: cover; }
+    .p-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .p-price { font-size: 16px; font-weight: 800; color: var(--texto); }
+    .p-dots { display: flex; gap: 4px; align-items: center; }
+    .c-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); display: inline-block; }
+    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 13px 13px; }
+    .p-actions .btn { padding: 8px 6px; font-size: 11.5px; }
 
-    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .tip-card {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 18px;
+    /* BANNER B2B Y ASESORÍA */
+    .b2b-banner {
+      margin-top: 32px; border-radius: 14px; border: 1px solid var(--borde);
+      background: linear-gradient(95deg, #FFFFFF 0%, #EEF2EF 100%);
+      padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
     }
-    .tip-num { font-size: 10.5px; font-weight: 800; color: var(--verde); text-transform: uppercase; letter-spacing: 0.8px; }
+    .b2b-banner h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .b2b-banner p { font-size: 13.5px; color: var(--texto-suave); max-width: 580px; line-height: 1.5; }
+
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .tip-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
+    .tip-tag { font-size: 10.5px; font-weight: 800; color: var(--verde); text-transform: uppercase; letter-spacing: 0.6px; }
     .tip-card h3 { font-size: 14.5px; font-weight: 800; margin: 6px 0; }
     .tip-card p { font-size: 12.5px; color: var(--texto-suave); line-height: 1.5; }
 
-    /* SECCIÓN 4: PROYECTOS & CONSTRUCTORAS */
-    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    @media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
-    .proj-card {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 20px;
-      display: flex; flex-direction: column; gap: 8px;
+    .footer-box {
+      margin-top: 32px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
+      padding: 22px 20px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
     }
-
-    /* SECCIÓN 5: CONTACTO & PEDIDO */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
-    .contact-info {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; padding: 24px;
-      display: flex; flex-direction: column; gap: 14px;
-    }
+    @media (max-width: 760px) { .footer-box { grid-template-columns: 1fr; } }
 
     /* MODALES */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(18, 22, 19, 0.58);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 200; overflow-y: auto;
+      position: fixed; inset: 0; background: rgba(20, 24, 22, 0.56);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 540px;
-      max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 560px;
+      max-height: 92vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
     }
-    .modal-box.wide { max-width: 960px; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); }
-    .modal-head h3 { font-size: 16px; font-weight: 800; }
+    .modal-box.wide { max-width: 1120px; width: 95vw; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); gap: 10px; }
+    .modal-head h3 { font-size: 17px; font-weight: 800; }
 
     .var-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .var-chip {
       border: 1.5px solid var(--borde); background: #F8F9F8; color: var(--texto);
       border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .var-chip.active { background: var(--verde); color: #FFFFFF; border-color: var(--verde); }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--texto-suave); margin-bottom: 5px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--texto-suave); margin-bottom: 4px; }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 12.5px; background: #FAFBFA;
+      width: 100%; padding: 8px 11px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; background: #FAFBFA;
     }
 
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 12.5px; }
-    .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--borde); background: #EEF1EF; font-weight: 800; cursor: pointer; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #F1F3F2; font-weight: 800; cursor: pointer; }
 
-    .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    /* PANEL ADMIN */
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi-card { background: #F8FAF8; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--texto-suave); }
+    .kpi-val { font-size: 21px; font-weight: 800; color: var(--texto); margin-top: 4px; }
+    .kpi-val.green { color: var(--exito); }
+    .kpi-val.red { color: var(--peligro); }
+    .kpi-sub { font-size: 11px; color: var(--texto-suave); margin-top: 2px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--borde); text-align: left; }
-    th { background: #F4F6F4; font-weight: 800; }
-    .status-msg { padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; margin-top: 10px; display: none; }
+    th { background: #F2F5F3; font-weight: 800; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+    .b-in { background: #E7F7EF; color: var(--exito); }
+    .b-out { background: #FDECEF; color: var(--peligro); }
+    .b-warn { background: #FFF3CD; color: #744210; }
+    .status-msg { padding: 9px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; margin-top: 10px; display: none; }
     .status-msg.ok { display: block; background: #E7F7EF; color: var(--exito); }
     .status-msg.err { display: block; background: #FDECEF; color: var(--peligro); }
   </style>
 </head>
 <body>
 
-  <!-- HEADER FIJO -->
-  <header class="site-header">
+  <!-- HEADER -->
+  <header class="site-header" id="inicio">
     <div class="header-top">
-      <div class="brand" onclick="abrirModalPin()" title="Acceso Administración">
-        <div class="brand-logo" id="brandLogo">MT</div>
-        <div class="brand-text">
+      <div class="brand" onclick="abrirAdminDirecto()" title="Clic para abrir el Panel Administrativo">
+        <div class="brand-icon">MT</div>
+        <div>
           <div class="brand-name">MACETEROS TORRENT S.L.</div>
-          <div class="brand-sub">Hormigón, Yeso, Cemento y Decoración · Torrent, Valencia</div>
+          <div class="brand-sub">Maceteros para Inmuebles · Torrent, Valencia</div>
         </div>
       </div>
 
       <div class="header-search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="searchInput" placeholder="Buscar entre los 40 maceteros, medidas, materiales..." oninput="renderCatalogo()" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" placeholder="Buscar maceteros, medidas, materiales..." oninput="renderCatalogo()" />
       </div>
 
       <div class="header-utils">
         <a class="header-phone" href="https://wa.me/34647512551" target="_blank" rel="noopener noreferrer">
           <span>+34 647 51 25 51</span>
         </a>
-        <button type="button" class="icon-btn" onclick="abrirModalPin()" title="Administración">
+        <button type="button" class="icon-btn" onclick="abrirAdminDirecto()" title="Panel de Administración" aria-label="Admin">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         </button>
-        <button type="button" class="icon-btn" onclick="abrirCarrito()" title="Ver pedido">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <button type="button" class="icon-btn" onclick="abrirCarrito()" title="Ver carrito de pedido" aria-label="Carrito">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
           <span class="cart-badge" id="cartCountBadge">0</span>
         </button>
       </div>
     </div>
 
-    <!-- BOTONES DE CONTROL DE DESLIZAMIENTO -->
     <nav class="header-nav">
       <div class="header-nav-inner">
-        <button class="nav-btn active" id="btnNav-0" onclick="irASlide(0)">Inicio</button>
-        <button class="nav-btn" id="btnNav-1" onclick="irASlide(1)">Catálogo Completo (40 Productos)</button>
-        <button class="nav-btn" id="btnNav-2" onclick="irASlide(2)">Consejos &amp; Asesoría</button>
-        <button class="nav-btn" id="btnNav-3" onclick="irASlide(3)">Proyectos &amp; Constructoras</button>
-        <button class="nav-btn" id="btnNav-4" onclick="irASlide(4)">Contacto &amp; Pedido</button>
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#proyectos" class="nav-link">Proyectos</a>
+        <a href="#asesoria" class="nav-link">Consejos y Asesoría</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
       </div>
     </nav>
   </header>
 
-  <!-- BOTONES FLOTANTES DE DESLIZAMIENTO LATERAL -->
-  <button class="slide-arrow slide-prev" onclick="moverSlide(-1)" id="btnArrowPrev" style="display: none;" title="Anterior">⟨</button>
-  <button class="slide-arrow slide-next" onclick="moverSlide(1)" id="btnArrowNext" title="Siguiente">⟩</button>
+  <!-- HERO OSCURO CON ILUSTRACIÓN ARQUITECTÓNICA INTEGRADA -->
+  <section class="hero-wrap">
+    <svg class="hero-bg-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3A403D"/><stop offset="100%" stop-color="#1E2220"/></linearGradient>
+      </defs>
+      <rect width="1200" height="420" fill="url(#sky)"/>
+      <rect x="640" y="30" width="520" height="310" fill="#D8D4CC" opacity="0.22"/>
+      <rect x="680" y="60" width="180" height="240" fill="#232826" opacity="0.55"/>
+      <rect x="890" y="60" width="210" height="240" fill="#232826" opacity="0.55"/>
+      <rect x="0" y="320" width="1200" height="100" fill="#B5B1A8" opacity="0.25"/>
+      <!-- Jardineras en perspectiva -->
+      <rect x="690" y="255" width="130" height="80" rx="3" fill="#9A9D99"/>
+      <rect x="840" y="245" width="120" height="90" rx="3" fill="#7D4930"/>
+      <rect x="980" y="260" width="145" height="75" rx="3" fill="#464A48"/>
+      <ellipse cx="755" cy="240" rx="52" ry="30" fill="#4C6B4E"/>
+      <ellipse cx="900" cy="230" rx="48" ry="34" fill="#3B593E"/>
+      <ellipse cx="1052" cy="245" rx="58" ry="28" fill="#547555"/>
+    </svg>
 
-  <!-- CONTENEDOR VIEWPORT DE DESLIZAMIENTO HORIZONTAL -->
-  <div class="viewport-container">
-    <div class="slider-track" id="sliderTrack">
-
-      <!-- SLIDE 0: INICIO -->
-      <section class="slide-page">
-        <div class="hero-box">
-          <div>
-            <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#A8C3AF;">Fabricación Propia en Torrent (Valencia)</span>
-            <h1 class="hero-title">Maceteros de Gran Formato para Todo Tipo de Inmuebles</h1>
-            <p class="hero-desc">
-              Diseño, peso arquitectónico y durabilidad en hormigón, yeso y cemento. Fabricación artesanal para terrazas, jardines, accesos comerciales y comunidades de propietarios.
-            </p>
-            <div class="hero-btns">
-              <button type="button" class="btn btn-green" onclick="irASlide(1)">Explorar Catálogo (40 Productos)</button>
-              <button type="button" class="btn btn-outline-white" onclick="irASlide(2)">Guía de Asesoría</button>
-            </div>
-            <div class="hero-bullets">
-              <span>✓ Hormigón reforzado alta densidad</span>
-              <span>✓ Resistente a heladas y viento</span>
-              <span>✓ 7 acabados de catálogo</span>
-              <span>★ 5,0/5 en Google (26 reseñas)</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: flex-end;"></div>
+    <div class="hero-inner">
+      <div>
+        <h1 class="hero-title">Maceteros de Gran Formato para Todo Tipo de Inmuebles</h1>
+        <p class="hero-desc">
+          Diseño, resistencia y elegancia en hormigón, yeso y cemento para terrazas, fachadas, residencias y espacios comerciales. Fabricados en Torrent (Valencia) con entrega a nivel nacional.
+        </p>
+        <div class="hero-btns">
+          <a href="#catalogo" class="btn btn-green">Ver Catálogo</a>
+          <a href="https://wa.me/34647512551?text=Hola%20Maceteros%20Torrent%2C%20deseo%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">Solicitar Cotización</a>
         </div>
-
-        <div class="main-showcase-box">
-          <img class="main-showcase-img" src="REF4B2C002.jpg" alt="Exposición Maceteros Torrent S.L." />
-          <div class="main-showcase-caption">
-            <span><b>Exhibición de Colección Maceteros Torrent S.L.</b> · Torrent, Valencia</span>
-            <button type="button" class="btn btn-light btn-sm" onclick="irASlide(1)">Ver toda la colección →</button>
-          </div>
+        <div class="hero-trust">
+          <span>✓ Garantía de Durabilidad</span>
+          <span>✓ Fabricación Propia</span>
+          <span>✓ Envío Especializado</span>
+          <span>★ 5,0 / 5 (26 reseñas Google)</span>
         </div>
-      </section>
-
-      <!-- SLIDE 1: CATÁLOGO COMPLETO (40 PRODUCTOS) -->
-      <section class="slide-page">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Catálogo Completo · 40 Productos</h2>
-            <p class="section-sub">Explora toda nuestra gama de hormigón y decoración clasificada por tipo de pieza.</p>
-          </div>
-        </div>
-
-        <div class="quick-tags-row" id="catsRow"></div>
-        <div class="catalog-grid" id="gridProductos"></div>
-      </section>
-
-      <!-- SLIDE 2: CONSEJOS & ASESORÍA -->
-      <section class="slide-page">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Asesoría de Decoración y Selección de Maceteros</h2>
-            <p class="section-sub">Recomendaciones del equipo de Maceteros Torrent S.L. para acertar en cada espacio.</p>
-          </div>
-        </div>
-
-        <div class="b2b-card">
-          <div>
-            <span class="tip-num">In situ · Aplicación real</span>
-            <h2 style="margin: 6px 0 10px;">Proporción, estabilidad y armonía visual</h2>
-            <p style="font-size: 13.5px; color: var(--texto-suave); line-height: 1.5; margin-bottom: 14px;">
-              Los maceteros de hormigón de gran formato son elementos estructurales de decoración. Su peso asegura que no vuelquen con el viento en áticos y terrazas, y su porosidad controlada mantiene las raíces protegidas del calor estival en Valencia.
-            </p>
-            <button type="button" class="btn btn-green" onclick="irASlide(4)">Consultar con un Asesor</button>
-          </div>
-          <img class="b2b-img" src="report_fd178f_4.jpg" alt="Maceteros instalados en terraza" />
-        </div>
-
-        <div class="tips-grid">
-          <article class="tip-card">
-            <span class="tip-num">Consejo 1</span>
-            <h3>Dimensiones en Terrazas y Áticos</h3>
-            <p>Usa jardineras alargadas (Ámbar o Carey) en los bordes para crear setos verdes continuos sin restar espacio de paso.</p>
-          </article>
-          <article class="tip-card">
-            <span class="tip-num">Consejo 2</span>
-            <h3>Jerarquía en Entradas y Fachadas</h3>
-            <p>Los modelos cónicos altos como <b>Ónix</b> (hasta 90 cm) o los cubos <b>Esmeralda</b> marcan la entrada principal con porte señorial.</p>
-          </article>
-          <article class="tip-card">
-            <span class="tip-num">Consejo 3</span>
-            <h3>Acabados y Tonos recomendados</h3>
-            <p>El Blanco y Beige Medio reflejan la luz mediterránea. El Antracita y Óxido crean un contraste contemporáneo espectacular.</p>
-          </article>
-          <article class="tip-card">
-            <span class="tip-num">Consejo 4</span>
-            <h3>Drenaje y Cuidado</h3>
-            <p>Añade una base de 5-10 cm de grava o arcilla expandida en el fondo para garantizar un correcto drenaje y aireación.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- SLIDE 3: PROYECTOS & CONSTRUCTORAS -->
-      <section class="slide-page">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Soluciones para Arquitectura y Paisajismo</h2>
-            <p class="section-sub">Trabajamos con estudios de arquitectura, constructoras y ayuntamientos.</p>
-          </div>
-        </div>
-
-        <div class="proj-grid">
-          <div class="proj-card">
-            <span class="tip-num">PROYECTOS RESIDENCIALES</span>
-            <h3>Urbanizaciones y Comunidades</h3>
-            <p style="font-size: 13px; color: var(--texto-suave); line-height: 1.5;">
-              Suministramos conjuntos homogéneos de jardineras y maceteros para zonas comunes, piscinas y accesos peatonales con anclaje de seguridad y resistencia a la intemperie.
-            </p>
-          </div>
-          <div class="proj-card">
-            <span class="tip-num">HOSTELERÍA Y COMERCIOS</span>
-            <h3>Separación de Terrazas y Cerramientos</h3>
-            <p style="font-size: 13px; color: var(--texto-suave); line-height: 1.5;">
-              Jardineras pesadas que sirven como barrera de seguridad natural, cortavientos y delimitación de terrazas en restaurantes y hoteles.
-            </p>
-          </div>
-          <div class="proj-card">
-            <span class="tip-num">PEDIDOS A MEDIDA</span>
-            <h3>Personalización y Color RAL</h3>
-            <p style="font-size: 13px; color: var(--texto-suave); line-height: 1.5;">
-              Además de nuestros 7 acabados base de catálogo, adaptamos piezas en cualquier color de la carta RAL para integrar con el diseño arquitectónico corporativo.
-            </p>
-          </div>
-          <div class="proj-card">
-            <span class="tip-num">ASESORÍA TÉCNICA</span>
-            <h3>Fichas de Carga y Pesos</h3>
-            <p style="font-size: 13px; color: var(--texto-suave); line-height: 1.5;">
-              Facilitamos pesos exactos y dimensiones para cálculos de sobrecarga en forjados de áticos y cubiertas transitables.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 4: CONTACTO & PEDIDO -->
-      <section class="slide-page">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Contacto y Presupuesto Directo</h2>
-            <p class="section-sub">Envíanos tu consulta, ven a visitarnos a Torrent o formaliza tu lista de pedido.</p>
-          </div>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info">
-            <div>
-              <h3 style="font-size: 16px; margin-bottom: 6px;">Maceteros Torrent S.L.</h3>
-              <p style="font-size: 13px; color: var(--texto-suave); line-height: 1.5;">
-                Fabricación y venta de productos de hormigón, yeso, cemento y decoración prefabricada.<br/>
-                <b>CIF/NIF:</b> B40629321 (Sociedad Limitada)<br/>
-                <b>Dirección:</b> Masía del Juez, Carrer dels Albarders, 5, 46900 / 46909 Torrent (Valencia, España)<br/>
-                <b>Horario habitual:</b> Lunes a viernes, de 8:00 a 14:30.
-              </p>
-            </div>
-            <div style="border-top: 1px solid var(--borde); padding-top: 12px;">
-              <p style="font-size: 13px; margin-bottom: 8px;"><b>Contacto Directo:</b></p>
-              <p style="font-size: 13px; color: var(--texto-suave);">Teléfono: +34 647 51 25 51</p>
-              <p style="font-size: 13px; color: var(--texto-suave);">Instagram: @maceteros_levante</p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a class="btn btn-green btn-sm" href="https://wa.me/34647512551" target="_blank" rel="noopener noreferrer">WhatsApp Directo</a>
-              <a class="btn btn-light btn-sm" href="https://www.google.com/maps/search/?api=1&query=Carrer+dels+Albarders+5+Masia+del+Juez+Torrent+Valencia" target="_blank" rel="noopener noreferrer">Google Maps</a>
-            </div>
-          </div>
-
-          <div class="contact-info">
-            <h3 style="font-size: 16px; margin-bottom: 8px;">Solicitud de Presupuesto / Pedido</h3>
-            <div id="cartStatusPreview" style="font-size: 13px; color: var(--texto-suave);">
-              No has añadido productos al carrito aún. Puedes hacerlo en la sección de Catálogo.
-            </div>
-            <button type="button" class="btn btn-green" onclick="abrirCarrito()" style="width: 100%; margin-top: 10px;">
-              Ver mi lista de pedido
-            </button>
-          </div>
-        </div>
-      </section>
-
+      </div>
+      <div></div>
     </div>
+  </section>
+
+  <!-- CATEGORÍAS RÁPIDAS -->
+  <div class="quick-cats-bar">
+    <div class="quick-cats-inner" id="catsRow"></div>
   </div>
+
+  <!-- CATÁLOGO DE 10 PRODUCTOS -->
+  <main class="container" id="catalogo">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Destacados para Propiedades</h2>
+        <p class="section-sub">Medidas exactas (Ancho × Alto × Largo), stock en tiempo real y pedido directo.</p>
+      </div>
+    </div>
+
+    <div class="grid-productos" id="gridProductos"></div>
+
+    <!-- SOLUCIONES PARA ARQUITECTOS -->
+    <section class="b2b-banner" id="proyectos">
+      <div>
+        <h2>Soluciones para Arquitectos y Constructoras</h2>
+        <p>Descuentos por volumen, colores personalizados en carta RAL y asesoramiento técnico en cargas y medidas para proyectos arquitectónicos.</p>
+      </div>
+      <a class="btn btn-green" href="https://wa.me/34647512551?text=Hola%20Maceteros%20Torrent%2C%20consulto%20por%20un%20proyecto%20de%20arquitectura%20o%20constructora." target="_blank" rel="noopener noreferrer">
+        Solicitar Asesoramiento Técnico
+      </a>
+    </section>
+
+    <!-- CONSEJOS Y ASESORÍA -->
+    <section id="asesoria" style="margin-top: 28px;">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Consejos y Asesoría para Mejores Decoraciones</h2>
+          <p class="section-sub">Cómo elegir el macetero ideal según tu terraza, fachada o jardín.</p>
+        </div>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-tag">Terrazas &amp; Áticos</span>
+          <h3>Usa jardineras lineales</h3>
+          <p>Las jardineras rectangulares (100 a 120 cm de largo) delimitan espacios sin restar metros útiles.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-tag">Accesos &amp; Fachadas</span>
+          <h3>Crea altura en entradas</h3>
+          <p>Combina cubos de 80 cm con cónicos altos de 90 cm para enmarcar portales y porches con equilibrio.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-tag">Acabados</span>
+          <h3>Contraste con el entorno</h3>
+          <p>Blanco y gris suavizan fachadas oscuras; antracita y acero corten/óxido resaltan el verde natural.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-tag">Drenaje</span>
+          <h3>Base de grava o arlita</h3>
+          <p>Coloca 5 a 8 cm de drenaje en el fondo antes del sustrato para prolongar la vida de tus plantas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER EMPRESA -->
+    <footer class="footer-box" id="contacto">
+      <div>
+        <h3 style="font-size:17px; font-weight:800; margin-bottom:6px;">Maceteros Torrent S.L.</h3>
+        <p style="font-size:13px; color:var(--texto-suave); line-height:1.6;">
+          <strong>CIF/NIF:</strong> B40629321 · Constituida el 03/12/2019<br />
+          <strong>Dirección:</strong> Masía del Juez, Carrer dels Albarders, 5 · 46909 Torrent (Valencia, España)<br />
+          <strong>Horario:</strong> Lunes a viernes, de 8:00 a 14:30 · <strong>Tel:</strong> +34 647 51 25 51
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+        <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=Carrer+dels+Albarders+5+Masia+del+Juez+Torrent+Valencia" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        <a class="btn btn-light" href="https://www.instagram.com/maceteros_levante/" target="_blank" rel="noopener noreferrer">@maceteros_levante</a>
+        <a class="btn btn-green" href="https://wa.me/34647512551" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </footer>
+  </main>
 
   <!-- MODAL DETALLE DE PRODUCTO -->
   <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
@@ -577,29 +431,28 @@
         </div>
         <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalProducto')">✕</button>
       </div>
-      <div id="mpImgWrap" style="width:100%; max-height:240px; overflow:hidden; border-radius:10px; margin-bottom:12px; background:#F0F2F0; display:none;">
-        <img id="mpImg" src="" alt="" style="width:100%; max-height:240px; object-fit:contain; display:block;" />
+      <div style="width:100%; max-height:250px; overflow:hidden; border-radius:10px; margin-bottom:12px; background:#F2F4F2;">
+        <img id="mpImg" src="" alt="" style="width:100%; max-height:250px; object-fit:cover; display:block;" />
       </div>
-      <p id="mpDetalle" style="font-size:12.5px; color:var(--texto-suave); line-height:1.45; margin-bottom:12px;"></p>
-
-      <div id="mpMedidasBox" class="field">
-        <label>Medida / Código disponible</label>
-        <div class="var-chips" id="mpMedidasChips"></div>
-      </div>
+      <div id="mpDims" class="p-dims" style="margin-bottom:10px;"></div>
+      <p id="mpDetalle" style="font-size:13px; color:var(--texto-suave); line-height:1.5; margin-bottom:12px;"></p>
 
       <div class="field">
-        <label>Color / Acabado oficial del catálogo</label>
+        <label>Selecciona Color / Acabado</label>
         <div class="var-chips" id="mpColoresChips"></div>
       </div>
 
       <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px; gap:10px;">
-        <div style="font-size:17px; font-weight:800;" id="mpPrecio"></div>
+        <div>
+          <div style="font-size:19px; font-weight:800;" id="mpPrecio"></div>
+          <small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small>
+        </div>
         <button type="button" class="btn btn-green" id="mpBtnAgregar">Añadir al carrito</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL CARRITO -->
+  <!-- MODAL CARRITO / CHECKOUT -->
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
     <div class="modal-box">
       <div class="modal-head">
@@ -607,242 +460,396 @@
         <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
       </div>
       <div id="cartItemsList"></div>
-      <form id="formPedido" style="margin-top:14px;" onsubmit="concretarPedido(event)">
-        <div class="field">
-          <label>Nombre o Empresa *</label>
-          <input type="text" id="cliNombre" required placeholder="Ej. Carlos Martínez / Arquitectura Levante" />
+      <div id="cartTotalsBox" style="margin-top:10px; padding:10px; background:#F6F8F6; border-radius:10px; font-size:13px;"></div>
+
+      <form id="formPedido" style="margin-top:14px;" onsubmit="enviarPedido(event)">
+        <div class="grid-2">
+          <div class="field"><label>Nombre o Empresa *</label><input type="text" id="cliNombre" required placeholder="Ej. Ana Gómez" /></div>
+          <div class="field"><label>Teléfono / WhatsApp *</label><input type="tel" id="cliTelefono" required placeholder="+34 600 000 000" /></div>
         </div>
         <div class="field">
-          <label>Modalidad de Entrega *</label>
-          <select id="cliEntrega">
-            <option value="Recogida en fábrica (Torrent, Valencia)">Recogida en fábrica (Pol. Masía del Juez, Torrent)</option>
-            <option value="Entrega a domicilio en Valencia">Entrega a domicilio en Valencia</option>
-            <option value="Envío nacional (España)">Envío nacional (España)</option>
+          <label>Modalidad de Entrega / Envío *</label>
+          <select id="cliEntrega" onchange="renderCarrito()">
+            <option value="Recogida en fábrica (Torrent)">Recogida en fábrica (Torrent, Valencia) — 0,00 €</option>
+            <option value="Reparto Valencia">Reparto a domicilio en Valencia — 25,00 €</option>
+            <option value="Envío Nacional Paletizado">Envío Nacional Especializado — 55,00 €</option>
           </select>
         </div>
         <div class="field">
-          <label>Dirección o Consulta de Asesoría (opcional)</label>
-          <textarea id="cliNota" rows="2" placeholder="Código postal, requerimientos de descarga o asesoría de plantas..."></textarea>
+          <label>Dirección de Envío / Código Postal (si aplica)</label>
+          <input type="text" id="cliDireccion" placeholder="Calle, número, localidad y código postal..." />
         </div>
         <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">
-          Concretar Pedido por WhatsApp
+          Confirmar Pedido y Concretar por WhatsApp
         </button>
         <div class="status-msg" id="msgPedido"></div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL PIN ADMIN -->
-  <div class="modal-backdrop" id="modalPin" onclick="if(event.target.id==='modalPin')cerrarModal('modalPin')">
-    <div class="modal-box" style="max-width:350px;">
-      <div class="modal-head">
-        <h3>Administración</h3>
-        <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalPin')">✕</button>
-      </div>
-      <form onsubmit="loginAdmin(event)">
-        <div class="field"><input type="password" id="adminPinInput" required placeholder="Ingresa el PIN (Torrent#2026)" /></div>
-        <button type="submit" class="btn btn-green" style="width:100%;">Entrar</button>
-        <div class="status-msg" id="msgPin"></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL ADMIN -->
+  <!-- MODAL PANEL ADMINISTRATIVO (SIN CLAVE) -->
   <div class="modal-backdrop" id="modalAdmin">
     <div class="modal-box wide">
       <div class="modal-head">
-        <h3>Administración — Maceteros Torrent S.L.</h3>
+        <h3>Panel Administrativo — Maceteros Torrent S.L.</h3>
         <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
       </div>
+
       <div class="admin-tabs">
-        <button class="btn btn-green btn-sm" type="button" onclick="cambiarTabAdmin('tabProd', this)">Productos</button>
-        <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabPed', this)">Pedidos</button>
+        <button class="btn btn-green btn-sm" type="button" onclick="cambiarTabAdmin('tabCatalogo', this)">Catálogo y Precios</button>
+        <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos y Envíos</button>
+        <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabInventario', this)">Inventario en Tiempo Real</button>
+        <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
       </div>
 
-      <div class="admin-panel active" id="tabProd">
-        <div class="grid-2" style="background:#F8F9F8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
-          <div class="field"><label>ID (vacío = nuevo)</label><input type="text" id="prodId" placeholder="Automático" /></div>
-          <div class="field"><label>Categoría</label><input type="text" id="prodCategoria" placeholder="Ej. Maceteros Cúbicos, Jardineras..." /></div>
-          <div class="field"><label>Nombre *</label><input type="text" id="prodNombre" placeholder="Ej. ESMERALDA" /></div>
-          <div class="field"><label>Precio (€) — 0 = Consultar</label><input type="number" step="0.01" min="0" id="prodPrecio" value="0" /></div>
-          <div class="field" style="grid-column:1/-1;"><label>Descripción</label><input type="text" id="prodDetalle" placeholder="Material, uso..." /></div>
-          <div class="field" style="grid-column:1/-1;"><label>Medidas (separadas por coma)</label><input type="text" id="prodMedidas" placeholder="80x80x80 cm (140 kg), 70x70x70 cm (105 kg)" /></div>
-          <div class="field" style="grid-column:1/-1;"><label>Colores (separados por coma)</label><input type="text" id="prodColores" value="Blanco, Gris, Beige Medio, Antracita, Óxido, Azul, Negro" /></div>
-          <div class="field" style="grid-column:1/-1;">
-            <label>Subir foto del producto a Google Drive</label>
-            <input type="file" accept="image/*" onchange="subirFotoDrive(this)" />
-            <input type="text" id="prodImagen" placeholder="URL de imagen" style="margin-top:6px;" />
+      <!-- TAB 1: CATÁLOGO Y PRECIOS -->
+      <div class="admin-panel active" id="tabCatalogo">
+        <div style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
+          <div class="grid-2">
+            <div class="field"><label>ID (vacío = nuevo)</label><input type="text" id="prodId" placeholder="Automático" /></div>
+            <div class="field">
+              <label>Categoría</label>
+              <select id="prodCategoria">
+                <option>Terrazas &amp; Áticos</option>
+                <option>Accesos &amp; Fachadas</option>
+                <option>Interiores &amp; Oficinas</option>
+                <option>Gran Tamaño XL</option>
+                <option>Jardineras Modulares</option>
+              </select>
+            </div>
+            <div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" placeholder="Ej. Jardinera Rectangular Hormigón" /></div>
+            <div class="field"><label>Material</label><input type="text" id="prodMaterial" placeholder="Ej. Hormigón Alveolar / Acero Corten" /></div>
           </div>
-          <div style="grid-column:1/-1; display:flex; gap:8px;">
+
+          <div class="grid-3">
+            <div class="field"><label>Ancho (cm) *</label><input type="number" min="0" id="prodAncho" placeholder="40" /></div>
+            <div class="field"><label>Alto (cm) *</label><input type="number" min="0" id="prodAlto" placeholder="50" /></div>
+            <div class="field"><label>Largo (cm) *</label><input type="number" min="0" id="prodLargo" placeholder="120" /></div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field"><label>Costo Fabricación/Compra (€) *</label><input type="number" step="0.01" min="0" id="prodCosto" placeholder="75.00" /></div>
+            <div class="field"><label>Precio de Venta (€) *</label><input type="number" step="0.01" min="0" id="prodPrecio" placeholder="145.00" /></div>
+            <div class="field"><label>Stock Disponible *</label><input type="number" step="1" min="0" id="prodStock" placeholder="10" /></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field"><label>Colores (separados por coma)</label><input type="text" id="prodColores" value="Blanco, Gris, Antracita, Óxido" /></div>
+            <div class="field"><label>Descripción breve</label><input type="text" id="prodDetalle" placeholder="Uso recomendado, resistencia..." /></div>
+          </div>
+
+          <div class="field">
+            <label>Foto del Producto (opcional: subir a Drive o dejar vacío para usar ilustración integrada)</label>
+            <input type="file" accept="image/*" onchange="subirFotoDrive(this)" />
+            <input type="text" id="prodImagen" placeholder="URL de imagen (opcional)" style="margin-top:6px;" />
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-green" onclick="guardarProductoAdmin()">Guardar Producto</button>
             <button type="button" class="btn btn-light" onclick="limpiarFormProd()">Limpiar</button>
           </div>
+          <div class="status-msg" id="msgAdminProd"></div>
         </div>
-        <div class="status-msg" id="msgAdminProd"></div>
-        <div style="overflow-x:auto; margin-top:12px;">
+
+        <div class="table-wrap">
           <table>
-            <thead><tr><th>ID</th><th>Categoría</th><th>Nombre</th><th>Precio</th><th>Acciones</th></tr></thead>
+            <thead>
+              <tr><th>ID</th><th>Producto</th><th>Medidas (An×Al×La)</th><th>Costo (€)</th><th>Venta (€)</th><th>Margen</th><th>Stock</th><th>Acciones</th></tr>
+            </thead>
             <tbody id="adminProdBody"></tbody>
           </table>
         </div>
       </div>
 
-      <div class="admin-panel" id="tabPed">
-        <div style="overflow-x:auto;">
+      <!-- TAB 2: PEDIDOS Y ENVÍOS -->
+      <div class="admin-panel" id="tabPedidos">
+        <div class="table-wrap">
           <table>
-            <thead><tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Entrega</th><th>Detalle</th><th>Estado</th></tr></thead>
+            <thead>
+              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / Teléfono</th><th>Envío y Dirección</th><th>Detalle</th><th>Total (€)</th><th>Estado / Acciones</th></tr>
+            </thead>
             <tbody id="adminPedBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: INVENTARIO EN TIEMPO REAL -->
+      <div class="admin-panel" id="tabInventario">
+        <div class="kpi-grid" id="invKpiGrid"></div>
+        <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;">Movimientos de Inventario (DEBE / HABER)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Stock Ant. → Nuevo</th><th>Motivo</th></tr>
+            </thead>
+            <tbody id="adminMovBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: BALANCE Y GANANCIAS -->
+      <div class="admin-panel" id="tabBalance">
+        <div class="kpi-grid" id="balKpiGrid"></div>
+        <h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Rentabilidad por Pedido</h4>
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Envío (€)</th><th>Ingreso (€)</th><th>Costo (€)</th><th>Ganancia Neta (€)</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="balVentasBody"></tbody>
+          </table>
+        </div>
+        <h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Lotes / Inversiones Registradas (DEBE)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Unidades</th><th>Costo Unit. (€)</th><th>Inversión Total (€)</th></tr>
+            </thead>
+            <tbody id="balComprasBody"></tbody>
           </table>
         </div>
       </div>
     </div>
   </div>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwHmjUyBV0Vn-VLO6w36p5ooF0tWkx9bRDTnQJ_eHj8uzkWeUmjIJsH-PZ0sqAtpReZ/exec";
     const WA_EMPRESA = "34647512551";
 
     const COLORES_HEX = {
-      "blanco": "#F4F4F2", "gris": "#9E9E9B", "beige medio": "#B9AD99",
-      "antracita": "#3A3B3C", "oxido": "#6A3823", "azul": "#1B3B73", "negro": "#191919"
+      "blanco": "#F4F4F2",
+      "gris": "#9E9E9B",
+      "beige medio": "#B9AD99",
+      "antracita": "#3A3B3C",
+      "oxido": "#8B4A2B",
+      "acero corten": "#8B4A2B",
+      "azul": "#1B3B73",
+      "negro": "#1D1F1E"
     };
 
-    // 40 PRODUCTOS REALES DE MACETEROS TORRENT S.L.
-    const CATALOGO_40 = [
-      // 1. CÚBICOS (7)
-      { id: "cub01", categoria: "Maceteros Cúbicos", nombre: "ESMERALDA — Cód. 0004", detalle: "Hormigón prefabricado cúbico de gran porte para entradas y fachadas.", medidas: ["80×80×80 cm (140 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "cub02", categoria: "Maceteros Cúbicos", nombre: "ESMERALDA — Cód. 0005", detalle: "Hormigón prefabricado cúbico mediano-grande.", medidas: ["70×70×70 cm (105 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "cub03", categoria: "Maceteros Cúbicos", nombre: "ESMERALDA — Cód. 0006", detalle: "Hormigón prefabricado cúbico compacto para terrazas.", medidas: ["60×60×60 cm (65 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "cub04", categoria: "Maceteros Cúbicos", nombre: "DIAMANTE — Cód. 0038", detalle: "Cubo arquitectónico de líneas facetadas contemporáneas.", medidas: ["60×60×60 cm (72 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "cub05", categoria: "Maceteros Cúbicos", nombre: "DIAMANTE — Cód. 0039", detalle: "Cubo facetado compacto para porche o interior.", medidas: ["50×50×50 cm (48 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "cub06", categoria: "Maceteros Cúbicos", nombre: "TURQUESA — Cód. 0044", detalle: "Cubo de hormigón texturizado rústico o pulido.", medidas: ["55×55×55 cm (58 kg)"], colores: ["Óxido", "Antracita", "Gris", "Blanco"], precio_eur: 0 },
-      { id: "cub07", categoria: "Maceteros Cúbicos", nombre: "CUBO COMPACTO — Cód. 0045", detalle: "Macetero cúbico básico para esquinas o alineaciones.", medidas: ["40×40×40 cm (35 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
+    const COSTOS_ENVIO = {
+      "Recogida en fábrica (Torrent)": 0,
+      "Reparto Valencia": 25,
+      "Envío Nacional Paletizado": 55
+    };
 
-      // 2. ALTOS Y CÓNICOS (8)
-      { id: "alt01", categoria: "Maceteros Altos", nombre: "ÓNIX — Cód. 0010", detalle: "Macetero cónico alto monumental para accesos y hoteles.", medidas: ["Ø58 × Alto 90 cm (90 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "alt02", categoria: "Maceteros Altos", nombre: "ÓNIX — Cód. 0011", detalle: "Macetero cónico alto de formato estándar.", medidas: ["Ø55 × Alto 70 cm (62 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "alt03", categoria: "Maceteros Altos", nombre: "ÓNIX — Cód. 0012", detalle: "Macetero cónico alto medio para porche.", medidas: ["Ø47 × Alto 63 cm (38 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "alt04", categoria: "Maceteros Altos", nombre: "ÓNIX — Cód. 0013", detalle: "Macetero cónico compacto para jardinería vertical.", medidas: ["Ø43 × Alto 53 cm (33 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "alt05", categoria: "Maceteros Altos", nombre: "ÁGATA — Cód. 0014", detalle: "Macetero piramidal de base cuadrada estilizado.", medidas: ["45×45 × Alto 85 cm (75 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "alt06", categoria: "Maceteros Altos", nombre: "ÁGATA — Cód. 0015", detalle: "Macetero piramidal compacto.", medidas: ["35×35 × Alto 65 cm (42 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "alt07", categoria: "Maceteros Altos", nombre: "ÓPALO — Cód. 0008", detalle: "Macetero acampanado alto de diseño orgánico.", medidas: ["Ø48 × Alto 85 cm (68 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
-      { id: "alt08", categoria: "Maceteros Altos", nombre: "ÓPALO — Cód. 0009", detalle: "Macetero acampanado mediano.", medidas: ["Ø38 × Alto 65 cm (40 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
+    function generarSvgMacetero(forma, colorBase) {
+      const c1 = colorBase || "#9A9D99";
+      const c2 = colorBase === "#F4F4F2" ? "#DCDFD9" : (colorBase === "#8B4A2B" ? "#6B351C" : "#2B2F2D");
+      let pieza = "";
 
-      // 3. JARDINERAS (9)
-      { id: "jar01", categoria: "Jardineras", nombre: "ÁMBAR — Cód. 0020", detalle: "Jardinera rectangular de hormigón de gran formato.", medidas: ["120×40×50 cm (115 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "jar02", categoria: "Jardineras", nombre: "ÁMBAR — Cód. 0021", detalle: "Jardinera rectangular estándar.", medidas: ["100×40×50 cm (95 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "jar03", categoria: "Jardineras", nombre: "ÁMBAR — Cód. 0022", detalle: "Jardinera rectangular compacta.", medidas: ["80×35×40 cm (68 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "jar04", categoria: "Jardineras", nombre: "CAREY — Cód. 0024", detalle: "Jardinera rectangular extra-larga para cerramientos.", medidas: ["150×45×50 cm (145 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "jar05", categoria: "Jardineras", nombre: "CAREY — Cód. 0025", detalle: "Jardinera alargada de longitud media.", medidas: ["120×40×45 cm (108 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "jar06", categoria: "Jardineras", nombre: "CAREY — Cód. 0026", detalle: "Jardinera alargada compacta.", medidas: ["90×35×40 cm (72 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "jar07", categoria: "Jardineras", nombre: "AZABACHE — Cód. 0040", detalle: "Jardinera lineal de cantos biselados.", medidas: ["100×40×40 cm (82 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
-      { id: "jar08", categoria: "Jardineras", nombre: "AZABACHE — Cód. 0041", detalle: "Jardinera lineal compacta.", medidas: ["80×35×35 cm (56 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
-      { id: "jar09", categoria: "Jardineras", nombre: "MODULARIA — Cód. 0042", detalle: "Jardinera modular acoplable para terrazas continuas.", medidas: ["120×50×50 cm (128 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido"], precio_eur: 0 },
+      if (forma === "rectangular") {
+        pieza = `
+          <ellipse cx="200" cy="126" rx="108" ry="26" fill="#436345"/>
+          <ellipse cx="145" cy="118" rx="45" ry="28" fill="#527854"/>
+          <ellipse cx="255" cy="120" rx="48" ry="26" fill="#365238"/>
+          <polygon points="82,135 318,135 310,238 90,238" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
+          <polygon points="318,135 338,125 328,225 310,238" fill="${c2}" opacity="0.72"/>
+          <polygon points="82,135 318,135 338,125 104,125" fill="#FFFFFF" opacity="0.22"/>`;
+      } else if (forma === "cubo") {
+        pieza = `
+          <ellipse cx="200" cy="108" rx="68" ry="38" fill="#3B5B3E"/>
+          <ellipse cx="170" cy="116" rx="38" ry="28" fill="#527854"/>
+          <ellipse cx="232" cy="114" rx="40" ry="30" fill="#2E4A31"/>
+          <polygon points="122,124 278,124 278,242 122,242" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
+          <polygon points="278,124 304,110 304,226 278,242" fill="${c2}" opacity="0.78"/>
+          <polygon points="122,124 278,124 304,110 148,110" fill="#FFFFFF" opacity="0.2"/>`;
+      } else if (forma === "cilindro") {
+        pieza = `
+          <ellipse cx="200" cy="102" rx="60" ry="42" fill="#3E5F41"/>
+          <ellipse cx="176" cy="112" rx="34" ry="28" fill="#547B56"/>
+          <ellipse cx="226" cy="110" rx="34" ry="28" fill="#2E4A31"/>
+          <rect x="134" y="122" width="132" height="114" rx="18" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
+          <ellipse cx="200" cy="124" rx="66" ry="12" fill="${c2}" opacity="0.35"/>
+          <ellipse cx="200" cy="236" rx="64" ry="10" fill="${c2}" opacity="0.25"/>`;
+      } else if (forma === "conico") {
+        pieza = `
+          <ellipse cx="200" cy="96" rx="54" ry="36" fill="#3A593C"/>
+          <ellipse cx="178" cy="106" rx="28" ry="26" fill="#537A55"/>
+          <ellipse cx="224" cy="104" rx="30" ry="24" fill="#2C452F"/>
+          <polygon points="138,116 262,116 238,244 162,244" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
+          <ellipse cx="200" cy="116" rx="62" ry="10" fill="${c2}" opacity="0.35"/>`;
+      } else {
+        pieza = `
+          <ellipse cx="200" cy="128" rx="126" ry="24" fill="#3F6041"/>
+          <ellipse cx="130" cy="120" rx="44" ry="26" fill="#567C58"/>
+          <ellipse cx="270" cy="122" rx="46" ry="24" fill="#2F4C32"/>
+          <rect x="64" y="138" width="272" height="96" rx="4" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
+          <line x1="154" y1="138" x2="154" y2="234" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>
+          <line x1="246" y1="138" x2="246" y2="234" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>`;
+      }
 
-      // 4. REDONDOS Y CILÍNDRICOS (8)
-      { id: "red01", categoria: "Maceteros Redondos", nombre: "RUBÍ — Cód. 0028", detalle: "Maceta redonda de boca ancha para arbustos o cítricos.", medidas: ["Ø60 × Alto 55 cm (52 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido"], precio_eur: 0 },
-      { id: "red02", categoria: "Maceteros Redondos", nombre: "RUBÍ — Cód. 0029", detalle: "Maceta redonda mediana.", medidas: ["Ø50 × Alto 45 cm (38 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido"], precio_eur: 0 },
-      { id: "red03", categoria: "Maceteros Redondos", nombre: "ZIRCÓN — Cód. 0030", detalle: "Maceta cilíndrica recta minimalista.", medidas: ["Ø55 × Alto 60 cm (48 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
-      { id: "red04", categoria: "Maceteros Redondos", nombre: "ZIRCÓN — Cód. 0031", detalle: "Maceta cilíndrica recta compacta.", medidas: ["Ø45 × Alto 50 cm (32 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
-      { id: "red05", categoria: "Maceteros Redondos", nombre: "CALIZA — Cód. 0032", detalle: "Macetero cilíndrico de gran diámetro para olivos.", medidas: ["Ø70 × Alto 65 cm (85 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido"], precio_eur: 0 },
-      { id: "red06", categoria: "Maceteros Redondos", nombre: "JADE — Cód. 0034", detalle: "Maceta redonda cóncava baja.", medidas: ["Ø42 × Alto 42 cm (28 kg)"], colores: ["Blanco", "Gris", "Beige Medio", "Antracita"], precio_eur: 0 },
-      { id: "red07", categoria: "Maceteros Redondos", nombre: "PERLA — Cód. 0036", detalle: "Maceta esférica rebajada para flor de temporada.", medidas: ["Ø50 × Alto 40 cm (34 kg)"], colores: ["Blanco", "Gris", "Antracita"], precio_eur: 0 },
-      { id: "red08", categoria: "Maceteros Redondos", nombre: "ZAFIRO — Cód. 0037", detalle: "Macetero cilíndrico de gran formato para arbolado urbano.", medidas: ["Ø80 × Alto 75 cm (120 kg)"], colores: ["Gris", "Antracita", "Óxido", "Blanco"], precio_eur: 0 },
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ECEEEB"/>
+            <stop offset="68%" stop-color="#E2E5E1"/>
+            <stop offset="100%" stop-color="#CFD4CE"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#bg)"/>
+        <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.45"/>
+        <ellipse cx="200" cy="244" rx="112" ry="14" fill="#1C201E" opacity="0.18"/>
+        ${pieza}
+      </svg>`;
 
-      // 5. MOBILIARIO DE EXTERIOR (4)
-      { id: "mob01", categoria: "Mobiliario & Pasos", nombre: "MESA DE JARDÍN — Cód. 0046", detalle: "Conjunto mesa de hormigón prefabricado y dos bancos laterales.", medidas: ["Mesa 180×80 cm + 2 Bancos (340 kg)"], colores: ["Blanco", "Gris", "Antracita", "Negro"], precio_eur: 0 },
-      { id: "mob02", categoria: "Mobiliario & Pasos", nombre: "MESA COMPACTA — Cód. 0048", detalle: "Mesa de hormigón para exterior.", medidas: ["Mesa 120×70 cm (180 kg)"], colores: ["Blanco", "Gris", "Antracita"], precio_eur: 0 },
-      { id: "mob03", categoria: "Mobiliario & Pasos", nombre: "BANCO RECTO — Cód. 0047", detalle: "Banco exento de hormigón de alta resistencia.", medidas: ["150×40 × Alto 45 cm (110 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
-      { id: "mob04", categoria: "Mobiliario & Pasos", nombre: "BANQUETA CÚBICA — Cód. 0049", detalle: "Asiento cúbico modular o peana de hormigón.", medidas: ["40×40 × Alto 45 cm (45 kg)"], colores: ["Blanco", "Gris", "Antracita", "Óxido", "Negro"], precio_eur: 0 },
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
-      // 6. PAVIMENTOS Y PASOS (4)
-      { id: "pav01", categoria: "Mobiliario & Pasos", nombre: "TRAVIESA JARDÍN — Cód. 0052", detalle: "Paso de jardín de hormigón imitación madera natural.", medidas: ["90×22×5 cm (22 kg)"], colores: ["Madera Envejecida", "Gris", "Óxido"], precio_eur: 0 },
-      { id: "pav02", categoria: "Mobiliario & Pasos", nombre: "TRAVIESA JARDÍN — Cód. 0053", detalle: "Paso de jardín imitación madera corto.", medidas: ["60×22×5 cm (15 kg)"], colores: ["Madera Envejecida", "Gris", "Óxido"], precio_eur: 0 },
-      { id: "pav03", categoria: "Mobiliario & Pasos", nombre: "HUELLA DE PASO — Cód. 0054", detalle: "Paso japonés circular rústico para césped.", medidas: ["Ø40 × Espesor 5 cm (12 kg)"], colores: ["Gris", "Beige", "Óxido"], precio_eur: 0 },
-      { id: "pav04", categoria: "Mobiliario & Pasos", nombre: "BORDILLO JARDÍN — Cód. 0055", detalle: "Bordillo de hormigón para delimitación de parterres.", medidas: ["100×20×6 cm (25 kg)"], colores: ["Gris", "Antracita", "Blanco"], precio_eur: 0 }
+    const CATALOGO_10 = [
+      {
+        id: "mac1", categoria: "Terrazas & Áticos", nombre: "Jardinera Rectangular Hormigón Ámbar",
+        material: "Hormigón Alveolar", detalle: "Ideal para delimitar terrazas, áticos y barandillas con máxima estabilidad frente al viento.",
+        ancho_cm: 40, alto_cm: 50, largo_cm: 120, colores: ["Gris", "Blanco", "Antracita", "Óxido"],
+        costo_eur: 72, precio_eur: 145, stock: 12, imagen_url: "", forma_svg: "rectangular", color_svg: "#9A9D99", activo: true
+      },
+      {
+        id: "mac2", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Esmeralda Corten",
+        material: "Hormigón Acabado Óxido", detalle: "Cubo arquitectónico de gran porte para entradas de chalets, patios y fachadas modernas.",
+        ancho_cm: 80, alto_cm: 80, largo_cm: 80, colores: ["Óxido", "Antracita", "Gris", "Negro"],
+        costo_eur: 110, precio_eur: 210, stock: 8, imagen_url: "", forma_svg: "cubo", color_svg: "#8B4A2B", activo: true
+      },
+      {
+        id: "mac3", categoria: "Interiores & Oficinas", nombre: "Macetero Cilíndrico XL Zircón Blanco",
+        material: "Hormigón Blanco Pulido", detalle: "Diseño cilíndrico recto y luminoso, perfecto para halls, oficinas y porches.",
+        ancho_cm: 70, alto_cm: 90, largo_cm: 70, colores: ["Blanco", "Gris", "Beige Medio", "Antracita"],
+        costo_eur: 62, precio_eur: 125, stock: 15, imagen_url: "", forma_svg: "cilindro", color_svg: "#F4F4F2", activo: true
+      },
+      {
+        id: "mac4", categoria: "Jardineras Modulares", nombre: "Jardinera Modular Carey para Fachadas",
+        material: "Hormigón Arquitectónico", detalle: "Sistema modular continuo para cerramientos de hostelería, comunidades y fachadas comerciales.",
+        ancho_cm: 45, alto_cm: 50, largo_cm: 150, colores: ["Antracita", "Gris", "Blanco", "Negro"],
+        costo_eur: 95, precio_eur: 185, stock: 10, imagen_url: "", forma_svg: "modular", color_svg: "#3A3B3C", activo: true
+      },
+      {
+        id: "mac5", categoria: "Accesos & Fachadas", nombre: "Macetero Cónico Alto Ónix",
+        material: "Hormigón Reforzado", detalle: "Estilizado macetero cónico de 90 cm de altura para enmarcar puertas principales y piscinas.",
+        ancho_cm: 58, alto_cm: 90, largo_cm: 58, colores: ["Gris", "Antracita", "Blanco", "Óxido"],
+        costo_eur: 78, precio_eur: 155, stock: 9, imagen_url: "", forma_svg: "conico", color_svg: "#6E7370", activo: true
+      },
+      {
+        id: "mac6", categoria: "Terrazas & Áticos", nombre: "Jardinera Compacta Azabache",
+        material: "Hormigón Aligerado", detalle: "Formato compacto pensado para balcones, pasillos y terrazas urbanas con limitación de peso.",
+        ancho_cm: 35, alto_cm: 40, largo_cm: 80, colores: ["Antracita", "Blanco", "Gris"],
+        costo_eur: 48, precio_eur: 98, stock: 18, imagen_url: "", forma_svg: "rectangular", color_svg: "#474B49", activo: true
+      },
+      {
+        id: "mac7", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Diamante 60",
+        material: "Hormigón Arquitectónico", detalle: "Proporción equilibrada para arbustos, olivos jóvenes y proyectos de paisajismo residencial.",
+        ancho_cm: 60, alto_cm: 60, largo_cm: 60, colores: ["Beige Medio", "Blanco", "Gris", "Antracita"],
+        costo_eur: 68, precio_eur: 138, stock: 11, imagen_url: "", forma_svg: "cubo", color_svg: "#B9AD99", activo: true
+      },
+      {
+        id: "mac8", categoria: "Interiores & Oficinas", nombre: "Macetero Redondo Rubí",
+        material: "Hormigón Liso", detalle: "Boca ancha ideal para plantas frondosas de interior o patios con luz natural.",
+        ancho_cm: 60, alto_cm: 55, largo_cm: 60, colores: ["Blanco", "Beige Medio", "Gris", "Negro"],
+        costo_eur: 54, precio_eur: 112, stock: 14, imagen_url: "", forma_svg: "cilindro", color_svg: "#A3A7A2", activo: true
+      },
+      {
+        id: "mac9", categoria: "Accesos & Fachadas", nombre: "Macetero Piramidal Ágata",
+        material: "Hormigón Reforzado", detalle: "Base cuadrada con caída elegante, ideal para entradas de hoteles, oficinas y viviendas.",
+        ancho_cm: 45, alto_cm: 85, largo_cm: 45, colores: ["Negro", "Antracita", "Blanco", "Óxido"],
+        costo_eur: 70, precio_eur: 142, stock: 7, imagen_url: "", forma_svg: "conico", color_svg: "#2D302E", activo: true
+      },
+      {
+        id: "mac10", categoria: "Jardineras Modulares", nombre: "Jardinera Separadora Turquesa",
+        material: "Hormigón Texturizado", detalle: "Jardinera robusta para separación de terrazas de restaurantes y zonas comunes.",
+        ancho_cm: 40, alto_cm: 55, largo_cm: 100, colores: ["Óxido", "Gris", "Antracita", "Blanco"],
+        costo_eur: 80, precio_eur: 160, stock: 10, imagen_url: "", forma_svg: "modular", color_svg: "#8B4A2B", activo: true
+      }
     ];
 
-    let currentSlide = 0;
-    const totalSlides = 5;
+    let state = {
+      productos: [],
+      pedidos: [],
+      movimientos: [],
+      compras: [],
+      categoriaActiva: "Todos",
+      carrito: [],
+      prodModal: null,
+      colorSel: ""
+    };
 
-    function irASlide(index) {
-      if (index < 0 || index >= totalSlides) return;
-      currentSlide = index;
+    const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const fmtEur = n => Number(n || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const hexColor = c => COLORES_HEX[norm(c)] || "#8E9490";
 
-      const track = document.getElementById("sliderTrack");
-      track.style.transform = `translateX(-${currentSlide * 100}vw)`;
-
-      document.querySelectorAll(".nav-btn").forEach((btn, idx) => {
-        btn.classList.toggle("active", idx === currentSlide);
-      });
-
-      document.getElementById("btnArrowPrev").style.display = currentSlide === 0 ? "none" : "flex";
-      document.getElementById("btnArrowNext").style.display = currentSlide === totalSlides - 1 ? "none" : "flex";
+    function obtenerImagenProducto(p) {
+      if (p && p.imagen_url && String(p.imagen_url).trim()) return p.imagen_url;
+      const forma = p.forma_svg || (p.largo_cm > p.ancho_cm * 1.4 ? "rectangular" : (p.alto_cm > p.ancho_cm * 1.2 ? "conico" : "cubo"));
+      const color = p.color_svg || hexColor((Array.isArray(p.colores) && p.colores[0]) || "gris");
+      return generarSvgMacetero(forma, color);
     }
 
-    function moverSlide(delta) {
-      irASlide(currentSlide + delta);
+    function textoMedidas(p) {
+      return `Ancho: ${p.ancho_cm || 0} cm · Alto: ${p.alto_cm || 0} cm · Largo: ${p.largo_cm || 0} cm`;
     }
 
-    async function cargarCatalogo() {
+    async function cargarCatalogo(nocache = false) {
       try {
-        const res = await fetch(`${API_URL}?action=getCatalogo&_t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${API_URL}?action=getCatalogo${nocache ? "&nocache=1" : ""}&_t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         if (data.ok && Array.isArray(data.productos) && data.productos.length > 0) {
           state.productos = data.productos;
         } else {
-          state.productos = CATALOGO_40.slice();
+          state.productos = CATALOGO_10.slice();
         }
       } catch (_) {
-        state.productos = CATALOGO_40.slice();
+        state.productos = CATALOGO_10.slice();
       }
       renderCategorias();
       renderCatalogo();
+      actualizarBadge();
     }
 
     function renderCategorias() {
-      const cats = ["Todos", ...Array.from(new Set(state.productos.map(p => p.categoria || "Maceteros")))];
+      const cats = ["Todos", ...Array.from(new Set(state.productos.map(p => p.categoria || "Terrazas & Áticos")))];
       document.getElementById("catsRow").innerHTML = cats.map(c =>
-        `<button type="button" class="q-tag ${c === state.categoriaActiva ? "active" : ""}" onclick="state.categoriaActiva='${esc(c)}';renderCategorias();renderCatalogo();">${esc(c)}</button>`
+        `<button type="button" class="qcat-btn ${c === state.categoriaActiva ? "active" : ""}" onclick="state.categoriaActiva='${esc(c)}';renderCategorias();renderCatalogo();">${esc(c)}</button>`
       ).join("");
     }
 
     function renderCatalogo() {
       const q = norm(document.getElementById("searchInput").value);
       const list = state.productos.filter(p => {
+        if (String(p.activo).toUpperCase() === "FALSE") return false;
         if (state.categoriaActiva !== "Todos" && p.categoria !== state.categoriaActiva) return false;
         if (!q) return true;
-        return norm(`${p.nombre} ${p.categoria} ${p.detalle} ${(p.medidas || []).join(" ")}`).includes(q);
+        return norm(`${p.nombre} ${p.categoria} ${p.material} ${p.detalle} ${p.ancho_cm} ${p.alto_cm} ${p.largo_cm}`).includes(q);
       });
 
       const grid = document.getElementById("gridProductos");
       if (!list.length) {
-        grid.innerHTML = `<p style="color:var(--texto-suave);">No se encontraron maceteros.</p>`;
+        grid.innerHTML = `<p style="color:var(--texto-suave);">No se encontraron maceteros con ese filtro.</p>`;
         return;
       }
 
       grid.innerHTML = list.map(p => {
-        const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita", "Óxido"];
+        const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita"];
         const dots = cols.slice(0, 5).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${hexColor(c)};"></span>`).join("");
+        const stock = Number(p.stock) || 0;
+        const agotado = stock <= 0;
+
         return `
           <article class="p-card">
             <div>
               <div class="p-img" onclick="abrirProducto('${esc(p.id)}')">
-                <img src="REF4B2C002.jpg" alt="${esc(p.nombre)}" loading="lazy" style="object-position: center;" />
-                <span class="p-tag-badge">${esc(p.categoria)}</span>
+                <img src="${obtenerImagenProducto(p)}" alt="${esc(p.nombre)}" loading="lazy" />
+                <span class="p-stock-pill ${agotado ? "out" : ""}">${agotado ? "Agotado" : `Stock: ${stock}`}</span>
               </div>
               <div class="p-body">
                 <div class="p-title" onclick="abrirProducto('${esc(p.id)}')">${esc(p.nombre)}</div>
-                <div class="p-detail">${esc(p.detalle || p.categoria)}</div>
-                <div class="p-meta">
+                <div class="p-mat">${esc(p.material || p.categoria)}</div>
+                <div class="p-dims">${esc(textoMedidas(p))}</div>
+                <div class="p-meta-row">
                   <div class="p-price">${esc(fmtEur(p.precio_eur))}</div>
                   <div class="p-dots">${dots}</div>
                 </div>
               </div>
             </div>
             <div class="p-actions">
-              <button type="button" class="btn btn-light" onclick="abrirProducto('${esc(p.id)}')">Detalles</button>
-              <button type="button" class="btn btn-green" onclick="agregarRapido('${esc(p.id)}')">Añadir</button>
+              <button type="button" class="btn btn-light" onclick="abrirProducto('${esc(p.id)}')">Ver Detalles</button>
+              <button type="button" class="btn btn-green" ${agotado ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">Añadir al carrito</button>
             </div>
           </article>`;
       }).join("");
@@ -852,34 +859,30 @@
       const p = state.productos.find(x => String(x.id) === String(id));
       if (!p) return;
       state.prodModal = p;
-      const meds = Array.isArray(p.medidas) && p.medidas.length ? p.medidas : ["Medida estándar"];
       const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita"];
-      state.medidaSel = meds[0];
       state.colorSel = cols[0];
 
       document.getElementById("mpTitulo").textContent = p.nombre;
-      document.getElementById("mpCategoria").textContent = p.categoria || "Maceteros";
+      document.getElementById("mpCategoria").textContent = `${p.categoria} · ${p.material || ""}`;
+      document.getElementById("mpImg").src = obtenerImagenProducto(p);
+      document.getElementById("mpDims").textContent = textoMedidas(p);
       document.getElementById("mpDetalle").textContent = p.detalle || "";
       document.getElementById("mpPrecio").textContent = fmtEur(p.precio_eur);
+      document.getElementById("mpStock").textContent = Number(p.stock) > 0 ? `Disponible: ${p.stock} uds.` : "Sin stock disponible";
 
-      const imgWrap = document.getElementById("mpImgWrap");
-      document.getElementById("mpImg").src = p.imagen_url || "REF4B2C002.jpg";
-      imgWrap.style.display = "block";
-
-      renderOpcionesModal(meds, cols);
-      document.getElementById("mpBtnAgregar").onclick = () => {
-        agregarItemCarrito(p, state.medidaSel, state.colorSel);
+      renderColoresModal(cols);
+      const btnAdd = document.getElementById("mpBtnAgregar");
+      btnAdd.disabled = Number(p.stock) <= 0;
+      btnAdd.onclick = () => {
+        agregarItemCarrito(p, state.colorSel);
         cerrarModal("modalProducto");
       };
       document.getElementById("modalProducto").classList.add("open");
     }
 
-    function renderOpcionesModal(meds, cols) {
-      document.getElementById("mpMedidasChips").innerHTML = meds.map(m =>
-        `<button type="button" class="var-chip ${m === state.medidaSel ? "active" : ""}" onclick="state.medidaSel='${esc(m)}';renderOpcionesModal(${JSON.stringify(meds).replace(/"/g,'&quot;')},${JSON.stringify(cols).replace(/"/g,'&quot;')});">${esc(m)}</button>`
-      ).join("");
+    function renderColoresModal(cols) {
       document.getElementById("mpColoresChips").innerHTML = cols.map(c =>
-        `<button type="button" class="var-chip ${c === state.colorSel ? "active" : ""}" onclick="state.colorSel='${esc(c)}';renderOpcionesModal(${JSON.stringify(meds).replace(/"/g,'&quot;')},${JSON.stringify(cols).replace(/"/g,'&quot;')});">
+        `<button type="button" class="var-chip ${c === state.colorSel ? "active" : ""}" onclick="state.colorSel='${esc(c)}';renderColoresModal(${JSON.stringify(cols).replace(/"/g,'&quot;')});">
           <span class="c-dot" style="background:${hexColor(c)};"></span><span>${esc(c)}</span>
         </button>`
       ).join("");
@@ -887,33 +890,32 @@
 
     function agregarRapido(id) {
       const p = state.productos.find(x => String(x.id) === String(id));
-      if (!p) return;
-      const med = (Array.isArray(p.medidas) && p.medidas[0]) || "Estándar";
+      if (!p || Number(p.stock) <= 0) return;
       const col = (Array.isArray(p.colores) && p.colores[0]) || "Gris";
-      agregarItemCarrito(p, med, col);
+      agregarItemCarrito(p, col);
     }
 
-    function agregarItemCarrito(p, medida, color) {
-      const key = `${p.id}::${medida}::${color}`;
+    function agregarItemCarrito(p, color) {
+      const stockMax = Number(p.stock) || 0;
+      const enCarrito = state.carrito.filter(i => i.id === p.id).reduce((s, i) => s + i.cantidad, 0);
+      if (enCarrito + 1 > stockMax) {
+        alert(`Solo hay ${stockMax} unidad(es) disponible(s) de "${p.nombre}".`);
+        return;
+      }
+      const key = `${p.id}::${color}`;
       const ex = state.carrito.find(i => i.key === key);
       if (ex) ex.cantidad += 1;
-      else state.carrito.push({ key, id: p.id, nombre: p.nombre, medida, color, precio_eur: Number(p.precio_eur) || 0, cantidad: 1 });
+      else state.carrito.push({
+        key, id: p.id, nombre: p.nombre, color,
+        costo_eur: Number(p.costo_eur) || 0,
+        precio_eur: Number(p.precio_eur) || 0,
+        cantidad: 1
+      });
       actualizarBadge();
-      actualizarPreviewPedido();
     }
 
     function actualizarBadge() {
       document.getElementById("cartCountBadge").textContent = state.carrito.reduce((s, i) => s + i.cantidad, 0);
-    }
-
-    function actualizarPreviewPedido() {
-      const preview = document.getElementById("cartStatusPreview");
-      if (!state.carrito.length) {
-        preview.innerHTML = `No has añadido productos al carrito aún. Puedes hacerlo en la sección de Catálogo.`;
-        return;
-      }
-      const lineas = state.carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.medida} · ${i.color})`);
-      preview.innerHTML = `<b>Productos en tu pedido (${state.carrito.length}):</b><br/>${lineas.join("<br/>")}`;
     }
 
     function abrirCarrito() {
@@ -923,32 +925,64 @@
 
     function renderCarrito() {
       const box = document.getElementById("cartItemsList");
+      const totBox = document.getElementById("cartTotalsBox");
       if (!state.carrito.length) {
         box.innerHTML = `<p style="color:var(--texto-suave); padding:10px 0;">Tu carrito está vacío.</p>`;
+        totBox.innerHTML = "";
         return;
       }
+
       box.innerHTML = state.carrito.map((i, idx) => `
         <div class="cart-item">
           <div>
             <div style="font-weight:800;">${esc(i.nombre)}</div>
-            <div style="font-size:11.5px; color:var(--texto-suave);">${esc(i.medida)} · Color: <b>${esc(i.color)}</b></div>
+            <div style="font-size:12px; color:var(--texto-suave);">Color: <b>${esc(i.color)}</b> · ${esc(fmtEur(i.precio_eur))} c/u</div>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="qty-btn" onclick="state.carrito[${idx}].cantidad--;if(state.carrito[${idx}].cantidad<=0)state.carrito.splice(${idx},1);actualizarBadge();actualizarPreviewPedido();renderCarrito();">-</button>
+            <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
             <span style="font-weight:800;">${i.cantidad}</span>
-            <button type="button" class="qty-btn" onclick="state.carrito[${idx}].cantidad++;actualizarBadge();actualizarPreviewPedido();renderCarrito();">+</button>
+            <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
           </div>
         </div>`).join("");
+
+      const subtotal = state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0);
+      const mod = document.getElementById("cliEntrega").value;
+      const envio = COSTOS_ENVIO[mod] || 0;
+      const total = subtotal + envio;
+
+      totBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between;"><span>Subtotal productos:</span><b>${fmtEur(subtotal)}</b></div>
+        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Envío (${esc(mod)}):</span><b>${fmtEur(envio)}</b></div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px dashed var(--borde); font-size:15px;">
+          <span><b>Total Pedido:</b></span><b style="color:var(--verde);">${fmtEur(total)}</b>
+        </div>`;
     }
 
-    async function concretarPedido(e) {
+    function cambiarCantCarrito(idx, delta) {
+      const item = state.carrito[idx];
+      if (!item) return;
+      if (delta > 0) {
+        const p = state.productos.find(x => x.id === item.id);
+        const maxSt = p ? Number(p.stock) || 0 : 99;
+        const totMismo = state.carrito.filter(c => c.id === item.id).reduce((s, c) => s + c.cantidad, 0);
+        if (totMismo + 1 > maxSt) return;
+      }
+      item.cantidad += delta;
+      if (item.cantidad <= 0) state.carrito.splice(idx, 1);
+      actualizarBadge();
+      renderCarrito();
+    }
+
+    async function enviarPedido(e) {
       e.preventDefault();
       if (!state.carrito.length) return;
       const btn = document.getElementById("btnEnviarPedido");
       const msg = document.getElementById("msgPedido");
       const nombre = document.getElementById("cliNombre").value.trim();
+      const tel = document.getElementById("cliTelefono").value.trim();
       const entrega = document.getElementById("cliEntrega").value;
-      const nota = document.getElementById("cliNota").value.trim();
+      const dir = document.getElementById("cliDireccion").value.trim();
+      const envioEur = COSTOS_ENVIO[entrega] || 0;
 
       btn.disabled = true;
       btn.textContent = "Registrando pedido...";
@@ -958,59 +992,66 @@
         const res = await fetch(API_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "registrarPedido",
+            action: "crearPedido",
             cliente_nombre: nombre,
+            cliente_telefono: tel,
             modalidad_entrega: entrega,
-            nota_direccion: nota,
+            direccion_envio: dir,
+            costo_envio_eur: envioEur,
             items: state.carrito
           })
         });
         const data = await res.json();
-        if (data.ok && data.id_pedido) idPed = data.id_pedido;
-      } catch (_) {}
+        if (!data.ok) throw new Error(data.error || "Error registrando pedido");
+        idPed = data.id_pedido || "";
+      } catch (err) {
+        msg.className = "status-msg err";
+        msg.textContent = err.message;
+        btn.disabled = false;
+        btn.textContent = "Confirmar Pedido y Concretar por WhatsApp";
+        return;
+      }
 
-      const lineas = state.carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.medida} | Color: ${i.color})`);
-      let texto = `Hola Maceteros Torrent S.L., soy ${nombre}.${idPed ? " Ref: " + idPed : ""}\nMe gustaría concretar este pedido:\n\n${lineas.join("\n")}\n\nEntrega: ${entrega}`;
-      if (nota) texto += `\nNota/Dirección: ${nota}`;
+      const subtotal = state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0);
+      const total = subtotal + envioEur;
+      const lineas = state.carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.color}) — ${fmtEur(i.precio_eur * i.cantidad)}`);
+      const texto = `Hola Maceteros Torrent S.L., soy ${nombre}.${idPed ? " Ref: " + idPed : ""}\nQuiero concretar mi pedido:\n\n${lineas.join("\n")}\n\nEnvío: ${entrega} (${fmtEur(envioEur)})\nTotal: ${fmtEur(total)}${dir ? "\nDirección: " + dir : ""}`;
 
       window.open(`https://wa.me/${WA_EMPRESA}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
 
       state.carrito = [];
-      actualizarBadge();
-      actualizarPreviewPedido();
-      renderCarrito();
       document.getElementById("formPedido").reset();
+      actualizarBadge();
+      renderCarrito();
+      await cargarCatalogo(true);
+
       msg.className = "status-msg ok";
-      msg.textContent = idPed ? `Pedido ${idPed} registrado y enviado a WhatsApp.` : "Pedido enviado a WhatsApp.";
+      msg.textContent = `Pedido ${idPed} registrado y enviado a WhatsApp.`;
       btn.disabled = false;
-      btn.textContent = "Concretar Pedido por WhatsApp";
+      btn.textContent = "Confirmar Pedido y Concretar por WhatsApp";
     }
 
-    /* ==================== ADMIN ==================== */
-    function abrirModalPin() {
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("msgPin").className = "status-msg";
-      document.getElementById("modalPin").classList.add("open");
+    /* ==================== PANEL ADMIN SIN CLAVE ==================== */
+
+    async function abrirAdminDirecto() {
+      document.getElementById("modalAdmin").classList.add("open");
+      await recargarAdmin();
     }
 
-    async function loginAdmin(e) {
-      e.preventDefault();
-      const pin = document.getElementById("adminPinInput").value.trim();
-      const msg = document.getElementById("msgPin");
+    async function recargarAdmin() {
       try {
-        const res = await fetch(`${API_URL}?action=getAdminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${API_URL}?action=getAdminData&_t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "PIN incorrecto");
-        state.adminPin = pin;
-        if (Array.isArray(data.productos) && data.productos.length) state.productos = data.productos;
-        state.pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
-        renderAdminTablas();
-        cerrarModal("modalPin");
-        document.getElementById("modalAdmin").classList.add("open");
-      } catch (err) {
-        msg.className = "status-msg err";
-        msg.textContent = err.message;
-      }
+        if (data.ok) {
+          if (Array.isArray(data.productos) && data.productos.length > 0) state.productos = data.productos;
+          state.pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
+          state.movimientos = Array.isArray(data.movimientos) ? data.movimientos : [];
+          state.compras = Array.isArray(data.compras) ? data.compras : [];
+        }
+      } catch (_) {}
+      renderCategorias();
+      renderCatalogo();
+      renderAdminTodo();
     }
 
     function cambiarTabAdmin(tabId, btn) {
@@ -1020,49 +1061,145 @@
       btn.classList.remove("btn-light"); btn.classList.add("btn-green");
     }
 
-    function renderAdminTablas() {
-      document.getElementById("adminProdBody").innerHTML = state.productos.map(p => `
-        <tr>
-          <td><b>${esc(p.id)}</b></td>
-          <td>${esc(p.categoria)}</td>
-          <td>${esc(p.nombre)}</td>
-          <td>${esc(fmtEur(p.precio_eur))}</td>
-          <td>
-            <button class="btn btn-light btn-sm" onclick="editarProdAdmin('${esc(p.id)}')">Editar</button>
-            <button class="btn btn-danger btn-sm" onclick="eliminarProdAdmin('${esc(p.id)}')">Eliminar</button>
-          </td>
-        </tr>`).join("");
-
-      document.getElementById("adminPedBody").innerHTML = state.pedidos.length
-        ? state.pedidos.map(p => `
+    function renderAdminTodo() {
+      // 1. Tabla Catálogo y Precios
+      document.getElementById("adminProdBody").innerHTML = state.productos.map(p => {
+        const costo = Number(p.costo_eur) || 0;
+        const venta = Number(p.precio_eur) || 0;
+        const margen = venta - costo;
+        return `
           <tr>
-            <td><b>${esc(p.id_pedido)}</b></td>
-            <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
-            <td>${esc(p.cliente_nombre)}</td>
-            <td>${esc(p.modalidad_entrega)}<br/><small>${esc(p.nota_direccion)}</small></td>
-            <td>${esc(p.detalle_items)}</td>
-            <td><b>${esc(p.estado)}</b></td>
+            <td><b>${esc(p.id)}</b></td>
+            <td><b>${esc(p.nombre)}</b><br/><small style="color:var(--texto-suave);">${esc(p.categoria)}</small></td>
+            <td>${p.ancho_cm || 0}×${p.alto_cm || 0}×${p.largo_cm || 0} cm</td>
+            <td>${fmtEur(costo)}</td>
+            <td><b>${fmtEur(venta)}</b></td>
+            <td style="font-weight:800; color:${margen >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(margen)}</td>
+            <td><b>${Number(p.stock) || 0}</b></td>
+            <td>
+              <button class="btn btn-light btn-sm" onclick="editarProdAdmin('${esc(p.id)}')">Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="eliminarProdAdmin('${esc(p.id)}')">Eliminar</button>
+            </td>
+          </tr>`;
+      }).join("");
+
+      // 2. Tabla Pedidos y Envíos
+      document.getElementById("adminPedBody").innerHTML = state.pedidos.length
+        ? state.pedidos.map(p => {
+          const est = String(p.estado || "PENDIENTE").toUpperCase();
+          return `
+            <tr>
+              <td><b>${esc(p.id_pedido)}</b></td>
+              <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
+              <td><b>${esc(p.cliente_nombre)}</b><br/><small>${esc(p.cliente_telefono)}</small></td>
+              <td><b>${esc(p.modalidad_entrega)}</b> (${fmtEur(p.costo_envio_eur)})<br/><small>${esc(p.direccion_envio)}</small></td>
+              <td>${esc(p.detalle_items)}</td>
+              <td><b>${fmtEur(p.total_eur)}</b></td>
+              <td>
+                <select style="padding:4px 6px; border-radius:6px; font-size:11.5px; margin-bottom:4px;" onchange="cambiarEstadoPedido('${esc(p.id_pedido)}', this.value)">
+                  ${["PENDIENTE", "EN PREPARACION", "ENVIADO", "ENTREGADO", "CANCELADO"].map(s => `<option value="${s}" ${est === s ? "selected" : ""}>${s}</option>`).join("")}
+                </select>
+                <button class="btn btn-danger btn-sm" onclick="eliminarPedidoAdmin('${esc(p.id_pedido)}')">Eliminar</button>
+              </td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin pedidos registrados todavía.</td></tr>`;
+
+      // 3. Inventario en Tiempo Real
+      const totalUnidades = state.productos.reduce((s, p) => s + Math.max(0, Number(p.stock) || 0), 0);
+      const bajoStock = state.productos.filter(p => (Number(p.stock) || 0) <= 5).length;
+      const valorCostoInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.costo_eur) || 0)), 0);
+      const valorVentaInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.precio_eur) || 0)), 0);
+
+      document.getElementById("invKpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-lbl">Unidades en Stock</div><div class="kpi-val">${totalUnidades}</div><div class="kpi-sub">${state.productos.length} modelos activos</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Modelos con Stock Bajo (≤5)</div><div class="kpi-val ${bajoStock > 0 ? "red" : "green"}">${bajoStock}</div><div class="kpi-sub">Revisar reposición</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Costo)</div><div class="kpi-val">${fmtEur(valorCostoInv)}</div><div class="kpi-sub">Capital inmovilizado</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Venta)</div><div class="kpi-val green">${fmtEur(valorVentaInv)}</div><div class="kpi-sub">Potencial de facturación</div></div>`;
+
+      document.getElementById("adminMovBody").innerHTML = state.movimientos.length
+        ? state.movimientos.map(m => {
+          const isIn = String(m.tipo || "").toUpperCase() === "DEBE";
+          return `
+            <tr>
+              <td>${esc(new Date(m.fecha).toLocaleDateString("es-ES"))}</td>
+              <td><b>${esc(m.ref_id)}</b></td>
+              <td>${esc(m.producto_nombre)}</td>
+              <td><span class="badge ${isIn ? "b-in" : "b-out"}">${isIn ? "+ DEBE" : "- HABER"}</span></td>
+              <td><b>${m.cantidad}</b></td>
+              <td>${m.stock_anterior} → <b>${m.stock_nuevo}</b></td>
+              <td>${esc(m.motivo)}</td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin movimientos registrados aún.</td></tr>`;
+
+      // 4. Balance y Ganancias
+      const pedidosActivos = state.pedidos.filter(p => String(p.estado || "").toUpperCase() !== "CANCELADO");
+      const ingresosVentas = pedidosActivos.reduce((s, p) => s + (Number(p.total_eur) || 0), 0);
+      const totalEnvios = pedidosActivos.reduce((s, p) => s + (Number(p.costo_envio_eur) || 0), 0);
+      const costoVendido = pedidosActivos.reduce((s, p) => s + (Number(p.costo_mercancia_eur) || 0), 0);
+      const gananciaNeta = ingresosVentas - costoVendido;
+      const inversionTotal = state.compras.reduce((s, c) => s + (Number(c.inversion_total_eur) || 0), 0);
+
+      document.getElementById("balKpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-lbl">Ingresos Totales</div><div class="kpi-val">${fmtEur(ingresosVentas)}</div><div class="kpi-sub">${pedidosActivos.length} pedido(s) · Envíos: ${fmtEur(totalEnvios)}</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Costo Mercancía Vendida</div><div class="kpi-val">${fmtEur(costoVendido)}</div><div class="kpi-sub">Inversión en lotes: ${fmtEur(inversionTotal)}</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Ganancia Neta Estimada</div><div class="kpi-val ${gananciaNeta >= 0 ? "green" : "red"}">${fmtEur(gananciaNeta)}</div><div class="kpi-sub">Ingresos menos costo</div></div>`;
+
+      document.getElementById("balVentasBody").innerHTML = pedidosActivos.length
+        ? pedidosActivos.map(p => {
+          const ing = Number(p.total_eur) || 0;
+          const cost = Number(p.costo_mercancia_eur) || 0;
+          const gan = ing - cost;
+          return `
+            <tr>
+              <td><b>${esc(p.id_pedido)}</b></td>
+              <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
+              <td>${esc(p.cliente_nombre)}</td>
+              <td>${fmtEur(p.costo_envio_eur)}</td>
+              <td>${fmtEur(ing)}</td>
+              <td>${fmtEur(cost)}</td>
+              <td style="font-weight:800; color:${gan >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(gan)}</td>
+              <td><span class="badge b-warn">${esc(p.estado)}</span></td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas aún.</td></tr>`;
+
+      document.getElementById("balComprasBody").innerHTML = state.compras.length
+        ? state.compras.map(c => `
+          <tr>
+            <td>${esc(new Date(c.fecha).toLocaleDateString("es-ES"))}</td>
+            <td><b>${esc(c.tipo_lote)}</b></td>
+            <td>${esc(c.producto_nombre)}</td>
+            <td><b>${c.unidades}</b></td>
+            <td>${fmtEur(c.costo_unitario_eur)}</td>
+            <td><b>${fmtEur(c.inversion_total_eur)}</b></td>
           </tr>`).join("")
-        : `<tr><td colspan="6" style="text-align:center; color:var(--texto-suave);">Sin pedidos registrados aún.</td></tr>`;
+        : `<tr><td colspan="6" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin lotes registrados todavía.</td></tr>`;
     }
 
     function editarProdAdmin(id) {
       const p = state.productos.find(x => String(x.id) === String(id));
       if (!p) return;
       document.getElementById("prodId").value = p.id;
-      document.getElementById("prodCategoria").value = p.categoria || "";
+      document.getElementById("prodCategoria").value = p.categoria || "Terrazas & Áticos";
       document.getElementById("prodNombre").value = p.nombre || "";
+      document.getElementById("prodMaterial").value = p.material || "";
+      document.getElementById("prodAncho").value = p.ancho_cm || 0;
+      document.getElementById("prodAlto").value = p.alto_cm || 0;
+      document.getElementById("prodLargo").value = p.largo_cm || 0;
+      document.getElementById("prodCosto").value = p.costo_eur || 0;
       document.getElementById("prodPrecio").value = p.precio_eur || 0;
-      document.getElementById("prodDetalle").value = p.detalle || "";
-      document.getElementById("prodMedidas").value = (p.medidas || []).join(", ");
+      document.getElementById("prodStock").value = p.stock || 0;
       document.getElementById("prodColores").value = (p.colores || []).join(", ");
+      document.getElementById("prodDetalle").value = p.detalle || "";
       document.getElementById("prodImagen").value = p.imagen_url || "";
     }
 
     function limpiarFormProd() {
-      ["prodId","prodCategoria","prodNombre","prodDetalle","prodMedidas","prodImagen"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("prodPrecio").value = "0";
-      document.getElementById("prodColores").value = "Blanco, Gris, Beige Medio, Antracita, Óxido, Azul, Negro";
+      ["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen"]
+        .forEach(id => document.getElementById(id).value = "");
+      document.getElementById("prodColores").value = "Blanco, Gris, Antracita, Óxido";
     }
 
     async function subirFotoDrive(input) {
@@ -1077,7 +1214,7 @@
           const base64 = String(reader.result).split(",")[1];
           const res = await fetch(API_URL, {
             method: "POST",
-            body: JSON.stringify({ action: "subirImagen", pin: state.adminPin, fileName: file.name, mimeType: file.type, base64Data: base64 })
+            body: JSON.stringify({ action: "subirImagen", fileName: file.name, mimeType: file.type, base64Data: base64 })
           });
           const data = await res.json();
           if (!data.ok) throw new Error(data.error);
@@ -1095,40 +1232,62 @@
       const msg = document.getElementById("msgAdminProd");
       const prod = {
         id: document.getElementById("prodId").value.trim(),
-        categoria: document.getElementById("prodCategoria").value.trim() || "Maceteros",
+        categoria: document.getElementById("prodCategoria").value,
         nombre: document.getElementById("prodNombre").value.trim(),
-        detalle: document.getElementById("prodDetalle").value.trim(),
-        medidas: document.getElementById("prodMedidas").value.split(",").map(s => s.trim()).filter(Boolean),
-        colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
+        material: document.getElementById("prodMaterial").value.trim(),
+        ancho_cm: parseFloat(document.getElementById("prodAncho").value) || 0,
+        alto_cm: parseFloat(document.getElementById("prodAlto").value) || 0,
+        largo_cm: parseFloat(document.getElementById("prodLargo").value) || 0,
+        costo_eur: parseFloat(document.getElementById("prodCosto").value) || 0,
         precio_eur: parseFloat(document.getElementById("prodPrecio").value) || 0,
+        stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
+        colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
+        detalle: document.getElementById("prodDetalle").value.trim(),
         imagen_url: document.getElementById("prodImagen").value.trim(),
-        activo: true,
-        galeria: []
+        activo: true
       };
-      if (!prod.nombre) { msg.className = "status-msg err"; msg.textContent = "Escribe el nombre del producto."; return; }
-      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "guardarProducto", pin: state.adminPin, producto: prod }) });
+      if (!prod.nombre) {
+        msg.className = "status-msg err";
+        msg.textContent = "Escribe el nombre del producto.";
+        return;
+      }
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "guardarProducto", producto: prod })
+      });
       const data = await res.json();
-      if (!data.ok) { msg.className = "status-msg err"; msg.textContent = data.error; return; }
+      if (!data.ok) {
+        msg.className = "status-msg err";
+        msg.textContent = data.error;
+        return;
+      }
       msg.className = "status-msg ok";
-      msg.textContent = `Producto guardado (${data.id}).`;
+      msg.textContent = `Producto guardado (${data.id}). Stock actual: ${data.stock_nuevo}.`;
       limpiarFormProd();
-      await cargarCatalogo();
-      renderAdminTablas();
+      await recargarAdmin();
     }
 
     async function eliminarProdAdmin(id) {
-      if (!confirm(`¿Eliminar ${id}?`)) return;
-      await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "eliminarProducto", pin: state.adminPin, id }) });
-      await cargarCatalogo();
-      renderAdminTablas();
+      if (!confirm(`¿Eliminar el producto "${id}"?`)) return;
+      await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "eliminarProducto", id }) });
+      await recargarAdmin();
+    }
+
+    async function cambiarEstadoPedido(idPedido, nuevoEstado) {
+      await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "actualizarEstadoPedido", id_pedido: idPedido, estado: nuevoEstado })
+      });
+      await recargarAdmin();
+    }
+
+    async function eliminarPedidoAdmin(idPedido) {
+      if (!confirm(`¿Eliminar el pedido ${idPedido}? Se restaurará el stock.`)) return;
+      await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "eliminarPedido", id_pedido: idPedido }) });
+      await recargarAdmin();
     }
 
     function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-    const fmtEur = n => (Number(n) > 0) ? Number(n).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €" : "Consultar €";
-    const hexColor = c => COLORES_HEX[norm(c)] || "#8E9490";
 
     cargarCatalogo();
   </script>
