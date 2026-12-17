@@ -159,7 +159,7 @@
     }
     .p-card:hover { box-shadow: 0 10px 24px rgba(24, 32, 26, 0.08); transform: translateY(-2px); }
 
-    /* CARRUSEL ESTILO INSTAGRAM (TÁCTIL + PUNTOS + FLECHAS) */
+    /* CARRUSEL ESTILO INSTAGRAM */
     .ig-carousel {
       width: 100%; aspect-ratio: 4 / 3; background: #ECEEEB; position: relative; overflow: hidden;
     }
@@ -686,9 +686,8 @@
       </div>
     </div>
   </div>
-
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwHmjUyBV0Vn-VLO6w36p5ooF0tWkx9bRDTnQJ_eHj8uzkWeUmjIJsH-PZ0sqAtpReZ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwxoXTSlg7c5bEwFcsLfrJ62s56q1gRU0shEszksP7tojsbN5L3IVgJL_Wt1FGWiB0S/exec";
     const WA_EMPRESA = "34647512551";
 
     const COLORES_HEX = {
@@ -707,6 +706,22 @@
       "Reparto Valencia": 25,
       "Envío Nacional Paletizado": 55
     };
+
+    function postAppsScript(payloadObj) {
+      return fetch(API_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadObj)
+      }).then(async (res) => {
+        const txt = await res.text();
+        try {
+          return JSON.parse(txt);
+        } catch (_) {
+          throw new Error("Respuesta no válida de Apps Script. Verifica que el acceso sea 'Cualquier persona'.");
+        }
+      });
+    }
 
     function generarSvgMacetero(forma, colorBase, varianteFondo = 0) {
       const c1 = colorBase || "#9A9D99";
@@ -891,7 +906,6 @@
           actualizarPuntosCarrusel(idPrefix, idx);
         }, { passive: true });
 
-        // Soporte de arrastre con mouse en escritorio + clic limpio para abrir producto
         let isDown = false, moved = false, startX = 0, startScroll = 0;
         track.addEventListener("pointerdown", e => {
           if (e.pointerType !== "mouse" || e.button !== 0) return;
@@ -1135,19 +1149,15 @@
       let idPed = "";
 
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "crearPedido",
-            cliente_nombre: nombre,
-            cliente_telefono: tel,
-            modalidad_entrega: entrega,
-            direccion_envio: dir,
-            costo_envio_eur: envioEur,
-            items: state.carrito
-          })
+        const data = await postAppsScript({
+          action: "crearPedido",
+          cliente_nombre: nombre,
+          cliente_telefono: tel,
+          modalidad_entrega: entrega,
+          direccion_envio: dir,
+          costo_envio_eur: envioEur,
+          items: state.carrito
         });
-        const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Error registrando pedido");
         idPed = data.id_pedido || "";
       } catch (err) {
@@ -1221,12 +1231,14 @@
         const reader = new FileReader();
         reader.onload = async () => {
           try {
-            const base64 = String(reader.result).split(",")[1];
-            const res = await fetch(API_URL, {
-              method: "POST",
-              body: JSON.stringify({ action: "subirImagen", fileName: file.name, mimeType: file.type || "image/jpeg", base64Data: base64 })
+            const parts = String(reader.result || "").split(",");
+            const base64 = parts.length > 1 ? parts[1] : "";
+            const data = await postAppsScript({
+              action: "subirImagen",
+              fileName: file.name,
+              mimeType: file.type || "image/jpeg",
+              base64Data: base64
             });
-            const data = await res.json();
             if (!data.ok || !data.url) throw new Error(data.error || "Error subiendo imagen");
             resolve(data.url);
           } catch (err) { reject(err); }
@@ -1256,11 +1268,7 @@
       const msg = document.getElementById("msgAdminPortada");
       const url = document.getElementById("cfgPortadaUrl").value.trim();
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "guardarConfig", config: { portada_url: url } })
-        });
-        const data = await res.json();
+        const data = await postAppsScript({ action: "guardarConfig", config: { portada_url: url } });
         if (!data.ok) throw new Error(data.error || "No se pudo guardar la portada");
         state.config.portada_url = url;
         aplicarPortadaHero();
@@ -1461,40 +1469,46 @@
         msg.textContent = "Escribe el nombre del producto.";
         return;
       }
-      const res = await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "guardarProducto", producto: prod })
-      });
-      const data = await res.json();
-      if (!data.ok) {
+      try {
+        const data = await postAppsScript({ action: "guardarProducto", producto: prod });
+        if (!data.ok) throw new Error(data.error || "No se pudo guardar");
+        msg.className = "status-msg ok";
+        msg.textContent = `Producto guardado (${data.id}). Stock actual: ${data.stock_nuevo}.`;
+        limpiarFormProd();
+        await recargarAdmin();
+      } catch (err) {
         msg.className = "status-msg err";
-        msg.textContent = data.error;
-        return;
+        msg.textContent = "Error: " + err.message;
       }
-      msg.className = "status-msg ok";
-      msg.textContent = `Producto guardado (${data.id}). Stock actual: ${data.stock_nuevo}.`;
-      limpiarFormProd();
-      await recargarAdmin();
     }
 
     async function eliminarProdAdmin(id) {
       if (!confirm(`¿Eliminar el producto "${id}"?`)) return;
-      await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "eliminarProducto", id }) });
-      await recargarAdmin();
+      try {
+        await postAppsScript({ action: "eliminarProducto", id });
+        await recargarAdmin();
+      } catch (err) {
+        alert("Error eliminando producto: " + err.message);
+      }
     }
 
     async function cambiarEstadoPedido(idPedido, nuevoEstado) {
-      await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "actualizarEstadoPedido", id_pedido: idPedido, estado: nuevoEstado })
-      });
-      await recargarAdmin();
+      try {
+        await postAppsScript({ action: "actualizarEstadoPedido", id_pedido: idPedido, estado: nuevoEstado });
+        await recargarAdmin();
+      } catch (err) {
+        alert("Error actualizando pedido: " + err.message);
+      }
     }
 
     async function eliminarPedidoAdmin(idPedido) {
       if (!confirm(`¿Eliminar el pedido ${idPedido}? Se restaurará el stock.`)) return;
-      await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "eliminarPedido", id_pedido: idPedido }) });
-      await recargarAdmin();
+      try {
+        await postAppsScript({ action: "eliminarPedido", id_pedido: idPedido });
+        await recargarAdmin();
+      } catch (err) {
+        alert("Error eliminando pedido: " + err.message);
+      }
     }
 
     function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
