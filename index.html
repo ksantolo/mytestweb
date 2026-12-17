@@ -82,7 +82,7 @@
     }
     .nav-link:hover, .nav-link.active { color: var(--texto); border-bottom-color: var(--verde); }
 
-    /* HERO CON PORTADA REAL */
+    /* HERO CON PORTADA DESDE DRIVE O LOCAL */
     .hero-wrap {
       position: relative; overflow: hidden; color: #FFFFFF;
       background-color: #1F2421;
@@ -298,7 +298,7 @@
       display: flex; flex-direction: column; gap: 6px;
     }
     .photo-slot-preview {
-      width: 100%; height: 90px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
+      width: 100%; height: 96px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
       display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texto-suave);
     }
     .photo-slot-preview img { width: 100%; height: 100%; object-fit: cover; }
@@ -550,14 +550,14 @@
       <!-- TAB 1: CATÁLOGO, PORTADA Y 3 FOTOS POR PRODUCTO -->
       <div class="admin-panel active" id="tabCatalogo">
         <div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
-          <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Imagen de Portada Principal (Hero)</div>
+          <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada Principal (se guarda en Google Drive)</div>
           <div class="grid-2" style="align-items:end;">
             <div class="field" style="margin-bottom:0;">
-              <label>Subir portada a Google Drive (o guarda tu foto como <b>portada.jpg</b> en GitHub)</label>
+              <label>Subir portada a Google Drive</label>
               <input type="file" accept="image/*" onchange="subirPortadaDrive(this)" />
             </div>
             <div class="field" style="margin-bottom:0; display:flex; gap:6px;">
-              <input type="text" id="cfgPortadaUrl" placeholder="URL de portada (vacío usa portada.jpg)" />
+              <input type="text" id="cfgPortadaUrl" placeholder="URL de portada en Drive (o portada.jpg)" />
               <button type="button" class="btn btn-green btn-sm" onclick="guardarPortadaAdmin()">Guardar</button>
             </div>
           </div>
@@ -599,22 +599,22 @@
           </div>
 
           <div class="field">
-            <label>Fotos del Producto (hasta 3 fotos para el carrusel táctil estilo Instagram)</label>
+            <label>Fotos del Producto (hasta 3 fotos guardadas en Google Drive para el carrusel)</label>
             <div class="grid-3">
               <div class="photo-slot">
                 <div class="photo-slot-preview" id="prevImg1">Foto 1 (Principal)</div>
                 <input type="file" accept="image/*" onchange="subirFotoDrive(this, 1)" style="font-size:11px; padding:5px;" />
-                <input type="text" id="prodImagen1" placeholder="URL Foto 1" oninput="actualizarPrevSlot(1)" />
+                <input type="text" id="prodImagen1" placeholder="URL Foto 1 (Drive)" oninput="actualizarPrevSlot(1)" />
               </div>
               <div class="photo-slot">
                 <div class="photo-slot-preview" id="prevImg2">Foto 2 (Carrusel)</div>
                 <input type="file" accept="image/*" onchange="subirFotoDrive(this, 2)" style="font-size:11px; padding:5px;" />
-                <input type="text" id="prodImagen2" placeholder="URL Foto 2" oninput="actualizarPrevSlot(2)" />
+                <input type="text" id="prodImagen2" placeholder="URL Foto 2 (Drive)" oninput="actualizarPrevSlot(2)" />
               </div>
               <div class="photo-slot">
                 <div class="photo-slot-preview" id="prevImg3">Foto 3 (Carrusel)</div>
                 <input type="file" accept="image/*" onchange="subirFotoDrive(this, 3)" style="font-size:11px; padding:5px;" />
-                <input type="text" id="prodImagen3" placeholder="URL Foto 3" oninput="actualizarPrevSlot(3)" />
+                <input type="text" id="prodImagen3" placeholder="URL Foto 3 (Drive)" oninput="actualizarPrevSlot(3)" />
               </div>
             </div>
           </div>
@@ -721,6 +721,70 @@
           throw new Error("Respuesta no válida de Apps Script. Verifica que el acceso sea 'Cualquier persona'.");
         }
       });
+    }
+
+    // Optimiza la imagen en el navegador antes de enviarla a Google Drive
+    function prepararImagenParaDrive(file, maxLado = 1400, calidad = 0.86) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          const img = new Image();
+          img.onload = () => {
+            try {
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (w > maxLado || h > maxLado) {
+                const ratio = Math.min(maxLado / w, maxLado / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+
+              const isPng = file.type === "image/png";
+              const outMime = isPng ? "image/png" : "image/jpeg";
+              const outDataUrl = canvas.toDataURL(outMime, calidad);
+              const base64 = outDataUrl.split(",")[1] || "";
+              const cleanName = (file.name || "imagen").replace(/\.[^.]+$/, "") + (isPng ? ".png" : ".jpg");
+              resolve({ base64, mimeType: outMime, fileName: cleanName });
+            } catch (_) {
+              resolve({
+                base64: dataUrl.split(",")[1] || "",
+                mimeType: file.type || "image/jpeg",
+                fileName: file.name || `img_${Date.now()}.jpg`
+              });
+            }
+          };
+          img.onerror = () => {
+            // Respaldo directo si el navegador no decodifica en canvas (ej. AVIF antiguo)
+            resolve({
+              base64: dataUrl.split(",")[1] || "",
+              mimeType: file.type || "image/jpeg",
+              fileName: file.name || `img_${Date.now()}.jpg`
+            });
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function subirArchivoBase64(file, maxLado = 1400) {
+      const prep = await prepararImagenParaDrive(file, maxLado, 0.86);
+      if (!prep.base64) throw new Error("El archivo está vacío.");
+      const data = await postAppsScript({
+        action: "subirImagen",
+        fileName: prep.fileName,
+        mimeType: prep.mimeType,
+        base64Data: prep.base64
+      });
+      if (!data.ok || !data.url) throw new Error(data.error || "No se pudo guardar la imagen en Google Drive.");
+      return data.url;
     }
 
     function generarSvgMacetero(forma, colorBase, varianteFondo = 0) {
@@ -1226,36 +1290,14 @@
       box.innerHTML = url ? `<img src="${esc(url)}" alt="Foto ${num}" />` : `Foto ${num}${num === 1 ? " (Principal)" : " (Carrusel)"}`;
     }
 
-    function subirArchivoBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = async () => {
-          try {
-            const parts = String(reader.result || "").split(",");
-            const base64 = parts.length > 1 ? parts[1] : "";
-            const data = await postAppsScript({
-              action: "subirImagen",
-              fileName: file.name,
-              mimeType: file.type || "image/jpeg",
-              base64Data: base64
-            });
-            if (!data.ok || !data.url) throw new Error(data.error || "Error subiendo imagen");
-            resolve(data.url);
-          } catch (err) { reject(err); }
-        };
-        reader.onerror = () => reject(new Error("No se pudo leer la imagen"));
-        reader.readAsDataURL(file);
-      });
-    }
-
     async function subirPortadaDrive(input) {
       const file = input.files[0];
       if (!file) return;
       const msg = document.getElementById("msgAdminPortada");
       msg.className = "status-msg ok";
-      msg.textContent = "Subiendo portada a Google Drive...";
+      msg.textContent = "Optimizando y subiendo portada a Google Drive...";
       try {
-        const url = await subirArchivoBase64(file);
+        const url = await subirArchivoBase64(file, 1600);
         document.getElementById("cfgPortadaUrl").value = url;
         await guardarPortadaAdmin();
       } catch (err) {
@@ -1273,7 +1315,7 @@
         state.config.portada_url = url;
         aplicarPortadaHero();
         msg.className = "status-msg ok";
-        msg.textContent = "Portada actualizada correctamente.";
+        msg.textContent = "Portada guardada en Google Drive y actualizada.";
       } catch (err) {
         msg.className = "status-msg err";
         msg.textContent = "Error: " + err.message;
@@ -1285,12 +1327,12 @@
       if (!file) return;
       const msg = document.getElementById("msgAdminProd");
       msg.className = "status-msg ok";
-      msg.textContent = `Subiendo Foto ${slotNum} a Google Drive...`;
+      msg.textContent = `Optimizando y subiendo Foto ${slotNum} a Google Drive...`;
       try {
-        const url = await subirArchivoBase64(file);
+        const url = await subirArchivoBase64(file, 1200);
         document.getElementById(`prodImagen${slotNum}`).value = url;
         actualizarPrevSlot(slotNum);
-        msg.textContent = `Foto ${slotNum} subida a Drive. Pulsa 'Guardar Producto'.`;
+        msg.textContent = `Foto ${slotNum} guardada en Drive. Pulsa 'Guardar Producto'.`;
       } catch (err) {
         msg.className = "status-msg err";
         msg.textContent = "Error: " + err.message;
@@ -1298,7 +1340,6 @@
     }
 
     function renderAdminTodo() {
-      // 1. Catálogo y Precios
       document.getElementById("adminProdBody").innerHTML = state.productos.map(p => {
         const costo = Number(p.costo_eur) || 0;
         const venta = Number(p.precio_eur) || 0;
@@ -1321,7 +1362,6 @@
           </tr>`;
       }).join("");
 
-      // 2. Pedidos y Envíos
       document.getElementById("adminPedBody").innerHTML = state.pedidos.length
         ? state.pedidos.map(p => {
           const est = String(p.estado || "PENDIENTE").toUpperCase();
@@ -1343,7 +1383,6 @@
         }).join("")
         : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin pedidos registrados todavía.</td></tr>`;
 
-      // 3. Inventario en Tiempo Real
       const totalUnidades = state.productos.reduce((s, p) => s + Math.max(0, Number(p.stock) || 0), 0);
       const bajoStock = state.productos.filter(p => (Number(p.stock) || 0) <= 5).length;
       const valorCostoInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.costo_eur) || 0)), 0);
@@ -1371,7 +1410,6 @@
         }).join("")
         : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin movimientos registrados aún.</td></tr>`;
 
-      // 4. Balance y Ganancias
       const pedidosActivos = state.pedidos.filter(p => String(p.estado || "").toUpperCase() !== "CANCELADO");
       const ingresosVentas = pedidosActivos.reduce((s, p) => s + (Number(p.total_eur) || 0), 0);
       const totalEnvios = pedidosActivos.reduce((s, p) => s + (Number(p.costo_envio_eur) || 0), 0);
