@@ -166,7 +166,11 @@
       width: 100%; aspect-ratio: 4 / 3; background: #F3F4F3; position: relative; overflow: hidden;
     }
     .ig-carousel.modal-carousel {
-      aspect-ratio: 4 / 3; max-height: 380px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--borde);
+      width: 100%; aspect-ratio: 16 / 10; min-height: 360px; max-height: 540px;
+      border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--borde); background: #F7F8F7;
+    }
+    @media (max-width: 760px) {
+      .ig-carousel.modal-carousel { aspect-ratio: 4 / 3; min-height: 250px; max-height: 380px; }
     }
     .ig-track {
       display: flex; gap: 0; width: 100%; height: 100%;
@@ -186,6 +190,9 @@
       display: block; image-rendering: -webkit-optimize-contrast;
       user-select: none; -webkit-user-drag: none;
     }
+    .ig-carousel.modal-carousel .ig-slide img {
+      object-fit: contain; background: #F7F8F7;
+    }
     .ig-dots {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center; gap: 5px; z-index: 4;
@@ -199,19 +206,19 @@
     .ig-dot.active { width: 14px; background: #FFFFFF; }
     .ig-nav {
       position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
-      width: 28px; height: 28px; border-radius: 50%; border: none;
-      background: rgba(24, 28, 26, 0.52); color: #FFFFFF; font-size: 16px; font-weight: 800;
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: rgba(24, 28, 26, 0.56); color: #FFFFFF; font-size: 18px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
       opacity: 0; transition: opacity 0.18s, background 0.15s;
     }
     .ig-carousel:hover .ig-nav, .ig-carousel.modal-carousel .ig-nav { opacity: 1; }
     .ig-nav:hover { background: var(--verde); }
-    .ig-nav.prev { left: 7px; }
-    .ig-nav.next { right: 7px; }
+    .ig-nav.prev { left: 10px; }
+    .ig-nav.next { right: 10px; }
     .ig-counter {
       position: absolute; top: 8px; left: 8px; z-index: 4;
       background: rgba(20, 24, 22, 0.65); color: #FFFFFF;
-      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; pointer-events: none;
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; pointer-events: none;
     }
     @media (hover: none) { .ig-nav { display: none; } }
 
@@ -264,17 +271,18 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 640px;
-      max-height: 92vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 920px;
+      max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
     }
+    .modal-box.cart-box { max-width: 620px; }
     .modal-box.wide { max-width: 1320px; width: 96vw; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); gap: 10px; }
-    .modal-head h3 { font-size: 17px; font-weight: 800; }
+    .modal-head h3 { font-size: 18px; font-weight: 800; }
 
     .var-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .var-chip {
       border: 1.5px solid var(--borde); background: #F8F9F8; color: var(--texto);
-      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .var-chip.active { background: var(--verde); color: #FFFFFF; border-color: var(--verde); }
@@ -470,7 +478,7 @@
     </footer>
   </main>
 
-  <!-- MODAL DETALLE DE PRODUCTO (CON CARRUSEL TÁCTIL INSTAGRAM) -->
+  <!-- MODAL DETALLE DE PRODUCTO AMPLIO Y EN HD -->
   <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
     <div class="modal-box">
       <div class="modal-head">
@@ -482,27 +490,27 @@
       </div>
 
       <div id="mpCarouselSlot"></div>
-      <div id="mpDims" class="p-dims" style="margin-bottom:10px;"></div>
-      <p id="mpDetalle" style="font-size:13px; color:var(--texto-suave); line-height:1.5; margin-bottom:12px;"></p>
+      <div id="mpDims" class="p-dims" style="margin-bottom:10px; font-size:12px;"></div>
+      <p id="mpDetalle" style="font-size:13.5px; color:var(--texto-suave); line-height:1.55; margin-bottom:14px;"></p>
 
       <div class="field">
         <label>Selecciona Color / Acabado</label>
         <div class="var-chips" id="mpColoresChips"></div>
       </div>
 
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px; gap:10px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
         <div>
-          <div style="font-size:19px; font-weight:800;" id="mpPrecio"></div>
+          <div style="font-size:22px; font-weight:800;" id="mpPrecio"></div>
           <small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small>
         </div>
-        <button type="button" class="btn btn-green" id="mpBtnAgregar">Añadir al carrito</button>
+        <button type="button" class="btn btn-green" id="mpBtnAgregar" style="padding:11px 18px;">Añadir al carrito</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL CARRITO / CHECKOUT -->
   <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
-    <div class="modal-box">
+    <div class="modal-box cart-box">
       <div class="modal-head">
         <h3>Tu Pedido — Maceteros Torrent S.L.</h3>
         <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
@@ -713,6 +721,7 @@
       </div>
     </div>
   </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzFIV_XZzCQBTh9NWm1ZQh0Hn0iCtyIjQH6mOEatyPe-CX2hWTpnDrRrMgsMW25F5I/exec";
     const WA_EMPRESA = "34647512551";
@@ -869,7 +878,7 @@
           <line x1="246" y1="138" x2="246" y2="234" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>`;
       }
 
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="${f[0]}"/>
@@ -877,10 +886,12 @@
             <stop offset="100%" stop-color="${f[2]}"/>
           </linearGradient>
         </defs>
-        <rect width="400" height="300" fill="url(#bg)"/>
-        <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.4"/>
-        <ellipse cx="200" cy="244" rx="112" ry="14" fill="#1C201E" opacity="0.18"/>
-        ${pieza}
+        <g transform="scale(2)">
+          <rect width="400" height="300" fill="url(#bg)"/>
+          <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.4"/>
+          <ellipse cx="200" cy="244" rx="112" ry="14" fill="#1C201E" opacity="0.18"/>
+          ${pieza}
+        </g>
       </svg>`;
 
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
@@ -951,7 +962,7 @@
           ${stockPill}
           ${varias ? `<button type="button" class="ig-nav prev" aria-label="Anterior" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', -1)">‹</button>` : ""}
           <div class="ig-track" id="trk-${esc(idPrefix)}" ${clickHandler}>
-            ${fotos.map((u, idx) => `<div class="ig-slide"><img src="${esc(u)}" alt="${esc(altTexto)} ${idx + 1}" loading="lazy" /></div>`).join("")}
+            ${fotos.map((u, idx) => `<div class="ig-slide"><img src="${esc(u)}" alt="${esc(altTexto)} ${idx + 1}" loading="${opts.isModal ? "eager" : "lazy"}" decoding="async" /></div>`).join("")}
           </div>
           ${varias ? `<button type="button" class="ig-nav next" aria-label="Siguiente" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', 1)">›</button>` : ""}
           ${varias ? `<div class="ig-dots" id="dots-${esc(idPrefix)}">
@@ -1041,7 +1052,6 @@
         if (data.ok) {
           if (data.config) state.config = { ...state.config, ...data.config };
           if (Array.isArray(data.productos) && data.productos.length > 0) {
-            // Fusiona por ID para conservar los 10 productos base si la hoja tiene menos filas
             const porId = new Map();
             CATALOGO_10.forEach(base => porId.set(String(base.id), { ...base }));
             data.productos.forEach(srv => {
@@ -1556,7 +1566,7 @@
               <td><span class="badge b-warn">${esc(p.estado)}</span></td>
             </tr>`;
         }).join("")
-        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas todavía.</td></tr>`;
+        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas aún.</td></tr>`;
 
       document.getElementById("balComprasBody").innerHTML = state.compras.length
         ? state.compras.map(c => `
