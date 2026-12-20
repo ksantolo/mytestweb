@@ -3,1714 +3,2868 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Maceteros Torrent S.L. — Maceteros de Gran Formato para Inmuebles</title>
+  <title>Automatizaciones KS — Tu Negocio en Tiempo Real: Web + App Android</title>
   <style>
     :root {
-      --verde: #36523C;
-      --verde-hover: #283E2D;
-      --oscuro: #212523;
-      --fondo: #F6F7F6;
-      --blanco: #FFFFFF;
-      --texto: #1D211F;
-      --texto-suave: #636B66;
-      --borde: #E3E7E4;
-      --peligro: #C63D5A;
-      --exito: #1F8A5B;
-      --ancho-page: 1380px;
+      --bg: #070D1A;
+      --bg-card: rgba(17, 24, 39, 0.82);
+      --bg-elevated: rgba(23, 32, 51, 0.88);
+      --primary: #06B6D4;
+      --accent: #3B82F6;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.18);
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --zinli-a: #6D28D9;
+      --zinli-b: #9333EA;
+      --xbox-a: #15803D;
+      --xbox-b: #16A34A;
+      --radius: 16px;
+      --shadow: 0 18px 45px rgba(2, 6, 23, 0.62);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 60px; }
-
-    /* HEADER SUPERIOR BLANCO */
-    .site-header {
-      background: var(--blanco);
-      border-bottom: 1px solid var(--borde);
-      position: sticky; top: 0; z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
-    .header-top {
-      max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
-    .brand:hover .brand-name { color: var(--verde); }
-    .brand-icon {
-      width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--borde);
-      background: #F4F6F4; display: flex; align-items: center; justify-content: center;
-      color: var(--verde); font-weight: 800; font-size: 14px; flex-shrink: 0;
-    }
-    .brand-name { font-size: 15.5px; font-weight: 800; letter-spacing: 0.4px; color: var(--texto); line-height: 1.15; transition: color 0.15s; }
-    .brand-sub { font-size: 11px; color: var(--texto-suave); font-weight: 600; }
-
-    .header-search { flex: 1; max-width: 520px; min-width: 210px; position: relative; }
-    .header-search input {
-      width: 100%; padding: 10px 16px 10px 38px; border-radius: 999px;
-      border: 1px solid var(--borde); background: #F5F6F5; font-size: 13px; color: var(--texto); outline: none;
-    }
-    .header-search input:focus { background: var(--blanco); border-color: var(--verde); }
-    .header-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); pointer-events: none; }
-
-    .header-utils { display: flex; align-items: center; gap: 12px; }
-    .header-phone {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
-      color: var(--texto); text-decoration: none; white-space: nowrap;
-    }
-    .header-phone:hover { color: var(--verde); }
-    .icon-btn {
-      background: transparent; border: none; color: var(--texto); cursor: pointer;
-      position: relative; display: inline-flex; align-items: center; justify-content: center;
-      padding: 6px; border-radius: 8px;
-    }
-    .icon-btn:hover { background: #F1F4F2; color: var(--verde); }
-    .cart-badge {
-      position: absolute; top: 0; right: -2px; background: var(--verde); color: #FFFFFF;
-      font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px;
-      display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .header-nav { border-top: 1px solid #F0F2F0; background: var(--blanco); }
-    .header-nav-inner {
-      max-width: var(--ancho-page); margin: 0 auto; padding: 0 24px;
-      display: flex; align-items: center; gap: 24px; overflow-x: auto; scrollbar-width: none;
-    }
-    .header-nav-inner::-webkit-scrollbar { display: none; }
-    .nav-link {
-      padding: 10px 0; font-size: 13px; font-weight: 600; color: var(--texto-suave);
-      text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent;
-    }
-    .nav-link:hover, .nav-link.active { color: var(--texto); border-bottom-color: var(--verde); }
-
-    /* HERO CON PORTADA */
-    .hero-wrap {
-      position: relative; overflow: hidden; color: #FFFFFF;
-      background-color: #1F2421;
-      background-image: linear-gradient(95deg, rgba(22, 26, 24, 0.9) 0%, rgba(26, 31, 28, 0.72) 45%, rgba(26, 31, 28, 0.14) 100%), url('portada.jpg');
-      background-size: cover;
-      background-position: center center;
-    }
-    .hero-inner {
-      max-width: var(--ancho-page); margin: 0 auto; padding: 62px 24px; position: relative; z-index: 2;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
-    }
-    @media (max-width: 820px) {
-      .hero-wrap {
-        background-image: linear-gradient(180deg, rgba(22, 26, 24, 0.8) 0%, rgba(22, 26, 24, 0.62) 100%), url('portada.jpg');
-      }
-      .hero-inner { grid-template-columns: 1fr; padding: 36px 16px; }
-    }
-    .hero-title { font-size: 38px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
-    @media (max-width: 600px) { .hero-title { font-size: 25px; } }
-    .hero-desc { font-size: 15px; color: rgba(255,255,255,0.92); line-height: 1.55; max-width: 560px; margin-bottom: 22px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
-    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-    .hero-trust {
-      display: grid; grid-template-columns: repeat(2, minmax(150px, 230px)); gap: 10px 18px;
-      font-size: 12px; color: rgba(255,255,255,0.92); font-weight: 600;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* BOTONES */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 50% 42%, #0C1B36 0%, #070D1A 65%, #040812 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* PAPEL TAPIZ 3D: GLOBO CON CONEXIONES CURVEADAS */
+    #bgGlobeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .navbar,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 13, 26, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #041019;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
+      overflow: hidden;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover,
+    .nav-btn-link:hover {
+      color: var(--text);
+    }
+
+    .nav-btn-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .btn {
-      border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background 0.15s, transform 0.12s, opacity 0.15s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-green { background: var(--verde); color: #FFFFFF; }
-    .btn-green:hover { background: var(--verde-hover); }
-    .btn-outline-white { background: rgba(0,0,0,0.22); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.65); }
-    .btn-outline-white:hover { background: rgba(255,255,255,0.16); }
-    .btn-light { background: #F1F3F2; color: var(--texto); border: 1px solid var(--borde); }
-    .btn-light:hover { background: #E5E9E6; }
-    .btn-danger { background: #FDECEF; color: var(--peligro); }
-    .btn-sm { padding: 6px 10px; font-size: 11.5px; }
-
-    /* BARRA DE CATEGORÍAS RÁPIDAS */
-    .quick-cats-bar { background: var(--blanco); border-bottom: 1px solid var(--borde); }
-    .quick-cats-inner {
-      max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
-      display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none;
-    }
-    .quick-cats-inner::-webkit-scrollbar { display: none; }
-    .qcat-btn {
-      background: transparent; border: 1px solid transparent; border-radius: 10px;
-      padding: 8px 14px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave);
-      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .qcat-btn:hover { background: #F4F6F4; color: var(--texto); }
-    .qcat-btn.active { background: #EDF2EE; color: var(--verde); border-color: #C9D8CC; }
-
-    /* CONTENEDOR Y GRILLA ANCHA */
-    .container { max-width: var(--ancho-page); margin: 28px auto; padding: 0 24px; }
-    @media (max-width: 600px) { .container { padding: 0 14px; } }
-    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-    .section-title { font-size: 22px; font-weight: 800; color: var(--texto); }
-    .section-sub { font-size: 13px; color: var(--texto-suave); margin-top: 2px; }
-
-    .grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 1120px) { .grid-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 720px) { .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
-    @media (max-width: 440px) { .grid-productos { grid-template-columns: 1fr; } }
-
-    .p-card {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      transition: box-shadow 0.2s, transform 0.15s;
-    }
-    .p-card:hover { box-shadow: 0 10px 24px rgba(24, 32, 26, 0.08); transform: translateY(-2px); }
-
-    /* CARRUSEL ESTILO INSTAGRAM CON ALTA NITIDEZ */
-    .ig-carousel {
-      width: 100%; aspect-ratio: 4 / 3; background: #F3F4F3; position: relative; overflow: hidden;
-    }
-    .ig-carousel.modal-carousel {
-      width: 100%; aspect-ratio: 16 / 10; min-height: 360px; max-height: 540px;
-      border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--borde); background: #F7F8F7;
-    }
-    @media (max-width: 760px) {
-      .ig-carousel.modal-carousel { aspect-ratio: 4 / 3; min-height: 250px; max-height: 380px; }
-    }
-    .ig-track {
-      display: flex; gap: 0; width: 100%; height: 100%;
-      overflow-x: auto; scroll-snap-type: x mandatory;
-      scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; cursor: grab;
-    }
-    .ig-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
-    .ig-track::-webkit-scrollbar { display: none; }
-    .ig-slide {
-      flex: 0 0 100%; width: 100%; height: 100%;
-      scroll-snap-align: center; scroll-snap-stop: always;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .ig-slide img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center;
-      display: block; image-rendering: -webkit-optimize-contrast;
-      user-select: none; -webkit-user-drag: none;
-    }
-    .ig-carousel.modal-carousel .ig-slide img {
-      object-fit: contain; background: #F7F8F7;
-    }
-    .ig-dots {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      display: flex; align-items: center; gap: 5px; z-index: 4;
-      background: rgba(20, 24, 22, 0.36); backdrop-filter: blur(4px);
-      padding: 4px 8px; border-radius: 999px;
-    }
-    .ig-dot {
-      width: 6px; height: 6px; border-radius: 999px; border: none; padding: 0;
-      background: rgba(255, 255, 255, 0.52); cursor: pointer; transition: all 0.2s ease;
-    }
-    .ig-dot.active { width: 14px; background: #FFFFFF; }
-    .ig-nav {
-      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
-      width: 32px; height: 32px; border-radius: 50%; border: none;
-      background: rgba(24, 28, 26, 0.56); color: #FFFFFF; font-size: 18px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      opacity: 0; transition: opacity 0.18s, background 0.15s;
-    }
-    .ig-carousel:hover .ig-nav, .ig-carousel.modal-carousel .ig-nav { opacity: 1; }
-    .ig-nav:hover { background: var(--verde); }
-    .ig-nav.prev { left: 10px; }
-    .ig-nav.next { right: 10px; }
-    .ig-counter {
-      position: absolute; top: 8px; left: 8px; z-index: 4;
-      background: rgba(20, 24, 22, 0.65); color: #FFFFFF;
-      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; pointer-events: none;
-    }
-    @media (hover: none) { .ig-nav { display: none; } }
-
-    .p-stock-pill {
-      position: absolute; top: 8px; right: 8px; z-index: 4; background: rgba(255,255,255,0.92);
-      color: var(--texto); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      border: 1px solid var(--borde); pointer-events: none;
-    }
-    .p-stock-pill.out { background: #FDECEF; color: var(--peligro); border-color: #F5C2CE; }
-
-    .p-body { padding: 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .p-title { font-size: 13.5px; font-weight: 800; color: var(--texto); line-height: 1.3; cursor: pointer; }
-    .p-mat { font-size: 11.5px; color: var(--texto-suave); font-weight: 600; }
-    .p-dims {
-      font-size: 11px; color: var(--verde); font-weight: 700; background: #F0F4F1;
-      padding: 4px 8px; border-radius: 6px; display: inline-block; margin-top: 2px;
-    }
-    .p-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
-    .p-price { font-size: 16px; font-weight: 800; color: var(--texto); }
-    .p-dots { display: flex; gap: 4px; align-items: center; }
-    .c-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); display: inline-block; }
-    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 13px 13px; }
-    .p-actions .btn { padding: 8px 6px; font-size: 11.5px; }
-
-    /* BANNER B2B Y ASESORÍA */
-    .b2b-banner {
-      margin-top: 32px; border-radius: 14px; border: 1px solid var(--borde);
-      background: linear-gradient(95deg, #FFFFFF 0%, #EEF2EF 100%);
-      padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-    }
-    .b2b-banner h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
-    .b2b-banner p { font-size: 13.5px; color: var(--texto-suave); max-width: 620px; line-height: 1.5; }
-
-    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
-    .tip-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
-    .tip-tag { font-size: 10.5px; font-weight: 800; color: var(--verde); text-transform: uppercase; letter-spacing: 0.6px; }
-    .tip-card h3 { font-size: 14.5px; font-weight: 800; margin: 6px 0; }
-    .tip-card p { font-size: 12.5px; color: var(--texto-suave); line-height: 1.5; }
-
-    .footer-box {
-      margin-top: 32px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
-      padding: 22px 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
-    }
-    @media (max-width: 760px) { .footer-box { grid-template-columns: 1fr; } }
-
-    /* MODALES MÁS ANCHOS */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(20, 24, 22, 0.56);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; overflow-y: auto;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 920px;
-      max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
-    }
-    .modal-box.cart-box { max-width: 620px; }
-    .modal-box.wide { max-width: 1320px; width: 96vw; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); gap: 10px; }
-    .modal-head h3 { font-size: 18px; font-weight: 800; }
-
-    .var-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .var-chip {
-      border: 1.5px solid var(--borde); background: #F8F9F8; color: var(--texto);
-      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .var-chip.active { background: var(--verde); color: #FFFFFF; border-color: var(--verde); }
-
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--texto-suave); margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 8px 11px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; background: #FAFBFA;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #F1F3F2; font-weight: 800; cursor: pointer; }
-
-    /* PANEL ADMIN */
-    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .admin-panel { display: none; }
-    .admin-panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
-
-    .photo-slot {
-      background: #FFFFFF; border: 1px solid var(--borde); border-radius: 10px; padding: 10px;
-      display: flex; flex-direction: column; gap: 6px;
+    .btn:active {
+      transform: scale(0.98);
     }
-    .photo-slot-preview {
-      width: 100%; height: 120px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texto-suave);
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #031018;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.28);
     }
-    .photo-slot-preview img { width: 100%; height: 100%; object-fit: cover; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .kpi-card { background: #F8FAF8; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
-    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--texto-suave); }
-    .kpi-val { font-size: 21px; font-weight: 800; color: var(--texto); margin-top: 4px; }
-    .kpi-val.green { color: var(--exito); }
-    .kpi-val.red { color: var(--peligro); }
-    .kpi-sub { font-size: 11px; color: var(--texto-suave); margin-top: 2px; }
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--borde); text-align: left; }
-    th { background: #F2F5F3; font-weight: 800; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
-    .b-in { background: #E7F7EF; color: var(--exito); }
-    .b-out { background: #FDECEF; color: var(--peligro); }
-    .b-warn { background: #FFF3CD; color: #744210; }
-    .status-msg { padding: 9px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; margin-top: 10px; display: none; }
-    .status-msg.ok { display: block; background: #E7F7EF; color: var(--exito); }
-    .status-msg.err { display: block; background: #FDECEF; color: var(--peligro); }
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-whatsapp {
+      background: #16A34A;
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.38);
+      color: #67E8F9;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 24px rgba(4, 8, 18, 0.85);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), #60A5FA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #CBD5E1;
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 14px rgba(4, 8, 18, 0.9);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    /* MOCKUP LAPTOP + PHONE */
+    .device-stage {
+      position: relative;
+      padding: 12px 16px 24px 0;
+    }
+
+    .laptop-frame {
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px 16px 8px 8px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .laptop-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot.r { background: #EF4444; }
+    .dot.y { background: #F59E0B; }
+    .dot.g { background: #10B981; }
+
+    .laptop-screen {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .mini-store-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-item {
+      background: #172033;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 0.72rem;
+    }
+
+    .mini-thumb {
+      height: 44px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(59, 130, 246, 0.22));
+      margin-bottom: 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #BAE6FD;
+    }
+
+    .mini-sync-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6EE7B7;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .laptop-base {
+      height: 10px;
+      background: linear-gradient(180deg, #334155, #1E293B);
+      border-radius: 0 0 14px 14px;
+      margin: 0 -14px;
+    }
+
+    .phone-float {
+      position: relative;
+      margin-top: -46px;
+      margin-left: auto;
+      width: min(265px, 86%);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(6, 182, 212, 0.45);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .phone-notif {
+      background: #172033;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 0.76rem;
+    }
+
+    .phone-notif-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #67E8F9;
+      margin-bottom: 4px;
+    }
+
+    .phone-notif p {
+      color: #E2E8F0;
+      font-size: 0.73rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* ANIMACIÓN 1 (CUADRÍCULAS + DATOS) Y ANIMACIÓN 2 (WHATSAPP 8 MENSAJES PAUSADOS + SONIDO) */
+    .demo-portal-section {
+      padding: 6px 0 24px;
+    }
+
+    .demo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .demo-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .demo-stage-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .demo-portal-box {
+      position: relative;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .demo-portal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .demo-included-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6EE7B7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+
+    /* CUADRÍCULAS SIN MARCAR */
+    .demo-mini-quads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .demo-quad-tile {
+      background: rgba(23, 32, 51, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.73rem;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .demo-quad-tile strong {
+      display: block;
+      color: #F8FAFC;
+      font-size: 0.76rem;
+      margin-bottom: 2px;
+    }
+
+    .demo-quad-tile span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.69rem;
+      line-height: 1.32;
+    }
+
+    .demo-quad-tile.hover-inspect {
+      border-color: rgba(6, 182, 212, 0.65);
+      background: rgba(23, 32, 51, 0.98);
+    }
+
+    .demo-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .demo-field {
+      background: rgba(11, 17, 32, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      min-height: 34px;
+      color: #F8FAFC;
+      transition: border-color 0.25s ease;
+    }
+
+    .demo-field.full-span {
+      grid-column: 1 / -1;
+      margin-bottom: 10px;
+    }
+
+    .demo-field.typing-active {
+      border-color: #38BDF8;
+    }
+
+    .demo-send-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #031018;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .demo-cursor {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      width: 22px;
+      height: 22px;
+      z-index: 10;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demo-cursor.click-pulse svg {
+      transform: scale(0.82);
+    }
+
+    .demo-cursor svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.15s ease;
+    }
+
+    /* ANIMACIÓN 2: CONVERSACIÓN DE 8 MENSAJES POR WHATSAPP */
+    .demo-wa-box {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-wa-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #4ADE80;
+    }
+
+    .demo-wa-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .demo-bubble {
+      max-width: 92%;
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.74rem;
+      line-height: 1.35;
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .demo-bubble.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .demo-bubble.client-msg {
+      align-self: flex-end;
+      background: #1E293B;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #E2E8F0;
+    }
+
+    .demo-bubble.vendor-msg {
+      align-self: flex-start;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #DCFCE7;
+    }
+
+    .demo-wa-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* CONSTRUCTOR SECTION */
+    .workspace-section {
+      padding: 10px 0 34px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      margin-bottom: 16px;
+    }
+
+    .card-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .card-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .service-window {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .service-window:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      background: rgba(23, 32, 51, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .module-visual {
+      height: 54px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(59, 130, 246, 0.16));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .module-visual svg {
+      width: 30px;
+      height: 30px;
+      stroke: #67E8F9;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .module-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .module-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    .client-box {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .client-box-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #67E8F9;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .phone-group {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 8px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: rgba(11, 17, 32, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--primary);
+    }
+
+    .textarea-ctrl {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      min-height: 18px;
+    }
+
+    .fb-ok { color: #6EE7B7; }
+    .fb-err { color: #FCA5A5; }
+
+    /* OTHER PRODUCTS SECTION (BOTTOM) */
+    .other-products-section {
+      padding: 10px 0 36px;
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      color: #CBD5E1;
+      font-size: 0.9rem;
+    }
+
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .svc-card {
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .svc-zinli {
+      background: linear-gradient(155deg, rgba(109, 40, 217, 0.36), rgba(17, 24, 39, 0.88) 58%);
+      border-color: rgba(168, 85, 247, 0.42);
+    }
+
+    .svc-xbox {
+      background: linear-gradient(155deg, rgba(21, 128, 61, 0.34), rgba(17, 24, 39, 0.88) 58%);
+      border-color: rgba(34, 197, 94, 0.42);
+    }
+
+    .svc-support {
+      background: linear-gradient(155deg, rgba(6, 182, 212, 0.24), rgba(17, 24, 39, 0.88) 58%);
+      border-color: rgba(6, 182, 212, 0.38);
+    }
+
+    .svc-banner {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .svc-zinli .svc-banner {
+      background: linear-gradient(90deg, var(--zinli-a), var(--zinli-b));
+      color: #FFFFFF;
+    }
+
+    .svc-xbox .svc-banner {
+      background: linear-gradient(90deg, var(--xbox-a), var(--xbox-b));
+      color: #FFFFFF;
+    }
+
+    .svc-support .svc-banner {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: #031018;
+    }
+
+    .svc-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .svc-card p {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+    }
+
+    .zinli-preview-box {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.77rem;
+      color: #E9D5FF;
+      line-height: 1.4;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .plan-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .plan-btn {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .plan-btn.active {
+      border-color: #4ADE80;
+      background: rgba(22, 163, 74, 0.22);
+    }
+
+    .plan-btn strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .plan-btn span {
+      font-size: 0.72rem;
+      color: #BBF7D0;
+    }
+
+    .btn-zinli {
+      width: 100%;
+      background: linear-gradient(90deg, var(--zinli-a), var(--zinli-b));
+      color: #FFFFFF;
+    }
+
+    .btn-xbox {
+      width: 100%;
+      background: linear-gradient(90deg, var(--xbox-a), var(--xbox-b));
+      color: #FFFFFF;
+    }
+
+    /* TRUST STRIP */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .trust-item {
+      background: rgba(17, 24, 39, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    /* ABOUT / MISSION / VISION */
+    .identity-section {
+      padding: 6px 0 54px;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .id-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .id-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #67E8F9;
+      margin-bottom: 8px;
+    }
+
+    .id-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .id-card p {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(7, 13, 26, 0.76);
+      backdrop-filter: blur(10px);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1020px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .demo-stage-grid,
+      .demo-mini-quads,
+      .demo-fields-grid,
+      .modules-grid,
+      .other-grid,
+      .identity-grid,
+      .trust-strip,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- PAPEL TAPIZ 3D: GLOBO CON CONEXIONES CURVEADAS ANIMADAS -->
+  <canvas id="bgGlobeCanvas" aria-hidden="true"></canvas>
 
-  <!-- HEADER -->
-  <header class="site-header" id="inicio">
-    <div class="header-top">
-      <div class="brand" onclick="abrirAdminDirecto()" title="Clic para abrir el Panel Administrativo">
-        <div class="brand-icon">MT</div>
-        <div>
-          <div class="brand-name">MACETEROS TORRENT S.L.</div>
-          <div class="brand-sub">Maceteros para Inmuebles · Torrent, Valencia</div>
-        </div>
-      </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" id="brandLink">
+        <span class="brand-badge" id="brandBadge">KS</span>
+        <span id="brandName">Automatizaciones KS</span>
+      </a>
 
-      <div class="header-search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="searchInput" placeholder="Buscar maceteros, medidas, materiales..." oninput="renderCatalogo()" />
-      </div>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#simulador-live">Automatización en Vivo</a>
+        <a href="#constructor">Funciones y Servicios</a>
+        <a href="#otros-productos">Otros Productos</a>
+        <a href="#quienes-somos">Quiénes Somos</a>
+        <button type="button" class="nav-btn-link" id="btnOpenTrack">Rastrear Solicitud</button>
+        <button type="button" class="nav-btn-link" id="btnOpenAdmin">🔒 Panel Admin</button>
+      </nav>
 
-      <div class="header-utils">
-        <a class="header-phone" href="https://wa.me/34647512551" target="_blank" rel="noopener noreferrer">
-          <span>+34 647 51 25 51</span>
-        </a>
-        <button type="button" class="icon-btn" onclick="abrirAdminDirecto()" title="Panel de Administración" aria-label="Admin">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        </button>
-        <button type="button" class="icon-btn" onclick="abrirCarrito()" title="Ver carrito de pedido" aria-label="Carrito">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          <span class="cart-badge" id="cartCountBadge">0</span>
-        </button>
-      </div>
+      <a class="btn btn-whatsapp btn-sm" id="navWhatsappBtn" href="https://wa.me/584241913036" target="_blank" rel="noopener">
+        💬 Contacto WhatsApp
+      </a>
     </div>
-
-    <nav class="header-nav">
-      <div class="header-nav-inner">
-        <a href="#inicio" class="nav-link active">Inicio</a>
-        <a href="#catalogo" class="nav-link">Catálogo</a>
-        <a href="#proyectos" class="nav-link">Proyectos</a>
-        <a href="#asesoria" class="nav-link">Consejos y Asesoría</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
-      </div>
-    </nav>
   </header>
 
-  <!-- HERO CON PORTADA -->
-  <section class="hero-wrap" id="heroPortada">
-    <div class="hero-inner">
-      <div>
-        <h1 class="hero-title">Maceteros de Gran Formato para Todo Tipo de Inmuebles</h1>
-        <p class="hero-desc">
-          Diseño, resistencia y elegancia en hormigón, yeso y cemento para terrazas, fachadas, residencias y espacios comerciales. Fabricados en Torrent (Valencia) con entrega a nivel nacional.
-        </p>
-        <div class="hero-btns">
-          <a href="#catalogo" class="btn btn-green">Ver Catálogo</a>
-          <a href="https://wa.me/34647512551?text=Hola%20Maceteros%20Torrent%2C%20deseo%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">Solicitar Cotización</a>
-        </div>
-        <div class="hero-trust">
-          <span>✓ Garantía de Durabilidad</span>
-          <span>✓ Fabricación Propia</span>
-          <span>✓ Envío Especializado</span>
-          <span>★ 5,0 / 5 (26 reseñas Google)</span>
-        </div>
-      </div>
-      <div></div>
-    </div>
-  </section>
-
-  <!-- CATEGORÍAS RÁPIDAS -->
-  <div class="quick-cats-bar">
-    <div class="quick-cats-inner" id="catsRow"></div>
-  </div>
-
-  <!-- CATÁLOGO DE PRODUCTOS -->
-  <main class="container" id="catalogo">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">Destacados para Propiedades</h2>
-        <p class="section-sub">Desliza las fotos de cada macetero, consulta sus medidas exactas (Ancho × Alto × Largo) y añade a tu pedido.</p>
-      </div>
-    </div>
-
-    <div class="grid-productos" id="gridProductos"></div>
-
-    <!-- SOLUCIONES PARA ARQUITECTOS -->
-    <section class="b2b-banner" id="proyectos">
-      <div>
-        <h2>Soluciones para Arquitectos y Constructoras</h2>
-        <p>Descuentos por volumen, colores personalizados en carta RAL y asesoramiento técnico en cargas y medidas para proyectos arquitectónicos.</p>
-      </div>
-      <a class="btn btn-green" href="https://wa.me/34647512551?text=Hola%20Maceteros%20Torrent%2C%20consulto%20por%20un%20proyecto%20de%20arquitectura%20o%20constructora." target="_blank" rel="noopener noreferrer">
-        Solicitar Asesoramiento Técnico
-      </a>
-    </section>
-
-    <!-- CONSEJOS Y ASESORÍA -->
-    <section id="asesoria" style="margin-top: 28px;">
-      <div class="section-head">
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
         <div>
-          <h2 class="section-title">Consejos y Asesoría para Mejores Decoraciones</h2>
-          <p class="section-sub">Cómo elegir el macetero ideal según tu terraza, fachada o jardín.</p>
+          <div class="pill-alert">⚡ ALERTAS DE PEDIDOS EN &lt; 1 MINUTO</div>
+          <h1>TU NEGOCIO EN TIEMPO REAL: <span>WEB + APP ANDROID</span></h1>
+          <p id="heroSubtitle">
+            Por Automatizaciones KS: Diseñamos tu catálogo web con dominio propio, cruce de inventario en tiempo real, facturación, respuesta ágil en el primer contacto y app Android sincronizada para recibir alertas al instante.
+          </p>
+          <div class="hero-cta">
+            <a href="#constructor" class="btn btn-primary">Cotizar mi Sistema Web + App</a>
+            <a href="#simulador-live" class="btn btn-secondary">Ver Automatización Animada</a>
+          </div>
+          <div class="hero-meta-strip">
+            <span id="heroEntregaLine">Atención personalizada • Control en tiempo real • Soporte Directo 24/7</span>
+          </div>
         </div>
-      </div>
-      <div class="tips-grid">
-        <article class="tip-card">
-          <span class="tip-tag">Terrazas &amp; Áticos</span>
-          <h3>Usa jardineras lineales</h3>
-          <p>Las jardineras rectangulares (100 a 120 cm de largo) delimitan espacios sin restar metros útiles.</p>
-        </article>
-        <article class="tip-card">
-          <span class="tip-tag">Accesos &amp; Fachadas</span>
-          <h3>Crea altura en entradas</h3>
-          <p>Combina cubos de 80 cm con cónicos altos de 90 cm para enmarcar portales y porches con equilibrio.</p>
-        </article>
-        <article class="tip-card">
-          <span class="tip-tag">Acabados</span>
-          <h3>Contraste con el entorno</h3>
-          <p>Blanco y gris suavizan fachadas oscuras; antracita y acero corten/óxido resaltan el verde natural.</p>
-        </article>
-        <article class="tip-card">
-          <span class="tip-tag">Drenaje</span>
-          <h3>Base de grava o arlita</h3>
-          <p>Coloca 5 a 8 cm de drenaje en el fondo antes del sustrato para prolongar la vida de tus plantas.</p>
-        </article>
+
+        <div class="device-stage" aria-hidden="true">
+          <div class="laptop-frame">
+            <div class="laptop-bar">
+              <span class="dot r"></span>
+              <span class="dot y"></span>
+              <span class="dot g"></span>
+            </div>
+            <div class="laptop-screen">
+              <div class="mini-store-top">
+                <span>panel.automatizacionesks.com</span>
+                <span>En tiempo real</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-item">
+                  <div class="mini-thumb">CATÁLOGO</div>
+                  <div>Carrito + Web</div>
+                </div>
+                <div class="mini-item">
+                  <div class="mini-thumb">STOCK</div>
+                  <div>Inventario + Caja</div>
+                </div>
+                <div class="mini-item">
+                  <div class="mini-thumb">AGENDA</div>
+                  <div>Guías + Calendario</div>
+                </div>
+              </div>
+              <div class="mini-sync-bar">
+                <span>Primer contacto &lt; 1 min</span>
+                <span>Sheets + Drive</span>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+
+          <div class="phone-float">
+            <div class="phone-notif">
+              <div class="phone-notif-title">
+                <span>🔔 NUEVO PEDIDO #KS-208</span>
+                <span>&lt; 1m</span>
+              </div>
+              <p>Carrito recibido, stock descontado y alerta enviada a tu app Android.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- FOOTER EMPRESA -->
-    <footer class="footer-box" id="contacto">
-      <div>
-        <h3 style="font-size:17px; font-weight:800; margin-bottom:6px;">Maceteros Torrent S.L.</h3>
-        <p style="font-size:13px; color:var(--texto-suave); line-height:1.6;">
-          <strong>CIF/NIF:</strong> B40629321 · Constituida el 03/12/2019<br />
-          <strong>Dirección:</strong> Masía del Juez, Carrer dels Albarders, 5 · 46909 Torrent (Valencia, España)<br />
-          <strong>Horario:</strong> Lunes a viernes, de 8:00 a 14:30 · <strong>Tel:</strong> +34 647 51 25 51
-        </p>
+    <!-- SIMULACIÓN EN VIVO -->
+    <section class="demo-portal-section" id="simulador-live">
+      <div class="container">
+        <div class="card">
+          <div class="demo-top">
+            <div>
+              <h2>AUTOMATIZACIÓN EN VIVO: CUADRÍCULAS, DATOS Y WHATSAPP EN &lt; 1 MIN</h2>
+              <p style="color:var(--muted); font-size:0.88rem;" id="demoStatusText">
+                Simulación 1 de 2: Recorriendo las cuadrículas de funciones y servicios...
+              </p>
+            </div>
+            <div class="demo-controls">
+              <span style="display:none; font-size:0.78rem; color:var(--muted);" id="demoRunCounter">Ciclo 1 / 2</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDemoSound" style="display:none;">🔊 Sonido: ON</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDemoPause" style="display:none;">⏸ Pausar</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnDemoRestart" style="display:none;">↻ Repetir</button>
+            </div>
+          </div>
+
+          <div class="demo-stage-grid">
+            <!-- ANIMACIÓN 1: CUADRÍCULAS SIN MARCAR + CURSOR + LLENADO ALEATORIO PAUSADO -->
+            <div class="demo-portal-box" id="demoPortalBox">
+              <div class="demo-cursor" id="demoCursor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6">
+                  <path d="M4 2l15 10-6.5 1.8L16 20l-3.2 1.4-3.4-6.3L4 19V2z" />
+                </svg>
+              </div>
+
+              <div class="demo-portal-header">
+                <span>Funciones y Servicios · Incluido en el Sistema</span>
+                <span class="demo-included-pill">Todo Integrado</span>
+              </div>
+
+              <div class="demo-mini-quads" id="demoMiniQuads">
+                <div class="demo-quad-tile" data-quad="0">
+                  <strong>Catálogo + Carrito + Dominio</strong>
+                  <span>Pedidos ordenados y dominio propio con SSL.</span>
+                </div>
+                <div class="demo-quad-tile" data-quad="1">
+                  <strong>App Android + Inventario</strong>
+                  <span>Alertas al instante y cruce de stock en vivo.</span>
+                </div>
+                <div class="demo-quad-tile" data-quad="2">
+                  <strong>Balances + Facturas y Guías</strong>
+                  <span>Cuadre de caja, recibos y guías de despacho.</span>
+                </div>
+                <div class="demo-quad-tile" data-quad="3">
+                  <strong>Agenda + Usuarios &lt; 1m</strong>
+                  <span>Calendario, roles, métricas y contacto &lt; 1 min.</span>
+                </div>
+              </div>
+
+              <div class="demo-fields-grid">
+                <div class="demo-field" id="demoFieldName">Nombre...</div>
+                <div class="demo-field" id="demoFieldPhone">WhatsApp...</div>
+              </div>
+              <div class="demo-field full-span" id="demoFieldBusiness">Empresa o necesidad...</div>
+
+              <button type="button" class="demo-send-btn" id="demoSendBtn">Enviar Solicitud de Cotización</button>
+            </div>
+
+            <!-- ANIMACIÓN 2: CONVERSACIÓN DE 8 MENSAJES POR WHATSAPP -->
+            <div class="demo-wa-box">
+              <div class="demo-wa-header">
+                <span>💬 WhatsApp · Contacto &lt; 1 min</span>
+                <span style="font-size:0.72rem; color:#86EFAC;">EN LÍNEA</span>
+              </div>
+
+              <div class="demo-wa-thread" id="demoWaThread">
+                <div class="demo-bubble client-msg" id="waMsg1"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg2"></div>
+                <div class="demo-bubble client-msg" id="waMsg3"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg4"></div>
+                <div class="demo-bubble client-msg" id="waMsg5"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg6"></div>
+                <div class="demo-bubble client-msg" id="waMsg7"></div>
+                <div class="demo-bubble vendor-msg" id="waMsg8"></div>
+              </div>
+
+              <div class="demo-wa-meta" id="demoWaMeta">
+                Esperando envío de la solicitud...
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
-        <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=Carrer+dels+Albarders+5+Masia+del+Juez+Torrent+Valencia" target="_blank" rel="noopener noreferrer">Google Maps</a>
-        <a class="btn btn-light" href="https://www.instagram.com/maceteros_levante/" target="_blank" rel="noopener noreferrer">@maceteros_levante</a>
-        <a class="btn btn-green" href="https://wa.me/34647512551" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </section>
+
+    <!-- CONSTRUCTOR A MEDIDA -->
+    <section class="workspace-section" id="constructor">
+      <div class="container">
+        <div class="card">
+          <div class="card-header">
+            <h2>ARMA TU SISTEMA A MEDIDA — FUNCIONES Y SERVICIOS</h2>
+            <p>Conoce todo lo que incluye cada servicio y cuéntanos qué necesitas para cotizar tu sistema a medida.</p>
+          </div>
+
+          <div class="modules-grid" id="modulesList">
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.2 11h10.6l2-8H6.2"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Catálogo + Carrito</span>
+                <span class="module-sub">
+                  Ideal para empresas que venden productos; el cliente arma su pedido con cantidades y variantes desde móvil o PC.
+                  Genera resúmenes claros y ordenados para atender más rápido sin depender de mensajes sueltos.
+                </span>
+              </div>
+            </div>
+
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Dominio Personalizado</span>
+                <span class="module-sub">
+                  Publica tu marca en su propio dominio con certificado HTTPS automático, subdominios y redirecciones limpias.
+                  Proyecta mayor confianza y orden en cada enlace compartido con clientes, aliados o campañas.
+                </span>
+              </div>
+            </div>
+
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M10 6h4"/></svg>
+              </div>
+              <div>
+                <span class="module-title">App Android de Control</span>
+                <span class="module-sub">
+                  Recibe alertas inmediatas cuando entra un pedido o solicitud y revisa movimientos desde tu celular Android.
+                  Mantén el control operativo en movimiento sin tener que estar pegado al computador todo el día.
+                </span>
+              </div>
+            </div>
+
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Cruce de Inventario</span>
+                <span class="module-sub">
+                  Controla existencias, lotes, entradas y salidas con actualización sincronizada al registrar movimientos.
+                  Evita vender sin stock y detecta a tiempo qué productos requieren reposición o ajuste.
+                </span>
+              </div>
+            </div>
+
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M6 14h12M8 19h8"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Cruce de Balances</span>
+                <span class="module-sub">
+                  Concilia pedidos, cobros por distintos métodos de pago y egresos operativos en una vista clara.
+                  Facilita el seguimiento de caja, rentabilidad y cuadres diarios o mensuales sin hojas dispersas.
+                </span>
+              </div>
+            </div>
+
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Facturación, Recibos y Guías</span>
+                <span class="module-sub">
+                  Organiza la emisión y registro de facturas, recibos de cobro y guías de despacho o entrega.
+                  Vincula cada comprobante con su cliente y movimiento para auditar entregas y pagos fácilmente.
+                </span>
+              </div>
+            </div>
+
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h4"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Agenda y Calendario</span>
+                <span class="module-sub">
+                  Administra el calendario de la entidad para citas, reservas, turnos, visitas o despachos programados.
+                  Evita choques de horario y mantén a tu equipo alineado con las actividades del día y la semana.
+                </span>
+              </div>
+            </div>
+
+            <div class="service-window">
+              <div class="module-visual">
+                <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-2"/></svg>
+              </div>
+              <div>
+                <span class="module-title">Usuarios, Estadísticas y &lt; 1 Min</span>
+                <span class="module-sub">
+                  Define roles y permisos por usuario, consulta estadísticas e historial y responde en &lt; 1 minuto.
+                  Todo respaldado de forma ordenada con avisos directos para operar con agilidad desde cualquier lugar.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DATOS DEL CLIENTE Y EMPRENDIMIENTO -->
+          <div class="client-box">
+            <div class="client-box-title">
+              <span>Datos para tu cotización</span>
+              <span>Solo nombre y WhatsApp son obligatorios</span>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="clientName">Tu nombre *</label>
+                <input type="text" id="clientName" class="input-ctrl" placeholder="Ej. Carlos Mendoza" />
+              </div>
+              <div>
+                <label class="field-label" for="clientPhone">WhatsApp (solo números) *</label>
+                <div class="phone-group">
+                  <select id="countryCode" class="select-ctrl" aria-label="Código de país">
+                    <option value="1" selected>🇺🇸 +1</option>
+                    <option value="34">🇪🇸 +34</option>
+                    <option value="58">🇻🇪 +58</option>
+                    <option value="57">🇨🇴 +57</option>
+                    <option value="52">🇲🇽 +52</option>
+                    <option value="56">🇨🇱 +56</option>
+                    <option value="54">🇦🇷 +54</option>
+                    <option value="51">🇵🇪 +51</option>
+                    <option value="593">🇪🇨 +593</option>
+                    <option value="other">🌐 Otro</option>
+                  </select>
+                  <input type="tel" id="clientPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 3051234567" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2" style="margin-bottom:0;">
+              <div>
+                <label class="field-label" for="clientEmail">Tu correo / Gmail (opcional)</label>
+                <input type="email" id="clientEmail" class="input-ctrl" placeholder="Ej. contacto@gmail.com" />
+              </div>
+              <div>
+                <label class="field-label" for="businessInfo">Nombre o breve descripción del emprendimiento (opcional)</label>
+                <input type="text" id="businessInfo" class="input-ctrl" placeholder="Ej. miemprendimiento.com — Venta de calzado y accesorios" />
+              </div>
+            </div>
+
+            <div id="customCodeWrap" style="display:none; margin-top:8px;">
+              <label class="field-label" for="customCountryCode">Código de país (solo números)</label>
+              <input type="text" id="customCountryCode" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 507" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label class="field-label" for="quoteNotes">Cuéntanos por escrito qué necesitas (opcional)</label>
+            <textarea id="quoteNotes" class="textarea-ctrl" placeholder="Ej: Necesito catálogo con carrito, facturación/recibos/guías, agenda de la entidad, inventario y balances..."></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnSubmitQuote" style="width:100%;">
+            Cotizar por WhatsApp
+          </button>
+          <div class="form-feedback" id="quoteFeedback"></div>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- OTROS PRODUCTOS Y SERVICIOS -->
+    <section class="other-products-section" id="otros-productos">
+      <div class="container">
+        <div class="section-head">
+          <h2>OTROS PRODUCTOS Y SERVICIOS</h2>
+          <p>Completa tu número de WhatsApp (solo números) y cotiza directamente por WhatsApp.</p>
+        </div>
+
+        <div class="other-grid">
+          <!-- 1. RECARGAS ZINLI -->
+          <div class="svc-card svc-zinli">
+            <div>
+              <div class="svc-banner">Zinli</div>
+              <h3>RECARGAS ZINLI</h3>
+              <p>Indica el monto en USD que deseas recargar y tu WhatsApp. Pagos vía Binance (usuario interno) o Pago Móvil.</p>
+
+              <div class="field-stack">
+                <div>
+                  <label class="field-label" for="zinliMonto">Monto a consultar (USD) *</label>
+                  <input type="number" id="zinliMonto" class="input-ctrl" min="1" step="0.5" placeholder="Ej. 20" />
+                </div>
+
+                <div class="zinli-preview-box" id="zinliPreviewBox">
+                  • De $0 a $10 USD: +$0.50 USD adicional.<br />
+                  • Desde $100 USD: comisión del 3.33%.<br />
+                  • Montos intermedios: comisión variable por interno (Binance / Pago Móvil).
+                </div>
+
+                <div>
+                  <label class="field-label" for="zinliPhone">Tu WhatsApp (solo números) *</label>
+                  <div class="phone-group">
+                    <select id="zinliCode" class="select-ctrl" aria-label="Código de país Zinli">
+                      <option value="1" selected>🇺🇸 +1</option>
+                      <option value="34">🇪🇸 +34</option>
+                      <option value="58">🇻🇪 +58</option>
+                      <option value="57">🇨🇴 +57</option>
+                      <option value="56">🇨🇱 +56</option>
+                      <option value="54">🇦🇷 +54</option>
+                      <option value="51">🇵🇪 +51</option>
+                      <option value="593">🇪🇨 +593</option>
+                    </select>
+                    <input type="tel" id="zinliPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 3051234567" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="zinliCorreo">Correo Zinli (opcional)</label>
+                  <input type="email" id="zinliCorreo" class="input-ctrl" placeholder="cliente@correo.com" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-zinli" id="btnSubmitZinli">Cotizar Recarga Zinli</button>
+              <div class="form-feedback" id="zinliFeedback"></div>
+            </div>
+          </div>
+
+          <!-- 2. XBOX GAME PASS ULTIMATE -->
+          <div class="svc-card svc-xbox">
+            <div>
+              <div class="svc-banner">XBOX GAME PASS ULTIMATE</div>
+              <h3>COTIZAR 1 MES (VENEZUELA / COLOMBIA)</h3>
+              <p>Completa tus datos y en breve momento te cotizaremos (muchas veces el plan de 1 mes no excede los $15 USD).</p>
+
+              <div class="field-stack">
+                <div class="plan-selector" id="gamepassPlans">
+                  <button type="button" class="plan-btn active" data-plan="1 Mes">
+                    <strong>Cotizar 1 Mes</strong>
+                    <span>Ref. ≤ $15 USD</span>
+                  </button>
+                  <button type="button" class="plan-btn" data-plan="3 Meses">
+                    <strong>Cotizar 3 Meses</strong>
+                    <span>Por cotizar</span>
+                  </button>
+                </div>
+
+                <div>
+                  <label class="field-label" for="gpCountry">País *</label>
+                  <select id="gpCountry" class="select-ctrl">
+                    <option value="Venezuela" selected>Venezuela</option>
+                    <option value="Colombia">Colombia</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="field-label" for="gpPhone">Tu WhatsApp (solo números) *</label>
+                  <div class="phone-group">
+                    <select id="gpCode" class="select-ctrl" aria-label="Código de país Game Pass">
+                      <option value="1">🇺🇸 +1</option>
+                      <option value="58" selected>🇻🇪 +58</option>
+                      <option value="57">🇨🇴 +57</option>
+                    </select>
+                    <input type="tel" id="gpPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 4121234567" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-xbox" id="btnSubmitGamePass">Cotizar Game Pass</button>
+              <div class="form-feedback" id="gpFeedback"></div>
+            </div>
+          </div>
+
+          <!-- 3. SOPORTE DE EQUIPOS Y COMPUTADORAS -->
+          <div class="svc-card svc-support">
+            <div>
+              <div class="svc-banner">SOPORTE DE EQUIPOS</div>
+              <h3>SOPORTE DE EQUIPOS Y COMPUTADORAS</h3>
+              <p>Indica el modelo, la falla y tu WhatsApp (solo números). Te contactamos en unos minutos.</p>
+
+              <div class="field-stack">
+                <div>
+                  <label class="field-label" for="supModelo">Modelo del equipo o computadora *</label>
+                  <input type="text" id="supModelo" class="input-ctrl" placeholder="Ej. MacBook Air A1466 / Laptop HP" />
+                </div>
+
+                <div>
+                  <label class="field-label" for="supFalla">Descripción de la falla *</label>
+                  <input type="text" id="supFalla" class="input-ctrl" placeholder="Ej. No enciende, va lenta o falla batería" />
+                </div>
+
+                <div>
+                  <label class="field-label" for="supPhone">Tu WhatsApp (solo números) *</label>
+                  <div class="phone-group">
+                    <select id="supCode" class="select-ctrl" aria-label="Código de país Soporte">
+                      <option value="1" selected>🇺🇸 +1</option>
+                      <option value="34">🇪🇸 +34</option>
+                      <option value="58">🇻🇪 +58</option>
+                      <option value="57">🇨🇴 +57</option>
+                      <option value="56">🇨🇱 +56</option>
+                      <option value="54">🇦🇷 +54</option>
+                      <option value="51">🇵🇪 +51</option>
+                      <option value="593">🇪🇨 +593</option>
+                    </select>
+                    <input type="tel" id="supPhone" class="input-ctrl digits-only" inputmode="numeric" placeholder="Ej. 3051234567" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-primary" id="btnSubmitSupport" style="width:100%;">Solicitar Contacto y Cotizar</button>
+              <div class="form-feedback" id="supFeedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>⚡ Respuesta rápida</strong>
+            <span>Te respondemos al WhatsApp registrado para cotizar o atender en minutos.</span>
+          </div>
+          <div class="trust-item">
+            <strong>🛡️ Proceso claro</strong>
+            <span>Coordinamos contigo paso a paso antes de iniciar cualquier trabajo.</span>
+          </div>
+          <div class="trust-item">
+            <strong>🎧 Soporte Directo 24/7</strong>
+            <span>Acompañamiento por Automatizaciones KS para tu negocio y tus equipos.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS, MISIÓN Y VISIÓN -->
+    <section class="identity-section" id="quienes-somos">
+      <div class="container">
+        <div class="identity-grid">
+          <article class="id-card">
+            <span class="id-tag">Quiénes somos</span>
+            <h3>Soluciones reales para negocios en movimiento</h3>
+            <p>
+              En Automatizaciones KS construimos sitios web, aplicaciones Android sincronizadas y automatizaciones adaptadas a cómo trabaja cada emprendedor, conectando pedidos, inventario, balances, agenda, comprobantes y atención sin enredos.
+            </p>
+          </article>
+
+          <article class="id-card">
+            <span class="id-tag">Misión</span>
+            <h3>Devolver horas valiosas a quien emprende</h3>
+            <p>
+              Liberar el tiempo que se pierde buscando datos, revisando inventarios a mano o respondiendo tarde, mediante sistemas en tiempo real para que puedas crecer, aprender cosas nuevas y disfrutar tu vida.
+            </p>
+          </article>
+
+          <article class="id-card">
+            <span class="id-tag">Visión</span>
+            <h3>Operación ágil y clara desde cualquier lugar</h3>
+            <p>
+              Hacer que cualquier negocio o emprendimiento —desde una tienda con catálogo hasta servicios digitales y soporte técnico— opere con orden, alertas instantáneas y herramientas que evolucionan contigo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- MODAL DETALLE DE PRODUCTO AMPLIO Y EN HD -->
-  <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrand">Automatizaciones KS</strong> — Web + App Android · Cotizaciones y Servicios Digitales
+      </div>
+      <div id="footerStatus">Estado: Conectando...</div>
+    </div>
+  </footer>
+  <!-- MODALES (RASTREO Y PANEL ADMIN) -->
+  <style>
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(740px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .track-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(6, 182, 212, 0.32);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(6, 182, 212, 0.38);
+      color: #67E8F9;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.65);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: var(--primary);
+      color: #67E8F9;
+    }
+
+    .admin-row {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .admin-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .alert-toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 120;
+      background: #0F172A;
+      border: 1px solid rgba(6, 182, 212, 0.55);
+      border-radius: 14px;
+      padding: 12px 15px;
+      max-width: 340px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+      display: none;
+      font-size: 0.82rem;
+    }
+
+    .alert-toast.show {
+      display: block;
+    }
+  </style>
+
+  <!-- MODAL RASTREAR SOLICITUD -->
+  <div class="modal-backdrop" id="modalTrack" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <h3 id="trackTitle">Rastrear Solicitud o Cotización</h3>
+        <button type="button" class="modal-close" data-close="modalTrack">✕</button>
+      </div>
+
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+        Ingresa el código generado al enviar tu solicitud (Ej. <strong>COT-261216-120000</strong>, <strong>ZNL-...</strong> o <strong>XGP-...</strong>).
+      </p>
+
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="trackCodeInput" class="input-ctrl" placeholder="Ej. COT-261216-120000" />
+        <button type="button" class="btn btn-primary" id="btnSearchTrack">Consultar</button>
+      </div>
+
+      <div id="trackResult"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL ADMIN -->
+  <div class="modal-backdrop" id="modalAdmin" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <div>
-          <h3 id="mpTitulo"></h3>
-          <small style="color:var(--texto-suave);" id="mpCategoria"></small>
-        </div>
-        <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalProducto')">✕</button>
+        <h3 id="adminTitle">Panel de Control — Automatizaciones KS</h3>
+        <button type="button" class="modal-close" data-close="modalAdmin">✕</button>
       </div>
 
-      <div id="mpCarouselSlot"></div>
-      <div id="mpDims" class="p-dims" style="margin-bottom:10px; font-size:12px;"></div>
-      <p id="mpDetalle" style="font-size:13.5px; color:var(--texto-suave); line-height:1.55; margin-bottom:14px;"></p>
-
-      <div class="field">
-        <label>Selecciona Color / Acabado</label>
-        <div class="var-chips" id="mpColoresChips"></div>
+      <div id="adminLoginBox">
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+          Ingresa tu PIN administrativo para gestionar solicitudes en vivo y configurar el portal.
+        </p>
+        <div style="display:flex; gap:8px; max-width:360px;">
+          <input type="password" id="adminPinInput" class="input-ctrl" placeholder="PIN de administración" />
+          <button type="button" class="btn btn-primary" id="btnAdminLogin">Entrar</button>
+        </div>
+        <div class="form-feedback" id="adminLoginFb"></div>
       </div>
 
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
-        <div>
-          <div style="font-size:22px; font-weight:800;" id="mpPrecio"></div>
-          <small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small>
-        </div>
-        <button type="button" class="btn btn-green" id="mpBtnAgregar" style="padding:11px 18px;">Añadir al carrito</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL CARRITO / CHECKOUT -->
-  <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
-    <div class="modal-box cart-box">
-      <div class="modal-head">
-        <h3>Tu Pedido — Maceteros Torrent S.L.</h3>
-        <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
-      </div>
-      <div id="cartItemsList"></div>
-      <div id="cartTotalsBox" style="margin-top:10px; padding:10px; background:#F6F8F6; border-radius:10px; font-size:13px;"></div>
-
-      <form id="formPedido" style="margin-top:14px;" onsubmit="enviarPedido(event)">
-        <div class="grid-2">
-          <div class="field"><label>Nombre o Empresa *</label><input type="text" id="cliNombre" required placeholder="Ej. Ana Gómez" /></div>
-          <div class="field"><label>Teléfono / WhatsApp *</label><input type="tel" id="cliTelefono" required placeholder="+34 600 000 000" /></div>
-        </div>
-        <div class="field">
-          <label>Modalidad de Entrega / Envío *</label>
-          <select id="cliEntrega" onchange="renderCarrito()">
-            <option value="Recogida en fábrica (Torrent)">Recogida en fábrica (Torrent, Valencia) — 0,00 €</option>
-            <option value="Reparto Valencia">Reparto a domicilio en Valencia — 25,00 €</option>
-            <option value="Envío Nacional Paletizado">Envío Nacional Especializado — 55,00 €</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Dirección de Envío / Código Postal (si aplica)</label>
-          <input type="text" id="cliDireccion" placeholder="Calle, número, localidad y código postal..." />
-        </div>
-        <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">
-          Confirmar Pedido y Concretar por WhatsApp
-        </button>
-        <div class="status-msg" id="msgPedido"></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL PANEL ADMINISTRATIVO (SIN CLAVE) -->
-  <div class="modal-backdrop" id="modalAdmin">
-    <div class="modal-box wide">
-      <div class="modal-head">
-        <h3>Panel Administrativo — Maceteros Torrent S.L.</h3>
-        <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
-      </div>
-
-      <div class="admin-tabs">
-        <button class="btn btn-green btn-sm" type="button" onclick="cambiarTabAdmin('tabCatalogo', this)">Catálogo y Precios</button>
-        <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos y Envíos</button>
-        <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabInventario', this)">Inventario en Tiempo Real</button>
-        <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
-      </div>
-
-      <!-- TAB 1: CATÁLOGO, PORTADA Y SUBIDA UNIFICADA DE 3 FOTOS -->
-      <div class="admin-panel active" id="tabCatalogo">
-        <div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
-          <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada Principal (se guarda en Google Drive)</div>
-          <div class="grid-2" style="align-items:end;">
-            <div class="field" style="margin-bottom:0;">
-              <label>Subir portada a Google Drive</label>
-              <input type="file" accept="image/*" onchange="subirPortadaDrive(this)" />
-            </div>
-            <div class="field" style="margin-bottom:0; display:flex; gap:6px;">
-              <input type="text" id="cfgPortadaUrl" placeholder="URL de portada en Drive (o portada.jpg)" />
-              <button type="button" class="btn btn-green btn-sm" onclick="guardarPortadaAdmin()">Guardar</button>
-            </div>
-          </div>
-          <div class="status-msg" id="msgAdminPortada"></div>
+      <div id="adminPanelContent" style="display:none;">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="pedidos">Solicitudes (<span id="admCountPedidos">0</span>)</button>
+          <button type="button" class="admin-tab" data-tab="config">Configuración y Tasa</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnAdminRefresh">↻ Actualizar</button>
         </div>
 
-        <div id="editorProductoBox" style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-            <strong id="modoEditorLabel" style="font-size:13.5px; color:var(--verde);">Nuevo Producto / Edición</strong>
-            <span id="soloFotosBadge" class="badge b-warn" style="display:none;">Modo Edición de Fotos (conserva precio, costo y stock)</span>
-          </div>
+        <div id="adminTabPedidos">
+          <div id="adminOrdersList"></div>
+        </div>
 
-          <div class="grid-2">
-            <div class="field"><label>ID (vacío = nuevo)</label><input type="text" id="prodId" placeholder="Automático" /></div>
-            <div class="field">
-              <label>Categoría</label>
-              <select id="prodCategoria">
-                <option>Terrazas &amp; Áticos</option>
-                <option>Accesos &amp; Fachadas</option>
-                <option>Interiores &amp; Oficinas</option>
-                <option>Gran Tamaño XL</option>
-                <option>Jardineras Modulares</option>
+        <div id="adminTabConfig" style="display:none;">
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="cfgEstado">Estado del Portal</label>
+              <select id="cfgEstado" class="select-ctrl">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="PAUSADO">PAUSADO</option>
               </select>
             </div>
-            <div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" placeholder="Ej. Jardinera Rectangular Hormigón" /></div>
-            <div class="field"><label>Material</label><input type="text" id="prodMaterial" placeholder="Ej. Hormigón Alveolar / Acero Corten" /></div>
-          </div>
-
-          <div class="grid-3">
-            <div class="field"><label>Ancho (cm) *</label><input type="number" min="0" id="prodAncho" placeholder="40" /></div>
-            <div class="field"><label>Alto (cm) *</label><input type="number" min="0" id="prodAlto" placeholder="50" /></div>
-            <div class="field"><label>Largo (cm) *</label><input type="number" min="0" id="prodLargo" placeholder="120" /></div>
-          </div>
-
-          <div class="grid-3">
-            <div class="field"><label>Costo Fabricación/Compra (€) *</label><input type="number" step="0.01" min="0" id="prodCosto" placeholder="75.00" /></div>
-            <div class="field"><label>Precio de Venta (€) *</label><input type="number" step="0.01" min="0" id="prodPrecio" placeholder="145.00" /></div>
-            <div class="field"><label>Stock Disponible *</label><input type="number" step="1" min="0" id="prodStock" placeholder="10" /></div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field"><label>Colores (separados por coma)</label><input type="text" id="prodColores" value="Blanco, Gris, Antracita, Óxido" /></div>
-            <div class="field"><label>Descripción breve</label><input type="text" id="prodDetalle" placeholder="Uso recomendado, resistencia..." /></div>
-          </div>
-
-          <div class="field">
-            <label>Fotos del Producto (sube hasta 3 fotos juntas en un solo clic)</label>
-            <div style="background:#FFFFFF; border:1.5px dashed var(--verde); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-              <div>
-                <div style="font-size:13px; font-weight:800; color:var(--verde);">Subir 1, 2 o 3 fotos a la vez a Google Drive</div>
-                <div style="font-size:11.5px; color:var(--texto-suave);">Funciona igual para productos nuevos o al editar uno ya cargado.</div>
-              </div>
-              <input type="file" id="prodFotosMultiples" accept="image/*" multiple onchange="subirTresFotosDeUnaVez(this)" style="max-width:280px; font-size:12px; padding:6px; background:#F4F7F5; border:1px solid #C9D8CC; border-radius:8px; cursor:pointer;" />
-            </div>
-
-            <div class="grid-3">
-              <div class="photo-slot" id="slotCard1">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-                  <span class="badge b-in" id="badgeSlot1">PORTADA (1)</span>
-                  <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button>
-                </div>
-                <div class="photo-slot-preview" id="prevImg1">Foto 1 (Portada)</div>
-                <input type="hidden" id="prodImagen1" />
-              </div>
-
-              <div class="photo-slot" id="slotCard2">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-                  <span class="badge b-warn" id="badgeSlot2">FOTO 2</span>
-                  <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(2)">Hacer Portada</button>
-                </div>
-                <div class="photo-slot-preview" id="prevImg2">Foto 2 (Carrusel)</div>
-                <input type="hidden" id="prodImagen2" />
-              </div>
-
-              <div class="photo-slot" id="slotCard3">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-                  <span class="badge b-warn" id="badgeSlot3">FOTO 3</span>
-                  <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(3)">Hacer Portada</button>
-                </div>
-                <div class="photo-slot-preview" id="prevImg3">Foto 3 (Carrusel)</div>
-                <input type="hidden" id="prodImagen3" />
-              </div>
+            <div>
+              <label class="field-label" for="cfgWhatsapp">WhatsApp Principal (solo números)</label>
+              <input type="tel" id="cfgWhatsapp" class="input-ctrl digits-only" placeholder="584241913036" />
             </div>
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-green" onclick="guardarProductoAdmin()">Guardar Producto</button>
-            <button type="button" class="btn btn-light" onclick="limpiarFormProd()">Limpiar</button>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="cfgTasaPrivada">Tasa Interna Privada (Bs — solo uso interno)</label>
+              <input type="number" id="cfgTasaPrivada" class="input-ctrl" step="0.01" placeholder="1085" />
+            </div>
+            <div>
+              <label class="field-label" for="cfgNombreTienda">Nombre de Marca</label>
+              <input type="text" id="cfgNombreTienda" class="input-ctrl" />
+            </div>
           </div>
-          <div class="status-msg" id="msgAdminProd"></div>
-        </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>ID</th><th>Producto</th><th>Medidas (An×Al×La)</th><th>Fotos</th><th>Costo (€)</th><th>Venta (€)</th><th>Margen</th><th>Stock</th><th>Acciones</th></tr>
-            </thead>
-            <tbody id="adminProdBody"></tbody>
-          </table>
-        </div>
-      </div>
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="cfgSubtitulo">Subtítulo Principal</label>
+            <textarea id="cfgSubtitulo" class="textarea-ctrl" style="min-height:66px;"></textarea>
+          </div>
 
-      <!-- TAB 2: PEDIDOS Y ENVÍOS -->
-      <div class="admin-panel" id="tabPedidos">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Pedido</th><th>Fecha</th><th>Cliente / Teléfono</th><th>Envío y Dirección</th><th>Detalle</th><th>Total (€)</th><th>Estado / Acciones</th></tr>
-            </thead>
-            <tbody id="adminPedBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB 3: INVENTARIO EN TIEMPO REAL -->
-      <div class="admin-panel" id="tabInventario">
-        <div class="kpi-grid" id="invKpiGrid"></div>
-        <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;">Movimientos de Inventario (DEBE / HABER)</h4>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Stock Ant. → Nuevo</th><th>Motivo</th></tr>
-            </thead>
-            <tbody id="adminMovBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB 4: BALANCE Y GANANCIAS -->
-      <div class="admin-panel" id="tabBalance">
-        <div class="kpi-grid" id="balKpiGrid"></div>
-        <h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Rentabilidad por Pedido</h4>
-        <div class="table-wrap" style="margin-bottom:16px;">
-          <table>
-            <thead>
-              <tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Envío (€)</th><th>Ingreso (€)</th><th>Costo (€)</th><th>Ganancia Neta (€)</th><th>Estado</th></tr>
-            </thead>
-            <tbody id="balVentasBody"></tbody>
-          </table>
-        </div>
-        <h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Lotes / Inversiones Registradas (DEBE)</h4>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Unidades</th><th>Costo Unit. (€)</th><th>Inversión Total (€)</th></tr>
-            </thead>
-            <tbody id="balComprasBody"></tbody>
-          </table>
+          <button type="button" class="btn btn-primary" id="btnSaveAdminConfig">Guardar Configuración</button>
+          <div class="form-feedback" id="cfgSaveFb"></div>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- NOTIFICACIÓN EN TIEMPO REAL EN PANEL WEB -->
+  <div class="alert-toast" id="liveAlertToast" role="status" aria-live="polite">
+    <div style="font-weight:800; color:#67E8F9; margin-bottom:4px;" id="liveAlertTitle">🔔 Nueva solicitud recibida</div>
+    <div style="color:#E2E8F0;" id="liveAlertBody"></div>
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzFIV_XZzCQBTh9NWm1ZQh0Hn0iCtyIjQH6mOEatyPe-CX2hWTpnDrRrMgsMW25F5I/exec";
-    const WA_EMPRESA = "34647512551";
+    /* =========================================================================
+       1. PAPEL TAPIZ 3D: GLOBO GIRANDO LENTO CON CONEXIONES CURVEADAS ANIMADAS
+       ========================================================================= */
+    (function init3DNetworkGlobe() {
+      const canvas = document.getElementById('bgGlobeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
 
-    const COLORES_HEX = {
-      "blanco": "#F4F4F2",
-      "gris": "#9E9E9B",
-      "beige medio": "#B9AD99",
-      "antracita": "#3A3B3C",
-      "oxido": "#8B4A2B",
-      "óxido": "#8B4A2B",
-      "acero corten": "#8B4A2B",
-      "azul": "#1B3B73",
-      "negro": "#1D1F1E"
-    };
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const COSTOS_ENVIO = {
-      "Recogida en fábrica (Torrent)": 0,
-      "Reparto Valencia": 25,
-      "Envío Nacional Paletizado": 55
-    };
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
 
-    function postAppsScript(payloadObj) {
-      return fetch(API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payloadObj)
-      }).then(async (res) => {
-        const txt = await res.text();
-        try {
-          return JSON.parse(txt);
-        } catch (_) {
-          throw new Error("Respuesta no válida de Apps Script. Verifica que el acceso sea 'Cualquier persona'.");
-        }
-      });
-    }
-
-    function prepararImagenParaDrive(file, maxLado = 2048, calidad = 0.94) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
-        reader.onload = () => {
-          const dataUrl = String(reader.result || "");
-          const img = new Image();
-          img.onload = () => {
-            try {
-              let w = img.naturalWidth || img.width;
-              let h = img.naturalHeight || img.height;
-              if (w > maxLado || h > maxLado) {
-                const ratio = Math.min(maxLado / w, maxLado / h);
-                w = Math.round(w * ratio);
-                h = Math.round(h * ratio);
-              }
-              const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d");
-              ctx.imageSmoothingEnabled = true;
-              ctx.imageSmoothingQuality = "high";
-              ctx.drawImage(img, 0, 0, w, h);
-
-              const esPng = file.type === "image/png";
-              const esWebp = file.type === "image/webp";
-              const outMime = esPng ? "image/png" : (esWebp ? "image/webp" : "image/jpeg");
-              const extSalida = esPng ? ".png" : (esWebp ? ".webp" : ".jpg");
-              const outDataUrl = canvas.toDataURL(outMime, calidad);
-              const base64 = outDataUrl.split(",")[1] || "";
-              const cleanName = (file.name || "imagen").replace(/\.[^.]+$/, "") + extSalida;
-              resolve({ base64, mimeType: outMime, fileName: cleanName });
-            } catch (_) {
-              resolve({
-                base64: dataUrl.split(",")[1] || "",
-                mimeType: file.type || "image/jpeg",
-                fileName: file.name || `img_${Date.now()}.jpg`
-              });
-            }
-          };
-          img.onerror = () => {
-            resolve({
-              base64: dataUrl.split(",")[1] || "",
-              mimeType: file.type || "image/jpeg",
-              fileName: file.name || `img_${Date.now()}.jpg`
-            });
-          };
-          img.src = dataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function subirArchivoBase64(file, maxLado = 2048) {
-      const prep = await prepararImagenParaDrive(file, maxLado, 0.94);
-      if (!prep.base64) throw new Error("El archivo está vacío.");
-      const data = await postAppsScript({
-        action: "subirImagen",
-        fileName: prep.fileName,
-        mimeType: prep.mimeType,
-        base64Data: prep.base64
-      });
-      if (!data.ok || !data.url) throw new Error(data.error || "No se pudo guardar la imagen en Google Drive.");
-      return data.url;
-    }
-
-    function generarSvgMacetero(forma, colorBase, varianteFondo = 0) {
-      const c1 = colorBase || "#9A9D99";
-      const c2 = colorBase === "#F4F4F2" ? "#DCDFD9" : (colorBase === "#8B4A2B" ? "#6B351C" : "#2B2F2D");
-      const fondos = [
-        ["#ECEEEB", "#E2E5E1", "#CFD4CE"],
-        ["#F2EFE9", "#E6E0D6", "#D4CCC0"],
-        ["#E9ECEF", "#DCE2E7", "#C8D0D7"]
+      // Coordenadas aproximadas (lat, lon) de masas continentales para punteado 3D
+      const continentRects = [
+        // América del Norte y Central
+        [52, -122, 68, -62], [32, -122, 52, -74], [24, -108, 34, -80], [10, -92, 24, -78],
+        // Groenlandia
+        [62, -52, 80, -22],
+        // América del Sur
+        [-5, -78, 11, -50], [-24, -72, -5, -36], [-42, -72, -24, -52], [-54, -73, -42, -64],
+        // Europa
+        [37, -9, 58, 28], [56, 5, 70, 32],
+        // África
+        [12, -17, 36, 34], [-12, 10, 12, 48], [-34, 15, -12, 36],
+        // Asia y Medio Oriente
+        [15, 35, 38, 62], [22, 62, 68, 138], [52, 138, 68, 172], [8, 96, 22, 108], [22, 72, 32, 88],
+        // Oceanía
+        [-36, 114, -14, 152], [-45, 167, -35, 178]
       ];
-      const f = fondos[varianteFondo % fondos.length];
-      let pieza = "";
 
-      if (forma === "rectangular") {
-        pieza = `
-          <ellipse cx="200" cy="126" rx="108" ry="26" fill="#436345"/>
-          <ellipse cx="145" cy="118" rx="45" ry="28" fill="#527854"/>
-          <ellipse cx="255" cy="120" rx="48" ry="26" fill="#365238"/>
-          <polygon points="82,135 318,135 310,238 90,238" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-          <polygon points="318,135 338,125 328,225 310,238" fill="${c2}" opacity="0.72"/>
-          <polygon points="82,135 318,135 338,125 104,125" fill="#FFFFFF" opacity="0.22"/>`;
-      } else if (forma === "cubo") {
-        pieza = `
-          <ellipse cx="200" cy="108" rx="68" ry="38" fill="#3B5B3E"/>
-          <ellipse cx="170" cy="116" rx="38" ry="28" fill="#527854"/>
-          <ellipse cx="232" cy="114" rx="40" ry="30" fill="#2E4A31"/>
-          <polygon points="122,124 278,124 278,242 122,242" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-          <polygon points="278,124 304,110 304,226 278,242" fill="${c2}" opacity="0.78"/>
-          <polygon points="122,124 278,124 304,110 148,110" fill="#FFFFFF" opacity="0.2"/>`;
-      } else if (forma === "cilindro") {
-        pieza = `
-          <ellipse cx="200" cy="102" rx="60" ry="42" fill="#3E5F41"/>
-          <ellipse cx="176" cy="112" rx="34" ry="28" fill="#547B56"/>
-          <ellipse cx="226" cy="110" rx="34" ry="28" fill="#2E4A31"/>
-          <rect x="134" y="122" width="132" height="114" rx="18" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-          <ellipse cx="200" cy="124" rx="66" ry="12" fill="${c2}" opacity="0.35"/>
-          <ellipse cx="200" cy="236" rx="64" ry="10" fill="${c2}" opacity="0.25"/>`;
-      } else if (forma === "conico") {
-        pieza = `
-          <ellipse cx="200" cy="96" rx="54" ry="36" fill="#3A593C"/>
-          <ellipse cx="178" cy="106" rx="28" ry="26" fill="#537A55"/>
-          <ellipse cx="224" cy="104" rx="30" ry="24" fill="#2C452F"/>
-          <polygon points="138,116 262,116 238,244 162,244" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-          <ellipse cx="200" cy="116" rx="62" ry="10" fill="${c2}" opacity="0.35"/>`;
-      } else {
-        pieza = `
-          <ellipse cx="200" cy="128" rx="126" ry="24" fill="#3F6041"/>
-          <ellipse cx="130" cy="120" rx="44" ry="26" fill="#567C58"/>
-          <ellipse cx="270" cy="122" rx="46" ry="24" fill="#2F4C32"/>
-          <rect x="64" y="138" width="272" height="96" rx="4" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-          <line x1="154" y1="138" x2="154" y2="234" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>
-          <line x1="246" y1="138" x2="246" y2="234" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>`;
+      function isLand(lat, lon) {
+        for (let i = 0; i < continentRects.length; i++) {
+          const r = continentRects[i];
+          if (lat >= r[0] && lat <= r[2] && lon >= r[1] && lon <= r[3]) {
+            // Suavizar bordes con ruido determinístico ligero
+            const edge = Math.sin(lat * 0.35) * Math.cos(lon * 0.25);
+            if (edge > -0.78) return true;
+          }
+        }
+        return false;
       }
 
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${f[0]}"/>
-            <stop offset="68%" stop-color="${f[1]}"/>
-            <stop offset="100%" stop-color="${f[2]}"/>
-          </linearGradient>
-        </defs>
-        <g transform="scale(2)">
-          <rect width="400" height="300" fill="url(#bg)"/>
-          <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.4"/>
-          <ellipse cx="200" cy="244" rx="112" ry="14" fill="#1C201E" opacity="0.18"/>
-          ${pieza}
-        </g>
-      </svg>`;
+      const landDots = [];
+      for (let lat = -76; lat <= 80; lat += 3.1) {
+        const stepLon = Math.max(3.1, 3.1 / Math.max(0.28, Math.cos((lat * Math.PI) / 180)));
+        for (let lon = -180; lon < 180; lon += stepLon) {
+          if (isLand(lat, lon)) {
+            const phi = ((90 - lat) * Math.PI) / 180;
+            const theta = ((lon + 180) * Math.PI) / 180;
+            landDots.push({
+              x: -Math.sin(phi) * Math.cos(theta),
+              y: Math.cos(phi),
+              z: Math.sin(phi) * Math.sin(theta)
+            });
+          }
+        }
+      }
 
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+      // Nodos globales clave (Caracas, Bogotá, Miami, Madrid, CDMX, Buenos Aires, Tokio, Londres, Dubái, Sídney)
+      const hubsLatLon = [
+        [10.5, -66.9],   // 0 Caracas
+        [4.7, -74.1],    // 1 Bogotá
+        [25.8, -80.2],   // 2 Miami
+        [40.4, -3.7],    // 3 Madrid
+        [19.4, -99.1],   // 4 CDMX
+        [-34.6, -58.4],  // 5 Buenos Aires
+        [51.5, -0.1],    // 6 Londres
+        [25.2, 55.3],    // 7 Dubái
+        [35.7, 139.7],   // 8 Tokio
+        [-33.9, 151.2],  // 9 Sídney
+        [40.7, -74.0],   // 10 Nueva York
+        [-23.5, -46.6]   // 11 São Paulo
+      ];
 
-    const CATALOGO_10 = [
-      { id: "mac1", categoria: "Terrazas & Áticos", nombre: "Jardinera Rectangular Hormigón Ámbar", material: "Hormigón Alveolar", detalle: "Ideal para delimitar terrazas, áticos y barandillas con máxima estabilidad frente al viento.", ancho_cm: 40, alto_cm: 50, largo_cm: 120, colores: ["Gris", "Óxido", "Antracita", "Blanco"], costo_eur: 72, precio_eur: 145, stock: 12, imagen_url: "p11.webp", imagen_url2: "p12.webp", imagen_url3: "p13.webp", forma_svg: "rectangular", activo: true },
-      { id: "mac2", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Esmeralda Corten", material: "Hormigón Acabado Óxido", detalle: "Cubo arquitectónico de gran porte para entradas de chalets, patios y fachadas modernas.", ancho_cm: 80, alto_cm: 80, largo_cm: 80, colores: ["Óxido", "Antracita", "Gris", "Negro"], costo_eur: 110, precio_eur: 210, stock: 8, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cubo", activo: true },
-      { id: "mac3", categoria: "Interiores & Oficinas", nombre: "Macetero Cilíndrico XL Zircón Blanco", material: "Hormigón Blanco Pulido", detalle: "Diseño cilíndrico recto y luminoso, perfecto para halls, oficinas y porches.", ancho_cm: 70, alto_cm: 90, largo_cm: 70, colores: ["Blanco", "Gris", "Beige Medio", "Antracita"], costo_eur: 62, precio_eur: 125, stock: 15, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cilindro", activo: true },
-      { id: "mac4", categoria: "Jardineras Modulares", nombre: "Jardinera Modular Carey para Fachadas", material: "Hormigón Arquitectónico", detalle: "Sistema modular continuo para cerramientos de hostelería, comunidades y fachadas comerciales.", ancho_cm: 45, alto_cm: 50, largo_cm: 150, colores: ["Antracita", "Gris", "Óxido", "Blanco"], costo_eur: 95, precio_eur: 185, stock: 10, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "modular", activo: true },
-      { id: "mac5", categoria: "Accesos & Fachadas", nombre: "Macetero Cónico Alto Ónix", material: "Hormigón Reforzado", detalle: "Estilizado macetero cónico de 90 cm de altura para enmarcar puertas principales y piscinas.", ancho_cm: 58, alto_cm: 90, largo_cm: 58, colores: ["Gris", "Antracita", "Blanco", "Óxido"], costo_eur: 78, precio_eur: 155, stock: 9, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "conico", activo: true },
-      { id: "mac6", categoria: "Terrazas & Áticos", nombre: "Jardinera Compacta Azabache", material: "Hormigón Aligerado", detalle: "Formato compacto pensado para balcones, pasillos y terrazas urbanas con limitación de peso.", ancho_cm: 35, alto_cm: 40, largo_cm: 80, colores: ["Antracita", "Blanco", "Gris"], costo_eur: 48, precio_eur: 98, stock: 18, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "rectangular", activo: true },
-      { id: "mac7", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Diamante 60", material: "Hormigón Arquitectónico", detalle: "Proporción equilibrada para arbustos, olivos jóvenes y proyectos de paisajismo residencial.", ancho_cm: 60, alto_cm: 60, largo_cm: 60, colores: ["Beige Medio", "Blanco", "Gris", "Antracita"], costo_eur: 68, precio_eur: 138, stock: 11, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cubo", activo: true },
-      { id: "mac8", categoria: "Interiores & Oficinas", nombre: "Macetero Redondo Rubí", material: "Hormigón Liso", detalle: "Boca ancha ideal para plantas frondosas de interior o patios con luz natural.", ancho_cm: 60, alto_cm: 55, largo_cm: 60, colores: ["Blanco", "Beige Medio", "Gris", "Negro"], costo_eur: 54, precio_eur: 112, stock: 14, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cilindro", activo: true },
-      { id: "mac9", categoria: "Accesos & Fachadas", nombre: "Macetero Piramidal Ágata", material: "Hormigón Reforzado", detalle: "Base cuadrada con caída elegante, ideal para entradas de hoteles, oficinas y viviendas.", ancho_cm: 45, alto_cm: 85, largo_cm: 45, colores: ["Negro", "Antracita", "Blanco", "Óxido"], costo_eur: 70, precio_eur: 142, stock: 7, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "conico", activo: true },
-      { id: "mac10", categoria: "Jardineras Modulares", nombre: "Jardinera Separadora Turquesa", material: "Hormigón Texturizado", detalle: "Jardinera robusta para separación de terrazas de restaurantes y zonas comunes.", ancho_cm: 40, alto_cm: 55, largo_cm: 100, colores: ["Óxido", "Gris", "Antracita", "Blanco"], costo_eur: 80, precio_eur: 160, stock: 10, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "modular", activo: true }
-    ];
+      function latLonToVec(lat, lon) {
+        const phi = ((90 - lat) * Math.PI) / 180;
+        const theta = ((lon + 180) * Math.PI) / 180;
+        return {
+          x: -Math.sin(phi) * Math.cos(theta),
+          y: Math.cos(phi),
+          z: Math.sin(phi) * Math.sin(theta)
+        };
+      }
 
-    let state = {
-      config: { portada_url: "" },
-      productos: [],
-      pedidos: [],
-      movimientos: [],
-      compras: [],
-      categoriaActiva: "Todos",
-      carrito: [],
-      prodModal: null,
-      colorSel: "",
-      editandoSoloFotos: false
+      const hubs = hubsLatLon.map(c => latLonToVec(c[0], c[1]));
+
+      // Conexiones curvas 3D entre nodos
+      const arcPairs = [
+        [0, 2], [0, 3], [1, 10], [2, 3], [4, 2], [1, 5],
+        [3, 6], [6, 7], [7, 8], [8, 9], [10, 6], [11, 3],
+        [0, 1], [5, 11], [4, 10], [3, 7]
+      ];
+
+      const arcs = arcPairs.map((pair, idx) => {
+        const a = hubs[pair[0]];
+        const b = hubs[pair[1]];
+        const dot = a.x * b.x + a.y * b.y + a.z * b.z;
+        const dist = Math.acos(Math.max(-1, Math.min(1, dot)));
+        const peak = 1.14 + dist * 0.22; // Altura del arco sobre la esfera
+        const steps = 42;
+        const pts = [];
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          // Interpolación lineal normalizada + elevación parabólica
+          let x = a.x * (1 - t) + b.x * t;
+          let y = a.y * (1 - t) + b.y * t;
+          let z = a.z * (1 - t) + b.z * t;
+          const len = Math.hypot(x, y, z) || 1;
+          const lift = 1 + (peak - 1) * Math.sin(Math.PI * t);
+          pts.push({
+            x: (x / len) * lift,
+            y: (y / len) * lift,
+            z: (z / len) * lift
+          });
+        }
+        return {
+          pts: pts,
+          progress: (idx * 0.19) % 1,
+          speed: 0.0028 + (idx % 4) * 0.001
+        };
+      });
+
+      let rotY = 0.65;
+      const tiltX = 0.24; // Inclinación axial 3D
+      const cosTilt = Math.cos(tiltX);
+      const sinTilt = Math.sin(tiltX);
+
+      function project3D(v, radius, cx, cy, cosY, sinY) {
+        // Rotación en eje Y (giro lento del planeta)
+        const x1 = v.x * cosY - v.z * sinY;
+        const z1 = v.x * sinY + v.z * cosY;
+        const y1 = v.y;
+
+        // Inclinación en eje X
+        const y2 = y1 * cosTilt - z1 * sinTilt;
+        const z2 = y1 * sinTilt + z1 * cosTilt;
+        const x2 = x1;
+
+        const fov = 3.2;
+        const scale = fov / (fov - z2 * 0.62);
+        return {
+          sx: cx + x2 * radius * scale,
+          sy: cy + y2 * radius * scale,
+          z: z2,
+          scale: scale
+        };
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        const radius = Math.min(width, height) * (width < 768 ? 0.38 : 0.36);
+        const cx = width * 0.5;
+        const cy = height * 0.52;
+
+        // Halo atmosférico suave detrás del globo
+        const glow = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.42);
+        glow.addColorStop(0, 'rgba(6, 182, 212, 0.16)');
+        glow.addColorStop(0.55, 'rgba(37, 99, 235, 0.08)');
+        glow.addColorStop(1, 'rgba(7, 13, 26, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.42, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Contorno sutil de la esfera
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.20)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+
+        // Retícula sutil de paralelos y meridianos
+        ctx.lineWidth = 0.65;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          const phi = ((90 - lat) * Math.PI) / 180;
+          const rLat = Math.sin(phi);
+          const yLat = Math.cos(phi);
+          ctx.beginPath();
+          let started = false;
+          for (let lon = -180; lon <= 180; lon += 10) {
+            const theta = ((lon + 180) * Math.PI) / 180;
+            const p = project3D(
+              { x: -rLat * Math.cos(theta), y: yLat, z: rLat * Math.sin(theta) },
+              radius, cx, cy, cosY, sinY
+            );
+            if (p.z > -0.15) {
+              if (!started) { ctx.moveTo(p.sx, p.sy); started = true; }
+              else ctx.lineTo(p.sx, p.sy);
+            } else {
+              started = false;
+            }
+          }
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+          ctx.stroke();
+        }
+
+        // Puntos de los continentes en 3D
+        for (let i = 0; i < landDots.length; i++) {
+          const p = project3D(landDots[i], radius, cx, cy, cosY, sinY);
+          if (p.z < -0.25) continue;
+          const alpha = p.z >= 0
+            ? (0.28 + p.z * 0.56)
+            : (0.12 + (p.z + 0.25) * 0.4);
+          const dotSize = (p.z >= 0 ? 1.55 : 1.0) * p.scale;
+          ctx.fillStyle = p.z >= 0
+            ? 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')'
+            : 'rgba(30, 64, 175, ' + alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, dotSize, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Conexiones curveadas 3D con pulsos de datos viajando
+        for (let aIdx = 0; aIdx < arcs.length; aIdx++) {
+          const arc = arcs[aIdx];
+          arc.progress = (arc.progress + arc.speed) % 1;
+
+          const projectedPts = arc.pts.map(pt => project3D(pt, radius, cx, cy, cosY, sinY));
+
+          // Dibujar arco base curvo
+          ctx.beginPath();
+          let penDown = false;
+          for (let s = 0; s < projectedPts.length; s++) {
+            const p = projectedPts[s];
+            if (p.z > -0.35) {
+              if (!penDown) { ctx.moveTo(p.sx, p.sy); penDown = true; }
+              else ctx.lineTo(p.sx, p.sy);
+            } else {
+              penDown = false;
+            }
+          }
+          ctx.strokeStyle = 'rgba(103, 232, 249, 0.22)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // Dibujar estela luminosa en movimiento sobre el arco
+          const headIdx = Math.floor(arc.progress * (projectedPts.length - 1));
+          const tailLen = 10;
+          const startIdx = Math.max(0, headIdx - tailLen);
+
+          if (headIdx > startIdx) {
+            ctx.beginPath();
+            let trailPen = false;
+            for (let s = startIdx; s <= headIdx; s++) {
+              const p = projectedPts[s];
+              if (p.z > -0.25) {
+                if (!trailPen) { ctx.moveTo(p.sx, p.sy); trailPen = true; }
+                else ctx.lineTo(p.sx, p.sy);
+              } else {
+                trailPen = false;
+              }
+            }
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+          }
+
+          // Punto brillante en la punta del pulso
+          const headPt = projectedPts[headIdx];
+          if (headPt && headPt.z > -0.2) {
+            ctx.fillStyle = '#E0F2FE';
+            ctx.beginPath();
+            ctx.arc(headPt.sx, headPt.sy, 2.3 * headPt.scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Nodos brillantes en el globo
+        for (let h = 0; h < hubs.length; h++) {
+          const p = project3D(hubs[h], radius, cx, cy, cosY, sinY);
+          if (p.z < -0.1) continue;
+          ctx.fillStyle = 'rgba(103, 232, 249, 0.30)';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 5.2 * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#F0F9FF';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 2.1 * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Rotación lenta continua
+        rotY += 0.0025;
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+
+    /* =========================================================================
+       2. CONFIGURACIÓN Y CONEXIÓN CON GOOGLE APPS SCRIPT
+       ========================================================================= */
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxejsKsMP97WPDxUm48Jqx9wvC_BZ87bvegKTAZ1oKwcMjAKVXoShIRWL9CvhpSNgKRzw/exec';
+
+    const state = {
+      whatsapp: '584241913036',
+      selectedPlan: '1 Mes',
+      adminPin: '',
+      lastSeenOrderIds: new Set(),
+      adminPollTimer: null
     };
 
-    const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-    const fmtEur = n => Number(n || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-    const hexColor = c => COLORES_HEX[norm(c)] || "#8E9490";
+    const $ = id => document.getElementById(id);
 
-    function obtenerFotosProducto(p) {
-      const reales = [p.imagen_url, p.imagen_url2, p.imagen_url3]
-        .map(u => String(u || "").trim())
-        .filter(Boolean);
-      if (reales.length > 0) return reales;
-
-      const forma = p.forma_svg || (p.largo_cm > p.ancho_cm * 1.4 ? "rectangular" : (p.alto_cm > p.ancho_cm * 1.2 ? "conico" : "cubo"));
-      const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Gris", "Óxido", "Antracita"];
-      return [0, 1, 2].map(idx => generarSvgMacetero(forma, hexColor(cols[idx % cols.length]), idx));
+    function openWhatsappMessage(text) {
+      const num = String(state.whatsapp || '584241913036').replace(/\D/g, '');
+      const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener');
     }
 
-    function aplicarPortadaHero() {
-      const hero = document.getElementById("heroPortada");
-      if (!hero) return;
-      const url = (state.config && state.config.portada_url && String(state.config.portada_url).trim()) || "portada.jpg";
-      const isMobile = window.innerWidth <= 820;
-      const grad = isMobile
-        ? "linear-gradient(180deg, rgba(22, 26, 24, 0.8) 0%, rgba(22, 26, 24, 0.62) 100%)"
-        : "linear-gradient(95deg, rgba(22, 26, 24, 0.9) 0%, rgba(26, 31, 28, 0.72) 45%, rgba(26, 31, 28, 0.14) 100%)";
-      hero.style.backgroundImage = `${grad}, url('${url}')`;
+    async function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(SCRIPT_URL + '?' + qs);
+      return res.json();
     }
 
-    function construirHtmlCarrusel(fotos, altTexto, idPrefix, opts = {}) {
-      const varias = fotos.length > 1;
-      const extraClass = opts.isModal ? "modal-carousel" : "";
-      const stockPill = opts.stockPillHtml || "";
-      const clickHandler = opts.onClickSlide ? `data-open-prod="${esc(opts.onClickSlide)}"` : "";
-
-      return `
-        <div class="ig-carousel ${extraClass}" data-ig-carousel="${esc(idPrefix)}">
-          ${varias ? `<span class="ig-counter" id="cnt-${esc(idPrefix)}">1 / ${fotos.length}</span>` : ""}
-          ${stockPill}
-          ${varias ? `<button type="button" class="ig-nav prev" aria-label="Anterior" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', -1)">‹</button>` : ""}
-          <div class="ig-track" id="trk-${esc(idPrefix)}" ${clickHandler}>
-            ${fotos.map((u, idx) => `<div class="ig-slide"><img src="${esc(u)}" alt="${esc(altTexto)} ${idx + 1}" loading="${opts.isModal ? "eager" : "lazy"}" decoding="async" /></div>`).join("")}
-          </div>
-          ${varias ? `<button type="button" class="ig-nav next" aria-label="Siguiente" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', 1)">›</button>` : ""}
-          ${varias ? `<div class="ig-dots" id="dots-${esc(idPrefix)}">
-            ${fotos.map((_, idx) => `<button type="button" class="ig-dot ${idx === 0 ? "active" : ""}" aria-label="Foto ${idx + 1}" onclick="event.stopPropagation();irAFotoCarrusel('${esc(idPrefix)}', ${idx})"></button>`).join("")}
-          </div>` : ""}
-        </div>`;
-    }
-
-    function actualizarPuntosCarrusel(idPrefix, idx) {
-      const dots = document.querySelectorAll(`#dots-${CSS.escape(idPrefix)} .ig-dot`);
-      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-      const cnt = document.getElementById(`cnt-${idPrefix}`);
-      if (cnt && dots.length) cnt.textContent = `${idx + 1} / ${dots.length}`;
-    }
-
-    function irAFotoCarrusel(idPrefix, idx) {
-      const track = document.getElementById(`trk-${idPrefix}`);
-      if (!track) return;
-      const total = track.children.length;
-      if (!total) return;
-      const clamped = Math.max(0, Math.min(total - 1, idx));
-      track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
-      actualizarPuntosCarrusel(idPrefix, clamped);
-    }
-
-    function moverCarrusel(idPrefix, delta) {
-      const track = document.getElementById(`trk-${idPrefix}`);
-      if (!track) return;
-      const total = track.children.length;
-      if (total <= 1) return;
-      const w = track.clientWidth || 1;
-      const cur = Math.round(track.scrollLeft / w);
-      const next = (cur + delta + total) % total;
-      irAFotoCarrusel(idPrefix, next);
-    }
-
-    function activarCarruseles(scopeEl) {
-      const root = scopeEl || document;
-      root.querySelectorAll(".ig-track").forEach(track => {
-        if (track.dataset.bound) return;
-        track.dataset.bound = "1";
-        const idPrefix = track.id.replace(/^trk-/, "");
-
-        track.addEventListener("scroll", () => {
-          const w = track.clientWidth || 1;
-          const idx = Math.round(track.scrollLeft / w);
-          actualizarPuntosCarrusel(idPrefix, idx);
-        }, { passive: true });
-
-        let isDown = false, moved = false, startX = 0, startScroll = 0;
-        track.addEventListener("pointerdown", e => {
-          if (e.pointerType !== "mouse" || e.button !== 0) return;
-          isDown = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
-          track.classList.add("dragging");
-        });
-        track.addEventListener("pointermove", e => {
-          if (!isDown) return;
-          const dx = e.clientX - startX;
-          if (Math.abs(dx) > 6) moved = true;
-          track.scrollLeft = startScroll - dx;
-        });
-        const finishDrag = () => {
-          if (!isDown) return;
-          isDown = false;
-          track.classList.remove("dragging");
-          const w = track.clientWidth || 1;
-          irAFotoCarrusel(idPrefix, Math.round(track.scrollLeft / w));
-        };
-        track.addEventListener("pointerup", finishDrag);
-        track.addEventListener("pointerleave", finishDrag);
-        track.addEventListener("click", () => {
-          if (moved) { moved = false; return; }
-          const prodId = track.dataset.openProd;
-          if (prodId) abrirProducto(prodId);
-        });
+    async function apiPost(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
       });
+      return res.json();
     }
 
-    function textoMedidas(p) {
-      return `Ancho: ${p.ancho_cm || 0} cm · Alto: ${p.alto_cm || 0} cm · Largo: ${p.largo_cm || 0} cm`;
-    }
-
-    async function cargarCatalogo(nocache = false) {
-      try {
-        const res = await fetch(`${API_URL}?action=getCatalogo${nocache ? "&nocache=1" : ""}&_t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
-        if (data.ok) {
-          if (data.config) state.config = { ...state.config, ...data.config };
-          if (Array.isArray(data.productos) && data.productos.length > 0) {
-            const porId = new Map();
-            CATALOGO_10.forEach(base => porId.set(String(base.id), { ...base }));
-            data.productos.forEach(srv => {
-              const prev = porId.get(String(srv.id));
-              porId.set(String(srv.id), prev ? { ...prev, ...srv } : srv);
-            });
-            state.productos = Array.from(porId.values());
-          } else {
-            state.productos = CATALOGO_10.slice();
-          }
-        } else {
-          state.productos = CATALOGO_10.slice();
-        }
-      } catch (_) {
-        state.productos = CATALOGO_10.slice();
-      }
-      aplicarPortadaHero();
-      renderCategorias();
-      renderCatalogo();
-      actualizarBadge();
-    }
-
-    function renderCategorias() {
-      const cats = ["Todos", ...Array.from(new Set(state.productos.map(p => p.categoria || "Terrazas & Áticos")))];
-      document.getElementById("catsRow").innerHTML = cats.map(c =>
-        `<button type="button" class="qcat-btn ${c === state.categoriaActiva ? "active" : ""}" onclick="state.categoriaActiva='${esc(c)}';renderCategorias();renderCatalogo();">${esc(c)}</button>`
-      ).join("");
-    }
-
-    function renderCatalogo() {
-      const q = norm(document.getElementById("searchInput").value);
-      const list = state.productos.filter(p => {
-        if (String(p.activo).toUpperCase() === "FALSE") return false;
-        if (state.categoriaActiva !== "Todos" && p.categoria !== state.categoriaActiva) return false;
-        if (!q) return true;
-        return norm(`${p.nombre} ${p.categoria} ${p.material} ${p.detalle} ${p.ancho_cm} ${p.alto_cm} ${p.largo_cm}`).includes(q);
+    /* Solo números en campos de teléfono */
+    document.querySelectorAll('.digits-only').forEach(inp => {
+      inp.addEventListener('input', () => {
+        inp.value = inp.value.replace(/\D/g, '');
       });
+    });
 
-      const grid = document.getElementById("gridProductos");
-      if (!list.length) {
-        grid.innerHTML = `<p style="color:var(--texto-suave);">No se encontraron maceteros con ese filtro.</p>`;
-        return;
+    $('countryCode').addEventListener('change', () => {
+      $('customCodeWrap').style.display = $('countryCode').value === 'other' ? 'block' : 'none';
+    });
+
+    function buildPhone(codeSelectId, inputId, customCodeId) {
+      let code = $(codeSelectId).value;
+      if (code === 'other' && customCodeId) {
+        code = String($(customCodeId).value || '').replace(/\D/g, '');
       }
-
-      grid.innerHTML = list.map(p => {
-        const fotos = obtenerFotosProducto(p);
-        const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita"];
-        const dots = cols.slice(0, 5).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${hexColor(c)};"></span>`).join("");
-        const stock = Number(p.stock) || 0;
-        const agotado = stock <= 0;
-        const stockPillHtml = `<span class="p-stock-pill ${agotado ? "out" : ""}">${agotado ? "Agotado" : `Stock: ${stock}`}</span>`;
-
-        return `
-          <article class="p-card">
-            <div>
-              ${construirHtmlCarrusel(fotos, p.nombre, `card-${p.id}`, { stockPillHtml, onClickSlide: p.id })}
-              <div class="p-body">
-                <div class="p-title" onclick="abrirProducto('${esc(p.id)}')">${esc(p.nombre)}</div>
-                <div class="p-mat">${esc(p.material || p.categoria)}</div>
-                <div class="p-dims">${esc(textoMedidas(p))}</div>
-                <div class="p-meta-row">
-                  <div class="p-price">${esc(fmtEur(p.precio_eur))}</div>
-                  <div class="p-dots">${dots}</div>
-                </div>
-              </div>
-            </div>
-            <div class="p-actions">
-              <button type="button" class="btn btn-light" onclick="abrirProducto('${esc(p.id)}')">Ver Detalles</button>
-              <button type="button" class="btn btn-green" ${agotado ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">Añadir al carrito</button>
-            </div>
-          </article>`;
-      }).join("");
-
-      activarCarruseles(grid);
-    }
-
-    function abrirProducto(id) {
-      const p = state.productos.find(x => String(x.id) === String(id));
-      if (!p) return;
-      state.prodModal = p;
-      const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita"];
-      state.colorSel = cols[0];
-
-      document.getElementById("mpTitulo").textContent = p.nombre;
-      document.getElementById("mpCategoria").textContent = `${p.categoria} · ${p.material || ""}`;
-      document.getElementById("mpDims").textContent = textoMedidas(p);
-      document.getElementById("mpDetalle").textContent = p.detalle || "";
-      document.getElementById("mpPrecio").textContent = fmtEur(p.precio_eur);
-      document.getElementById("mpStock").textContent = Number(p.stock) > 0 ? `Disponible: ${p.stock} uds.` : "Sin stock disponible";
-
-      const slot = document.getElementById("mpCarouselSlot");
-      slot.innerHTML = construirHtmlCarrusel(obtenerFotosProducto(p), p.nombre, "modal-prod", { isModal: true });
-      activarCarruseles(slot);
-
-      renderColoresModal(cols);
-      const btnAdd = document.getElementById("mpBtnAgregar");
-      btnAdd.disabled = Number(p.stock) <= 0;
-      btnAdd.onclick = () => {
-        agregarItemCarrito(p, state.colorSel);
-        cerrarModal("modalProducto");
+      const num = String($(inputId).value || '').replace(/\D/g, '');
+      if (!code) return { error: 'Ingresa el código de país en números.' };
+      if (num.length < 7) return { error: 'Ingresa un número de WhatsApp válido (mínimo 7 dígitos).' };
+      return {
+        full: code + num,
+        display: '+' + code + ' ' + num
       };
-      document.getElementById("modalProducto").classList.add("open");
     }
 
-    function renderColoresModal(cols) {
-      document.getElementById("mpColoresChips").innerHTML = cols.map(c =>
-        `<button type="button" class="var-chip ${c === state.colorSel ? "active" : ""}" onclick="state.colorSel='${esc(c)}';renderColoresModal(${JSON.stringify(cols).replace(/"/g,'&quot;')});">
-          <span class="c-dot" style="background:${hexColor(c)};"></span><span>${esc(c)}</span>
-        </button>`
-      ).join("");
-    }
-
-    function agregarRapido(id) {
-      const p = state.productos.find(x => String(x.id) === String(id));
-      if (!p || Number(p.stock) <= 0) return;
-      const col = (Array.isArray(p.colores) && p.colores[0]) || "Gris";
-      agregarItemCarrito(p, col);
-    }
-
-    function agregarItemCarrito(p, color) {
-      const stockMax = Number(p.stock) || 0;
-      const enCarrito = state.carrito.filter(i => i.id === p.id).reduce((s, i) => s + i.cantidad, 0);
-      if (enCarrito + 1 > stockMax) {
-        alert(`Solo hay ${stockMax} unidad(es) disponible(s) de "${p.nombre}".`);
-        return;
+    /* =========================================================================
+       3. CARGA INICIAL DE CONFIGURACIÓN PÚBLICA
+       ========================================================================= */
+    async function cargarConfigPortal() {
+      try {
+        const data = await apiGet({ action: 'getCatalogo' });
+        if (!data || !data.ok || !data.config) return;
+        const c = data.config;
+        if (c.whatsapp_numero) {
+          state.whatsapp = c.whatsapp_numero;
+          $('navWhatsappBtn').href = 'https://wa.me/' + state.whatsapp;
+        }
+        if (c.nombre_tienda) {
+          $('brandName').textContent = c.nombre_tienda;
+          $('footerBrand').textContent = c.nombre_tienda;
+        }
+        if (c.subtitulo_tienda) $('heroSubtitle').textContent = c.subtitulo_tienda;
+        if (c.entregas_linea) $('heroEntregaLine').textContent = c.entregas_linea;
+        const est = String(c.estado_tienda || 'ACTIVO').toUpperCase();
+        $('footerStatus').textContent = est === 'PAUSADO' ? 'Estado: Temporalmente Pausado' : 'Estado: En Línea · Atención 24/7';
+      } catch (_) {
+        $('footerStatus').textContent = 'Estado: En Línea';
       }
-      const key = `${p.id}::${color}`;
-      const ex = state.carrito.find(i => i.key === key);
-      if (ex) ex.cantidad += 1;
-      else state.carrito.push({
-        key, id: p.id, nombre: p.nombre, color,
-        costo_eur: Number(p.costo_eur) || 0,
-        precio_eur: Number(p.precio_eur) || 0,
-        cantidad: 1
-      });
-      actualizarBadge();
     }
+    cargarConfigPortal();
 
-    function actualizarBadge() {
-      document.getElementById("cartCountBadge").textContent = state.carrito.reduce((s, i) => s + i.cantidad, 0);
-    }
-
-    function abrirCarrito() {
-      renderCarrito();
-      document.getElementById("modalCarrito").classList.add("open");
-    }
-
-    function renderCarrito() {
-      const box = document.getElementById("cartItemsList");
-      const totBox = document.getElementById("cartTotalsBox");
-      if (!state.carrito.length) {
-        box.innerHTML = `<p style="color:var(--texto-suave); padding:10px 0;">Tu carrito está vacío.</p>`;
-        totBox.innerHTML = "";
+    /* =========================================================================
+       4. COTIZAR SISTEMA WEB + APP ANDROID
+       ========================================================================= */
+    $('btnSubmitQuote').addEventListener('click', async () => {
+      const fb = $('quoteFeedback');
+      const nombre = $('clientName').value.trim();
+      if (!nombre) {
+        fb.innerHTML = '<span class="fb-err">Por favor ingresa tu nombre.</span>';
+        $('clientName').focus();
         return;
       }
 
-      box.innerHTML = state.carrito.map((i, idx) => `
-        <div class="cart-item">
-          <div>
-            <div style="font-weight:800;">${esc(i.nombre)}</div>
-            <div style="font-size:12px; color:var(--texto-suave);">Color: <b>${esc(i.color)}</b> · ${esc(fmtEur(i.precio_eur))} c/u</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
-            <span style="font-weight:800;">${i.cantidad}</span>
-            <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
-          </div>
-        </div>`).join("");
-
-      const subtotal = state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0);
-      const mod = document.getElementById("cliEntrega").value;
-      const envio = COSTOS_ENVIO[mod] || 0;
-      const total = subtotal + envio;
-
-      totBox.innerHTML = `
-        <div style="display:flex; justify-content:space-between;"><span>Subtotal productos:</span><b>${fmtEur(subtotal)}</b></div>
-        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Envío (${esc(mod)}):</span><b>${fmtEur(envio)}</b></div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px dashed var(--borde); font-size:15px;">
-          <span><b>Total Pedido:</b></span><b style="color:var(--verde);">${fmtEur(total)}</b>
-        </div>`;
-    }
-
-    function cambiarCantCarrito(idx, delta) {
-      const item = state.carrito[idx];
-      if (!item) return;
-      if (delta > 0) {
-        const p = state.productos.find(x => x.id === item.id);
-        const maxSt = p ? Number(p.stock) || 0 : 99;
-        const totMismo = state.carrito.filter(c => c.id === item.id).reduce((s, c) => s + c.cantidad, 0);
-        if (totMismo + 1 > maxSt) return;
+      const phone = buildPhone('countryCode', 'clientPhone', 'customCountryCode');
+      if (phone.error) {
+        fb.innerHTML = '<span class="fb-err">' + phone.error + '</span>';
+        $('clientPhone').focus();
+        return;
       }
-      item.cantidad += delta;
-      if (item.cantidad <= 0) state.carrito.splice(idx, 1);
-      actualizarBadge();
-      renderCarrito();
-    }
 
-    async function enviarPedido(e) {
-      e.preventDefault();
-      if (!state.carrito.length) return;
-      const btn = document.getElementById("btnEnviarPedido");
-      const msg = document.getElementById("msgPedido");
-      const nombre = document.getElementById("cliNombre").value.trim();
-      const tel = document.getElementById("cliTelefono").value.trim();
-      const entrega = document.getElementById("cliEntrega").value;
-      const dir = document.getElementById("cliDireccion").value.trim();
-      const envioEur = COSTOS_ENVIO[entrega] || 0;
+      const correo = $('clientEmail').value.trim();
+      const negocio = $('businessInfo').value.trim();
+      const notas = $('quoteNotes').value.trim();
 
+      const btn = $('btnSubmitQuote');
       btn.disabled = true;
-      btn.textContent = "Registrando pedido...";
-      let idPed = "";
+      btn.textContent = 'Registrando solicitud...';
+      fb.textContent = '';
 
+      let codeRef = '';
       try {
-        const data = await postAppsScript({
-          action: "crearPedido",
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'COTIZACION',
           cliente_nombre: nombre,
-          cliente_telefono: tel,
-          modalidad_entrega: entrega,
-          direccion_envio: dir,
-          costo_envio_eur: envioEur,
-          items: state.carrito
+          cliente_telefono: phone.full,
+          modalidad_entrega: 'Reunión Online / Entrega Digital',
+          metodo_pago: 'Por cotizar',
+          detalle_items: [
+            negocio ? 'Emprendimiento: ' + negocio : '',
+            correo ? 'Correo: ' + correo : '',
+            notas ? 'Requerimiento: ' + notas : ''
+          ].filter(Boolean).join(' | '),
+          items: [{
+            id: 'SRV-WEB-APP',
+            nombre: 'Sistema Web + App Android Sincronizada',
+            detalle: negocio || 'Cotización integral de módulos',
+            cantidad: 1,
+            precio_usd: 0,
+            sin_stock: true
+          }],
+          total_usd: 0
         });
-        if (!data.ok) throw new Error(data.error || "Error registrando pedido");
-        idPed = data.id_pedido || "";
-      } catch (err) {
-        msg.className = "status-msg err";
-        msg.textContent = err.message;
-        btn.disabled = false;
-        btn.textContent = "Confirmar Pedido y Concretar por WhatsApp";
+        if (res && res.ok && res.id_pedido) codeRef = res.id_pedido;
+      } catch (_) {}
+
+      const msg =
+        'Hola Automatizaciones KS, deseo cotizar mi Sistema Web + App Android.\n' +
+        '• Nombre: ' + nombre + '\n' +
+        '• WhatsApp: ' + phone.display +
+        (negocio ? '\n• Emprendimiento: ' + negocio : '') +
+        (correo ? '\n• Correo: ' + correo : '') +
+        (notas ? '\n• Necesidad: ' + notas : '') +
+        (codeRef ? '\n• Código de solicitud: ' + codeRef : '');
+
+      fb.innerHTML = '<span class="fb-ok">✅ Solicitud registrada' + (codeRef ? ' (' + codeRef + ')' : '') + '. Abriendo WhatsApp...</span>';
+      btn.disabled = false;
+      btn.textContent = 'Cotizar por WhatsApp';
+      openWhatsappMessage(msg);
+    });
+
+    /* =========================================================================
+       5. RECARGAS ZINLI (CÁLCULO EN VIVO + ENVÍO)
+       ========================================================================= */
+    function calcularPreviewZinli(monto) {
+      if (!monto || monto <= 0) {
+        return '• De $0 a $10 USD: +$0.50 USD adicional.<br />• Desde $100 USD: comisión del 3.33%.<br />• Montos intermedios: comisión variable por interno (Binance / Pago Móvil).';
+      }
+      if (monto <= 10) {
+        const total = (monto + 0.50).toFixed(2);
+        return '• Monto solicitado: <strong>$' + monto.toFixed(2) + ' USD</strong><br />• Adicional (rango $0–$10): <strong>+$0.50 USD</strong><br />• Total estimado: <strong>$' + total + ' USD</strong> (Binance / Pago Móvil)';
+      }
+      if (monto >= 100) {
+        const com = Number((monto * 0.0333).toFixed(2));
+        const total = (monto + com).toFixed(2);
+        return '• Monto solicitado: <strong>$' + monto.toFixed(2) + ' USD</strong><br />• Comisión (3.33%): <strong>+$' + com.toFixed(2) + ' USD</strong><br />• Total estimado: <strong>$' + total + ' USD</strong> (Binance / Pago Móvil)';
+      }
+      return '• Monto solicitado: <strong>$' + monto.toFixed(2) + ' USD</strong><br />• Rango intermedio ($10–$100): comisión variable cotizada al instante por interno (Binance / Pago Móvil).';
+    }
+
+    $('zinliMonto').addEventListener('input', () => {
+      const m = parseFloat($('zinliMonto').value);
+      $('zinliPreviewBox').innerHTML = calcularPreviewZinli(m);
+    });
+
+    $('btnSubmitZinli').addEventListener('click', async () => {
+      const fb = $('zinliFeedback');
+      const monto = parseFloat($('zinliMonto').value);
+      if (!monto || monto <= 0) {
+        fb.innerHTML = '<span class="fb-err">Ingresa un monto válido en USD.</span>';
+        $('zinliMonto').focus();
         return;
       }
 
-      const subtotal = state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0);
-      const total = subtotal + envioEur;
-      const lineas = state.carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.color}) — ${fmtEur(i.precio_eur * i.cantidad)}`);
-      const texto = `Hola Maceteros Torrent S.L., soy ${nombre}.${idPed ? " Ref: " + idPed : ""}\nQuiero concretar mi pedido:\n\n${lineas.join("\n")}\n\nEnvío: ${entrega} (${fmtEur(envioEur)})\nTotal: ${fmtEur(total)}${dir ? "\nDirección: " + dir : ""}`;
+      const phone = buildPhone('zinliCode', 'zinliPhone');
+      if (phone.error) {
+        fb.innerHTML = '<span class="fb-err">' + phone.error + '</span>';
+        $('zinliPhone').focus();
+        return;
+      }
 
-      window.open(`https://wa.me/${WA_EMPRESA}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+      const correoZinli = $('zinliCorreo').value.trim();
+      const btn = $('btnSubmitZinli');
+      btn.disabled = true;
+      btn.textContent = 'Registrando consulta...';
+      fb.textContent = '';
 
-      state.carrito = [];
-      document.getElementById("formPedido").reset();
-      actualizarBadge();
-      renderCarrito();
-      await cargarCatalogo(true);
-
-      msg.className = "status-msg ok";
-      msg.textContent = `Pedido ${idPed} registrado y enviado a WhatsApp.`;
-      btn.disabled = false;
-      btn.textContent = "Confirmar Pedido y Concretar por WhatsApp";
-    }
-
-    /* ==================== PANEL ADMIN SIN CLAVE ==================== */
-
-    async function abrirAdminDirecto() {
-      document.getElementById("modalAdmin").classList.add("open");
-      await recargarAdmin();
-    }
-
-    async function recargarAdmin() {
+      let codeRef = '';
+      let resumenTotal = '';
       try {
-        const res = await fetch(`${API_URL}?action=getAdminData&_t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
-        if (data.ok) {
-          if (data.config) state.config = { ...state.config, ...data.config };
-          if (Array.isArray(data.productos) && data.productos.length > 0) {
-            const porId = new Map();
-            CATALOGO_10.forEach(base => porId.set(String(base.id), { ...base }));
-            data.productos.forEach(srv => {
-              const prev = porId.get(String(srv.id));
-              porId.set(String(srv.id), prev ? { ...prev, ...srv } : srv);
-            });
-            state.productos = Array.from(porId.values());
-          } else {
-            state.productos = CATALOGO_10.slice();
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'ZINLI',
+          cliente_nombre: 'Cliente Zinli (' + phone.display + ')',
+          cliente_telefono: phone.full,
+          modalidad_entrega: 'Recarga Digital Zinli',
+          metodo_pago: 'Binance / Pago Móvil',
+          monto_zinli_usd: monto,
+          detalle_items: correoZinli ? 'Correo Zinli: ' + correoZinli : ''
+        });
+        if (res && res.ok) {
+          codeRef = res.id_pedido || '';
+          if (res.zinli && res.zinli.total_a_pagar_usd > 0) {
+            resumenTotal = ' (Total estimado: $' + Number(res.zinli.total_a_pagar_usd).toFixed(2) + ' USD)';
           }
-          state.pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
-          state.movimientos = Array.isArray(data.movimientos) ? data.movimientos : [];
-          state.compras = Array.isArray(data.compras) ? data.compras : [];
         }
       } catch (_) {}
-      document.getElementById("cfgPortadaUrl").value = state.config.portada_url || "";
-      aplicarPortadaHero();
-      renderCategorias();
-      renderCatalogo();
-      renderAdminTodo();
-    }
 
-    function cambiarTabAdmin(tabId, btn) {
-      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-green"); b.classList.add("btn-light"); });
-      btn.classList.remove("btn-light"); btn.classList.add("btn-green");
-    }
+      const msg =
+        'Hola, deseo cotizar una Recarga Zinli.\n' +
+        '• Monto a recargar: $' + monto.toFixed(2) + ' USD' + resumenTotal + '\n' +
+        '• Mi WhatsApp: ' + phone.display +
+        (correoZinli ? '\n• Correo Zinli: ' + correoZinli : '') +
+        (codeRef ? '\n• Código: ' + codeRef : '');
 
-    function actualizarPrevSlot(num) {
-      const url = (document.getElementById(`prodImagen${num}`).value || "").trim();
-      const box = document.getElementById(`prevImg${num}`);
-      const badge = document.getElementById(`badgeSlot${num}`);
-      if (box) {
-        box.innerHTML = url
-          ? `<img src="${esc(url)}" alt="Foto ${num}" />`
-          : `Foto ${num}${num === 1 ? " (Portada)" : " (Carrusel)"}`;
-      }
-      if (badge) {
-        if (num === 1) {
-          badge.className = "badge b-in";
-          badge.textContent = "PORTADA (1)";
-        } else {
-          badge.className = "badge b-warn";
-          badge.textContent = `FOTO ${num}`;
-        }
-      }
-    }
+      fb.innerHTML = '<span class="fb-ok">✅ Consulta enviada. Abriendo WhatsApp...</span>';
+      btn.disabled = false;
+      btn.textContent = 'Cotizar Recarga Zinli';
+      openWhatsappMessage(msg);
+    });
 
-    function refrescarTodosLosSlots() {
-      [1, 2, 3].forEach(actualizarPrevSlot);
-    }
+    /* =========================================================================
+       6. COTIZAR XBOX GAME PASS ULTIMATE (1 MES PRINCIPAL, VENEZUELA / COLOMBIA)
+       ========================================================================= */
+    document.querySelectorAll('#gamepassPlans .plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gamepassPlans .plan-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.selectedPlan = btn.dataset.plan || '1 Mes';
+      });
+    });
 
-    function rotarPortadaProducto(slotElegido) {
-      const urls = [
-        (document.getElementById("prodImagen1").value || "").trim(),
-        (document.getElementById("prodImagen2").value || "").trim(),
-        (document.getElementById("prodImagen3").value || "").trim()
-      ];
-      const idx = slotElegido - 1;
-      if (idx < 0 || idx >= urls.length) return;
+    $('gpCountry').addEventListener('change', () => {
+      $('gpCode').value = $('gpCountry').value === 'Colombia' ? '57' : '58';
+    });
 
-      const rotado = [...urls.slice(idx), ...urls.slice(0, idx)];
-      const noVacias = rotado.filter(Boolean);
-      const vacias = rotado.filter(u => !u);
-      const finalUrls = [...noVacias, ...vacias].slice(0, 3);
+    $('btnSubmitGamePass').addEventListener('click', async () => {
+      const fb = $('gpFeedback');
+      const pais = $('gpCountry').value;
+      const phone = buildPhone('gpCode', 'gpPhone');
 
-      document.getElementById("prodImagen1").value = finalUrls[0] || "";
-      document.getElementById("prodImagen2").value = finalUrls[1] || "";
-      document.getElementById("prodImagen3").value = finalUrls[2] || "";
-      refrescarTodosLosSlots();
-
-      const msg = document.getElementById("msgAdminProd");
-      if (msg) {
-        msg.className = "status-msg ok";
-        msg.textContent = "Portada rotada. Pulsa 'Guardar Producto' para aplicar.";
-      }
-    }
-
-    async function subirTresFotosDeUnaVez(input) {
-      const files = Array.from((input && input.files) || []).slice(0, 3);
-      if (!files.length) return;
-
-      const msg = document.getElementById("msgAdminProd");
-      if (msg) {
-        msg.className = "status-msg ok";
-        msg.textContent = `Subiendo ${files.length} foto(s) a Google Drive...`;
-      }
-
-      try {
-        const urlsSubidas = [];
-        for (let i = 0; i < files.length; i++) {
-          if (msg) msg.textContent = `Subiendo foto ${i + 1} de ${files.length} a Google Drive...`;
-          const url = await subirArchivoBase64(files[i], 2048);
-          urlsSubidas.push(url);
-        }
-
-        for (let i = 0; i < urlsSubidas.length; i++) {
-          document.getElementById(`prodImagen${i + 1}`).value = urlsSubidas[i];
-        }
-        refrescarTodosLosSlots();
-
-        if (msg) {
-          msg.className = "status-msg ok";
-          msg.textContent = `${urlsSubidas.length} foto(s) subidas a Drive. Usa 'Hacer Portada' para elegir la principal y pulsa 'Guardar Producto'.`;
-        }
-      } catch (err) {
-        if (msg) {
-          msg.className = "status-msg err";
-          msg.textContent = "Error subiendo fotos: " + err.message;
-        }
-      } finally {
-        input.value = "";
-      }
-    }
-
-    async function subirPortadaDrive(input) {
-      const file = input.files[0];
-      if (!file) return;
-      const msg = document.getElementById("msgAdminPortada");
-      msg.className = "status-msg ok";
-      msg.textContent = "Optimizando y subiendo portada a Google Drive...";
-      try {
-        const url = await subirArchivoBase64(file, 2048);
-        document.getElementById("cfgPortadaUrl").value = url;
-        await guardarPortadaAdmin();
-      } catch (err) {
-        msg.className = "status-msg err";
-        msg.textContent = "Error: " + err.message;
-      } finally { input.value = ""; }
-    }
-
-    async function guardarPortadaAdmin() {
-      const msg = document.getElementById("msgAdminPortada");
-      const url = document.getElementById("cfgPortadaUrl").value.trim();
-      try {
-        const data = await postAppsScript({ action: "guardarConfig", config: { portada_url: url } });
-        if (!data.ok) throw new Error(data.error || "No se pudo guardar la portada");
-        state.config.portada_url = url;
-        aplicarPortadaHero();
-        msg.className = "status-msg ok";
-        msg.textContent = "Portada guardada en Google Drive y actualizada.";
-      } catch (err) {
-        msg.className = "status-msg err";
-        msg.textContent = "Error: " + err.message;
-      }
-    }
-
-    function renderAdminTodo() {
-      document.getElementById("adminProdBody").innerHTML = state.productos.map(p => {
-        const costo = Number(p.costo_eur) || 0;
-        const venta = Number(p.precio_eur) || 0;
-        const margen = venta - costo;
-        const numFotos = [p.imagen_url, p.imagen_url2, p.imagen_url3].filter(u => String(u || "").trim()).length;
-        return `
-          <tr>
-            <td><b>${esc(p.id)}</b></td>
-            <td><b>${esc(p.nombre)}</b><br/><small style="color:var(--texto-suave);">${esc(p.categoria)}</small></td>
-            <td>${p.ancho_cm || 0}×${p.alto_cm || 0}×${p.largo_cm || 0} cm</td>
-            <td>${numFotos > 0 ? `${numFotos}/3` : "Demo"}</td>
-            <td>${fmtEur(costo)}</td>
-            <td><b>${fmtEur(venta)}</b></td>
-            <td style="font-weight:800; color:${margen >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(margen)}</td>
-            <td><b>${Number(p.stock) || 0}</b></td>
-            <td style="white-space:nowrap;">
-              <button class="btn btn-green btn-sm" onclick="editarSoloFotosAdmin('${esc(p.id)}')">Solo Fotos</button>
-              <button class="btn btn-light btn-sm" onclick="editarProdAdmin('${esc(p.id)}')">Editar</button>
-              <button class="btn btn-danger btn-sm" onclick="eliminarProdAdmin('${esc(p.id)}')">Eliminar</button>
-            </td>
-          </tr>`;
-      }).join("");
-
-      document.getElementById("adminPedBody").innerHTML = state.pedidos.length
-        ? state.pedidos.map(p => {
-          const est = String(p.estado || "PENDIENTE").toUpperCase();
-          return `
-            <tr>
-              <td><b>${esc(p.id_pedido)}</b></td>
-              <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
-              <td><b>${esc(p.cliente_nombre)}</b><br/><small>${esc(p.cliente_telefono)}</small></td>
-              <td><b>${esc(p.modalidad_entrega)}</b> (${fmtEur(p.costo_envio_eur)})<br/><small>${esc(p.direccion_envio)}</small></td>
-              <td>${esc(p.detalle_items)}</td>
-              <td><b>${fmtEur(p.total_eur)}</b></td>
-              <td>
-                <select style="padding:4px 6px; border-radius:6px; font-size:11.5px; margin-bottom:4px;" onchange="cambiarEstadoPedido('${esc(p.id_pedido)}', this.value)">
-                  ${["PENDIENTE", "EN PREPARACION", "ENVIADO", "ENTREGADO", "CANCELADO"].map(s => `<option value="${s}" ${est === s ? "selected" : ""}>${s}</option>`).join("")}
-                </select>
-                <button class="btn btn-danger btn-sm" onclick="eliminarPedidoAdmin('${esc(p.id_pedido)}')">Eliminar</button>
-              </td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin pedidos registrados todavía.</td></tr>`;
-
-      const totalUnidades = state.productos.reduce((s, p) => s + Math.max(0, Number(p.stock) || 0), 0);
-      const bajoStock = state.productos.filter(p => (Number(p.stock) || 0) <= 5).length;
-      const valorCostoInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.costo_eur) || 0)), 0);
-      const valorVentaInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.precio_eur) || 0)), 0);
-
-      document.getElementById("invKpiGrid").innerHTML = `
-        <div class="kpi-card"><div class="kpi-lbl">Unidades en Stock</div><div class="kpi-val">${totalUnidades}</div><div class="kpi-sub">${state.productos.length} modelos activos</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Stock Bajo (≤5 uds.)</div><div class="kpi-val ${bajoStock > 0 ? "red" : "green"}">${bajoStock}</div><div class="kpi-sub">Revisar reposición</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Costo)</div><div class="kpi-val">${fmtEur(valorCostoInv)}</div><div class="kpi-sub">Capital inmovilizado</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Venta)</div><div class="kpi-val green">${fmtEur(valorVentaInv)}</div><div class="kpi-sub">Potencial de facturación</div></div>`;
-
-      document.getElementById("adminMovBody").innerHTML = state.movimientos.length
-        ? state.movimientos.map(m => {
-          const isIn = String(m.tipo || "").toUpperCase() === "DEBE";
-          return `
-            <tr>
-              <td>${esc(new Date(m.fecha).toLocaleDateString("es-ES"))}</td>
-              <td><b>${esc(m.ref_id)}</b></td>
-              <td>${esc(m.producto_nombre)}</td>
-              <td><span class="badge ${isIn ? "b-in" : "b-out"}">${isIn ? "+ DEBE" : "- HABER"}</span></td>
-              <td><b>${m.cantidad}</b></td>
-              <td>${m.stock_anterior} → <b>${m.stock_nuevo}</b></td>
-              <td>${esc(m.motivo)}</td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin movimientos registrados aún.</td></tr>`;
-
-      const pedidosActivos = state.pedidos.filter(p => String(p.estado || "").toUpperCase() !== "CANCELADO");
-      const ingresosVentas = pedidosActivos.reduce((s, p) => s + (Number(p.total_eur) || 0), 0);
-      const totalEnvios = pedidosActivos.reduce((s, p) => s + (Number(p.costo_envio_eur) || 0), 0);
-      const costoVendido = pedidosActivos.reduce((s, p) => s + (Number(p.costo_mercancia_eur) || 0), 0);
-      const gananciaNeta = ingresosVentas - costoVendido;
-      const inversionTotal = state.compras.reduce((s, c) => s + (Number(c.inversion_total_eur) || 0), 0);
-
-      document.getElementById("balKpiGrid").innerHTML = `
-        <div class="kpi-card"><div class="kpi-lbl">Ingresos Totales</div><div class="kpi-val">${fmtEur(ingresosVentas)}</div><div class="kpi-sub">${pedidosActivos.length} pedido(s) · Envíos: ${fmtEur(totalEnvios)}</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Costo Mercancía Vendida</div><div class="kpi-val">${fmtEur(costoVendido)}</div><div class="kpi-sub">Inversión en lotes: ${fmtEur(inversionTotal)}</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Ganancia Neta Estimada</div><div class="kpi-val ${gananciaNeta >= 0 ? "green" : "red"}">${fmtEur(gananciaNeta)}</div><div class="kpi-sub">Ingresos menos costo</div></div>`;
-
-      document.getElementById("balVentasBody").innerHTML = pedidosActivos.length
-        ? pedidosActivos.map(p => {
-          const ing = Number(p.total_eur) || 0;
-          const cost = Number(p.costo_mercancia_eur) || 0;
-          const gan = ing - cost;
-          return `
-            <tr>
-              <td><b>${esc(p.id_pedido)}</b></td>
-              <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
-              <td>${esc(p.cliente_nombre)}</td>
-              <td>${fmtEur(p.costo_envio_eur)}</td>
-              <td>${fmtEur(ing)}</td>
-              <td>${fmtEur(cost)}</td>
-              <td style="font-weight:800; color:${gan >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(gan)}</td>
-              <td><span class="badge b-warn">${esc(p.estado)}</span></td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas aún.</td></tr>`;
-
-      document.getElementById("balComprasBody").innerHTML = state.compras.length
-        ? state.compras.map(c => `
-          <tr>
-            <td>${esc(new Date(c.fecha).toLocaleDateString("es-ES"))}</td>
-            <td><b>${esc(c.tipo_lote)}</b></td>
-            <td>${esc(c.producto_nombre)}</td>
-            <td><b>${c.unidades}</b></td>
-            <td>${fmtEur(c.costo_unitario_eur)}</td>
-            <td><b>${fmtEur(c.inversion_total_eur)}</b></td>
-          </tr>`).join("")
-        : `<tr><td colspan="6" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin lotes registrados todavía.</td></tr>`;
-    }
-
-    function editarSoloFotosAdmin(id) {
-      const p = state.productos.find(x => String(x.id) === String(id));
-      if (!p) return;
-      state.editandoSoloFotos = true;
-      document.getElementById("modoEditorLabel").textContent = `Editando Fotos de: ${p.nombre} (${p.id})`;
-      document.getElementById("soloFotosBadge").style.display = "inline-block";
-      editarProdAdmin(id);
-      const multiInput = document.getElementById("prodFotosMultiples");
-      if (multiInput) multiInput.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function editarProdAdmin(id) {
-      const p = state.productos.find(x => String(x.id) === String(id));
-      if (!p) return;
-      if (!state.editandoSoloFotos) {
-        document.getElementById("modoEditorLabel").textContent = `Editando Producto: ${p.nombre} (${p.id})`;
-        document.getElementById("soloFotosBadge").style.display = "none";
-      }
-      document.getElementById("prodId").value = p.id;
-      document.getElementById("prodCategoria").value = p.categoria || "Terrazas & Áticos";
-      document.getElementById("prodNombre").value = p.nombre || "";
-      document.getElementById("prodMaterial").value = p.material || "";
-      document.getElementById("prodAncho").value = p.ancho_cm || 0;
-      document.getElementById("prodAlto").value = p.alto_cm || 0;
-      document.getElementById("prodLargo").value = p.largo_cm || 0;
-      document.getElementById("prodCosto").value = p.costo_eur || 0;
-      document.getElementById("prodPrecio").value = p.precio_eur || 0;
-      document.getElementById("prodStock").value = p.stock || 0;
-      document.getElementById("prodColores").value = (p.colores || []).join(", ");
-      document.getElementById("prodDetalle").value = p.detalle || "";
-      document.getElementById("prodImagen1").value = p.imagen_url || "";
-      document.getElementById("prodImagen2").value = p.imagen_url2 || "";
-      document.getElementById("prodImagen3").value = p.imagen_url3 || "";
-      refrescarTodosLosSlots();
-    }
-
-    function limpiarFormProd() {
-      state.editandoSoloFotos = false;
-      document.getElementById("modoEditorLabel").textContent = "Nuevo Producto / Edición";
-      document.getElementById("soloFotosBadge").style.display = "none";
-      ["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen1","prodImagen2","prodImagen3"]
-        .forEach(id => document.getElementById(id).value = "");
-      document.getElementById("prodColores").value = "Blanco, Gris, Antracita, Óxido";
-      refrescarTodosLosSlots();
-    }
-
-    async function guardarProductoAdmin() {
-      const msg = document.getElementById("msgAdminProd");
-      const idVal = document.getElementById("prodId").value.trim();
-      const original = idVal ? state.productos.find(x => String(x.id) === idVal) : null;
-
-      const prod = state.editandoSoloFotos && original
-        ? {
-            ...original,
-            imagen_url: document.getElementById("prodImagen1").value.trim(),
-            imagen_url2: document.getElementById("prodImagen2").value.trim(),
-            imagen_url3: document.getElementById("prodImagen3").value.trim(),
-            activo: true
-          }
-        : {
-            id: idVal,
-            categoria: document.getElementById("prodCategoria").value,
-            nombre: document.getElementById("prodNombre").value.trim(),
-            material: document.getElementById("prodMaterial").value.trim(),
-            ancho_cm: parseFloat(document.getElementById("prodAncho").value) || 0,
-            alto_cm: parseFloat(document.getElementById("prodAlto").value) || 0,
-            largo_cm: parseFloat(document.getElementById("prodLargo").value) || 0,
-            costo_eur: parseFloat(document.getElementById("prodCosto").value) || 0,
-            precio_eur: parseFloat(document.getElementById("prodPrecio").value) || 0,
-            stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
-            colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
-            detalle: document.getElementById("prodDetalle").value.trim(),
-            imagen_url: document.getElementById("prodImagen1").value.trim(),
-            imagen_url2: document.getElementById("prodImagen2").value.trim(),
-            imagen_url3: document.getElementById("prodImagen3").value.trim(),
-            activo: true
-          };
-
-      if (!prod.nombre) {
-        msg.className = "status-msg err";
-        msg.textContent = "Escribe el nombre del producto.";
+      if (phone.error) {
+        fb.innerHTML = '<span class="fb-err">' + phone.error + '</span>';
+        $('gpPhone').focus();
         return;
       }
+
+      const btn = $('btnSubmitGamePass');
+      btn.disabled = true;
+      btn.textContent = 'Registrando solicitud...';
+      fb.textContent = '';
+
+      const notaReferencia = state.selectedPlan === '1 Mes'
+        ? 'En breve momento te cotizaremos (muchas veces el Game Pass de 1 mes no excede los $15 USD).'
+        : 'En breve momento te cotizaremos el plan de ' + state.selectedPlan + '.';
+
+      let codeRef = '';
       try {
-        const data = await postAppsScript({ action: "guardarProducto", producto: prod });
-        if (!data.ok) throw new Error(data.error || "No se pudo guardar");
-        msg.className = "status-msg ok";
-        msg.textContent = `Producto guardado (${data.id}). Todos los demás productos se mantienen intactos.`;
-        limpiarFormProd();
-        await recargarAdmin();
-      } catch (err) {
-        msg.className = "status-msg err";
-        msg.textContent = "Error: " + err.message;
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'GAMEPASS',
+          cliente_nombre: 'Cliente Game Pass (' + pais + ')',
+          cliente_telefono: phone.full,
+          modalidad_entrega: 'Entrega Digital (' + pais + ')',
+          metodo_pago: 'Por cotizar',
+          items: [{
+            id: 'SRV-XGP',
+            nombre: 'Cotización Xbox Game Pass Ultimate (' + state.selectedPlan + ')',
+            detalle: 'País: ' + pais + ' | WhatsApp: ' + phone.display + (state.selectedPlan === '1 Mes' ? ' | Ref. ≤ $15 USD' : ''),
+            cantidad: 1,
+            precio_usd: 0,
+            sin_stock: true
+          }],
+          total_usd: 0
+        });
+        if (res && res.ok && res.id_pedido) codeRef = res.id_pedido;
+      } catch (_) {}
+
+      const msg =
+        'Hola, deseo cotizar Xbox Game Pass Ultimate (' + state.selectedPlan + ') para ' + pais + '.\n' +
+        '• Mi WhatsApp: ' + phone.display +
+        (codeRef ? '\n• Código: ' + codeRef : '');
+
+      fb.innerHTML = '<span class="fb-ok">✅ ' + notaReferencia + '</span>';
+      btn.disabled = false;
+      btn.textContent = 'Cotizar Game Pass';
+      openWhatsappMessage(msg);
+    });
+
+    /* =========================================================================
+       7. SOPORTE DE EQUIPOS Y COMPUTADORAS
+       ========================================================================= */
+    $('btnSubmitSupport').addEventListener('click', async () => {
+      const fb = $('supFeedback');
+      const modelo = $('supModelo').value.trim();
+      const falla = $('supFalla').value.trim();
+
+      if (!modelo) {
+        fb.innerHTML = '<span class="fb-err">Indica el modelo del equipo o computadora.</span>';
+        $('supModelo').focus();
+        return;
       }
+      if (!falla) {
+        fb.innerHTML = '<span class="fb-err">Describe brevemente la falla del equipo.</span>';
+        $('supFalla').focus();
+        return;
+      }
+
+      const phone = buildPhone('supCode', 'supPhone');
+      if (phone.error) {
+        fb.innerHTML = '<span class="fb-err">' + phone.error + '</span>';
+        $('supPhone').focus();
+        return;
+      }
+
+      const btn = $('btnSubmitSupport');
+      btn.disabled = true;
+      btn.textContent = 'Registrando soporte...';
+      fb.textContent = '';
+
+      let codeRef = '';
+      try {
+        const res = await apiPost({
+          action: 'crearPedido',
+          tipo_solicitud: 'SOPORTE',
+          cliente_nombre: 'Cliente Soporte (' + modelo + ')',
+          cliente_telefono: phone.full,
+          modalidad_entrega: 'Soporte Técnico / Diagnóstico',
+          metodo_pago: 'Por cotizar',
+          items: [{
+            id: 'SRV-SUP',
+            nombre: 'Soporte Técnico: ' + modelo,
+            detalle: 'Falla: ' + falla,
+            cantidad: 1,
+            precio_usd: 0,
+            sin_stock: true
+          }],
+          total_usd: 0
+        });
+        if (res && res.ok && res.id_pedido) codeRef = res.id_pedido;
+      } catch (_) {}
+
+      const msg =
+        'Hola Automatizaciones KS, solicito soporte técnico para un equipo.\n' +
+        '• Equipo: ' + modelo + '\n' +
+        '• Falla: ' + falla + '\n' +
+        '• Mi WhatsApp: ' + phone.display +
+        (codeRef ? '\n• Código: ' + codeRef : '');
+
+      fb.innerHTML = '<span class="fb-ok">✅ Solicitud de soporte registrada. Abriendo WhatsApp...</span>';
+      btn.disabled = false;
+      btn.textContent = 'Solicitar Contacto y Cotizar';
+      openWhatsappMessage(msg);
+    });
+
+    /* =========================================================================
+       8. MODALES: RASTREO DE SOLICITUD Y PANEL ADMIN CON ALERTAS EN TIEMPO REAL
+       ========================================================================= */
+    function openModal(id) {
+      $(id).classList.add('open');
     }
 
-    async function eliminarProdAdmin(id) {
-      if (!confirm(`¿Eliminar el producto "${id}"?`)) return;
-      try {
-        await postAppsScript({ action: "eliminarProducto", id });
-        await recargarAdmin();
-      } catch (err) {
-        alert("Error eliminando producto: " + err.message);
-      }
+    function closeModal(id) {
+      $(id).classList.remove('open');
     }
 
-    async function cambiarEstadoPedido(idPedido, nuevoEstado) {
-      try {
-        await postAppsScript({ action: "actualizarEstadoPedido", id_pedido: idPedido, estado: nuevoEstado });
-        await recargarAdmin();
-      } catch (err) {
-        alert("Error actualizando pedido: " + err.message);
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    $('btnOpenTrack').addEventListener('click', () => openModal('modalTrack'));
+    $('btnOpenAdmin').addEventListener('click', () => openModal('modalAdmin'));
+
+    $('btnSearchTrack').addEventListener('click', async () => {
+      const code = $('trackCodeInput').value.trim().toUpperCase();
+      const box = $('trackResult');
+      if (!code) {
+        box.innerHTML = '<div class="form-feedback fb-err">Ingresa un código para consultar.</div>';
+        return;
       }
+      box.innerHTML = '<div class="form-feedback">Buscando solicitud...</div>';
+      try {
+        const res = await apiGet({ action: 'consultarPedido', id_pedido: code });
+        if (!res || !res.ok || !res.pedido) {
+          box.innerHTML = '<div class="form-feedback fb-err">' + (res && res.error ? res.error : 'No encontrado.') + '</div>';
+          return;
+        }
+        const p = res.pedido;
+        box.innerHTML =
+          '<div class="track-card">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+              '<strong>' + p.id_pedido + '</strong>' +
+              '<span class="status-pill">' + p.estado + '</span>' +
+            '</div>' +
+            '<div><strong>Cliente:</strong> ' + p.cliente_nombre + '</div>' +
+            '<div><strong>Detalle:</strong> ' + (p.detalle_items || 'Solicitud registrada') + '</div>' +
+            (p.total_usd > 0 ? '<div><strong>Monto Ref.:</strong> $' + Number(p.total_usd).toFixed(2) + ' USD</div>' : '') +
+          '</div>';
+      } catch (_) {
+        box.innerHTML = '<div class="form-feedback fb-err">Error de conexión al consultar.</div>';
+      }
+    });
+
+    function playNotificationChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(784, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (_) {}
     }
 
-    async function eliminarPedidoAdmin(idPedido) {
-      if (!confirm(`¿Eliminar el pedido ${idPedido}? Se restaurará el stock.`)) return;
-      try {
-        await postAppsScript({ action: "eliminarPedido", id_pedido: idPedido });
-        await recargarAdmin();
-      } catch (err) {
-        alert("Error eliminando pedido: " + err.message);
-      }
+    function showLiveToast(title, body) {
+      $('liveAlertTitle').textContent = title;
+      $('liveAlertBody').textContent = body;
+      const toast = $('liveAlertToast');
+      toast.classList.add('show');
+      playNotificationChime();
+      setTimeout(() => toast.classList.remove('show'), 7000);
     }
 
-    function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
+    async function loadAdminDashboard(silent) {
+      if (!state.adminPin) return;
+      try {
+        const data = await apiGet({ action: 'getAdminData', pin: state.adminPin });
+        if (!data || !data.ok) {
+          if (!silent) $('adminLoginFb').innerHTML = '<span class="fb-err">' + (data && data.error ? data.error : 'PIN inválido') + '</span>';
+          return;
+        }
 
-    window.addEventListener("resize", aplicarPortadaHero);
-    refrescarTodosLosSlots();
-    cargarCatalogo();
+        $('adminLoginBox').style.display = 'none';
+        $('adminPanelContent').style.display = 'block';
+
+        const pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
+        $('admCountPedidos').textContent = pedidos.length;
+
+        // Detectar solicitudes nuevas para alertar en tiempo real en el portal
+        if (state.lastSeenOrderIds.size > 0) {
+          const nuevos = pedidos.filter(p => !state.lastSeenOrderIds.has(p.id_pedido));
+          if (nuevos.length > 0) {
+            const top = nuevos[0];
+            showLiveToast(
+              '🔔 Nueva solicitud: ' + top.id_pedido,
+              top.cliente_nombre + ' — ' + (top.detalle_items || top.tipo_solicitud)
+            );
+          }
+        }
+        pedidos.forEach(p => state.lastSeenOrderIds.add(p.id_pedido));
+
+        const estados = (data.config && Array.isArray(data.config.estados_cotizacion))
+          ? data.config.estados_cotizacion
+          : ['NUEVA COTIZACIÓN', 'COTIZADO', 'EN PROCESO', 'COMPLETADO', 'CANCELADO'];
+
+        $('adminOrdersList').innerHTML = pedidos.length === 0
+          ? '<p style="color:var(--muted); font-size:0.84rem;">Aún no hay solicitudes registradas.</p>'
+          : pedidos.slice(0, 40).map(p => {
+              const optsHtml = estados.map(st =>
+                '<option value="' + st + '"' + (st === p.estado ? ' selected' : '') + '>' + st + '</option>'
+              ).join('');
+              return (
+                '<div class="admin-row">' +
+                  '<div class="admin-row-top">' +
+                    '<strong>' + p.id_pedido + ' · ' + p.cliente_nombre + '</strong>' +
+                    '<span class="status-pill">' + p.estado + '</span>' +
+                  '</div>' +
+                  '<div style="color:#CBD5E1; margin-bottom:4px;">' + (p.detalle_items || '') + '</div>' +
+                  '<div style="color:var(--muted); font-size:0.76rem;">WhatsApp: +' + p.cliente_telefono + (p.total_usd > 0 ? ' · Ref: $' + Number(p.total_usd).toFixed(2) + ' USD' : '') + '</div>' +
+                  '<div class="admin-actions">' +
+                    '<select class="select-ctrl" style="max-width:230px; padding:6px 10px; font-size:0.78rem;" data-order-status="' + p.id_pedido + '">' + optsHtml + '</select>' +
+                    '<a class="btn btn-whatsapp btn-sm" href="https://wa.me/' + p.cliente_telefono + '" target="_blank" rel="noopener">💬 Responder</a>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+        document.querySelectorAll('[data-order-status]').forEach(sel => {
+          sel.addEventListener('change', async () => {
+            await apiPost({
+              action: 'actualizarEstadoPedido',
+              pin: state.adminPin,
+              id_pedido: sel.dataset.orderStatus,
+              estado: sel.value
+            });
+            loadAdminDashboard(true);
+          });
+        });
+
+        if (!silent && data.config) {
+          $('cfgEstado').value = data.config.estado_tienda || 'ACTIVO';
+          $('cfgWhatsapp').value = data.config.whatsapp_numero || '';
+          $('cfgNombreTienda').value = data.config.nombre_tienda || '';
+          $('cfgSubtitulo').value = data.config.subtitulo_tienda || '';
+        }
+      } catch (_) {}
+    }
+
+    $('btnAdminLogin').addEventListener('click', () => {
+      state.adminPin = $('adminPinInput').value.trim();
+      $('adminLoginFb').textContent = '';
+      loadAdminDashboard(false);
+      if (state.adminPollTimer) clearInterval(state.adminPollTimer);
+      state.adminPollTimer = setInterval(() => loadAdminDashboard(true), 12000);
+    });
+
+    $('btnAdminRefresh').addEventListener('click', () => loadAdminDashboard(true));
+
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        $('adminTabPedidos').style.display = target === 'pedidos' ? 'block' : 'none';
+        $('adminTabConfig').style.display = target === 'config' ? 'block' : 'none';
+      });
+    });
+
+    $('btnSaveAdminConfig').addEventListener('click', async () => {
+      const fb = $('cfgSaveFb');
+      fb.textContent = 'Guardando...';
+      const patch = {
+        estado_tienda: $('cfgEstado').value,
+        whatsapp_numero: $('cfgWhatsapp').value.replace(/\D/g, ''),
+        nombre_tienda: $('cfgNombreTienda').value.trim(),
+        subtitulo_tienda: $('cfgSubtitulo').value.trim()
+      };
+      const tasaVal = $('cfgTasaPrivada').value.trim();
+      if (tasaVal) patch.tasa_interna_bs = tasaVal;
+
+      const res = await apiPost({ action: 'guardarConfig', pin: state.adminPin, config: patch });
+      fb.innerHTML = res && res.ok
+        ? '<span class="fb-ok">✅ Configuración actualizada.</span>'
+        : '<span class="fb-err">Error al guardar configuración.</span>';
+      cargarConfigPortal();
+    });
+
+    /* =========================================================================
+       9. SIMULACIÓN AUTOMÁTICA EN VIVO (EE. UU. +1 -> ESPAÑA +34 -> COLOMBIA +57 -> VENEZUELA +58)
+       ========================================================================= */
+    (function initLiveSimulation() {
+      const scenarios = [
+        {
+          pais: 'EE. UU.',
+          nombre: 'Michael Carter',
+          telefono: '+1 305 748 2910',
+          negocio: 'Miami Auto Parts — Catálogo + Facturas + App Android',
+          wa: [
+            'Hola, envié mis datos desde el portal para cotizar el sistema Web + App Android.',
+            '¡Hola Michael! Recibimos tu solicitud al instante. ¿Manejas inventario por sucursal?',
+            'Sí, tenemos almacén en Miami y envíos diarios con guías.',
+            'Perfecto: el sistema descuenta stock en vivo y genera recibos y guías automáticamente.',
+            '¿La app Android me avisa cada vez que entra un pedido?',
+            'Sí, te llega notificación inmediata con el resumen del cliente y método de pago.',
+            'Excelente, me interesa arrancar esta semana con dominio propio.',
+            'Listo, te envío ahora mismo la propuesta detallada y agendamos la puesta en marcha.'
+          ]
+        },
+        {
+          pais: 'España',
+          nombre: 'Lucía Navarro',
+          telefono: '+34 612 849 305',
+          negocio: 'Estética Madrid — Agenda de Citas + Catálogo + Balances',
+          wa: [
+            'Buenas tardes, acabo de solicitar cotización para agenda y catálogo en Madrid.',
+            '¡Hola Lucía! Vimos tu solicitud en menos de 1 minuto. ¿Buscas reservar turnos online?',
+            'Exacto, que cada clienta elija servicio y horario sin choques de agenda.',
+            'Incluido: calendario sincronizado, control de usuarios y cierre de caja diario.',
+            '¿Podemos usar nuestro dominio .es sin complicaciones técnicas?',
+            'Sí, dejamos tu dominio configurado con certificado HTTPS activo desde el día uno.',
+            'Genial, justo lo que necesitábamos para ordenar el centro.',
+            'Te comparto el enlace de demostración y los pasos para activar tu plataforma hoy.'
+          ]
+        },
+        {
+          pais: 'Colombia',
+          nombre: 'Andrés Restrepo',
+          telefono: '+57 310 482 9174',
+          negocio: 'Distribuidora Bogotá — Pedidos + Guías + Control de Caja',
+          wa: [
+            'Hola Automatizaciones KS, envié mi solicitud desde la web en Bogotá.',
+            '¡Hola Andrés! Ya tenemos tu requerimiento en pantalla. ¿Vendes al detal y por mayor?',
+            'Sí, manejamos listas de precios y despachos a varias ciudades.',
+            'El sistema calcula totales al instante, emite guías de despacho y cruza tus balances.',
+            '¿Puedo revisar las ventas del día desde el celular cuando estoy en ruta?',
+            'Totalmente, la app Android te muestra alertas en vivo y estadísticas al momento.',
+            'Súper claro, quiero cotizar la implementación completa.',
+            'Te paso la cotización formal por aquí mismo para dejar todo listo.'
+          ]
+        },
+        {
+          pais: 'Venezuela',
+          nombre: 'Valeria Mendoza',
+          telefono: '+58 414 829 5103',
+          negocio: 'Boutique Caracas — Catálogo + Pago Móvil/Binance + Inventario',
+          wa: [
+            'Hola, acabo de llenar el formulario en su página para mi tienda en Caracas.',
+            '¡Hola Valeria! Recibimos tu alerta al instante. ¿Quieres mostrar tallas y colores en vivo?',
+            'Sí, porque a veces se agota una talla y nos siguen escribiendo por ella.',
+            'Con el cruce de inventario en tiempo real, al venderse la última unidad se actualiza solo.',
+            '¿También puedo registrar los pagos por Binance y Pago Móvil en un solo panel?',
+            'Sí, concilias cada método de pago, emites recibos y recibes alertas en tu Android.',
+            'Me encanta, así ahorro horas respondiendo lo mismo todos los días.',
+            'Te envío los detalles para comenzar con tu catálogo y dominio propio.'
+          ]
+        }
+      ];
+
+      let scenarioIdx = 0;
+      const cursor = $('demoCursor');
+      const portalBox = $('demoPortalBox');
+      const tiles = Array.from(document.querySelectorAll('.demo-quad-tile'));
+
+      function moveCursorTo(el) {
+        if (!cursor || !portalBox || !el) return;
+        const boxRect = portalBox.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const x = (elRect.left - boxRect.left) + elRect.width * 0.55;
+        const y = (elRect.top - boxRect.top) + elRect.height * 0.55;
+        cursor.style.transform = 'translate(' + Math.round(x) + 'px, ' + Math.round(y) + 'px)';
+        cursor.classList.add('click-pulse');
+        setTimeout(() => cursor.classList.remove('click-pulse'), 220);
+      }
+
+      function typeText(el, text, speedMs) {
+        return new Promise(resolve => {
+          el.classList.add('typing-active');
+          el.textContent = '';
+          let i = 0;
+          const timer = setInterval(() => {
+            el.textContent += text.charAt(i);
+            i++;
+            if (i >= text.length) {
+              clearInterval(timer);
+              el.classList.remove('typing-active');
+              resolve();
+            }
+          }, speedMs);
+        });
+      }
+
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+
+      async function runCycle() {
+        const sc = scenarios[scenarioIdx % scenarios.length];
+        scenarioIdx++;
+
+        // Reiniciar campos y burbujas
+        $('demoFieldName').textContent = 'Nombre...';
+        $('demoFieldPhone').textContent = 'WhatsApp...';
+        $('demoFieldBusiness').textContent = 'Empresa o necesidad...';
+        $('demoWaMeta').textContent = 'Cliente desde ' + sc.pais + ' recorriendo el portal...';
+        for (let m = 1; m <= 8; m++) {
+          const b = $('waMsg' + m);
+          b.classList.remove('show');
+          b.textContent = '';
+        }
+
+        // Fase 1: Recorrer cuadrículas de servicios
+        $('demoStatusText').textContent = 'Simulación 1 de 2 (' + sc.pais + '): Recorriendo las cuadrículas de funciones y servicios...';
+        for (let t = 0; t < tiles.length; t++) {
+          tiles.forEach(x => x.classList.remove('hover-inspect'));
+          tiles[t].classList.add('hover-inspect');
+          moveCursorTo(tiles[t]);
+          await wait(700);
+        }
+        tiles.forEach(x => x.classList.remove('hover-inspect'));
+
+        // Llenado pausado del formulario
+        moveCursorTo($('demoFieldName'));
+        await typeText($('demoFieldName'), sc.nombre, 52);
+        await wait(350);
+
+        moveCursorTo($('demoFieldPhone'));
+        await typeText($('demoFieldPhone'), sc.telefono, 50);
+        await wait(350);
+
+        moveCursorTo($('demoFieldBusiness'));
+        await typeText($('demoFieldBusiness'), sc.negocio, 38);
+        await wait(450);
+
+        moveCursorTo($('demoSendBtn'));
+        await wait(500);
+
+        // Fase 2: Hilo de WhatsApp pausado (4080 ms entre mensajes)
+        $('demoStatusText').textContent = 'Simulación 2 de 2 (' + sc.pais + '): Conversación real por WhatsApp en < 1 minuto...';
+        $('demoWaMeta').textContent = 'Chat activo con ' + sc.nombre + ' (' + sc.pais + ')';
+
+        const thread = $('demoWaThread');
+        for (let m = 0; m < sc.wa.length; m++) {
+          const bubble = $('waMsg' + (m + 1));
+          bubble.textContent = sc.wa[m];
+          bubble.classList.add('show');
+          thread.scrollTop = thread.scrollHeight;
+          await wait(4080);
+        }
+
+        await wait(2200);
+        runCycle();
+      }
+
+      setTimeout(runCycle, 900);
+    })();
   </script>
 </body>
 </html>
