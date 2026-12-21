@@ -4,333 +4,201 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<title>Maceteros Torrent S.L. — Maceteros de Gran Formato para Inmuebles</title>
+<title>Talaya Garden — Catálogo y Control de Inventario</title>
 <style>
 :root {
---verde: #36523C;
---verde-hover: #283E2D;
---oscuro: #212523;
---fondo: #F6F7F6;
---blanco: #FFFFFF;
---texto: #1D211F;
---texto-suave: #636B66;
---borde: #E3E7E4;
---peligro: #C63D5A;
---exito: #1F8A5B;
---ancho-page: 1380px;
+  --verde: #2B6E24;
+  --verde-hover: #1E5019;
+  --verde-suave: #EBF3EA;
+  --arena: #C69C6D;
+  --oxido: #8B4A2B;
+  --hormigon: #7E8280;
+  --oscuro: #1A1D1B;
+  --fondo: #F3F5F3;
+  --blanco: #FFFFFF;
+  --texto: #1A1D1B;
+  --texto-suave: #59615C;
+  --borde: #D6DDD7;
+  --peligro: #C63D5A;
+  --exito: #1F8A5B;
+  --ancho-page: 1380px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 html { scroll-behavior: smooth; }
 body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 60px; }
 
-/* HEADER SUPERIOR BLANCO */
 .site-header {
-background: var(--blanco);
-border-bottom: 1px solid var(--borde);
-position: sticky; top: 0; z-index: 50;
-box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde);
+  position: sticky; top: 0; z-index: 50;
 }
 .header-top {
-max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
-display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
 }
-.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
-.brand:hover .brand-name { color: var(--verde); }
+.brand { display: flex; align-items: center; gap: 11px; cursor: pointer; user-select: none; }
 .brand-icon {
-width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--borde);
-background: #F4F6F4; display: flex; align-items: center; justify-content: center;
-color: var(--verde); font-weight: 800; font-size: 14px; flex-shrink: 0;
+  width: 46px; height: 46px; border-radius: 12px; border: 2px solid var(--verde);
+  background: linear-gradient(145deg, var(--oscuro) 0%, var(--verde) 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; font-weight: 900; font-size: 14px; letter-spacing: 0.6px; flex-shrink: 0; overflow: hidden;
 }
-.brand-name { font-size: 15.5px; font-weight: 800; letter-spacing: 0.4px; color: var(--texto); line-height: 1.15; transition: color 0.15s; }
-.brand-sub { font-size: 11px; color: var(--texto-suave); font-weight: 600; }
+.brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+.brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.7px; color: var(--oscuro); }
+.brand-sub { font-size: 11px; color: var(--verde); font-weight: 700; }
 
-.header-search { flex: 1; max-width: 520px; min-width: 210px; position: relative; }
+.header-search { flex: 1; max-width: 500px; min-width: 210px; position: relative; }
 .header-search input {
-width: 100%; padding: 10px 16px 10px 38px; border-radius: 999px;
-border: 1px solid var(--borde); background: #F5F6F5; font-size: 13px; color: var(--texto); outline: none;
+  width: 100%; padding: 10px 16px 10px 38px; border-radius: 999px;
+  border: 1px solid var(--borde); background: #F5F7F5; font-size: 13px; color: var(--texto); outline: none;
 }
-.header-search input:focus { background: var(--blanco); border-color: var(--verde); }
+.header-search input:focus { background: var(--blanco); border-color: var(--verde); box-shadow: 0 0 0 3px rgba(43, 110, 36, 0.14); }
 .header-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); pointer-events: none; }
 
 .header-utils { display: flex; align-items: center; gap: 12px; }
-.header-phone {
-display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
-color: var(--texto); text-decoration: none; white-space: nowrap;
-}
+.header-phone { font-size: 13px; font-weight: 700; color: var(--oscuro); text-decoration: none; white-space: nowrap; }
 .header-phone:hover { color: var(--verde); }
 .icon-btn {
-background: transparent; border: none; color: var(--texto); cursor: pointer;
-position: relative; display: inline-flex; align-items: center; justify-content: center;
-padding: 6px; border-radius: 8px;
+  background: transparent; border: none; color: var(--oscuro); cursor: pointer;
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 7px; border-radius: 9px;
 }
-.icon-btn:hover { background: #F1F4F2; color: var(--verde); }
+.icon-btn:hover { background: var(--verde-suave); color: var(--verde); }
 .cart-badge {
-position: absolute; top: 0; right: -2px; background: var(--verde); color: #FFFFFF;
-font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px;
-display: flex; align-items: center; justify-content: center; padding: 0 4px;
+  position: absolute; top: 0; right: -2px; background: var(--verde); color: #FFFFFF;
+  font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; padding: 0 4px;
 }
 
-.header-nav { border-top: 1px solid #F0F2F0; background: var(--blanco); }
+.header-nav { border-top: 1px solid #EEF1EE; background: var(--blanco); }
 .header-nav-inner {
-max-width: var(--ancho-page); margin: 0 auto; padding: 0 24px;
-display: flex; align-items: center; gap: 24px; overflow-x: auto; scrollbar-width: none;
+  max-width: var(--ancho-page); margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 26px; overflow-x: auto; scrollbar-width: none;
 }
-.header-nav-inner::-webkit-scrollbar { display: none; }
-.nav-link {
-padding: 10px 0; font-size: 13px; font-weight: 600; color: var(--texto-suave);
-text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent;
-}
-.nav-link:hover, .nav-link.active { color: var(--texto); border-bottom-color: var(--verde); }
+.nav-link { padding: 10px 0; font-size: 13px; font-weight: 700; color: var(--texto-suave); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.nav-link:hover, .nav-link.active { color: var(--verde); border-bottom-color: var(--verde); }
 
-/* HERO CON PORTADA */
 .hero-wrap {
-position: relative; overflow: hidden; color: #FFFFFF;
-background-color: #1F2421;
-background-image: linear-gradient(95deg, rgba(22, 26, 24, 0.9) 0%, rgba(26, 31, 28, 0.72) 45%, rgba(26, 31, 28, 0.14) 100%), url('portada.jpg');
-background-size: cover;
-background-position: center center;
+  position: relative; overflow: hidden; color: #FFFFFF;
+  background-color: var(--oscuro);
+  background-image: linear-gradient(95deg, rgba(26, 29, 27, 0.92) 0%, rgba(43, 110, 36, 0.65) 55%, rgba(26, 29, 27, 0.35) 100%), url('portada.jpg');
+  background-size: cover; background-position: center;
 }
-.hero-inner {
-max-width: var(--ancho-page); margin: 0 auto; padding: 62px 24px; position: relative; z-index: 2;
-display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+.hero-inner { max-width: var(--ancho-page); margin: 0 auto; padding: 56px 24px; }
+.hero-kicker {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.1px;
+  text-transform: uppercase; color: #E8F5E6; background: rgba(43, 110, 36, 0.45);
+  border: 1px solid rgba(255,255,255,0.28); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
 }
-@media (max-width: 820px) {
-.hero-wrap {
-background-image: linear-gradient(180deg, rgba(22, 26, 24, 0.8) 0%, rgba(22, 26, 24, 0.62) 100%), url('portada.jpg');
-}
-.hero-inner { grid-template-columns: 1fr; padding: 36px 16px; }
-}
-.hero-title { font-size: 38px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
-@media (max-width: 600px) { .hero-title { font-size: 25px; } }
-.hero-desc { font-size: 15px; color: rgba(255,255,255,0.92); line-height: 1.55; max-width: 560px; margin-bottom: 22px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
-.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-.hero-trust {
-display: grid; grid-template-columns: repeat(2, minmax(150px, 230px)); gap: 10px 18px;
-font-size: 12px; color: rgba(255,255,255,0.92); font-weight: 600;
+.hero-title { font-size: 38px; font-weight: 900; line-height: 1.12; margin-bottom: 12px; max-width: 680px; }
+.hero-desc { font-size: 15px; color: rgba(255,255,255,0.92); line-height: 1.55; max-width: 590px; margin-bottom: 20px; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.intro-brand { background: var(--blanco); border-bottom: 1px solid var(--borde); padding: 32px 24px; }
+.intro-inner { max-width: var(--ancho-page); margin: 0 auto; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
+@media (max-width: 820px) { .intro-inner { grid-template-columns: 1fr; } }
+.intro-card {
+  background: var(--fondo); border: 1px solid var(--borde); border-left: 4px solid var(--verde);
+  border-radius: 12px; padding: 18px 20px; font-size: 13px; color: var(--oscuro); line-height: 1.65;
 }
 
-/* BOTONES */
 .btn {
-border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 700;
-cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-transition: background 0.15s, transform 0.12s, opacity 0.15s;
+  border: none; border-radius: 9px; padding: 10px 16px; font-size: 13px; font-weight: 700;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
-.btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-green { background: var(--verde); color: #FFFFFF; }
 .btn-green:hover { background: var(--verde-hover); }
-.btn-outline-white { background: rgba(0,0,0,0.22); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.65); }
-.btn-outline-white:hover { background: rgba(255,255,255,0.16); }
-.btn-light { background: #F1F3F2; color: var(--texto); border: 1px solid var(--borde); }
-.btn-light:hover { background: #E5E9E6; }
+.btn-outline-white { background: rgba(0,0,0,0.28); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.7); }
+.btn-light { background: #F1F4F2; color: var(--oscuro); border: 1px solid var(--borde); }
 .btn-danger { background: #FDECEF; color: var(--peligro); }
 .btn-sm { padding: 6px 10px; font-size: 11.5px; }
 
-/* BARRA DE CATEGORÍAS RÁPIDAS */
 .quick-cats-bar { background: var(--blanco); border-bottom: 1px solid var(--borde); }
 .quick-cats-inner {
-max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
-display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none;
+  max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none;
 }
-.quick-cats-inner::-webkit-scrollbar { display: none; }
 .qcat-btn {
-background: transparent; border: 1px solid transparent; border-radius: 10px;
-padding: 8px 14px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave);
-cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+  background: transparent; border: 1px solid transparent; border-radius: 10px;
+  padding: 7px 13px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave); cursor: pointer; white-space: nowrap;
 }
-.qcat-btn:hover { background: #F4F6F4; color: var(--texto); }
-.qcat-btn.active { background: #EDF2EE; color: var(--verde); border-color: #C9D8CC; }
+.qcat-btn.active { background: var(--verde-suave); color: var(--verde); border-color: #B7D2B4; }
 
-/* CONTENEDOR Y GRILLA ANCHA */
-.container { max-width: var(--ancho-page); margin: 28px auto; padding: 0 24px; }
-@media (max-width: 600px) { .container { padding: 0 14px; } }
+.container { max-width: var(--ancho-page); margin: 26px auto; padding: 0 24px; }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-.section-title { font-size: 22px; font-weight: 800; color: var(--texto); }
-.section-sub { font-size: 13px; color: var(--texto-suave); margin-top: 2px; }
+.section-title { font-size: 23px; font-weight: 900; color: var(--oscuro); }
+.section-sub { font-size: 13px; color: var(--texto-suave); }
 
-.grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.rama-block { margin-bottom: 34px; }
+.rama-title {
+  font-size: 18px; font-weight: 900; color: var(--oscuro);
+  padding-bottom: 8px; margin-bottom: 14px;
+  border-bottom: 2px solid var(--verde);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.rama-count { font-size: 12px; font-weight: 700; color: var(--verde); background: var(--verde-suave); padding: 3px 10px; border-radius: 999px; }
+
+.grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1120px) { .grid-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 @media (max-width: 440px) { .grid-productos { grid-template-columns: 1fr; } }
 
 .p-card {
-background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px;
-overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-transition: box-shadow 0.2s, transform 0.15s;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
+  overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
 }
-.p-card:hover { box-shadow: 0 10px 24px rgba(24, 32, 26, 0.08); transform: translateY(-2px); }
-
-/* CARRUSEL ESTILO INSTAGRAM CON ALTA NITIDEZ */
-.ig-carousel {
-width: 100%; aspect-ratio: 4 / 3; background: #F3F4F3; position: relative; overflow: hidden;
+.p-thumb {
+  aspect-ratio: 4 / 3; background: #ECEFEB; position: relative;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
-.ig-carousel.modal-carousel {
-      aspect-ratio: 4 / 3; max-height: 380px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--borde);
-      width: 100%; aspect-ratio: 16 / 10; min-height: 360px; max-height: 540px;
-      border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--borde); background: #F7F8F7;
-    }
-    @media (max-width: 760px) {
-      .ig-carousel.modal-carousel { aspect-ratio: 4 / 3; min-height: 250px; max-height: 380px; }
+.p-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.p-code-pill {
+  position: absolute; top: 8px; left: 8px; background: var(--oscuro); color: #FFFFFF;
+  font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
 }
-.ig-track {
-display: flex; gap: 0; width: 100%; height: 100%;
-overflow-x: auto; scroll-snap-type: x mandatory;
-scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
-scrollbar-width: none; cursor: grab;
-}
-.ig-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
-.ig-track::-webkit-scrollbar { display: none; }
-.ig-slide {
-flex: 0 0 100%; width: 100%; height: 100%;
-scroll-snap-align: center; scroll-snap-stop: always;
-display: flex; align-items: center; justify-content: center;
-}
-.ig-slide img {
-width: 100%; height: 100%; object-fit: cover; object-position: center;
-display: block; image-rendering: -webkit-optimize-contrast;
-user-select: none; -webkit-user-drag: none;
-}
-    .ig-carousel.modal-carousel .ig-slide img {
-      object-fit: contain; background: #F7F8F7;
-    }
-.ig-dots {
-position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-display: flex; align-items: center; gap: 5px; z-index: 4;
-background: rgba(20, 24, 22, 0.36); backdrop-filter: blur(4px);
-padding: 4px 8px; border-radius: 999px;
-}
-.ig-dot {
-width: 6px; height: 6px; border-radius: 999px; border: none; padding: 0;
-background: rgba(255, 255, 255, 0.52); cursor: pointer; transition: all 0.2s ease;
-}
-.ig-dot.active { width: 14px; background: #FFFFFF; }
-.ig-nav {
-position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
-      width: 28px; height: 28px; border-radius: 50%; border: none;
-      background: rgba(24, 28, 26, 0.52); color: #FFFFFF; font-size: 16px; font-weight: 800;
-      width: 32px; height: 32px; border-radius: 50%; border: none;
-      background: rgba(24, 28, 26, 0.56); color: #FFFFFF; font-size: 18px; font-weight: 800;
-display: flex; align-items: center; justify-content: center; cursor: pointer;
-opacity: 0; transition: opacity 0.18s, background 0.15s;
-}
-.ig-carousel:hover .ig-nav, .ig-carousel.modal-carousel .ig-nav { opacity: 1; }
-.ig-nav:hover { background: var(--verde); }
-    .ig-nav.prev { left: 7px; }
-    .ig-nav.next { right: 7px; }
-    .ig-nav.prev { left: 10px; }
-    .ig-nav.next { right: 10px; }
-.ig-counter {
-position: absolute; top: 8px; left: 8px; z-index: 4;
-background: rgba(20, 24, 22, 0.65); color: #FFFFFF;
-      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; pointer-events: none;
-      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; pointer-events: none;
-}
-@media (hover: none) { .ig-nav { display: none; } }
-
 .p-stock-pill {
-position: absolute; top: 8px; right: 8px; z-index: 4; background: rgba(255,255,255,0.92);
-color: var(--texto); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-border: 1px solid var(--borde); pointer-events: none;
+  position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.95);
+  color: var(--oscuro); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--borde);
 }
 .p-stock-pill.out { background: #FDECEF; color: var(--peligro); border-color: #F5C2CE; }
 
 .p-body { padding: 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-.p-title { font-size: 13.5px; font-weight: 800; color: var(--texto); line-height: 1.3; cursor: pointer; }
-.p-mat { font-size: 11.5px; color: var(--texto-suave); font-weight: 600; }
-.p-dims {
-font-size: 11px; color: var(--verde); font-weight: 700; background: #F0F4F1;
-padding: 4px 8px; border-radius: 6px; display: inline-block; margin-top: 2px;
-}
-.p-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
-.p-price { font-size: 16px; font-weight: 800; color: var(--texto); }
-.p-dots { display: flex; gap: 4px; align-items: center; }
+.p-fam { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--verde); letter-spacing: 0.5px; }
+.p-title { font-size: 14px; font-weight: 800; color: var(--oscuro); }
+.p-dims { font-size: 11.5px; color: var(--texto-suave); background: #F4F6F4; padding: 5px 8px; border-radius: 6px; line-height: 1.4; }
+.p-meta-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; }
+.p-price { font-size: 15.5px; font-weight: 900; color: var(--oscuro); }
+.p-dots { display: flex; gap: 4px; }
 .c-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); display: inline-block; }
 .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 13px 13px; }
-.p-actions .btn { padding: 8px 6px; font-size: 11.5px; }
-
-/* BANNER B2B Y ASESORÍA */
-.b2b-banner {
-margin-top: 32px; border-radius: 14px; border: 1px solid var(--borde);
-background: linear-gradient(95deg, #FFFFFF 0%, #EEF2EF 100%);
-padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-}
-.b2b-banner h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
-.b2b-banner p { font-size: 13.5px; color: var(--texto-suave); max-width: 620px; line-height: 1.5; }
-
-.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
-.tip-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
-.tip-tag { font-size: 10.5px; font-weight: 800; color: var(--verde); text-transform: uppercase; letter-spacing: 0.6px; }
-.tip-card h3 { font-size: 14.5px; font-weight: 800; margin: 6px 0; }
-.tip-card p { font-size: 12.5px; color: var(--texto-suave); line-height: 1.5; }
 
 .footer-box {
-margin-top: 32px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
-padding: 22px 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
+  margin-top: 34px; background: var(--blanco); border: 1px solid var(--borde); border-top: 4px solid var(--verde);
+  border-radius: 16px; padding: 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
 }
 @media (max-width: 760px) { .footer-box { grid-template-columns: 1fr; } }
 
-/* MODALES MÁS ANCHOS */
 .modal-backdrop {
-position: fixed; inset: 0; background: rgba(20, 24, 22, 0.56);
-display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; overflow-y: auto;
+  position: fixed; inset: 0; background: rgba(20, 24, 22, 0.6);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; overflow-y: auto;
 }
 .modal-backdrop.open { display: flex; }
 .modal-box {
-      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 640px;
-      max-height: 92vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
-      background: var(--blanco); border-radius: 16px; width: 100%; max-width: 920px;
-      max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+  background: var(--blanco); border-radius: 16px; width: 100%; max-width: 640px;
+  max-height: 92vh; overflow-y: auto; padding: 22px;
 }
-    .modal-box.cart-box { max-width: 620px; }
 .modal-box.wide { max-width: 1320px; width: 96vw; }
-.modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); gap: 10px; }
-    .modal-head h3 { font-size: 17px; font-weight: 800; }
-    .modal-head h3 { font-size: 18px; font-weight: 800; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borde); }
 
-.var-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.var-chip {
-border: 1.5px solid var(--borde); background: #F8F9F8; color: var(--texto);
-      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-display: inline-flex; align-items: center; gap: 6px;
-}
-.var-chip.active { background: var(--verde); color: #FFFFFF; border-color: var(--verde); }
-
-.field { margin-bottom: 11px; }
-.field label { display: block; font-size: 12px; font-weight: 700; color: var(--texto-suave); margin-bottom: 4px; }
-.field input, .field select, .field textarea {
-width: 100%; padding: 8px 11px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; background: #FAFBFA;
-}
-
-.cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
-.qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #F1F3F2; font-weight: 800; cursor: pointer; }
-
-/* PANEL ADMIN */
-.admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .admin-panel { display: none; }
 .admin-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
-
-.photo-slot {
-background: #FFFFFF; border: 1px solid var(--borde); border-radius: 10px; padding: 10px;
-display: flex; flex-direction: column; gap: 6px;
-}
-.photo-slot-preview {
-width: 100%; height: 120px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
-display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texto-suave);
-}
-.photo-slot-preview img { width: 100%; height: 100%; object-fit: cover; }
-
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.kpi-card { background: #F8FAF8; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
-.kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--texto-suave); }
-.kpi-val { font-size: 21px; font-weight: 800; color: var(--texto); margin-top: 4px; }
-.kpi-val.green { color: var(--exito); }
-.kpi-val.red { color: var(--peligro); }
-.kpi-sub { font-size: 11px; color: var(--texto-suave); margin-top: 2px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--texto-suave); margin-bottom: 3px; }
+.field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -338,8 +206,8 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--borde); text-align: l
 th { background: #F2F5F3; font-weight: 800; }
 .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
 .b-in { background: #E7F7EF; color: var(--exito); }
-.b-out { background: #FDECEF; color: var(--peligro); }
-.b-warn { background: #FFF3CD; color: #744210; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
+.qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #F1F3F2; font-weight: 800; cursor: pointer; }
 .status-msg { padding: 9px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; margin-top: 10px; display: none; }
 .status-msg.ok { display: block; background: #E7F7EF; color: var(--exito); }
 .status-msg.err { display: block; background: #FDECEF; color: var(--peligro); }
@@ -347,1394 +215,580 @@ th { background: #F2F5F3; font-weight: 800; }
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="site-header" id="inicio">
-<div class="header-top">
-<div class="brand" onclick="abrirAdminDirecto()" title="Clic para abrir el Panel Administrativo">
-<div class="brand-icon">MT</div>
-<div>
-<div class="brand-name">MACETEROS TORRENT S.L.</div>
-<div class="brand-sub">Maceteros para Inmuebles · Torrent, Valencia</div>
-</div>
-</div>
+  <div class="header-top">
+    <div class="brand" onclick="abrirAdminDirecto()" title="Abrir Panel de Inventario">
+      <div class="brand-icon" id="brandIcon">TG</div>
+      <div>
+        <div class="brand-name" id="brandName">TALAYA GARDEN S.L.</div>
+        <div class="brand-sub" id="brandSub">Prefabricados de Hormigón · Catálogo 2026</div>
+      </div>
+    </div>
 
-<div class="header-search">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-<input type="text" id="searchInput" placeholder="Buscar maceteros, medidas, materiales..." oninput="renderCatalogo()" />
-</div>
+    <div class="header-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="searchInput" placeholder="Buscar por código (0001-0037), modelo, medidas..." oninput="renderCatalogo()" />
+    </div>
 
-<div class="header-utils">
-<a class="header-phone" href="https://wa.me/34647512551" target="_blank" rel="noopener noreferrer">
-<span>+34 647 51 25 51</span>
-</a>
-<button type="button" class="icon-btn" onclick="abrirAdminDirecto()" title="Panel de Administración" aria-label="Admin">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-</button>
-<button type="button" class="icon-btn" onclick="abrirCarrito()" title="Ver carrito de pedido" aria-label="Carrito">
-<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-<span class="cart-badge" id="cartCountBadge">0</span>
-</button>
-</div>
-</div>
+    <div class="header-utils">
+      <a class="header-phone" id="headerPhone" href="tel:+34685221065">685 221 065</a>
+      <button type="button" class="btn btn-light btn-sm" onclick="abrirAdminDirecto()">Inventario</button>
+      <button type="button" class="icon-btn" onclick="abrirCarrito()" aria-label="Carrito">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-badge" id="cartCountBadge">0</span>
+      </button>
+    </div>
+  </div>
 
-<nav class="header-nav">
-<div class="header-nav-inner">
-<a href="#inicio" class="nav-link active">Inicio</a>
-<a href="#catalogo" class="nav-link">Catálogo</a>
-<a href="#proyectos" class="nav-link">Proyectos</a>
-<a href="#asesoria" class="nav-link">Consejos y Asesoría</a>
-<a href="#contacto" class="nav-link">Contacto</a>
-</div>
-</nav>
+  <nav class="header-nav">
+    <div class="header-nav-inner">
+      <a href="#inicio" class="nav-link active">Inicio</a>
+      <a href="#quienes-somos" class="nav-link">Quiénes Somos</a>
+      <a href="#catalogo" class="nav-link">Catálogo por Ramas</a>
+      <a href="#empresa" class="nav-link">Contacto</a>
+    </div>
+  </nav>
 </header>
 
-<!-- HERO CON PORTADA -->
-<section class="hero-wrap" id="heroPortada">
-<div class="hero-inner">
-<div>
-<h1 class="hero-title">Maceteros de Gran Formato para Todo Tipo de Inmuebles</h1>
-<p class="hero-desc">
-Diseño, resistencia y elegancia en hormigón, yeso y cemento para terrazas, fachadas, residencias y espacios comerciales. Fabricados en Torrent (Valencia) con entrega a nivel nacional.
-</p>
-<div class="hero-btns">
-<a href="#catalogo" class="btn btn-green">Ver Catálogo</a>
-<a href="https://wa.me/34647512551?text=Hola%20Maceteros%20Torrent%2C%20deseo%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">Solicitar Cotización</a>
-</div>
-<div class="hero-trust">
-<span>✓ Garantía de Durabilidad</span>
-<span>✓ Fabricación Propia</span>
-<span>✓ Envío Especializado</span>
-<span>★ 5,0 / 5 (26 reseñas Google)</span>
-</div>
-</div>
-<div></div>
-</div>
+<section class="hero-wrap" id="heroWrap">
+  <div class="hero-inner">
+    <span class="hero-kicker">Talaya Garden S.L. · Códigos 0001 al 0037</span>
+    <h1 class="hero-title">Maceteros y Prefabricados de Hormigón</h1>
+    <p class="hero-desc">
+      Catálogo técnico organizado por ramas y familias, con medidas reales, capacidad, peso y control de inventario por código.
+    </p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn btn-green">Ver Catálogo</a>
+      <a href="#quienes-somos" class="btn btn-outline-white">Quiénes Somos</a>
+    </div>
+  </div>
 </section>
 
-<!-- CATEGORÍAS RÁPIDAS -->
+<section class="intro-brand" id="quienes-somos">
+  <div class="intro-inner">
+    <div>
+      <span style="display:inline-block; font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--verde); background:var(--verde-suave); padding:4px 10px; border-radius:999px; margin-bottom:10px;">
+        Sobre Nosotros
+      </span>
+      <h2 style="font-size:26px; font-weight:900; color:var(--oscuro); margin-bottom:10px;" id="introTitle">
+        Talaya Garden S.L.
+      </h2>
+      <p style="font-size:14.5px; color:var(--texto-suave); line-height:1.68;" id="introLeyenda">
+        Es una empresa ubicada en Torrent (València) dedicada a la fabricación de prefabricados de hormigón.
+        Nos especializamos en el producto de máxima calidad y resistencia a partir de la continua investigación
+        de los diferentes componentes necesarios para su creación. Día a día, nuestros productos son reconocidos
+        por los profesionales del sector a nivel nacional e internacional, que confían plenamente en las
+        características de los mismos. Nuestro servicio, además, es totalmente personalizado y ameno, asegurando
+        a nuestros clientes el mejor trato posible.
+      </p>
+    </div>
+    <div class="intro-card" id="introDatos">
+      <div style="font-weight:900; color:var(--verde); margin-bottom:6px; font-size:12px; letter-spacing:0.6px; text-transform:uppercase;">Datos de la Empresa</div>
+      <div><strong>Dirección:</strong> C/ Casas Colgadas 6, 16239, Casas Simarro (Cuenca)</div>
+      <div><strong>Teléfono:</strong> 685 221 065</div>
+      <div><strong>Email:</strong> juanvicentetalaya@gmail.com</div>
+    </div>
+  </div>
+</section>
+
 <div class="quick-cats-bar">
-<div class="quick-cats-inner" id="catsRow"></div>
+  <div class="quick-cats-inner" id="catsRow"></div>
 </div>
 
-<!-- CATÁLOGO DE PRODUCTOS -->
 <main class="container" id="catalogo">
-<div class="section-head">
-<div>
-<h2 class="section-title">Destacados para Propiedades</h2>
-<p class="section-sub">Desliza las fotos de cada macetero, consulta sus medidas exactas (Ancho × Alto × Largo) y añade a tu pedido.</p>
-</div>
-</div>
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">Catálogo por Ramas y Familias</h2>
+      <p class="section-sub" id="resumenCatalogo">Cargando desde Google Sheets...</p>
+    </div>
+  </div>
 
-<div class="grid-productos" id="gridProductos"></div>
+  <div id="catalogoRamas"></div>
 
-<!-- SOLUCIONES PARA ARQUITECTOS -->
-<section class="b2b-banner" id="proyectos">
-<div>
-<h2>Soluciones para Arquitectos y Constructoras</h2>
-<p>Descuentos por volumen, colores personalizados en carta RAL y asesoramiento técnico en cargas y medidas para proyectos arquitectónicos.</p>
-</div>
-<a class="btn btn-green" href="https://wa.me/34647512551?text=Hola%20Maceteros%20Torrent%2C%20consulto%20por%20un%20proyecto%20de%20arquitectura%20o%20constructora." target="_blank" rel="noopener noreferrer">
-Solicitar Asesoramiento Técnico
-</a>
-</section>
-
-<!-- CONSEJOS Y ASESORÍA -->
-<section id="asesoria" style="margin-top: 28px;">
-<div class="section-head">
-<div>
-<h2 class="section-title">Consejos y Asesoría para Mejores Decoraciones</h2>
-<p class="section-sub">Cómo elegir el macetero ideal según tu terraza, fachada o jardín.</p>
-</div>
-</div>
-<div class="tips-grid">
-<article class="tip-card">
-<span class="tip-tag">Terrazas &amp; Áticos</span>
-<h3>Usa jardineras lineales</h3>
-<p>Las jardineras rectangulares (100 a 120 cm de largo) delimitan espacios sin restar metros útiles.</p>
-</article>
-<article class="tip-card">
-<span class="tip-tag">Accesos &amp; Fachadas</span>
-<h3>Crea altura en entradas</h3>
-<p>Combina cubos de 80 cm con cónicos altos de 90 cm para enmarcar portales y porches con equilibrio.</p>
-</article>
-<article class="tip-card">
-<span class="tip-tag">Acabados</span>
-<h3>Contraste con el entorno</h3>
-<p>Blanco y gris suavizan fachadas oscuras; antracita y acero corten/óxido resaltan el verde natural.</p>
-</article>
-<article class="tip-card">
-<span class="tip-tag">Drenaje</span>
-<h3>Base de grava o arlita</h3>
-<p>Coloca 5 a 8 cm de drenaje en el fondo antes del sustrato para prolongar la vida de tus plantas.</p>
-</article>
-</div>
-</section>
-
-<!-- FOOTER EMPRESA -->
-<footer class="footer-box" id="contacto">
-<div>
-<h3 style="font-size:17px; font-weight:800; margin-bottom:6px;">Maceteros Torrent S.L.</h3>
-<p style="font-size:13px; color:var(--texto-suave); line-height:1.6;">
-<strong>CIF/NIF:</strong> B40629321 · Constituida el 03/12/2019<br />
-<strong>Dirección:</strong> Masía del Juez, Carrer dels Albarders, 5 · 46909 Torrent (Valencia, España)<br />
-<strong>Horario:</strong> Lunes a viernes, de 8:00 a 14:30 · <strong>Tel:</strong> +34 647 51 25 51
-</p>
-</div>
-<div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
-<a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=Carrer+dels+Albarders+5+Masia+del+Juez+Torrent+Valencia" target="_blank" rel="noopener noreferrer">Google Maps</a>
-<a class="btn btn-light" href="https://www.instagram.com/maceteros_levante/" target="_blank" rel="noopener noreferrer">@maceteros_levante</a>
-<a class="btn btn-green" href="https://wa.me/34647512551" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-</div>
-</footer>
+  <footer class="footer-box" id="empresa">
+    <div>
+      <h3 style="font-size:18px; font-weight:900; margin-bottom:6px;" id="footerTitle">TALAYA GARDEN S.L.</h3>
+      <p style="font-size:13px; color:var(--texto-suave); line-height:1.65;" id="footerInfo">
+        <strong>C/ Casas Colgadas 6, 16239, Casas Simarro (Cuenca)</strong><br />
+        <strong>Tel:</strong> 685 221 065 · <strong>Email:</strong> juanvicentetalaya@gmail.com
+      </p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+      <a class="btn btn-light" id="footerMail" href="mailto:juanvicentetalaya@gmail.com">Enviar correo</a>
+      <a class="btn btn-green" id="footerWa" href="https://wa.me/34685221065" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </footer>
 </main>
 
-  <!-- MODAL DETALLE DE PRODUCTO (CON CARRUSEL TÁCTIL INSTAGRAM) -->
-  <!-- MODAL DETALLE DE PRODUCTO AMPLIO Y EN HD -->
-<div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
-<div class="modal-box">
-<div class="modal-head">
-<div>
-<h3 id="mpTitulo"></h3>
-<small style="color:var(--texto-suave);" id="mpCategoria"></small>
-</div>
-<button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalProducto')">✕</button>
-</div>
-
-<div id="mpCarouselSlot"></div>
-      <div id="mpDims" class="p-dims" style="margin-bottom:10px;"></div>
-      <p id="mpDetalle" style="font-size:13px; color:var(--texto-suave); line-height:1.5; margin-bottom:12px;"></p>
-      <div id="mpDims" class="p-dims" style="margin-bottom:10px; font-size:12px;"></div>
-      <p id="mpDetalle" style="font-size:13.5px; color:var(--texto-suave); line-height:1.55; margin-bottom:14px;"></p>
-
-<div class="field">
-<label>Selecciona Color / Acabado</label>
-<div class="var-chips" id="mpColoresChips"></div>
-</div>
-
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px; gap:10px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
-<div>
-          <div style="font-size:19px; font-weight:800;" id="mpPrecio"></div>
-          <div style="font-size:22px; font-weight:800;" id="mpPrecio"></div>
-<small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small>
-</div>
-        <button type="button" class="btn btn-green" id="mpBtnAgregar">Añadir al carrito</button>
-        <button type="button" class="btn btn-green" id="mpBtnAgregar" style="padding:11px 18px;">Añadir al carrito</button>
-</div>
-</div>
-</div>
-
-<!-- MODAL CARRITO / CHECKOUT -->
+<!-- MODAL CARRITO -->
 <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
-    <div class="modal-box">
-    <div class="modal-box cart-box">
-<div class="modal-head">
-<h3>Tu Pedido — Maceteros Torrent S.L.</h3>
-<button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
-</div>
-<div id="cartItemsList"></div>
-<div id="cartTotalsBox" style="margin-top:10px; padding:10px; background:#F6F8F6; border-radius:10px; font-size:13px;"></div>
-
-<form id="formPedido" style="margin-top:14px;" onsubmit="enviarPedido(event)">
-<div class="grid-2">
-<div class="field"><label>Nombre o Empresa *</label><input type="text" id="cliNombre" required placeholder="Ej. Ana Gómez" /></div>
-<div class="field"><label>Teléfono / WhatsApp *</label><input type="tel" id="cliTelefono" required placeholder="+34 600 000 000" /></div>
-</div>
-<div class="field">
-<label>Modalidad de Entrega / Envío *</label>
-<select id="cliEntrega" onchange="renderCarrito()">
-<option value="Recogida en fábrica (Torrent)">Recogida en fábrica (Torrent, Valencia) — 0,00 €</option>
-<option value="Reparto Valencia">Reparto a domicilio en Valencia — 25,00 €</option>
-<option value="Envío Nacional Paletizado">Envío Nacional Especializado — 55,00 €</option>
-</select>
-</div>
-<div class="field">
-<label>Dirección de Envío / Código Postal (si aplica)</label>
-<input type="text" id="cliDireccion" placeholder="Calle, número, localidad y código postal..." />
-</div>
-<button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">
-Confirmar Pedido y Concretar por WhatsApp
-</button>
-<div class="status-msg" id="msgPedido"></div>
-</form>
-</div>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Pedido / Cotización</h3>
+      <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <form id="formPedido" style="margin-top:12px;" onsubmit="enviarPedido(event)">
+      <div class="grid-2">
+        <div class="field"><label>Nombre o Empresa *</label><input type="text" id="cliNombre" required /></div>
+        <div class="field"><label>Teléfono / WhatsApp *</label><input type="tel" id="cliTelefono" required /></div>
+      </div>
+      <div class="field"><label>Dirección / Obra</label><input type="text" id="cliDireccion" placeholder="Calle, localidad, CP..." /></div>
+      <button type="submit" class="btn btn-green" style="width:100%;">Registrar y Enviar por WhatsApp</button>
+      <div class="status-msg" id="msgPedido"></div>
+    </form>
+  </div>
 </div>
 
-<!-- MODAL PANEL ADMINISTRATIVO (SIN CLAVE) -->
+<!-- MODAL INVENTARIO / FOTOS -->
 <div class="modal-backdrop" id="modalAdmin">
-<div class="modal-box wide">
-<div class="modal-head">
-<h3>Panel Administrativo — Maceteros Torrent S.L.</h3>
-<button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3>Inventario, Fotos y Configuración — Talaya Garden</h3>
+      <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="btn btn-green btn-sm" type="button" onclick="cambiarTabAdmin('tabInvProd', this)">Productos y Fotos</button>
+      <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabInvCfg', this)">Leyenda y Datos</button>
+      <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabInvPed', this)">Pedidos</button>
+      <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabInvMov', this)">Movimientos</button>
+    </div>
+
+    <div class="admin-panel active" id="tabInvProd">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Rama</th><th>Modelo</th><th>Medidas / Detalle</th><th>Precio (€)</th><th>Stock</th><th>Foto</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="adminProdBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-panel" id="tabInvCfg">
+      <form onsubmit="guardarConfigAdmin(event)">
+        <div class="grid-2">
+          <div class="field"><label>Nombre Empresa</label><input type="text" id="cfgNombre" /></div>
+          <div class="field"><label>Teléfono</label><input type="text" id="cfgTelefono" /></div>
+          <div class="field"><label>Email</label><input type="text" id="cfgEmail" /></div>
+          <div class="field"><label>WhatsApp (sin +)</label><input type="text" id="cfgWa" /></div>
+        </div>
+        <div class="field"><label>Dirección</label><input type="text" id="cfgDireccion" /></div>
+        <div class="field"><label>Leyenda / Quiénes Somos</label><textarea id="cfgLeyenda" rows="4"></textarea></div>
+        <button type="submit" class="btn btn-green">Guardar Leyenda y Datos</button>
+        <div class="status-msg" id="msgCfg"></div>
+      </form>
+    </div>
+
+    <div class="admin-panel" id="tabInvPed">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Detalle</th><th>Total (€)</th><th>Estado</th></tr></thead>
+          <tbody id="adminPedBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-panel" id="tabInvMov">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Ref</th><th>Código</th><th>Tipo</th><th>Cant.</th><th>Stock Ant → Nuevo</th><th>Motivo</th></tr></thead>
+          <tbody id="adminMovBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="admin-tabs">
-<button class="btn btn-green btn-sm" type="button" onclick="cambiarTabAdmin('tabCatalogo', this)">Catálogo y Precios</button>
-<button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos y Envíos</button>
-<button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabInventario', this)">Inventario en Tiempo Real</button>
-<button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
-</div>
-
-<!-- TAB 1: CATÁLOGO, PORTADA Y SUBIDA UNIFICADA DE 3 FOTOS -->
-<div class="admin-panel active" id="tabCatalogo">
-<div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
-<div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada Principal (se guarda en Google Drive)</div>
-<div class="grid-2" style="align-items:end;">
-<div class="field" style="margin-bottom:0;">
-<label>Subir portada a Google Drive</label>
-<input type="file" accept="image/*" onchange="subirPortadaDrive(this)" />
-</div>
-<div class="field" style="margin-bottom:0; display:flex; gap:6px;">
-<input type="text" id="cfgPortadaUrl" placeholder="URL de portada en Drive (o portada.jpg)" />
-<button type="button" class="btn btn-green btn-sm" onclick="guardarPortadaAdmin()">Guardar</button>
-</div>
-</div>
-<div class="status-msg" id="msgAdminPortada"></div>
-</div>
-
-<div id="editorProductoBox" style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
-<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-<strong id="modoEditorLabel" style="font-size:13.5px; color:var(--verde);">Nuevo Producto / Edición</strong>
-<span id="soloFotosBadge" class="badge b-warn" style="display:none;">Modo Edición de Fotos (conserva precio, costo y stock)</span>
-</div>
-
-<div class="grid-2">
-<div class="field"><label>ID (vacío = nuevo)</label><input type="text" id="prodId" placeholder="Automático" /></div>
-<div class="field">
-<label>Categoría</label>
-<select id="prodCategoria">
-<option>Terrazas &amp; Áticos</option>
-<option>Accesos &amp; Fachadas</option>
-<option>Interiores &amp; Oficinas</option>
-<option>Gran Tamaño XL</option>
-<option>Jardineras Modulares</option>
-</select>
-</div>
-<div class="field"><label>Nombre del Producto *</label><input type="text" id="prodNombre" placeholder="Ej. Jardinera Rectangular Hormigón" /></div>
-<div class="field"><label>Material</label><input type="text" id="prodMaterial" placeholder="Ej. Hormigón Alveolar / Acero Corten" /></div>
-</div>
-
-<div class="grid-3">
-<div class="field"><label>Ancho (cm) *</label><input type="number" min="0" id="prodAncho" placeholder="40" /></div>
-<div class="field"><label>Alto (cm) *</label><input type="number" min="0" id="prodAlto" placeholder="50" /></div>
-<div class="field"><label>Largo (cm) *</label><input type="number" min="0" id="prodLargo" placeholder="120" /></div>
-</div>
-
-<div class="grid-3">
-<div class="field"><label>Costo Fabricación/Compra (€) *</label><input type="number" step="0.01" min="0" id="prodCosto" placeholder="75.00" /></div>
-<div class="field"><label>Precio de Venta (€) *</label><input type="number" step="0.01" min="0" id="prodPrecio" placeholder="145.00" /></div>
-<div class="field"><label>Stock Disponible *</label><input type="number" step="1" min="0" id="prodStock" placeholder="10" /></div>
-</div>
-
-<div class="grid-2">
-<div class="field"><label>Colores (separados por coma)</label><input type="text" id="prodColores" value="Blanco, Gris, Antracita, Óxido" /></div>
-<div class="field"><label>Descripción breve</label><input type="text" id="prodDetalle" placeholder="Uso recomendado, resistencia..." /></div>
-</div>
-
-<div class="field">
-<label>Fotos del Producto (sube hasta 3 fotos juntas en un solo clic)</label>
-<div style="background:#FFFFFF; border:1.5px dashed var(--verde); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-<div>
-<div style="font-size:13px; font-weight:800; color:var(--verde);">Subir 1, 2 o 3 fotos a la vez a Google Drive</div>
-<div style="font-size:11.5px; color:var(--texto-suave);">Funciona igual para productos nuevos o al editar uno ya cargado.</div>
-</div>
-<input type="file" id="prodFotosMultiples" accept="image/*" multiple onchange="subirTresFotosDeUnaVez(this)" style="max-width:280px; font-size:12px; padding:6px; background:#F4F7F5; border:1px solid #C9D8CC; border-radius:8px; cursor:pointer;" />
-</div>
-
-<div class="grid-3">
-<div class="photo-slot" id="slotCard1">
-<div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-<span class="badge b-in" id="badgeSlot1">PORTADA (1)</span>
-<button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button>
-</div>
-<div class="photo-slot-preview" id="prevImg1">Foto 1 (Portada)</div>
-<input type="hidden" id="prodImagen1" />
-</div>
-
-<div class="photo-slot" id="slotCard2">
-<div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-<span class="badge b-warn" id="badgeSlot2">FOTO 2</span>
-<button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(2)">Hacer Portada</button>
-</div>
-<div class="photo-slot-preview" id="prevImg2">Foto 2 (Carrusel)</div>
-<input type="hidden" id="prodImagen2" />
-</div>
-
-<div class="photo-slot" id="slotCard3">
-<div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-<span class="badge b-warn" id="badgeSlot3">FOTO 3</span>
-<button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(3)">Hacer Portada</button>
-</div>
-<div class="photo-slot-preview" id="prevImg3">Foto 3 (Carrusel)</div>
-<input type="hidden" id="prodImagen3" />
-</div>
-</div>
-</div>
-
-<div style="display:flex; gap:8px; flex-wrap:wrap;">
-<button type="button" class="btn btn-green" onclick="guardarProductoAdmin()">Guardar Producto</button>
-<button type="button" class="btn btn-light" onclick="limpiarFormProd()">Limpiar</button>
-</div>
-<div class="status-msg" id="msgAdminProd"></div>
-</div>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>ID</th><th>Producto</th><th>Medidas (An×Al×La)</th><th>Fotos</th><th>Costo (€)</th><th>Venta (€)</th><th>Margen</th><th>Stock</th><th>Acciones</th></tr>
-</thead>
-<tbody id="adminProdBody"></tbody>
-</table>
-</div>
-</div>
-
-<!-- TAB 2: PEDIDOS Y ENVÍOS -->
-<div class="admin-panel" id="tabPedidos">
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>Pedido</th><th>Fecha</th><th>Cliente / Teléfono</th><th>Envío y Dirección</th><th>Detalle</th><th>Total (€)</th><th>Estado / Acciones</th></tr>
-</thead>
-<tbody id="adminPedBody"></tbody>
-</table>
-</div>
-</div>
-
-<!-- TAB 3: INVENTARIO EN TIEMPO REAL -->
-<div class="admin-panel" id="tabInventario">
-<div class="kpi-grid" id="invKpiGrid"></div>
-<h4 style="font-size:14px; font-weight:800; margin-bottom:8px;">Movimientos de Inventario (DEBE / HABER)</h4>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Stock Ant. → Nuevo</th><th>Motivo</th></tr>
-</thead>
-<tbody id="adminMovBody"></tbody>
-</table>
-</div>
-</div>
-
-<!-- TAB 4: BALANCE Y GANANCIAS -->
-<div class="admin-panel" id="tabBalance">
-<div class="kpi-grid" id="balKpiGrid"></div>
-<h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Rentabilidad por Pedido</h4>
-<div class="table-wrap" style="margin-bottom:16px;">
-<table>
-<thead>
-<tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Envío (€)</th><th>Ingreso (€)</th><th>Costo (€)</th><th>Ganancia Neta (€)</th><th>Estado</th></tr>
-</thead>
-<tbody id="balVentasBody"></tbody>
-</table>
-</div>
-<h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Lotes / Inversiones Registradas (DEBE)</h4>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Unidades</th><th>Costo Unit. (€)</th><th>Inversión Total (€)</th></tr>
-</thead>
-<tbody id="balComprasBody"></tbody>
-</table>
-</div>
-</div>
-</div>
+<!-- MODAL EDITAR / SUBIR FOTO -->
+<div class="modal-backdrop" id="modalEditar" onclick="if(event.target.id==='modalEditar')cerrarModal('modalEditar')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="editTitulo">Editar Referencia</h3>
+      <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalEditar')">✕</button>
+    </div>
+    <form onsubmit="guardarEdicionProducto(event)">
+      <input type="hidden" id="editId" />
+      <div class="grid-2">
+        <div class="field"><label>Rama / Familia</label><input type="text" id="editCat" required /></div>
+        <div class="field"><label>Modelo</label><input type="text" id="editNombre" required /></div>
+        <div class="field"><label>Precio (€)</label><input type="number" step="0.01" id="editPrecio" /></div>
+        <div class="field"><label>Costo (€)</label><input type="number" step="0.01" id="editCosto" /></div>
+        <div class="field"><label>Stock</label><input type="number" id="editStock" /></div>
+        <div class="field"><label>Subir Foto a Drive</label><input type="file" accept="image/*" id="editFile" onchange="subirFotoDrive(this)" /></div>
+      </div>
+      <div class="field"><label>Detalle / Medidas</label><input type="text" id="editDetalle" /></div>
+      <div class="field"><label>URL Imagen Principal</label><input type="text" id="editImg1" /></div>
+      <button type="submit" class="btn btn-green" style="width:100%;">Guardar en Google Sheets</button>
+      <div class="status-msg" id="msgEdit"></div>
+    </form>
+  </div>
 </div>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzFIV_XZzCQBTh9NWm1ZQh0Hn0iCtyIjQH6mOEatyPe-CX2hWTpnDrRrMgsMW25F5I/exec";
-const WA_EMPRESA = "34647512551";
-
-const COLORES_HEX = {
-"blanco": "#F4F4F2",
-"gris": "#9E9E9B",
-"beige medio": "#B9AD99",
-"antracita": "#3A3B3C",
-"oxido": "#8B4A2B",
-"óxido": "#8B4A2B",
-"acero corten": "#8B4A2B",
-"azul": "#1B3B73",
-"negro": "#1D1F1E"
-};
-
-const COSTOS_ENVIO = {
-"Recogida en fábrica (Torrent)": 0,
-"Reparto Valencia": 25,
-"Envío Nacional Paletizado": 55
-};
-
-function postAppsScript(payloadObj) {
-return fetch(API_URL, {
-method: "POST",
-redirect: "follow",
-headers: { "Content-Type": "text/plain;charset=utf-8" },
-body: JSON.stringify(payloadObj)
-}).then(async (res) => {
-const txt = await res.text();
-try {
-return JSON.parse(txt);
-} catch (_) {
-throw new Error("Respuesta no válida de Apps Script. Verifica que el acceso sea 'Cualquier persona'.");
-}
-});
-}
-
-function prepararImagenParaDrive(file, maxLado = 2048, calidad = 0.94) {
-return new Promise((resolve, reject) => {
-const reader = new FileReader();
-reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
-reader.onload = () => {
-const dataUrl = String(reader.result || "");
-const img = new Image();
-img.onload = () => {
-try {
-let w = img.naturalWidth || img.width;
-let h = img.naturalHeight || img.height;
-if (w > maxLado || h > maxLado) {
-const ratio = Math.min(maxLado / w, maxLado / h);
-w = Math.round(w * ratio);
-h = Math.round(h * ratio);
-}
-const canvas = document.createElement("canvas");
-canvas.width = w;
-canvas.height = h;
-const ctx = canvas.getContext("2d");
-ctx.imageSmoothingEnabled = true;
-ctx.imageSmoothingQuality = "high";
-ctx.drawImage(img, 0, 0, w, h);
-
-const esPng = file.type === "image/png";
-const esWebp = file.type === "image/webp";
-const outMime = esPng ? "image/png" : (esWebp ? "image/webp" : "image/jpeg");
-const extSalida = esPng ? ".png" : (esWebp ? ".webp" : ".jpg");
-const outDataUrl = canvas.toDataURL(outMime, calidad);
-const base64 = outDataUrl.split(",")[1] || "";
-const cleanName = (file.name || "imagen").replace(/\.[^.]+$/, "") + extSalida;
-resolve({ base64, mimeType: outMime, fileName: cleanName });
-} catch (_) {
-resolve({
-base64: dataUrl.split(",")[1] || "",
-mimeType: file.type || "image/jpeg",
-fileName: file.name || `img_${Date.now()}.jpg`
-});
-}
-};
-img.onerror = () => {
-resolve({
-base64: dataUrl.split(",")[1] || "",
-mimeType: file.type || "image/jpeg",
-fileName: file.name || `img_${Date.now()}.jpg`
-});
-};
-img.src = dataUrl;
-};
-reader.readAsDataURL(file);
-});
-}
-
-async function subirArchivoBase64(file, maxLado = 2048) {
-const prep = await prepararImagenParaDrive(file, maxLado, 0.94);
-if (!prep.base64) throw new Error("El archivo está vacío.");
-const data = await postAppsScript({
-action: "subirImagen",
-fileName: prep.fileName,
-mimeType: prep.mimeType,
-base64Data: prep.base64
-});
-if (!data.ok || !data.url) throw new Error(data.error || "No se pudo guardar la imagen en Google Drive.");
-return data.url;
-}
-
-function generarSvgMacetero(forma, colorBase, varianteFondo = 0) {
-const c1 = colorBase || "#9A9D99";
-const c2 = colorBase === "#F4F4F2" ? "#DCDFD9" : (colorBase === "#8B4A2B" ? "#6B351C" : "#2B2F2D");
-const fondos = [
-["#ECEEEB", "#E2E5E1", "#CFD4CE"],
-["#F2EFE9", "#E6E0D6", "#D4CCC0"],
-["#E9ECEF", "#DCE2E7", "#C8D0D7"]
-];
-const f = fondos[varianteFondo % fondos.length];
-let pieza = "";
-
-if (forma === "rectangular") {
-pieza = `
-         <ellipse cx="200" cy="126" rx="108" ry="26" fill="#436345"/>
-         <ellipse cx="145" cy="118" rx="45" ry="28" fill="#527854"/>
-         <ellipse cx="255" cy="120" rx="48" ry="26" fill="#365238"/>
-         <polygon points="82,135 318,135 310,238 90,238" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-         <polygon points="318,135 338,125 328,225 310,238" fill="${c2}" opacity="0.72"/>
-         <polygon points="82,135 318,135 338,125 104,125" fill="#FFFFFF" opacity="0.22"/>`;
-} else if (forma === "cubo") {
-pieza = `
-         <ellipse cx="200" cy="108" rx="68" ry="38" fill="#3B5B3E"/>
-         <ellipse cx="170" cy="116" rx="38" ry="28" fill="#527854"/>
-         <ellipse cx="232" cy="114" rx="40" ry="30" fill="#2E4A31"/>
-         <polygon points="122,124 278,124 278,242 122,242" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-         <polygon points="278,124 304,110 304,226 278,242" fill="${c2}" opacity="0.78"/>
-         <polygon points="122,124 278,124 304,110 148,110" fill="#FFFFFF" opacity="0.2"/>`;
-} else if (forma === "cilindro") {
-pieza = `
-         <ellipse cx="200" cy="102" rx="60" ry="42" fill="#3E5F41"/>
-         <ellipse cx="176" cy="112" rx="34" ry="28" fill="#547B56"/>
-         <ellipse cx="226" cy="110" rx="34" ry="28" fill="#2E4A31"/>
-         <rect x="134" y="122" width="132" height="114" rx="18" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-         <ellipse cx="200" cy="124" rx="66" ry="12" fill="${c2}" opacity="0.35"/>
-         <ellipse cx="200" cy="236" rx="64" ry="10" fill="${c2}" opacity="0.25"/>`;
-} else if (forma === "conico") {
-pieza = `
-         <ellipse cx="200" cy="96" rx="54" ry="36" fill="#3A593C"/>
-         <ellipse cx="178" cy="106" rx="28" ry="26" fill="#537A55"/>
-         <ellipse cx="224" cy="104" rx="30" ry="24" fill="#2C452F"/>
-         <polygon points="138,116 262,116 238,244 162,244" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-         <ellipse cx="200" cy="116" rx="62" ry="10" fill="${c2}" opacity="0.35"/>`;
-} else {
-pieza = `
-         <ellipse cx="200" cy="128" rx="126" ry="24" fill="#3F6041"/>
-         <ellipse cx="130" cy="120" rx="44" ry="26" fill="#567C58"/>
-         <ellipse cx="270" cy="122" rx="46" ry="24" fill="#2F4C32"/>
-         <rect x="64" y="138" width="272" height="96" rx="4" fill="${c1}" stroke="#1E211F" stroke-opacity="0.14"/>
-         <line x1="154" y1="138" x2="154" y2="234" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>
-         <line x1="246" y1="138" x2="246" y2="234" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>`;
-}
-
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-       <defs>
-         <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-           <stop offset="0%" stop-color="${f[0]}"/>
-           <stop offset="68%" stop-color="${f[1]}"/>
-           <stop offset="100%" stop-color="${f[2]}"/>
-         </linearGradient>
-       </defs>
-        <rect width="400" height="300" fill="url(#bg)"/>
-        <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.4"/>
-        <ellipse cx="200" cy="244" rx="112" ry="14" fill="#1C201E" opacity="0.18"/>
-        ${pieza}
-        <g transform="scale(2)">
-          <rect width="400" height="300" fill="url(#bg)"/>
-          <rect x="0" y="216" width="400" height="84" fill="#C7CCC6" opacity="0.4"/>
-          <ellipse cx="200" cy="244" rx="112" ry="14" fill="#1C201E" opacity="0.18"/>
-          ${pieza}
-        </g>
-     </svg>`;
-
-return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-
-const CATALOGO_10 = [
-{ id: "mac1", categoria: "Terrazas & Áticos", nombre: "Jardinera Rectangular Hormigón Ámbar", material: "Hormigón Alveolar", detalle: "Ideal para delimitar terrazas, áticos y barandillas con máxima estabilidad frente al viento.", ancho_cm: 40, alto_cm: 50, largo_cm: 120, colores: ["Gris", "Óxido", "Antracita", "Blanco"], costo_eur: 72, precio_eur: 145, stock: 12, imagen_url: "p11.webp", imagen_url2: "p12.webp", imagen_url3: "p13.webp", forma_svg: "rectangular", activo: true },
-{ id: "mac2", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Esmeralda Corten", material: "Hormigón Acabado Óxido", detalle: "Cubo arquitectónico de gran porte para entradas de chalets, patios y fachadas modernas.", ancho_cm: 80, alto_cm: 80, largo_cm: 80, colores: ["Óxido", "Antracita", "Gris", "Negro"], costo_eur: 110, precio_eur: 210, stock: 8, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cubo", activo: true },
-{ id: "mac3", categoria: "Interiores & Oficinas", nombre: "Macetero Cilíndrico XL Zircón Blanco", material: "Hormigón Blanco Pulido", detalle: "Diseño cilíndrico recto y luminoso, perfecto para halls, oficinas y porches.", ancho_cm: 70, alto_cm: 90, largo_cm: 70, colores: ["Blanco", "Gris", "Beige Medio", "Antracita"], costo_eur: 62, precio_eur: 125, stock: 15, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cilindro", activo: true },
-{ id: "mac4", categoria: "Jardineras Modulares", nombre: "Jardinera Modular Carey para Fachadas", material: "Hormigón Arquitectónico", detalle: "Sistema modular continuo para cerramientos de hostelería, comunidades y fachadas comerciales.", ancho_cm: 45, alto_cm: 50, largo_cm: 150, colores: ["Antracita", "Gris", "Óxido", "Blanco"], costo_eur: 95, precio_eur: 185, stock: 10, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "modular", activo: true },
-{ id: "mac5", categoria: "Accesos & Fachadas", nombre: "Macetero Cónico Alto Ónix", material: "Hormigón Reforzado", detalle: "Estilizado macetero cónico de 90 cm de altura para enmarcar puertas principales y piscinas.", ancho_cm: 58, alto_cm: 90, largo_cm: 58, colores: ["Gris", "Antracita", "Blanco", "Óxido"], costo_eur: 78, precio_eur: 155, stock: 9, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "conico", activo: true },
-{ id: "mac6", categoria: "Terrazas & Áticos", nombre: "Jardinera Compacta Azabache", material: "Hormigón Aligerado", detalle: "Formato compacto pensado para balcones, pasillos y terrazas urbanas con limitación de peso.", ancho_cm: 35, alto_cm: 40, largo_cm: 80, colores: ["Antracita", "Blanco", "Gris"], costo_eur: 48, precio_eur: 98, stock: 18, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "rectangular", activo: true },
-{ id: "mac7", categoria: "Gran Tamaño XL", nombre: "Macetero Cúbico Diamante 60", material: "Hormigón Arquitectónico", detalle: "Proporción equilibrada para arbustos, olivos jóvenes y proyectos de paisajismo residencial.", ancho_cm: 60, alto_cm: 60, largo_cm: 60, colores: ["Beige Medio", "Blanco", "Gris", "Antracita"], costo_eur: 68, precio_eur: 138, stock: 11, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cubo", activo: true },
-{ id: "mac8", categoria: "Interiores & Oficinas", nombre: "Macetero Redondo Rubí", material: "Hormigón Liso", detalle: "Boca ancha ideal para plantas frondosas de interior o patios con luz natural.", ancho_cm: 60, alto_cm: 55, largo_cm: 60, colores: ["Blanco", "Beige Medio", "Gris", "Negro"], costo_eur: 54, precio_eur: 112, stock: 14, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "cilindro", activo: true },
-{ id: "mac9", categoria: "Accesos & Fachadas", nombre: "Macetero Piramidal Ágata", material: "Hormigón Reforzado", detalle: "Base cuadrada con caída elegante, ideal para entradas de hoteles, oficinas y viviendas.", ancho_cm: 45, alto_cm: 85, largo_cm: 45, colores: ["Negro", "Antracita", "Blanco", "Óxido"], costo_eur: 70, precio_eur: 142, stock: 7, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "conico", activo: true },
-{ id: "mac10", categoria: "Jardineras Modulares", nombre: "Jardinera Separadora Turquesa", material: "Hormigón Texturizado", detalle: "Jardinera robusta para separación de terrazas de restaurantes y zonas comunes.", ancho_cm: 40, alto_cm: 55, largo_cm: 100, colores: ["Óxido", "Gris", "Antracita", "Blanco"], costo_eur: 80, precio_eur: 160, stock: 10, imagen_url: "", imagen_url2: "", imagen_url3: "", forma_svg: "modular", activo: true }
-];
+const HEX = { Blanco: "#F4F4F2", Gris: "#9E9E9B", "Beige Medio": "#C4B59E", Antracita: "#3B3E3C", "Óxido": "#8B4A2B", Azul: "#264B7A", Negro: "#1A1D1B", Ocre: "#B8863B", Natural: "#C9C2B6" };
 
 let state = {
-config: { portada_url: "" },
-productos: [],
-pedidos: [],
-movimientos: [],
-compras: [],
-categoriaActiva: "Todos",
-carrito: [],
-prodModal: null,
-colorSel: "",
-editandoSoloFotos: false
+  config: {
+    nombre_tienda: "TALAYA GARDEN S.L.",
+    subtitulo_tienda: "Prefabricados de Hormigón · Catálogo 2026",
+    leyenda_intro: "",
+    direccion_empresa: "C/ Casas Colgadas 6, 16239, Casas Simarro (Cuenca)",
+    telefono: "685 221 065",
+    email_contacto: "juanvicentetalaya@gmail.com",
+    whatsapp_numero: "34685221065"
+  },
+  productos: [],
+  pedidos: [],
+  movimientos: [],
+  ramaActiva: "Todos",
+  carrito: []
 };
 
-const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 const fmtEur = n => Number(n || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-const hexColor = c => COLORES_HEX[norm(c)] || "#8E9490";
 
-function obtenerFotosProducto(p) {
-const reales = [p.imagen_url, p.imagen_url2, p.imagen_url3]
-.map(u => String(u || "").trim())
-.filter(Boolean);
-if (reales.length > 0) return reales;
-
-const forma = p.forma_svg || (p.largo_cm > p.ancho_cm * 1.4 ? "rectangular" : (p.alto_cm > p.ancho_cm * 1.2 ? "conico" : "cubo"));
-const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Gris", "Óxido", "Antracita"];
-return [0, 1, 2].map(idx => generarSvgMacetero(forma, hexColor(cols[idx % cols.length]), idx));
-}
-
-function aplicarPortadaHero() {
-const hero = document.getElementById("heroPortada");
-if (!hero) return;
-const url = (state.config && state.config.portada_url && String(state.config.portada_url).trim()) || "portada.jpg";
-const isMobile = window.innerWidth <= 820;
-const grad = isMobile
-? "linear-gradient(180deg, rgba(22, 26, 24, 0.8) 0%, rgba(22, 26, 24, 0.62) 100%)"
-: "linear-gradient(95deg, rgba(22, 26, 24, 0.9) 0%, rgba(26, 31, 28, 0.72) 45%, rgba(26, 31, 28, 0.14) 100%)";
-hero.style.backgroundImage = `${grad}, url('${url}')`;
-}
-
-function construirHtmlCarrusel(fotos, altTexto, idPrefix, opts = {}) {
-const varias = fotos.length > 1;
-const extraClass = opts.isModal ? "modal-carousel" : "";
-const stockPill = opts.stockPillHtml || "";
-const clickHandler = opts.onClickSlide ? `data-open-prod="${esc(opts.onClickSlide)}"` : "";
-
-return `
-       <div class="ig-carousel ${extraClass}" data-ig-carousel="${esc(idPrefix)}">
-         ${varias ? `<span class="ig-counter" id="cnt-${esc(idPrefix)}">1 / ${fotos.length}</span>` : ""}
-         ${stockPill}
-         ${varias ? `<button type="button" class="ig-nav prev" aria-label="Anterior" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', -1)">‹</button>` : ""}
-         <div class="ig-track" id="trk-${esc(idPrefix)}" ${clickHandler}>
-            ${fotos.map((u, idx) => `<div class="ig-slide"><img src="${esc(u)}" alt="${esc(altTexto)} ${idx + 1}" loading="lazy" /></div>`).join("")}
-            ${fotos.map((u, idx) => `<div class="ig-slide"><img src="${esc(u)}" alt="${esc(altTexto)} ${idx + 1}" loading="${opts.isModal ? "eager" : "lazy"}" decoding="async" /></div>`).join("")}
-         </div>
-         ${varias ? `<button type="button" class="ig-nav next" aria-label="Siguiente" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', 1)">›</button>` : ""}
-         ${varias ? `<div class="ig-dots" id="dots-${esc(idPrefix)}">
-           ${fotos.map((_, idx) => `<button type="button" class="ig-dot ${idx === 0 ? "active" : ""}" aria-label="Foto ${idx + 1}" onclick="event.stopPropagation();irAFotoCarrusel('${esc(idPrefix)}', ${idx})"></button>`).join("")}
-         </div>` : ""}
-       </div>`;
-}
-
-function actualizarPuntosCarrusel(idPrefix, idx) {
-const dots = document.querySelectorAll(`#dots-${CSS.escape(idPrefix)} .ig-dot`);
-dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-const cnt = document.getElementById(`cnt-${idPrefix}`);
-if (cnt && dots.length) cnt.textContent = `${idx + 1} / ${dots.length}`;
-}
-
-function irAFotoCarrusel(idPrefix, idx) {
-const track = document.getElementById(`trk-${idPrefix}`);
-if (!track) return;
-const total = track.children.length;
-if (!total) return;
-const clamped = Math.max(0, Math.min(total - 1, idx));
-track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
-actualizarPuntosCarrusel(idPrefix, clamped);
-}
-
-function moverCarrusel(idPrefix, delta) {
-const track = document.getElementById(`trk-${idPrefix}`);
-if (!track) return;
-const total = track.children.length;
-if (total <= 1) return;
-const w = track.clientWidth || 1;
-const cur = Math.round(track.scrollLeft / w);
-const next = (cur + delta + total) % total;
-irAFotoCarrusel(idPrefix, next);
-}
-
-function activarCarruseles(scopeEl) {
-const root = scopeEl || document;
-root.querySelectorAll(".ig-track").forEach(track => {
-if (track.dataset.bound) return;
-track.dataset.bound = "1";
-const idPrefix = track.id.replace(/^trk-/, "");
-
-track.addEventListener("scroll", () => {
-const w = track.clientWidth || 1;
-const idx = Math.round(track.scrollLeft / w);
-actualizarPuntosCarrusel(idPrefix, idx);
-}, { passive: true });
-
-let isDown = false, moved = false, startX = 0, startScroll = 0;
-track.addEventListener("pointerdown", e => {
-if (e.pointerType !== "mouse" || e.button !== 0) return;
-isDown = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
-track.classList.add("dragging");
-});
-track.addEventListener("pointermove", e => {
-if (!isDown) return;
-const dx = e.clientX - startX;
-if (Math.abs(dx) > 6) moved = true;
-track.scrollLeft = startScroll - dx;
-});
-const finishDrag = () => {
-if (!isDown) return;
-isDown = false;
-track.classList.remove("dragging");
-const w = track.clientWidth || 1;
-irAFotoCarrusel(idPrefix, Math.round(track.scrollLeft / w));
-};
-track.addEventListener("pointerup", finishDrag);
-track.addEventListener("pointerleave", finishDrag);
-track.addEventListener("click", () => {
-if (moved) { moved = false; return; }
-const prodId = track.dataset.openProd;
-if (prodId) abrirProducto(prodId);
-});
-});
-}
-
-function textoMedidas(p) {
-return `Ancho: ${p.ancho_cm || 0} cm · Alto: ${p.alto_cm || 0} cm · Largo: ${p.largo_cm || 0} cm`;
+function svgFallback(p) {
+  const fill = p.categoria === "Pavimento y Relieves" ? "#8B4A2B" : "#2B6E24";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ECEFEB"/><rect x="85" y="72" width="230" height="156" rx="14" fill="#D5DBD6" stroke="${fill}" stroke-width="4"/><text x="200" y="138" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#1A1D1B">${esc(p.nombre)}</text><text x="200" y="172" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="${fill}">COD ${esc(p.id)} · SUBIR FOTO</text></svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
 async function cargarCatalogo(nocache = false) {
-try {
-const res = await fetch(`${API_URL}?action=getCatalogo${nocache ? "&nocache=1" : ""}&_t=${Date.now()}`, { cache: "no-store" });
-const data = await res.json();
-if (data.ok) {
-if (data.config) state.config = { ...state.config, ...data.config };
-if (Array.isArray(data.productos) && data.productos.length > 0) {
-            // Fusiona por ID para conservar los 10 productos base si la hoja tiene menos filas
-const porId = new Map();
-CATALOGO_10.forEach(base => porId.set(String(base.id), { ...base }));
-data.productos.forEach(srv => {
-const prev = porId.get(String(srv.id));
-porId.set(String(srv.id), prev ? { ...prev, ...srv } : srv);
-});
-state.productos = Array.from(porId.values());
-} else {
-state.productos = CATALOGO_10.slice();
-}
-} else {
-state.productos = CATALOGO_10.slice();
-}
-} catch (_) {
-state.productos = CATALOGO_10.slice();
-}
-aplicarPortadaHero();
-renderCategorias();
-renderCatalogo();
-actualizarBadge();
+  try {
+    const res = await fetch(`${API_URL}?action=getCatalogo${nocache ? "&nocache=1" : ""}&_t=${Date.now()}`, { cache: "no-store" });
+    const data = await res.json();
+    if (data && data.ok) {
+      if (data.config) state.config = Object.assign({}, state.config, data.config);
+      if (Array.isArray(data.productos)) state.productos = data.productos;
+    }
+  } catch (_) {}
+  aplicarConfigUI();
+  renderRamasBar();
+  renderCatalogo();
+  renderAdminProductos();
 }
 
-function renderCategorias() {
-const cats = ["Todos", ...Array.from(new Set(state.productos.map(p => p.categoria || "Terrazas & Áticos")))];
-document.getElementById("catsRow").innerHTML = cats.map(c =>
-`<button type="button" class="qcat-btn ${c === state.categoriaActiva ? "active" : ""}" onclick="state.categoriaActiva='${esc(c)}';renderCategorias();renderCatalogo();">${esc(c)}</button>`
-).join("");
+function aplicarConfigUI() {
+  const c = state.config;
+  document.getElementById("brandName").textContent = c.nombre_tienda || "TALAYA GARDEN S.L.";
+  document.getElementById("brandSub").textContent = c.subtitulo_tienda || "Prefabricados de Hormigón · Catálogo 2026";
+  document.getElementById("introTitle").textContent = c.nombre_tienda || "Talaya Garden S.L.";
+  if (c.leyenda_intro) document.getElementById("introLeyenda").textContent = c.leyenda_intro;
+  document.getElementById("introDatos").innerHTML = `
+    <div style="font-weight:900; color:var(--verde); margin-bottom:6px; font-size:12px; letter-spacing:0.6px; text-transform:uppercase;">Datos de la Empresa</div>
+    <div><strong>Dirección:</strong> ${esc(c.direccion_empresa)}</div>
+    <div><strong>Teléfono:</strong> ${esc(c.telefono || "685 221 065")}</div>
+    <div><strong>Email:</strong> ${esc(c.email_contacto)}</div>`;
+  document.getElementById("footerTitle").textContent = c.nombre_tienda || "TALAYA GARDEN S.L.";
+  document.getElementById("footerInfo").innerHTML = `<strong>${esc(c.direccion_empresa)}</strong><br/><strong>Tel:</strong> ${esc(c.telefono || "685 221 065")} · <strong>Email:</strong> ${esc(c.email_contacto)}`;
+  document.getElementById("footerMail").href = `mailto:${c.email_contacto || "juanvicentetalaya@gmail.com"}`;
+  const wa = String(c.whatsapp_numero || "34685221065").replace(/\D/g, "");
+  document.getElementById("footerWa").href = `https://wa.me/${wa}`;
+  if (c.portada_url) {
+    document.getElementById("heroWrap").style.backgroundImage = `linear-gradient(95deg, rgba(26, 29, 27, 0.92) 0%, rgba(43, 110, 36, 0.65) 55%, rgba(26, 29, 27, 0.35) 100%), url('${c.portada_url}')`;
+  }
+  if (c.logo_url) {
+    document.getElementById("brandIcon").innerHTML = `<img src="${esc(c.logo_url)}" alt="Logo" />`;
+  }
+}
+
+function renderRamasBar() {
+  const ramas = ["Todos", ...Array.from(new Set(state.productos.map(p => p.categoria || "General")))];
+  document.getElementById("catsRow").innerHTML = ramas.map(r =>
+    `<button type="button" class="qcat-btn ${r === state.ramaActiva ? "active" : ""}" onclick="state.ramaActiva='${esc(r)}';renderRamasBar();renderCatalogo();">${esc(r)}</button>`
+  ).join("");
 }
 
 function renderCatalogo() {
-const q = norm(document.getElementById("searchInput").value);
-const list = state.productos.filter(p => {
-if (String(p.activo).toUpperCase() === "FALSE") return false;
-if (state.categoriaActiva !== "Todos" && p.categoria !== state.categoriaActiva) return false;
-if (!q) return true;
-return norm(`${p.nombre} ${p.categoria} ${p.material} ${p.detalle} ${p.ancho_cm} ${p.alto_cm} ${p.largo_cm}`).includes(q);
-});
+  const q = norm(document.getElementById("searchInput").value);
+  const filtrados = state.productos.filter(p => {
+    if (state.ramaActiva !== "Todos" && (p.categoria || "General") !== state.ramaActiva) return false;
+    if (!q) return true;
+    return norm(`${p.id} ${p.nombre} ${p.categoria} ${p.detalle} ${p.ancho_cm}x${p.alto_cm}x${p.largo_cm}`).includes(q);
+  });
 
-const grid = document.getElementById("gridProductos");
-if (!list.length) {
-grid.innerHTML = `<p style="color:var(--texto-suave);">No se encontraron maceteros con ese filtro.</p>`;
-return;
+  document.getElementById("resumenCatalogo").textContent = `${filtrados.length} referencias cargadas desde Google Sheets.`;
+
+  const grupos = new Map();
+  filtrados.forEach(p => {
+    const rama = p.categoria || "General";
+    if (!grupos.has(rama)) grupos.set(rama, []);
+    grupos.get(rama).push(p);
+  });
+
+  const html = Array.from(grupos.entries()).map(([rama, items]) => `
+    <section class="rama-block">
+      <div class="rama-title">
+        <span>${esc(rama)}</span>
+        <span class="rama-count">${items.length} referencias</span>
+      </div>
+      <div class="grid-productos">
+        ${items.map(p => {
+          const stock = Number(p.stock) || 0;
+          const img = (p.imagen_url && p.imagen_url.trim()) || svgFallback(p);
+          const medidas = p.detalle || `Alto ${p.alto_cm} · Ancho ${p.ancho_cm} · Largo ${p.largo_cm} cm`;
+          const dots = (p.colores || []).slice(0, 5).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${HEX[c] || "#888"};"></span>`).join("");
+          return `
+            <article class="p-card">
+              <div>
+                <div class="p-thumb">
+                  <span class="p-code-pill">COD ${esc(p.id)}</span>
+                  <span class="p-stock-pill ${stock <= 0 ? "out" : ""}">${stock > 0 ? `Stock: ${stock}` : "Agotado"}</span>
+                  <img src="${esc(img)}" alt="${esc(p.nombre)}" loading="lazy" />
+                </div>
+                <div class="p-body">
+                  <div class="p-fam">${esc(p.categoria)}</div>
+                  <div class="p-title">${esc(p.nombre)}</div>
+                  <div class="p-dims">${esc(medidas)}</div>
+                  <div class="p-meta-row">
+                    <span class="p-price">${Number(p.precio_eur) > 0 ? esc(fmtEur(p.precio_eur)) : "Consultar"}</span>
+                    <span class="p-dots">${dots}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="p-actions">
+                <button type="button" class="btn btn-light btn-sm" onclick="abrirEditar('${esc(p.id)}')">Foto / Editar</button>
+                <button type="button" class="btn btn-green btn-sm" ${stock <= 0 ? "disabled" : ""} onclick="agregarCarrito('${esc(p.id)}')">Añadir</button>
+              </div>
+            </article>`;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+
+  document.getElementById("catalogoRamas").innerHTML = html || `<p style="color:var(--texto-suave);">No hay referencias que coincidan con la búsqueda.</p>`;
 }
 
-grid.innerHTML = list.map(p => {
-const fotos = obtenerFotosProducto(p);
-const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita"];
-const dots = cols.slice(0, 5).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${hexColor(c)};"></span>`).join("");
-const stock = Number(p.stock) || 0;
-const agotado = stock <= 0;
-const stockPillHtml = `<span class="p-stock-pill ${agotado ? "out" : ""}">${agotado ? "Agotado" : `Stock: ${stock}`}</span>`;
-
-return `
-         <article class="p-card">
-           <div>
-             ${construirHtmlCarrusel(fotos, p.nombre, `card-${p.id}`, { stockPillHtml, onClickSlide: p.id })}
-             <div class="p-body">
-               <div class="p-title" onclick="abrirProducto('${esc(p.id)}')">${esc(p.nombre)}</div>
-               <div class="p-mat">${esc(p.material || p.categoria)}</div>
-               <div class="p-dims">${esc(textoMedidas(p))}</div>
-               <div class="p-meta-row">
-                 <div class="p-price">${esc(fmtEur(p.precio_eur))}</div>
-                 <div class="p-dots">${dots}</div>
-               </div>
-             </div>
-           </div>
-           <div class="p-actions">
-             <button type="button" class="btn btn-light" onclick="abrirProducto('${esc(p.id)}')">Ver Detalles</button>
-             <button type="button" class="btn btn-green" ${agotado ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">Añadir al carrito</button>
-           </div>
-         </article>`;
-}).join("");
-
-activarCarruseles(grid);
-}
-
-function abrirProducto(id) {
-const p = state.productos.find(x => String(x.id) === String(id));
-if (!p) return;
-state.prodModal = p;
-const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Blanco", "Gris", "Antracita"];
-state.colorSel = cols[0];
-
-document.getElementById("mpTitulo").textContent = p.nombre;
-document.getElementById("mpCategoria").textContent = `${p.categoria} · ${p.material || ""}`;
-document.getElementById("mpDims").textContent = textoMedidas(p);
-document.getElementById("mpDetalle").textContent = p.detalle || "";
-document.getElementById("mpPrecio").textContent = fmtEur(p.precio_eur);
-document.getElementById("mpStock").textContent = Number(p.stock) > 0 ? `Disponible: ${p.stock} uds.` : "Sin stock disponible";
-
-const slot = document.getElementById("mpCarouselSlot");
-slot.innerHTML = construirHtmlCarrusel(obtenerFotosProducto(p), p.nombre, "modal-prod", { isModal: true });
-activarCarruseles(slot);
-
-renderColoresModal(cols);
-const btnAdd = document.getElementById("mpBtnAgregar");
-btnAdd.disabled = Number(p.stock) <= 0;
-btnAdd.onclick = () => {
-agregarItemCarrito(p, state.colorSel);
-cerrarModal("modalProducto");
-};
-document.getElementById("modalProducto").classList.add("open");
-}
-
-function renderColoresModal(cols) {
-document.getElementById("mpColoresChips").innerHTML = cols.map(c =>
-`<button type="button" class="var-chip ${c === state.colorSel ? "active" : ""}" onclick="state.colorSel='${esc(c)}';renderColoresModal(${JSON.stringify(cols).replace(/"/g,'&quot;')});">
-         <span class="c-dot" style="background:${hexColor(c)};"></span><span>${esc(c)}</span>
-       </button>`
-).join("");
-}
-
-function agregarRapido(id) {
-const p = state.productos.find(x => String(x.id) === String(id));
-if (!p || Number(p.stock) <= 0) return;
-const col = (Array.isArray(p.colores) && p.colores[0]) || "Gris";
-agregarItemCarrito(p, col);
-}
-
-function agregarItemCarrito(p, color) {
-const stockMax = Number(p.stock) || 0;
-const enCarrito = state.carrito.filter(i => i.id === p.id).reduce((s, i) => s + i.cantidad, 0);
-if (enCarrito + 1 > stockMax) {
-alert(`Solo hay ${stockMax} unidad(es) disponible(s) de "${p.nombre}".`);
-return;
-}
-const key = `${p.id}::${color}`;
-const ex = state.carrito.find(i => i.key === key);
-if (ex) ex.cantidad += 1;
-else state.carrito.push({
-key, id: p.id, nombre: p.nombre, color,
-costo_eur: Number(p.costo_eur) || 0,
-precio_eur: Number(p.precio_eur) || 0,
-cantidad: 1
-});
-actualizarBadge();
+function agregarCarrito(id) {
+  const p = state.productos.find(x => x.id === id);
+  if (!p || (Number(p.stock) || 0) <= 0) return;
+  const ex = state.carrito.find(i => i.id === id);
+  if (ex) { if (ex.cantidad + 1 <= p.stock) ex.cantidad += 1; }
+  else state.carrito.push({ id: p.id, nombre: `${p.nombre} (Cód. ${p.id})`, precio_eur: Number(p.precio_eur) || 0, costo_eur: Number(p.costo_eur) || 0, cantidad: 1 });
+  actualizarBadge();
 }
 
 function actualizarBadge() {
-document.getElementById("cartCountBadge").textContent = state.carrito.reduce((s, i) => s + i.cantidad, 0);
+  document.getElementById("cartCountBadge").textContent = state.carrito.reduce((s, i) => s + i.cantidad, 0);
 }
 
 function abrirCarrito() {
-renderCarrito();
-document.getElementById("modalCarrito").classList.add("open");
+  const box = document.getElementById("cartItemsList");
+  box.innerHTML = state.carrito.length
+    ? state.carrito.map((i, idx) => `<div class="cart-item"><div><b>${esc(i.nombre)}</b><br/><small>${fmtEur(i.precio_eur)} c/u</small></div><div style="display:flex; gap:6px; align-items:center;"><button type="button" class="qty-btn" onclick="modCarrito(${idx},-1)">-</button><b>${i.cantidad}</b><button type="button" class="qty-btn" onclick="modCarrito(${idx},1)">+</button></div></div>`).join("")
+    : `<p style="color:var(--texto-suave);">Carrito vacío.</p>`;
+  document.getElementById("modalCarrito").classList.add("open");
 }
 
-function renderCarrito() {
-const box = document.getElementById("cartItemsList");
-const totBox = document.getElementById("cartTotalsBox");
-if (!state.carrito.length) {
-box.innerHTML = `<p style="color:var(--texto-suave); padding:10px 0;">Tu carrito está vacío.</p>`;
-totBox.innerHTML = "";
-return;
-}
-
-box.innerHTML = state.carrito.map((i, idx) => `
-       <div class="cart-item">
-         <div>
-           <div style="font-weight:800;">${esc(i.nombre)}</div>
-           <div style="font-size:12px; color:var(--texto-suave);">Color: <b>${esc(i.color)}</b> · ${esc(fmtEur(i.precio_eur))} c/u</div>
-         </div>
-         <div style="display:flex; align-items:center; gap:6px;">
-           <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
-           <span style="font-weight:800;">${i.cantidad}</span>
-           <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
-         </div>
-       </div>`).join("");
-
-const subtotal = state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0);
-const mod = document.getElementById("cliEntrega").value;
-const envio = COSTOS_ENVIO[mod] || 0;
-const total = subtotal + envio;
-
-totBox.innerHTML = `
-       <div style="display:flex; justify-content:space-between;"><span>Subtotal productos:</span><b>${fmtEur(subtotal)}</b></div>
-       <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Envío (${esc(mod)}):</span><b>${fmtEur(envio)}</b></div>
-       <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px dashed var(--borde); font-size:15px;">
-         <span><b>Total Pedido:</b></span><b style="color:var(--verde);">${fmtEur(total)}</b>
-       </div>`;
-}
-
-function cambiarCantCarrito(idx, delta) {
-const item = state.carrito[idx];
-if (!item) return;
-if (delta > 0) {
-const p = state.productos.find(x => x.id === item.id);
-const maxSt = p ? Number(p.stock) || 0 : 99;
-const totMismo = state.carrito.filter(c => c.id === item.id).reduce((s, c) => s + c.cantidad, 0);
-if (totMismo + 1 > maxSt) return;
-}
-item.cantidad += delta;
-if (item.cantidad <= 0) state.carrito.splice(idx, 1);
-actualizarBadge();
-renderCarrito();
+function modCarrito(idx, d) {
+  state.carrito[idx].cantidad += d;
+  if (state.carrito[idx].cantidad <= 0) state.carrito.splice(idx, 1);
+  actualizarBadge();
+  abrirCarrito();
 }
 
 async function enviarPedido(e) {
-e.preventDefault();
-if (!state.carrito.length) return;
-const btn = document.getElementById("btnEnviarPedido");
-const msg = document.getElementById("msgPedido");
-const nombre = document.getElementById("cliNombre").value.trim();
-const tel = document.getElementById("cliTelefono").value.trim();
-const entrega = document.getElementById("cliEntrega").value;
-const dir = document.getElementById("cliDireccion").value.trim();
-const envioEur = COSTOS_ENVIO[entrega] || 0;
-
-btn.disabled = true;
-btn.textContent = "Registrando pedido...";
-let idPed = "";
-
-try {
-const data = await postAppsScript({
-action: "crearPedido",
-cliente_nombre: nombre,
-cliente_telefono: tel,
-modalidad_entrega: entrega,
-direccion_envio: dir,
-costo_envio_eur: envioEur,
-items: state.carrito
-});
-if (!data.ok) throw new Error(data.error || "Error registrando pedido");
-idPed = data.id_pedido || "";
-} catch (err) {
-msg.className = "status-msg err";
-msg.textContent = err.message;
-btn.disabled = false;
-btn.textContent = "Confirmar Pedido y Concretar por WhatsApp";
-return;
+  e.preventDefault();
+  if (!state.carrito.length) return;
+  const nombre = document.getElementById("cliNombre").value.trim();
+  const tel = document.getElementById("cliTelefono").value.trim();
+  const dir = document.getElementById("cliDireccion").value.trim();
+  const wa = String(state.config.whatsapp_numero || "34685221065").replace(/\D/g, "");
+  const msg = `Hola Talaya Garden, soy ${nombre}. Pedido:\n${state.carrito.map(i => `• ${i.cantidad}x ${i.nombre}`).join("\n")}${dir ? "\nDirección: " + dir : ""}`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+  try {
+    await fetch(API_URL, {
+      method: "POST", redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "crearPedido", cliente_nombre: nombre, cliente_telefono: tel, direccion_envio: dir, items: state.carrito })
+    });
+  } catch (_) {}
+  state.carrito = [];
+  actualizarBadge();
+  cerrarModal("modalCarrito");
+  cargarCatalogo(true);
 }
-
-const subtotal = state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0);
-const total = subtotal + envioEur;
-const lineas = state.carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.color}) — ${fmtEur(i.precio_eur * i.cantidad)}`);
-const texto = `Hola Maceteros Torrent S.L., soy ${nombre}.${idPed ? " Ref: " + idPed : ""}\nQuiero concretar mi pedido:\n\n${lineas.join("\n")}\n\nEnvío: ${entrega} (${fmtEur(envioEur)})\nTotal: ${fmtEur(total)}${dir ? "\nDirección: " + dir : ""}`;
-
-window.open(`https://wa.me/${WA_EMPRESA}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
-
-state.carrito = [];
-document.getElementById("formPedido").reset();
-actualizarBadge();
-renderCarrito();
-await cargarCatalogo(true);
-
-msg.className = "status-msg ok";
-msg.textContent = `Pedido ${idPed} registrado y enviado a WhatsApp.`;
-btn.disabled = false;
-btn.textContent = "Confirmar Pedido y Concretar por WhatsApp";
-}
-
-/* ==================== PANEL ADMIN SIN CLAVE ==================== */
 
 async function abrirAdminDirecto() {
-document.getElementById("modalAdmin").classList.add("open");
-await recargarAdmin();
+  document.getElementById("cfgNombre").value = state.config.nombre_tienda || "";
+  document.getElementById("cfgTelefono").value = state.config.telefono || "";
+  document.getElementById("cfgEmail").value = state.config.email_contacto || "";
+  document.getElementById("cfgWa").value = state.config.whatsapp_numero || "";
+  document.getElementById("cfgDireccion").value = state.config.direccion_empresa || "";
+  document.getElementById("cfgLeyenda").value = state.config.leyenda_intro || "";
+  document.getElementById("modalAdmin").classList.add("open");
+  renderAdminProductos();
+  try {
+    const res = await fetch(`${API_URL}?action=getAdminData&_t=${Date.now()}`, { cache: "no-store" });
+    const data = await res.json();
+    if (data.ok) {
+      state.pedidos = data.pedidos || [];
+      state.movimientos = data.movimientos || [];
+      renderAdminPedidosMovs();
+    }
+  } catch (_) {}
 }
 
-async function recargarAdmin() {
-try {
-const res = await fetch(`${API_URL}?action=getAdminData&_t=${Date.now()}`, { cache: "no-store" });
-const data = await res.json();
-if (data.ok) {
-if (data.config) state.config = { ...state.config, ...data.config };
-if (Array.isArray(data.productos) && data.productos.length > 0) {
-const porId = new Map();
-CATALOGO_10.forEach(base => porId.set(String(base.id), { ...base }));
-data.productos.forEach(srv => {
-const prev = porId.get(String(srv.id));
-porId.set(String(srv.id), prev ? { ...prev, ...srv } : srv);
-});
-state.productos = Array.from(porId.values());
-} else {
-state.productos = CATALOGO_10.slice();
+function renderAdminProductos() {
+  document.getElementById("adminProdBody").innerHTML = state.productos.map(p => `
+    <tr>
+      <td><b>${esc(p.id)}</b></td>
+      <td>${esc(p.categoria)}</td>
+      <td>${esc(p.nombre)}</td>
+      <td>${esc(p.detalle || `${p.alto_cm}×${p.ancho_cm}×${p.largo_cm} cm`)}</td>
+      <td>${fmtEur(p.precio_eur)}</td>
+      <td><b>${Number(p.stock) || 0}</b></td>
+      <td>${p.imagen_url ? `<img src="${esc(p.imagen_url)}" style="width:42px;height:32px;object-fit:cover;border-radius:5px;" />` : `<span style="color:var(--texto-suave);">Sin foto</span>`}</td>
+      <td><button class="btn btn-light btn-sm" onclick="abrirEditar('${esc(p.id)}')">Editar / Foto</button></td>
+    </tr>`).join("");
 }
-state.pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
-state.movimientos = Array.isArray(data.movimientos) ? data.movimientos : [];
-state.compras = Array.isArray(data.compras) ? data.compras : [];
+
+function renderAdminPedidosMovs() {
+  document.getElementById("adminPedBody").innerHTML = state.pedidos.map(p =>
+    `<tr><td><b>${esc(p.id_pedido)}</b></td><td>${esc(p.fecha)}</td><td>${esc(p.cliente_nombre)}</td><td>${esc(p.detalle_items)}</td><td>${fmtEur(p.total_eur)}</td><td><span class="badge b-in">${esc(p.estado)}</span></td></tr>`
+  ).join("");
+  document.getElementById("adminMovBody").innerHTML = state.movimientos.map(m =>
+    `<tr><td>${esc(m.fecha)}</td><td>${esc(m.ref_id)}</td><td><b>${esc(m.producto_id)}</b></td><td>${esc(m.tipo)}</td><td>${m.cantidad}</td><td>${m.stock_anterior} → ${m.stock_nuevo}</td><td>${esc(m.motivo)}</td></tr>`
+  ).join("");
 }
-} catch (_) {}
-document.getElementById("cfgPortadaUrl").value = state.config.portada_url || "";
-aplicarPortadaHero();
-renderCategorias();
-renderCatalogo();
-renderAdminTodo();
+
+function abrirEditar(id) {
+  const p = state.productos.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("editTitulo").textContent = `Editar Cód. ${p.id} — ${p.nombre}`;
+  document.getElementById("editId").value = p.id;
+  document.getElementById("editCat").value = p.categoria || "";
+  document.getElementById("editNombre").value = p.nombre || "";
+  document.getElementById("editPrecio").value = p.precio_eur || 0;
+  document.getElementById("editCosto").value = p.costo_eur || 0;
+  document.getElementById("editStock").value = p.stock || 0;
+  document.getElementById("editDetalle").value = p.detalle || "";
+  document.getElementById("editImg1").value = p.imagen_url || "";
+  document.getElementById("editFile").value = "";
+  document.getElementById("msgEdit").className = "status-msg";
+  document.getElementById("modalEditar").classList.add("open");
+}
+
+async function subirFotoDrive(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const msg = document.getElementById("msgEdit");
+  msg.className = "status-msg ok";
+  msg.textContent = "Subiendo imagen a Drive...";
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const base64 = String(reader.result || "").split(",")[1] || "";
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST", redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "subirImagen", fileName: `tg_${document.getElementById("editId").value}_${Date.now()}.jpg`, mimeType: file.type || "image/jpeg", base64Data: base64 })
+      });
+      const data = await res.json();
+      if (data.ok && data.url) {
+        document.getElementById("editImg1").value = data.url;
+        msg.textContent = "Foto subida a Drive. Pulsa Guardar en Google Sheets.";
+      } else {
+        msg.className = "status-msg err";
+        msg.textContent = data.error || "Error subiendo imagen.";
+      }
+    } catch (err) {
+      msg.className = "status-msg err";
+      msg.textContent = err.message;
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function guardarEdicionProducto(e) {
+  e.preventDefault();
+  const id = document.getElementById("editId").value;
+  const actual = state.productos.find(x => x.id === id) || {};
+  const payload = {
+    id: id,
+    categoria: document.getElementById("editCat").value.trim(),
+    nombre: document.getElementById("editNombre").value.trim(),
+    material: actual.material || "Hormigón Arquitectónico",
+    detalle: document.getElementById("editDetalle").value.trim(),
+    ancho_cm: actual.ancho_cm || 0,
+    alto_cm: actual.alto_cm || 0,
+    largo_cm: actual.largo_cm || 0,
+    colores: actual.colores || ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Azul", "Negro"],
+    precio_eur: Number(document.getElementById("editPrecio").value) || 0,
+    costo_eur: Number(document.getElementById("editCosto").value) || 0,
+    stock: parseInt(document.getElementById("editStock").value, 10) || 0,
+    imagen_url: document.getElementById("editImg1").value.trim(),
+    imagen_url2: actual.imagen_url2 || "",
+    imagen_url3: actual.imagen_url3 || "",
+    activo: true
+  };
+  const msg = document.getElementById("msgEdit");
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST", redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "guardarProducto", producto: payload })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      msg.className = "status-msg ok";
+      msg.textContent = "Guardado correctamente.";
+      await cargarCatalogo(true);
+      setTimeout(() => cerrarModal("modalEditar"), 500);
+    } else {
+      msg.className = "status-msg err";
+      msg.textContent = data.error || "No se pudo guardar.";
+    }
+  } catch (err) {
+    msg.className = "status-msg err";
+    msg.textContent = err.message;
+  }
+}
+
+async function guardarConfigAdmin(e) {
+  e.preventDefault();
+  const patch = {
+    nombre_tienda: document.getElementById("cfgNombre").value.trim(),
+    telefono: document.getElementById("cfgTelefono").value.trim(),
+    email_contacto: document.getElementById("cfgEmail").value.trim(),
+    whatsapp_numero: document.getElementById("cfgWa").value.trim(),
+    direccion_empresa: document.getElementById("cfgDireccion").value.trim(),
+    leyenda_intro: document.getElementById("cfgLeyenda").value.trim()
+  };
+  const msg = document.getElementById("msgCfg");
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST", redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "guardarConfig", config: patch })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      msg.className = "status-msg ok";
+      msg.textContent = "Leyenda y datos guardados.";
+      await cargarCatalogo(true);
+    } else {
+      msg.className = "status-msg err";
+      msg.textContent = data.error || "Error guardando.";
+    }
+  } catch (err) {
+    msg.className = "status-msg err";
+    msg.textContent = err.message;
+  }
 }
 
 function cambiarTabAdmin(tabId, btn) {
-document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
-document.getElementById(tabId).classList.add("active");
-document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-green"); b.classList.add("btn-light"); });
-btn.classList.remove("btn-light"); btn.classList.add("btn-green");
-}
-
-function actualizarPrevSlot(num) {
-const url = (document.getElementById(`prodImagen${num}`).value || "").trim();
-const box = document.getElementById(`prevImg${num}`);
-const badge = document.getElementById(`badgeSlot${num}`);
-if (box) {
-box.innerHTML = url
-? `<img src="${esc(url)}" alt="Foto ${num}" />`
-: `Foto ${num}${num === 1 ? " (Portada)" : " (Carrusel)"}`;
-}
-if (badge) {
-if (num === 1) {
-badge.className = "badge b-in";
-badge.textContent = "PORTADA (1)";
-} else {
-badge.className = "badge b-warn";
-badge.textContent = `FOTO ${num}`;
-}
-}
-}
-
-function refrescarTodosLosSlots() {
-[1, 2, 3].forEach(actualizarPrevSlot);
-}
-
-function rotarPortadaProducto(slotElegido) {
-const urls = [
-(document.getElementById("prodImagen1").value || "").trim(),
-(document.getElementById("prodImagen2").value || "").trim(),
-(document.getElementById("prodImagen3").value || "").trim()
-];
-const idx = slotElegido - 1;
-if (idx < 0 || idx >= urls.length) return;
-
-const rotado = [...urls.slice(idx), ...urls.slice(0, idx)];
-const noVacias = rotado.filter(Boolean);
-const vacias = rotado.filter(u => !u);
-const finalUrls = [...noVacias, ...vacias].slice(0, 3);
-
-document.getElementById("prodImagen1").value = finalUrls[0] || "";
-document.getElementById("prodImagen2").value = finalUrls[1] || "";
-document.getElementById("prodImagen3").value = finalUrls[2] || "";
-refrescarTodosLosSlots();
-
-const msg = document.getElementById("msgAdminProd");
-if (msg) {
-msg.className = "status-msg ok";
-msg.textContent = "Portada rotada. Pulsa 'Guardar Producto' para aplicar.";
-}
-}
-
-async function subirTresFotosDeUnaVez(input) {
-const files = Array.from((input && input.files) || []).slice(0, 3);
-if (!files.length) return;
-
-const msg = document.getElementById("msgAdminProd");
-if (msg) {
-msg.className = "status-msg ok";
-msg.textContent = `Subiendo ${files.length} foto(s) a Google Drive...`;
-}
-
-try {
-const urlsSubidas = [];
-for (let i = 0; i < files.length; i++) {
-if (msg) msg.textContent = `Subiendo foto ${i + 1} de ${files.length} a Google Drive...`;
-const url = await subirArchivoBase64(files[i], 2048);
-urlsSubidas.push(url);
-}
-
-for (let i = 0; i < urlsSubidas.length; i++) {
-document.getElementById(`prodImagen${i + 1}`).value = urlsSubidas[i];
-}
-refrescarTodosLosSlots();
-
-if (msg) {
-msg.className = "status-msg ok";
-msg.textContent = `${urlsSubidas.length} foto(s) subidas a Drive. Usa 'Hacer Portada' para elegir la principal y pulsa 'Guardar Producto'.`;
-}
-} catch (err) {
-if (msg) {
-msg.className = "status-msg err";
-msg.textContent = "Error subiendo fotos: " + err.message;
-}
-} finally {
-input.value = "";
-}
-}
-
-async function subirPortadaDrive(input) {
-const file = input.files[0];
-if (!file) return;
-const msg = document.getElementById("msgAdminPortada");
-msg.className = "status-msg ok";
-msg.textContent = "Optimizando y subiendo portada a Google Drive...";
-try {
-const url = await subirArchivoBase64(file, 2048);
-document.getElementById("cfgPortadaUrl").value = url;
-await guardarPortadaAdmin();
-} catch (err) {
-msg.className = "status-msg err";
-msg.textContent = "Error: " + err.message;
-} finally { input.value = ""; }
-}
-
-async function guardarPortadaAdmin() {
-const msg = document.getElementById("msgAdminPortada");
-const url = document.getElementById("cfgPortadaUrl").value.trim();
-try {
-const data = await postAppsScript({ action: "guardarConfig", config: { portada_url: url } });
-if (!data.ok) throw new Error(data.error || "No se pudo guardar la portada");
-state.config.portada_url = url;
-aplicarPortadaHero();
-msg.className = "status-msg ok";
-msg.textContent = "Portada guardada en Google Drive y actualizada.";
-} catch (err) {
-msg.className = "status-msg err";
-msg.textContent = "Error: " + err.message;
-}
-}
-
-function renderAdminTodo() {
-document.getElementById("adminProdBody").innerHTML = state.productos.map(p => {
-const costo = Number(p.costo_eur) || 0;
-const venta = Number(p.precio_eur) || 0;
-const margen = venta - costo;
-const numFotos = [p.imagen_url, p.imagen_url2, p.imagen_url3].filter(u => String(u || "").trim()).length;
-return `
-         <tr>
-           <td><b>${esc(p.id)}</b></td>
-           <td><b>${esc(p.nombre)}</b><br/><small style="color:var(--texto-suave);">${esc(p.categoria)}</small></td>
-           <td>${p.ancho_cm || 0}×${p.alto_cm || 0}×${p.largo_cm || 0} cm</td>
-           <td>${numFotos > 0 ? `${numFotos}/3` : "Demo"}</td>
-           <td>${fmtEur(costo)}</td>
-           <td><b>${fmtEur(venta)}</b></td>
-           <td style="font-weight:800; color:${margen >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(margen)}</td>
-           <td><b>${Number(p.stock) || 0}</b></td>
-           <td style="white-space:nowrap;">
-             <button class="btn btn-green btn-sm" onclick="editarSoloFotosAdmin('${esc(p.id)}')">Solo Fotos</button>
-             <button class="btn btn-light btn-sm" onclick="editarProdAdmin('${esc(p.id)}')">Editar</button>
-             <button class="btn btn-danger btn-sm" onclick="eliminarProdAdmin('${esc(p.id)}')">Eliminar</button>
-           </td>
-         </tr>`;
-}).join("");
-
-document.getElementById("adminPedBody").innerHTML = state.pedidos.length
-? state.pedidos.map(p => {
-const est = String(p.estado || "PENDIENTE").toUpperCase();
-return `
-           <tr>
-             <td><b>${esc(p.id_pedido)}</b></td>
-             <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
-             <td><b>${esc(p.cliente_nombre)}</b><br/><small>${esc(p.cliente_telefono)}</small></td>
-             <td><b>${esc(p.modalidad_entrega)}</b> (${fmtEur(p.costo_envio_eur)})<br/><small>${esc(p.direccion_envio)}</small></td>
-             <td>${esc(p.detalle_items)}</td>
-             <td><b>${fmtEur(p.total_eur)}</b></td>
-             <td>
-               <select style="padding:4px 6px; border-radius:6px; font-size:11.5px; margin-bottom:4px;" onchange="cambiarEstadoPedido('${esc(p.id_pedido)}', this.value)">
-                 ${["PENDIENTE", "EN PREPARACION", "ENVIADO", "ENTREGADO", "CANCELADO"].map(s => `<option value="${s}" ${est === s ? "selected" : ""}>${s}</option>`).join("")}
-               </select>
-               <button class="btn btn-danger btn-sm" onclick="eliminarPedidoAdmin('${esc(p.id_pedido)}')">Eliminar</button>
-             </td>
-           </tr>`;
-}).join("")
-: `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin pedidos registrados todavía.</td></tr>`;
-
-const totalUnidades = state.productos.reduce((s, p) => s + Math.max(0, Number(p.stock) || 0), 0);
-const bajoStock = state.productos.filter(p => (Number(p.stock) || 0) <= 5).length;
-const valorCostoInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.costo_eur) || 0)), 0);
-const valorVentaInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.precio_eur) || 0)), 0);
-
-document.getElementById("invKpiGrid").innerHTML = `
-       <div class="kpi-card"><div class="kpi-lbl">Unidades en Stock</div><div class="kpi-val">${totalUnidades}</div><div class="kpi-sub">${state.productos.length} modelos activos</div></div>
-       <div class="kpi-card"><div class="kpi-lbl">Stock Bajo (≤5 uds.)</div><div class="kpi-val ${bajoStock > 0 ? "red" : "green"}">${bajoStock}</div><div class="kpi-sub">Revisar reposición</div></div>
-       <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Costo)</div><div class="kpi-val">${fmtEur(valorCostoInv)}</div><div class="kpi-sub">Capital inmovilizado</div></div>
-       <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Venta)</div><div class="kpi-val green">${fmtEur(valorVentaInv)}</div><div class="kpi-sub">Potencial de facturación</div></div>`;
-
-document.getElementById("adminMovBody").innerHTML = state.movimientos.length
-? state.movimientos.map(m => {
-const isIn = String(m.tipo || "").toUpperCase() === "DEBE";
-return `
-           <tr>
-             <td>${esc(new Date(m.fecha).toLocaleDateString("es-ES"))}</td>
-             <td><b>${esc(m.ref_id)}</b></td>
-             <td>${esc(m.producto_nombre)}</td>
-             <td><span class="badge ${isIn ? "b-in" : "b-out"}">${isIn ? "+ DEBE" : "- HABER"}</span></td>
-             <td><b>${m.cantidad}</b></td>
-             <td>${m.stock_anterior} → <b>${m.stock_nuevo}</b></td>
-             <td>${esc(m.motivo)}</td>
-           </tr>`;
-}).join("")
-: `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin movimientos registrados aún.</td></tr>`;
-
-const pedidosActivos = state.pedidos.filter(p => String(p.estado || "").toUpperCase() !== "CANCELADO");
-const ingresosVentas = pedidosActivos.reduce((s, p) => s + (Number(p.total_eur) || 0), 0);
-const totalEnvios = pedidosActivos.reduce((s, p) => s + (Number(p.costo_envio_eur) || 0), 0);
-const costoVendido = pedidosActivos.reduce((s, p) => s + (Number(p.costo_mercancia_eur) || 0), 0);
-const gananciaNeta = ingresosVentas - costoVendido;
-const inversionTotal = state.compras.reduce((s, c) => s + (Number(c.inversion_total_eur) || 0), 0);
-
-document.getElementById("balKpiGrid").innerHTML = `
-       <div class="kpi-card"><div class="kpi-lbl">Ingresos Totales</div><div class="kpi-val">${fmtEur(ingresosVentas)}</div><div class="kpi-sub">${pedidosActivos.length} pedido(s) · Envíos: ${fmtEur(totalEnvios)}</div></div>
-       <div class="kpi-card"><div class="kpi-lbl">Costo Mercancía Vendida</div><div class="kpi-val">${fmtEur(costoVendido)}</div><div class="kpi-sub">Inversión en lotes: ${fmtEur(inversionTotal)}</div></div>
-       <div class="kpi-card"><div class="kpi-lbl">Ganancia Neta Estimada</div><div class="kpi-val ${gananciaNeta >= 0 ? "green" : "red"}">${fmtEur(gananciaNeta)}</div><div class="kpi-sub">Ingresos menos costo</div></div>`;
-
-document.getElementById("balVentasBody").innerHTML = pedidosActivos.length
-? pedidosActivos.map(p => {
-const ing = Number(p.total_eur) || 0;
-const cost = Number(p.costo_mercancia_eur) || 0;
-const gan = ing - cost;
-return `
-           <tr>
-             <td><b>${esc(p.id_pedido)}</b></td>
-             <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
-             <td>${esc(p.cliente_nombre)}</td>
-             <td>${fmtEur(p.costo_envio_eur)}</td>
-             <td>${fmtEur(ing)}</td>
-             <td>${fmtEur(cost)}</td>
-             <td style="font-weight:800; color:${gan >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(gan)}</td>
-             <td><span class="badge b-warn">${esc(p.estado)}</span></td>
-           </tr>`;
-}).join("")
-        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas todavía.</td></tr>`;
-        : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas aún.</td></tr>`;
-
-document.getElementById("balComprasBody").innerHTML = state.compras.length
-? state.compras.map(c => `
-         <tr>
-           <td>${esc(new Date(c.fecha).toLocaleDateString("es-ES"))}</td>
-           <td><b>${esc(c.tipo_lote)}</b></td>
-           <td>${esc(c.producto_nombre)}</td>
-           <td><b>${c.unidades}</b></td>
-           <td>${fmtEur(c.costo_unitario_eur)}</td>
-           <td><b>${fmtEur(c.inversion_total_eur)}</b></td>
-         </tr>`).join("")
-: `<tr><td colspan="6" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin lotes registrados todavía.</td></tr>`;
-}
-
-function editarSoloFotosAdmin(id) {
-const p = state.productos.find(x => String(x.id) === String(id));
-if (!p) return;
-state.editandoSoloFotos = true;
-document.getElementById("modoEditorLabel").textContent = `Editando Fotos de: ${p.nombre} (${p.id})`;
-document.getElementById("soloFotosBadge").style.display = "inline-block";
-editarProdAdmin(id);
-const multiInput = document.getElementById("prodFotosMultiples");
-if (multiInput) multiInput.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function editarProdAdmin(id) {
-const p = state.productos.find(x => String(x.id) === String(id));
-if (!p) return;
-if (!state.editandoSoloFotos) {
-document.getElementById("modoEditorLabel").textContent = `Editando Producto: ${p.nombre} (${p.id})`;
-document.getElementById("soloFotosBadge").style.display = "none";
-}
-document.getElementById("prodId").value = p.id;
-document.getElementById("prodCategoria").value = p.categoria || "Terrazas & Áticos";
-document.getElementById("prodNombre").value = p.nombre || "";
-document.getElementById("prodMaterial").value = p.material || "";
-document.getElementById("prodAncho").value = p.ancho_cm || 0;
-document.getElementById("prodAlto").value = p.alto_cm || 0;
-document.getElementById("prodLargo").value = p.largo_cm || 0;
-document.getElementById("prodCosto").value = p.costo_eur || 0;
-document.getElementById("prodPrecio").value = p.precio_eur || 0;
-document.getElementById("prodStock").value = p.stock || 0;
-document.getElementById("prodColores").value = (p.colores || []).join(", ");
-document.getElementById("prodDetalle").value = p.detalle || "";
-document.getElementById("prodImagen1").value = p.imagen_url || "";
-document.getElementById("prodImagen2").value = p.imagen_url2 || "";
-document.getElementById("prodImagen3").value = p.imagen_url3 || "";
-refrescarTodosLosSlots();
-}
-
-function limpiarFormProd() {
-state.editandoSoloFotos = false;
-document.getElementById("modoEditorLabel").textContent = "Nuevo Producto / Edición";
-document.getElementById("soloFotosBadge").style.display = "none";
-["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen1","prodImagen2","prodImagen3"]
-.forEach(id => document.getElementById(id).value = "");
-document.getElementById("prodColores").value = "Blanco, Gris, Antracita, Óxido";
-refrescarTodosLosSlots();
-}
-
-async function guardarProductoAdmin() {
-const msg = document.getElementById("msgAdminProd");
-const idVal = document.getElementById("prodId").value.trim();
-const original = idVal ? state.productos.find(x => String(x.id) === idVal) : null;
-
-const prod = state.editandoSoloFotos && original
-? {
-...original,
-imagen_url: document.getElementById("prodImagen1").value.trim(),
-imagen_url2: document.getElementById("prodImagen2").value.trim(),
-imagen_url3: document.getElementById("prodImagen3").value.trim(),
-activo: true
-}
-: {
-id: idVal,
-categoria: document.getElementById("prodCategoria").value,
-nombre: document.getElementById("prodNombre").value.trim(),
-material: document.getElementById("prodMaterial").value.trim(),
-ancho_cm: parseFloat(document.getElementById("prodAncho").value) || 0,
-alto_cm: parseFloat(document.getElementById("prodAlto").value) || 0,
-largo_cm: parseFloat(document.getElementById("prodLargo").value) || 0,
-costo_eur: parseFloat(document.getElementById("prodCosto").value) || 0,
-precio_eur: parseFloat(document.getElementById("prodPrecio").value) || 0,
-stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
-colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
-detalle: document.getElementById("prodDetalle").value.trim(),
-imagen_url: document.getElementById("prodImagen1").value.trim(),
-imagen_url2: document.getElementById("prodImagen2").value.trim(),
-imagen_url3: document.getElementById("prodImagen3").value.trim(),
-activo: true
-};
-
-if (!prod.nombre) {
-msg.className = "status-msg err";
-msg.textContent = "Escribe el nombre del producto.";
-return;
-}
-try {
-const data = await postAppsScript({ action: "guardarProducto", producto: prod });
-if (!data.ok) throw new Error(data.error || "No se pudo guardar");
-msg.className = "status-msg ok";
-msg.textContent = `Producto guardado (${data.id}). Todos los demás productos se mantienen intactos.`;
-limpiarFormProd();
-await recargarAdmin();
-} catch (err) {
-msg.className = "status-msg err";
-msg.textContent = "Error: " + err.message;
-}
-}
-
-async function eliminarProdAdmin(id) {
-if (!confirm(`¿Eliminar el producto "${id}"?`)) return;
-try {
-await postAppsScript({ action: "eliminarProducto", id });
-await recargarAdmin();
-} catch (err) {
-alert("Error eliminando producto: " + err.message);
-}
-}
-
-async function cambiarEstadoPedido(idPedido, nuevoEstado) {
-try {
-await postAppsScript({ action: "actualizarEstadoPedido", id_pedido: idPedido, estado: nuevoEstado });
-await recargarAdmin();
-} catch (err) {
-alert("Error actualizando pedido: " + err.message);
-}
-}
-
-async function eliminarPedidoAdmin(idPedido) {
-if (!confirm(`¿Eliminar el pedido ${idPedido}? Se restaurará el stock.`)) return;
-try {
-await postAppsScript({ action: "eliminarPedido", id_pedido: idPedido });
-await recargarAdmin();
-} catch (err) {
-alert("Error eliminando pedido: " + err.message);
-}
+  document.querySelectorAll(".admin-panel").forEach(el => el.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-green"); b.classList.add("btn-light"); });
+  btn.classList.remove("btn-light"); btn.classList.add("btn-green");
 }
 
 function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
 
-window.addEventListener("resize", aplicarPortadaHero);
-refrescarTodosLosSlots();
 cargarCatalogo();
 </script>
 </body>
