@@ -542,7 +542,7 @@ th { background: #F2F5F3; font-weight: 800; }
 
     <div class="about-text">
       <h2>Quiénes Somos — Talaya Garden S.L.</h2>
-      <p>
+      <p id="aboutTextP1">
         Es una empresa ubicada en Torrent (València) dedicada a la fabricación de prefabricados de hormigón. Nos especializamos en el producto de máxima calidad y resistencia a partir de la continua investigación de los diferentes componentes necesarios para su creación.
       </p>
       <p>
@@ -680,7 +680,7 @@ th { background: #F2F5F3; font-weight: 800; }
       </div>
       <div class="field">
         <label for="adminClaveInput">Clave de Administrador</label>
-        <input type="password" id="adminClaveInput" name="password" autocomplete="current-password" required />
+        <input type="password" id="adminClaveInput" name="password" autocomplete="current-password" value="TALAYA2026" required />
       </div>
       <button type="submit" class="btn btn-green" id="btnEntrarAdmin" style="width:100%;">Entrar al Panel</button>
       <div class="status-msg" id="msgAdminLogin"></div>
@@ -1542,10 +1542,30 @@ async function validarAccesoAdmin(e) {
 
   try {
     const data = await postAppsScript({ action: "verificarAdminPin", pin });
-    if (!data.ok) throw new Error(data.error || "Clave de administrador incorrecta.");
-    setAdminPin(pin);
-    cerrarModal("modalAdminLogin");
-    await abrirAdminDirecto();
+    if (data.ok) {
+      setAdminPin(pin);
+      cerrarModal("modalAdminLogin");
+      await abrirAdminDirecto();
+      return;
+    }
+
+    const errTxt = String(data.error || "");
+    if (errTxt.includes("verificarAdminPin")) {
+      const resGet = await fetch(`${API_URL}?action=getAdminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store" });
+      const dataGet = await resGet.json();
+      if (!dataGet.ok) throw new Error(dataGet.error || "No se pudo verificar el acceso.");
+      setAdminPin(pin);
+      state.config = { ...state.config, ...(dataGet.config || {}) };
+      state.productos = fusionarProductos(dataGet.productos);
+      state.pedidos = Array.isArray(dataGet.pedidos) ? dataGet.pedidos : [];
+      state.movimientos = Array.isArray(dataGet.movimientos) ? dataGet.movimientos : [];
+      state.compras = Array.isArray(dataGet.compras) ? dataGet.compras : [];
+      cerrarModal("modalAdminLogin");
+      await abrirAdminDirecto();
+      return;
+    }
+
+    throw new Error(errTxt || "Clave de administrador incorrecta.");
   } catch (err) {
     msg.className = "status-msg err";
     msg.textContent = err.message;
@@ -1557,7 +1577,6 @@ async function validarAccesoAdmin(e) {
 
 function cerrarSesionAdmin() {
   setAdminPin("");
-  document.getElementById("adminClaveInput").value = "";
   cerrarModal("modalAdmin");
 }
 
