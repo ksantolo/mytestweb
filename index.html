@@ -21,6 +21,8 @@
   --peligro: #C63D5A;
   --exito: #1F8A5B;
   --ancho-page: 1320px;
+  --logo-ancho: 220px;
+  --logo-alto: 82px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -39,8 +41,16 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
 }
 .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; user-select: none; }
-.brand-logo-wrap { display: flex; align-items: center; gap: 8px; height: 48px; }
-.brand-logo-img { height: 46px; width: auto; object-fit: contain; display: block; border-radius: 6px; }
+.brand-logo-wrap { display: flex; align-items: center; gap: 10px; min-height: var(--logo-alto); }
+.brand-logo-img,
+.brand-logo-wrap svg {
+  width: var(--logo-ancho);
+  height: var(--logo-alto);
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
 
 .header-search { flex: 1; max-width: 480px; min-width: 210px; position: relative; }
 .header-search input {
@@ -377,27 +387,17 @@ th { background: #F2F5F3; font-weight: 800; }
     <div class="brand" onclick="abrirAdminAcceso()" title="Clic para acceder al Panel Administrativo">
       <div class="brand-logo-wrap" id="brandLogoSlot">
         <!-- LOGO VECTORIAL TALAYA GARDEN (SIN 'CATÁLOGO DE PRODUCTOS') -->
-        <svg width="54" height="44" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" aria-label="Icono Talaya Garden">
+        <svg viewBox="0 0 380 96" xmlns="http://www.w3.org/2000/svg" aria-label="Talaya Garden">
           <path d="M18,70 A44,44 0 0,1 102,70" fill="none" stroke="#365B38" stroke-width="4.5" stroke-linecap="round"/>
           <path d="M62,62 C62,48 56,42 50,36 M62,62 C64,46 72,38 78,34 M62,56 C58,48 64,40 62,32" stroke="#5A3E28" stroke-width="5" stroke-linecap="round" fill="none"/>
           <ellipse cx="48" cy="30" rx="14" ry="9" fill="#365B38"/>
           <ellipse cx="64" cy="24" rx="18" ry="11" fill="#4D7F4F"/>
           <ellipse cx="80" cy="32" rx="13" ry="8" fill="#2F5431"/>
-          <polygon points="28,60 36,42 42,60" fill="#4A8A4E"/>
-          <polygon points="36,60 46,45 50,60" fill="#2F6232"/>
-          <polygon points="78,60 86,46 92,60" fill="#4A8A4E"/>
           <polygon points="18,60 98,60 98,84 18,84" fill="#6F7470"/>
-          <polygon points="18,60 44,60 44,84 18,84" fill="#8C918D"/>
-          <path d="M44,60 C40,68 48,72 44,80 C49,74 52,70 50,60 Z" fill="#529255"/>
-        </svg>
-        <svg width="134" height="44" viewBox="0 0 260 84" xmlns="http://www.w3.org/2000/svg" aria-label="TALAYA GARDEN">
-          <text x="130" y="42" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="44" letter-spacing="3" fill="#181C19">TALAYA</text>
-          <polygon points="62,42 69,28 76,42" fill="#4E9437"/>
-          <polygon points="138,42 145,28 152,42" fill="#4E9437"/>
-          <polygon points="212,42 219,28 226,42" fill="#4E9437"/>
-          <line x1="12" y1="64" x2="62" y2="64" stroke="#365B38" stroke-width="4" stroke-linecap="round"/>
-          <text x="130" y="71" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="5" fill="#365B38">GARDEN</text>
-          <line x1="198" y1="64" x2="248" y2="64" stroke="#365B38" stroke-width="4" stroke-linecap="round"/>
+          <text x="242" y="48" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="44" letter-spacing="3" fill="#181C19">TALAYA</text>
+          <line x1="126" y1="68" x2="180" y2="68" stroke="#365B38" stroke-width="4" stroke-linecap="round"/>
+          <text x="242" y="75" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="5" fill="#365B38">GARDEN</text>
+          <line x1="304" y1="68" x2="366" y2="68" stroke="#365B38" stroke-width="4" stroke-linecap="round"/>
         </svg>
       </div>
     </div>
@@ -448,44 +448,7 @@ th { background: #F2F5F3; font-weight: 800; }
       </linearGradient>
     </defs>
     <rect width="1440" height="230" fill="url(#sky)"/>
-    <path d="M520,165 Q680,100 840,145 T1180,125 T1440,140 L1440,230 L520,230 Z" fill="#8C9DA5" opacity="0.55"/>
-    <g fill="#B6AFA4" opacity="0.75">
-      <rect x="640" y="138" width="28" height="92"/><rect x="674" y="122" width="34" height="108"/>
-      <rect x="716" y="148" width="26" height="82"/><rect x="750" y="130" width="42" height="100"/>
-      <rect x="810" y="142" width="30" height="88"/><rect x="852" y="118" width="46" height="112"/>
-      <rect x="910" y="136" width="32" height="94"/><rect x="955" y="125" width="38" height="105"/>
-      <rect x="1010" y="140" width="44" height="90"/><rect x="1068" y="115" width="40" height="115"/>
-      <rect x="1125" y="132" width="48" height="98"/><rect x="1190" y="120" width="36" height="110"/>
-      <rect x="1240" y="142" width="52" height="88"/><rect x="1310" y="126" width="42" height="104"/>
-      <rect x="1368" y="138" width="55" height="92"/>
-    </g>
-    <rect x="520" y="176" width="920" height="54" fill="rgba(255,255,255,0.22)"/>
-    <line x1="520" y1="176" x2="1440" y2="176" stroke="#5A6360" stroke-width="4"/>
-    <g stroke="#5A6360" stroke-width="3">
-      <line x1="680" y1="176" x2="680" y2="230"/><line x1="860" y1="176" x2="860" y2="230"/>
-      <line x1="1040" y1="176" x2="1040" y2="230"/><line x1="1220" y1="176" x2="1220" y2="230"/>
-    </g>
     <polygon points="0,230 1440,230 1440,360 0,360" fill="url(#floor)"/>
-    <g transform="translate(760, 172)">
-      <ellipse cx="48" cy="40" rx="52" ry="34" fill="#2E5431"/>
-      <polygon points="48,48 16,-14 38,38" fill="#467E48"/><polygon points="48,48 48,-24 58,38" fill="#3B6D3D"/>
-      <polygon points="48,48 80,-8 62,40" fill="#518C53"/>
-      <rect x="6" y="48" width="84" height="84" fill="#F4F3EF" stroke="#D5D2CA"/>
-      <polygon points="90,48 112,38 112,120 90,132" fill="#D5D2CA"/>
-    </g>
-    <g transform="translate(910, 200)">
-      <ellipse cx="86" cy="18" rx="76" ry="22" fill="#2E5431"/>
-      <polygon points="48,22 24,-22 52,18" fill="#4F8A51"/><polygon points="90,22 86,-28 100,18" fill="#3F7241"/>
-      <polygon points="130,22 152,-18 124,20" fill="#5A965C"/>
-      <rect x="0" y="22" width="172" height="72" fill="#F5F4F0" stroke="#D4D1C8"/>
-      <polygon points="172,22 198,12 198,82 172,94" fill="#D2CFC6"/>
-    </g>
-    <g transform="translate(1150, 184)">
-      <ellipse cx="48" cy="30" rx="46" ry="26" fill="#2D5130"/>
-      <polygon points="48,38 22,-18 42,32" fill="#4A844C"/><polygon points="48,38 56,-26 60,34" fill="#38663A"/>
-      <rect x="4" y="38" width="88" height="86" fill="#F2F1EC" stroke="#D2CFC7"/>
-      <polygon points="92,38 114,28 114,112 92,124" fill="#CECBC2"/>
-    </g>
   </svg>
   <div class="hero-overlay"></div>
   <div class="hero-inner">
@@ -509,32 +472,10 @@ th { background: #F2F5F3; font-weight: 800; }
     <div class="tower-card">
       <div class="tower-frame" id="towerFrameSlot">
         <svg viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-          <defs>
-            <linearGradient id="bwSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#D2D2D2"/>
-              <stop offset="100%" stop-color="#EFEFEF"/>
-            </linearGradient>
-          </defs>
-          <rect width="360" height="270" fill="url(#bwSky)"/>
-          <ellipse cx="80" cy="48" rx="70" ry="18" fill="#E4E4E4"/>
-          <ellipse cx="280" cy="60" rx="80" ry="20" fill="#DCDCDC"/>
-          <rect x="0" y="148" width="68" height="82" fill="#B8B8B8"/>
-          <rect x="292" y="138" width="68" height="92" fill="#A6A6A6"/>
-          <rect x="0" y="220" width="360" height="50" fill="#E2E2E2"/>
-          <line x1="0" y1="220" x2="360" y2="220" stroke="#BDBDBD" stroke-width="2"/>
+          <rect width="360" height="270" fill="#E6E6E6"/>
           <polygon points="108,58 205,40 205,222 108,222" fill="#B6B6B6"/>
           <polygon points="205,40 264,62 264,222 205,222" fill="#7D7D7D"/>
-          <polygon points="108,58 116,42 124,55" fill="#9E9E9E"/>
-          <polygon points="197,41 205,22 213,43" fill="#9E9E9E"/>
-          <polygon points="252,60 258,45 264,62" fill="#6E6E6E"/>
-          <rect x="225" y="110" width="9" height="16" rx="4" fill="#323232"/>
-          <rect x="148" y="96" width="5" height="9" fill="#4A4A4A"/>
-          <polygon points="205,196 248,166 254,172 212,222 205,222" fill="#4C4C4C"/>
-          <g fill="#2F2F2F">
-            <rect x="200" y="236" width="24" height="16"/><circle cx="212" cy="226" r="11"/>
-            <rect x="234" y="236" width="24" height="16"/><circle cx="246" cy="228" r="10"/>
-            <rect x="280" y="234" width="28" height="18"/><circle cx="294" cy="222" r="13"/>
-          </g>
+          <rect x="0" y="220" width="360" height="50" fill="#DCDCDC"/>
         </svg>
       </div>
       <div class="tower-caption">Nuestra Fábrica en Torrent (Valencia)</div>
@@ -555,18 +496,9 @@ th { background: #F2F5F3; font-weight: 800; }
 
     <aside class="contact-card" id="contacto">
       <h3>DATOS DE CONTACTO</h3>
-      <div class="contact-row">
-        <strong>Dirección:</strong>
-        C/ Casas Colgadas 6, 16239,<br/>Casas Simarro (Cuenca)
-      </div>
-      <div class="contact-row">
-        <strong>Teléfono:</strong>
-        <a href="https://wa.me/34685221065" target="_blank" rel="noopener noreferrer">685 221 065</a>
-      </div>
-      <div class="contact-row" style="margin-bottom:0;">
-        <strong>Email:</strong>
-        <a href="mailto:juanvicentetalaya@gmail.com">juanvicentetalaya@gmail.com</a>
-      </div>
+      <div class="contact-row"><strong>Dirección:</strong> C/ Casas Colgadas 6, 16239,<br/>Casas Simarro (Cuenca)</div>
+      <div class="contact-row"><strong>Teléfono:</strong> <a href="https://wa.me/34685221065" target="_blank" rel="noopener noreferrer">685 221 065</a></div>
+      <div class="contact-row" style="margin-bottom:0;"><strong>Email:</strong> <a href="mailto:juanvicentetalaya@gmail.com">juanvicentetalaya@gmail.com</a></div>
     </aside>
   </div>
 </section>
@@ -584,15 +516,11 @@ th { background: #F2F5F3; font-weight: 800; }
       <p class="section-sub" id="catalogCountText">37 referencias cargadas desde Google Sheets</p>
     </div>
   </div>
-
   <div id="catalogGroupsContainer"></div>
-
   <footer class="footer-box">
     <div>
       <h3 style="font-size:15px; font-weight:800; margin-bottom:4px;">TALAYA GARDEN S.L.</h3>
-      <p style="font-size:12.5px; color:var(--texto-suave);">
-        C/ Casas Colgadas 6, 16239, Casas Simarro (Cuenca) · Tel: 685 221 065 · juanvicentetalaya@gmail.com
-      </p>
+      <p style="font-size:12.5px; color:var(--texto-suave);">C/ Casas Colgadas 6, 16239, Casas Simarro (Cuenca) · Tel: 685 221 065 · juanvicentetalaya@gmail.com</p>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <a class="btn btn-light btn-sm" href="mailto:juanvicentetalaya@gmail.com">Email</a>
@@ -601,50 +529,34 @@ th { background: #F2F5F3; font-weight: 800; }
   </footer>
 </main>
 
-<!-- MODAL DETALLE DE PRODUCTO (CON CARRUSEL HD) -->
+<!-- MODAL DETALLE DE PRODUCTO -->
 <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
   <div class="modal-box">
     <div class="modal-head">
-      <div>
-        <h3 id="mpTitulo"></h3>
-        <small style="color:var(--texto-suave); font-weight:600;" id="mpCategoria"></small>
-      </div>
+      <div><h3 id="mpTitulo"></h3><small style="color:var(--texto-suave); font-weight:600;" id="mpCategoria"></small></div>
       <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalProducto')">✕</button>
     </div>
-
     <div id="mpCarouselSlot"></div>
     <div id="mpDims" style="display:inline-block; font-size:12px; color:var(--verde); font-weight:700; background:#F0F4F1; padding:5px 10px; border-radius:6px; margin-bottom:10px;"></div>
     <p id="mpDetalle" style="font-size:13.5px; color:var(--texto-suave); line-height:1.55; margin-bottom:14px;"></p>
-
-    <div class="field">
-      <label>Selecciona Color / Acabado</label>
-      <div class="var-chips" id="mpColoresChips"></div>
-    </div>
-
+    <div class="field"><label>Selecciona Color / Acabado</label><div class="var-chips" id="mpColoresChips"></div></div>
     <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
-      <div>
-        <div style="font-size:22px; font-weight:800;" id="mpPrecio"></div>
-        <small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small>
-      </div>
+      <div><div style="font-size:22px; font-weight:800;" id="mpPrecio"></div><small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small></div>
       <button type="button" class="btn btn-green" id="mpBtnAgregar" style="padding:11px 18px;">Añadir al carrito</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL CARRITO / CHECKOUT -->
+<!-- MODAL CARRITO -->
 <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
   <div class="modal-box cart-box">
-    <div class="modal-head">
-      <h3>Tu Pedido — Talaya Garden S.L.</h3>
-      <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button>
-    </div>
+    <div class="modal-head"><h3>Tu Pedido — Talaya Garden S.L.</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button></div>
     <div id="cartItemsList"></div>
     <div id="cartTotalsBox" style="margin-top:10px; padding:10px; background:#F6F8F6; border-radius:10px; font-size:13px;"></div>
-
     <form id="formPedido" style="margin-top:14px;" onsubmit="enviarPedido(event)">
       <div class="grid-2">
-        <div class="field"><label>Nombre o Empresa *</label><input type="text" id="cliNombre" required placeholder="Ej. Ana Gómez" /></div>
-        <div class="field"><label>Teléfono / WhatsApp *</label><input type="tel" id="cliTelefono" required placeholder="+34 600 000 000" /></div>
+        <div class="field"><label>Nombre o Empresa *</label><input type="text" id="cliNombre" required /></div>
+        <div class="field"><label>Teléfono / WhatsApp *</label><input type="tel" id="cliTelefono" required /></div>
       </div>
       <div class="field">
         <label>Modalidad de Entrega / Envío *</label>
@@ -654,41 +566,27 @@ th { background: #F2F5F3; font-weight: 800; }
           <option value="Envío Nacional Paletizado">Envío Nacional Especializado — 55,00 €</option>
         </select>
       </div>
-      <div class="field">
-        <label>Dirección de Envío / Código Postal (si aplica)</label>
-        <input type="text" id="cliDireccion" placeholder="Calle, número, localidad y código postal..." />
-      </div>
-      <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">
-        Confirmar Pedido y Concretar por WhatsApp
-      </button>
+      <div class="field"><label>Dirección de Envío / Código Postal</label><input type="text" id="cliDireccion" /></div>
+      <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">Confirmar Pedido y Concretar por WhatsApp</button>
       <div class="status-msg" id="msgPedido"></div>
     </form>
   </div>
 </div>
 
-<!-- MODAL ACCESO ADMIN CON CLAVE AUTOCOMPLETADA -->
+<!-- MODAL LOGIN ADMIN -->
 <div class="modal-backdrop" id="modalAdminLogin" onclick="if(event.target.id==='modalAdminLogin')cerrarModal('modalAdminLogin')">
   <div class="modal-box login-box">
-    <div class="modal-head">
-      <h3>Acceso Administrador</h3>
-      <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalAdminLogin')">✕</button>
-    </div>
+    <div class="modal-head"><h3>Acceso Administrador</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalAdminLogin')">✕</button></div>
     <form id="formAdminLogin" onsubmit="validarAccesoAdmin(event)" autocomplete="on">
-      <div class="field">
-        <label for="adminUsuario">Usuario</label>
-        <input type="text" id="adminUsuario" name="username" autocomplete="username" value="admin@talayagarden.es" />
-      </div>
-      <div class="field">
-        <label for="adminClaveInput">Clave de Administrador</label>
-        <input type="password" id="adminClaveInput" name="password" autocomplete="current-password" value="TALAYA2026" required />
-      </div>
+      <div class="field"><label for="adminUsuario">Usuario</label><input type="text" id="adminUsuario" autocomplete="username" value="admin@talayagarden.es" /></div>
+      <div class="field"><label for="adminClaveInput">Clave de Administrador</label><input type="password" id="adminClaveInput" autocomplete="current-password" value="TALAYA2026" required /></div>
       <button type="submit" class="btn btn-green" id="btnEntrarAdmin" style="width:100%;">Entrar al Panel</button>
       <div class="status-msg" id="msgAdminLogin"></div>
     </form>
   </div>
 </div>
 
-<!-- MODAL PANEL ADMINISTRATIVO COMPLETO -->
+<!-- MODAL PANEL ADMIN -->
 <div class="modal-backdrop" id="modalAdmin">
   <div class="modal-box wide">
     <div class="modal-head">
@@ -698,7 +596,6 @@ th { background: #F2F5F3; font-weight: 800; }
         <button class="btn btn-danger btn-sm" type="button" onclick="cerrarModal('modalAdmin')">Cerrar</button>
       </div>
     </div>
-
     <div class="admin-tabs">
       <button class="btn btn-green btn-sm" type="button" onclick="cambiarTabAdmin('tabCatalogo', this)">Catálogo y Precios</button>
       <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabPedidos', this)">Pedidos y Envíos</button>
@@ -706,29 +603,21 @@ th { background: #F2F5F3; font-weight: 800; }
       <button class="btn btn-light btn-sm" type="button" onclick="cambiarTabAdmin('tabBalance', this)">Balance y Ganancias</button>
     </div>
 
-    <!-- TAB 1: CATÁLOGO, PORTADA, LOGO Y SUBIDA DE 3 FOTOS -->
     <div class="admin-panel active" id="tabCatalogo">
       <div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
         <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada Principal y Logo (Google Drive)</div>
         <div class="grid-2" style="align-items:end; margin-bottom:8px;">
-          <div class="field" style="margin-bottom:0;">
-            <label>Subir portada principal a Google Drive</label>
-            <input type="file" accept="image/*" onchange="subirPortadaDrive(this)" />
-          </div>
-          <div class="field" style="margin-bottom:0; display:flex; gap:6px;">
-            <input type="text" id="cfgPortadaUrl" placeholder="URL de portada en Drive (vacío = escena SVG)" />
-            <button type="button" class="btn btn-green btn-sm" onclick="guardarPortadaAdmin()">Guardar</button>
-          </div>
+          <div class="field" style="margin-bottom:0;"><label>Subir portada principal a Google Drive</label><input type="file" accept="image/*" onchange="subirPortadaDrive(this)" /></div>
+          <div class="field" style="margin-bottom:0; display:flex; gap:6px;"><input type="text" id="cfgPortadaUrl" placeholder="URL de portada en Drive" /><button type="button" class="btn btn-green btn-sm" onclick="guardarPortadaAdmin()">Guardar</button></div>
         </div>
         <div class="grid-2" style="align-items:end;">
-          <div class="field" style="margin-bottom:0;">
-            <label>Subir logo sin subtítulo a Google Drive (opcional)</label>
-            <input type="file" accept="image/*" onchange="subirLogoDrive(this)" />
-          </div>
-          <div class="field" style="margin-bottom:0; display:flex; gap:6px;">
-            <input type="text" id="cfgLogoUrl" placeholder="URL de logo en Drive (vacío = logo SVG)" />
-            <button type="button" class="btn btn-green btn-sm" onclick="guardarLogoAdmin()">Guardar</button>
-          </div>
+          <div class="field" style="margin-bottom:0;"><label>Subir logo sin subtítulo a Google Drive</label><input type="file" accept="image/*" onchange="subirLogoDrive(this)" /></div>
+          <div class="field" style="margin-bottom:0; display:flex; gap:6px;"><input type="text" id="cfgLogoUrl" placeholder="URL de logo en Drive" /><button type="button" class="btn btn-green btn-sm" onclick="guardarLogoAdmin()">Guardar</button></div>
+        </div>
+        <div class="grid-3" style="align-items:end; margin-top:8px;">
+          <div class="field" style="margin-bottom:0;"><label>Ancho del logo (px)</label><input type="number" id="cfgLogoAncho" min="60" max="600" step="1" placeholder="220" oninput="previewLogoSize()" /></div>
+          <div class="field" style="margin-bottom:0;"><label>Alto del logo (px)</label><input type="number" id="cfgLogoAlto" min="36" max="220" step="1" placeholder="82" oninput="previewLogoSize()" /></div>
+          <div class="field" style="margin-bottom:0;"><button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="guardarLogoAdmin()">Guardar Tamaño y Logo</button></div>
         </div>
         <div class="status-msg" id="msgAdminPortada"></div>
       </div>
@@ -736,83 +625,37 @@ th { background: #F2F5F3; font-weight: 800; }
       <div id="editorProductoBox" style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
           <strong id="modoEditorLabel" style="font-size:13.5px; color:var(--verde);">Nuevo Producto / Edición</strong>
-          <span id="soloFotosBadge" class="badge b-warn" style="display:none;">Modo Edición de Fotos (conserva precio, costo y stock)</span>
+          <span id="soloFotosBadge" class="badge b-warn" style="display:none;">Modo Edición de Fotos</span>
         </div>
-
         <div class="grid-2">
-          <div class="field"><label>Código / ID (vacío = nuevo)</label><input type="text" id="prodId" placeholder="Ej. 0001" /></div>
-          <div class="field">
-            <label>Rama / Categoría</label>
-            <select id="prodCategoria">
-              <option>Cuadrados</option>
-              <option>Gran Formato</option>
-              <option>Jardineras</option>
-              <option>Cónicos / Altos</option>
-              <option>Redondos</option>
-              <option>Pavimento y Relieves</option>
-            </select>
-          </div>
-          <div class="field"><label>Nombre del Modelo *</label><input type="text" id="prodNombre" placeholder="Ej. Boji" /></div>
-          <div class="field"><label>Material</label><input type="text" id="prodMaterial" placeholder="Prefabricado de Hormigón" /></div>
+          <div class="field"><label>Código / ID</label><input type="text" id="prodId" /></div>
+          <div class="field"><label>Rama / Categoría</label><select id="prodCategoria"><option>Cuadrados</option><option>Gran Formato</option><option>Jardineras</option><option>Cónicos / Altos</option><option>Redondos</option><option>Pavimento y Relieves</option></select></div>
+          <div class="field"><label>Nombre del Modelo *</label><input type="text" id="prodNombre" /></div>
+          <div class="field"><label>Material</label><input type="text" id="prodMaterial" /></div>
         </div>
-
         <div class="grid-3">
-          <div class="field"><label>Ancho / Diám. (cm) *</label><input type="number" step="0.1" min="0" id="prodAncho" placeholder="50" /></div>
-          <div class="field"><label>Alto (cm) *</label><input type="number" step="0.1" min="0" id="prodAlto" placeholder="50" /></div>
-          <div class="field"><label>Largo (cm)</label><input type="number" step="0.1" min="0" id="prodLargo" placeholder="50" /></div>
+          <div class="field"><label>Ancho / Diám. (cm)</label><input type="number" step="0.1" min="0" id="prodAncho" /></div>
+          <div class="field"><label>Alto (cm)</label><input type="number" step="0.1" min="0" id="prodAlto" /></div>
+          <div class="field"><label>Largo (cm)</label><input type="number" step="0.1" min="0" id="prodLargo" /></div>
         </div>
-
         <div class="grid-3">
-          <div class="field"><label>Costo Fabricación/Compra (€)</label><input type="number" step="0.01" min="0" id="prodCosto" placeholder="75.00" /></div>
-          <div class="field"><label>Precio de Venta (€)</label><input type="number" step="0.01" min="0" id="prodPrecio" placeholder="145.00" /></div>
-          <div class="field"><label>Stock Disponible *</label><input type="number" step="1" min="0" id="prodStock" placeholder="10" /></div>
+          <div class="field"><label>Costo (€)</label><input type="number" step="0.01" min="0" id="prodCosto" /></div>
+          <div class="field"><label>Venta (€)</label><input type="number" step="0.01" min="0" id="prodPrecio" /></div>
+          <div class="field"><label>Stock</label><input type="number" step="1" min="0" id="prodStock" /></div>
         </div>
-
         <div class="grid-2">
-          <div class="field"><label>Colores (separados por coma)</label><input type="text" id="prodColores" value="Blanco, Gris, Beige Medio, Antracita, Óxido, Azul, Negro" /></div>
-          <div class="field"><label>Capacidad, peso y detalle</label><input type="text" id="prodDetalle" placeholder="125 L · 51 kg" /></div>
+          <div class="field"><label>Colores</label><input type="text" id="prodColores" value="Blanco, Gris, Beige Medio, Antracita, Óxido, Azul, Negro" /></div>
+          <div class="field"><label>Capacidad, peso y detalle</label><input type="text" id="prodDetalle" /></div>
         </div>
-
         <div class="field">
-          <label>Fotos del Producto (sube hasta 3 fotos juntas en un solo clic)</label>
-          <div style="background:#FFFFFF; border:1.5px dashed var(--verde); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            <div>
-              <div style="font-size:13px; font-weight:800; color:var(--verde);">Subir 1, 2 o 3 fotos a la vez a Google Drive</div>
-              <div style="font-size:11.5px; color:var(--texto-suave);">Funciona igual para productos nuevos o al editar uno ya cargado.</div>
-            </div>
-            <input type="file" id="prodFotosMultiples" accept="image/*" multiple onchange="subirTresFotosDeUnaVez(this)" style="max-width:280px; font-size:12px; padding:6px; background:#F4F7F5; border:1px solid #C9D8CC; border-radius:8px; cursor:pointer;" />
-          </div>
-
+          <label>Fotos del Producto (hasta 3)</label>
+          <input type="file" id="prodFotosMultiples" accept="image/*" multiple onchange="subirTresFotosDeUnaVez(this)" style="margin-bottom:10px;" />
           <div class="grid-3">
-            <div class="photo-slot" id="slotCard1">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-                <span class="badge b-in" id="badgeSlot1">PORTADA (1)</span>
-                <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button>
-              </div>
-              <div class="photo-slot-preview" id="prevImg1">Foto 1 (Portada)</div>
-              <input type="hidden" id="prodImagen1" />
-            </div>
-
-            <div class="photo-slot" id="slotCard2">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-                <span class="badge b-warn" id="badgeSlot2">FOTO 2</span>
-                <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(2)">Hacer Portada</button>
-              </div>
-              <div class="photo-slot-preview" id="prevImg2">Foto 2 (Carrusel)</div>
-              <input type="hidden" id="prodImagen2" />
-            </div>
-
-            <div class="photo-slot" id="slotCard3">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
-                <span class="badge b-warn" id="badgeSlot3">FOTO 3</span>
-                <button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(3)">Hacer Portada</button>
-              </div>
-              <div class="photo-slot-preview" id="prevImg3">Foto 3 (Carrusel)</div>
-              <input type="hidden" id="prodImagen3" />
-            </div>
+            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-in" id="badgeSlot1">PORTADA (1)</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button></div><div class="photo-slot-preview" id="prevImg1"></div><input type="hidden" id="prodImagen1" /></div>
+            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-warn" id="badgeSlot2">FOTO 2</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(2)">Hacer Portada</button></div><div class="photo-slot-preview" id="prevImg2"></div><input type="hidden" id="prodImagen2" /></div>
+            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-warn" id="badgeSlot3">FOTO 3</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(3)">Hacer Portada</button></div><div class="photo-slot-preview" id="prevImg3"></div><input type="hidden" id="prodImagen3" /></div>
           </div>
         </div>
-
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-green" onclick="guardarProductoAdmin()">Guardar Producto</button>
           <button type="button" class="btn btn-light" onclick="limpiarFormProd()">Limpiar</button>
@@ -820,67 +663,16 @@ th { background: #F2F5F3; font-weight: 800; }
         <div class="status-msg" id="msgAdminProd"></div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Código</th><th>Producto</th><th>Medidas (An×Al×La)</th><th>Fotos</th><th>Costo (€)</th><th>Venta (€)</th><th>Margen</th><th>Stock</th><th>Acciones</th></tr>
-          </thead>
-          <tbody id="adminProdBody"></tbody>
-        </table>
-      </div>
+      <div class="table-wrap"><table><thead><tr><th>Código</th><th>Producto</th><th>Medidas</th><th>Fotos</th><th>Costo</th><th>Venta</th><th>Margen</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="adminProdBody"></tbody></table></div>
     </div>
 
-    <!-- TAB 2: PEDIDOS Y ENVÍOS -->
-    <div class="admin-panel" id="tabPedidos">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Pedido</th><th>Fecha</th><th>Cliente / Teléfono</th><th>Envío y Dirección</th><th>Detalle</th><th>Total (€)</th><th>Estado / Acciones</th></tr>
-          </thead>
-          <tbody id="adminPedBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TAB 3: INVENTARIO EN TIEMPO REAL -->
-    <div class="admin-panel" id="tabInventario">
-      <div class="kpi-grid" id="invKpiGrid"></div>
-      <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;">Movimientos de Inventario (DEBE / HABER)</h4>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Stock Ant. → Nuevo</th><th>Motivo</th></tr>
-          </thead>
-          <tbody id="adminMovBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TAB 4: BALANCE Y GANANCIAS -->
-    <div class="admin-panel" id="tabBalance">
-      <div class="kpi-grid" id="balKpiGrid"></div>
-      <h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Rentabilidad por Pedido</h4>
-      <div class="table-wrap" style="margin-bottom:16px;">
-        <table>
-          <thead>
-            <tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Envío (€)</th><th>Ingreso (€)</th><th>Costo (€)</th><th>Ganancia Neta (€)</th><th>Estado</th></tr>
-          </thead>
-          <tbody id="balVentasBody"></tbody>
-        </table>
-      </div>
-      <h4 style="font-size:14px; font-weight:800; margin:12px 0 8px;">Lotes / Inversiones Registradas (DEBE)</h4>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Unidades</th><th>Costo Unit. (€)</th><th>Inversión Total (€)</th></tr>
-          </thead>
-          <tbody id="balComprasBody"></tbody>
-        </table>
-      </div>
-    </div>
+    <div class="admin-panel" id="tabPedidos"><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Envío</th><th>Detalle</th><th>Total</th><th>Estado</th></tr></thead><tbody id="adminPedBody"></tbody></table></div></div>
+    <div class="admin-panel" id="tabInventario"><div class="kpi-grid" id="invKpiGrid"></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Stock</th><th>Motivo</th></tr></thead><tbody id="adminMovBody"></tbody></table></div></div>
+    <div class="admin-panel" id="tabBalance"><div class="kpi-grid" id="balKpiGrid"></div><div class="table-wrap" style="margin-bottom:14px;"><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Envío</th><th>Ingreso</th><th>Costo</th><th>Ganancia</th><th>Estado</th></tr></thead><tbody id="balVentasBody"></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Unidades</th><th>Costo Unit.</th><th>Inversión</th></tr></thead><tbody id="balComprasBody"></tbody></table></div></div>
   </div>
 </div>
-<script>
+
+  <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzepP9rQPfZY-jb-scgQcn1_8XAhy3V_ItO9RvowhepymOF6JZ3blXWH_eNG4vEu285/exec";
 const WA_EMPRESA = "34685221065";
 const SESSION_PIN_KEY = "talaya_admin_pin";
@@ -1084,7 +876,7 @@ const CATALOGO_37 = [
 ];
 
 let state = {
-  config: { portada_url: "", logo_url: "" },
+  config: { portada_url: "", logo_url: "", logo_ancho: "220", logo_alto: "82" },
   productos: CATALOGO_37.slice(),
   pedidos: [],
   movimientos: [],
@@ -1128,10 +920,26 @@ function aplicarPortadaHero() {
 
 function aplicarLogoHeader() {
   const slot = document.getElementById("brandLogoSlot");
-  if (!slot) return;
-  const url = (state.config && state.config.logo_url && String(state.config.logo_url).trim()) || "";
-  if (url) {
+  const ancho = Math.max(60, Math.min(600, parseInt(state.config?.logo_ancho, 10) || 220));
+  const alto = Math.max(36, Math.min(220, parseInt(state.config?.logo_alto, 10) || 82));
+
+  document.documentElement.style.setProperty("--logo-ancho", ancho + "px");
+  document.documentElement.style.setProperty("--logo-alto", alto + "px");
+
+  const url = String(state.config?.logo_url || "").trim();
+  if (slot && url) {
     slot.innerHTML = `<img class="brand-logo-img" src="${esc(url)}" alt="Talaya Garden" />`;
+  }
+}
+
+function previewLogoSize() {
+  const ancho = parseInt(document.getElementById("cfgLogoAncho")?.value, 10);
+  const alto = parseInt(document.getElementById("cfgLogoAlto")?.value, 10);
+  if (!isNaN(ancho) && ancho >= 60 && ancho <= 600) {
+    document.documentElement.style.setProperty("--logo-ancho", ancho + "px");
+  }
+  if (!isNaN(alto) && alto >= 36 && alto <= 220) {
+    document.documentElement.style.setProperty("--logo-alto", alto + "px");
   }
 }
 
@@ -1613,6 +1421,8 @@ async function recargarAdmin() {
   } catch (_) {}
   document.getElementById("cfgPortadaUrl").value = state.config.portada_url || "";
   document.getElementById("cfgLogoUrl").value = state.config.logo_url || "";
+  document.getElementById("cfgLogoAncho").value = state.config.logo_ancho || "220";
+  document.getElementById("cfgLogoAlto").value = state.config.logo_alto || "82";
   aplicarPortadaHero();
   aplicarLogoHeader();
   renderCategorias();
@@ -1765,13 +1575,25 @@ async function subirLogoDrive(input) {
 async function guardarLogoAdmin() {
   const msg = document.getElementById("msgAdminPortada");
   const url = document.getElementById("cfgLogoUrl").value.trim();
+  const anchoVal = Math.max(60, Math.min(600, parseInt(document.getElementById("cfgLogoAncho").value, 10) || 220));
+  const altoVal = Math.max(36, Math.min(220, parseInt(document.getElementById("cfgLogoAlto").value, 10) || 82));
+
   try {
-    const data = await postAdmin({ action: "guardarConfig", config: { logo_url: url } });
+    const data = await postAdmin({
+      action: "guardarConfig",
+      config: {
+        logo_url: url,
+        logo_ancho: String(anchoVal),
+        logo_alto: String(altoVal)
+      }
+    });
     if (!data.ok) throw new Error(data.error || "No se pudo guardar el logo");
     state.config.logo_url = url;
+    state.config.logo_ancho = String(anchoVal);
+    state.config.logo_alto = String(altoVal);
     aplicarLogoHeader();
     msg.className = "status-msg ok";
-    msg.textContent = "Logo guardado y actualizado en la cabecera.";
+    msg.textContent = `Logo y tamaño (${anchoVal}×${altoVal} px) guardados y actualizados.`;
   } catch (err) {
     msg.className = "status-msg err";
     msg.textContent = "Error: " + err.message;
