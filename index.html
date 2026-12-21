@@ -103,8 +103,8 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   color: #FFFFFF;
   background-color: #2B4E2D;
   background-size: cover;
-  background-position: center 62%;
-  min-height: 350px;
+  background-position: right 62%;
+  min-height: 360px;
   display: flex;
   align-items: center;
 }
@@ -118,10 +118,10 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(39, 66, 41, 0.95) 0%,
-    rgba(39, 66, 41, 0.84) 38%,
-    rgba(24, 38, 26, 0.16) 63%,
-    rgba(24, 38, 26, 0.02) 100%
+    rgba(39, 66, 41, 0.96) 0%,
+    rgba(39, 66, 41, 0.88) 42%,
+    rgba(24, 38, 26, 0.22) 68%,
+    rgba(24, 38, 26, 0.06) 100%
   );
 }
 .hero-inner {
@@ -996,6 +996,7 @@ function aplicarPortadaHero() {
   const url = (state.config && state.config.portada_url && String(state.config.portada_url).trim()) || "";
   if (url) {
     hero.style.backgroundImage = `url('${url}')`;
+    hero.style.backgroundPosition = "right 62%";
     if (svgFallback) svgFallback.style.display = "none";
   } else {
     hero.style.backgroundImage = "none";
