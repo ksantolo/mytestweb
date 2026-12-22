@@ -29,7 +29,7 @@
 html { scroll-behavior: smooth; }
 body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 60px; }
 
-/* HEADER SUPERIOR BLANCO */
+/* HEADER SUPERIOR BLANCO EN UNA SOLA FILA */
 .site-header {
   background: var(--blanco);
   border-bottom: 1px solid var(--borde);
@@ -87,12 +87,6 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   color: var(--texto); text-decoration: none; white-space: nowrap;
 }
 .header-phone:hover { color: var(--verde); }
-.btn-inv-header {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px;
-  border: 1px solid var(--borde); background: var(--blanco); color: var(--texto);
-  font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
-}
-.btn-inv-header:hover { border-color: var(--verde); color: var(--verde); background: #F4F7F4; }
 .icon-btn {
   background: transparent; border: none; color: var(--verde); cursor: pointer;
   position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -212,7 +206,6 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 }
 @media (max-width: 640px) { .tower-frame { min-height: 290px; aspect-ratio: 4 / 3.4; } }
 .tower-frame img, .tower-frame svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tower-caption { font-size: 12.5px; color: var(--texto-suave); margin-top: 10px; font-weight: 700; }
 
 .about-text h2 { font-size: 28px; font-weight: 800; color: var(--texto); margin-bottom: 16px; letter-spacing: -0.2px; }
 .about-text p { font-size: 17px; color: #2F3632; line-height: 1.72; margin-bottom: 16px; }
@@ -426,6 +419,22 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
 
+.cfg-media-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; margin-bottom: 10px;
+}
+@media (max-width: 720px) { .cfg-media-row { grid-template-columns: 1fr; } }
+.cfg-url-pill {
+  display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CFD9D1;
+  border-radius: 8px; padding: 6px 10px; min-height: 38px;
+}
+.cfg-url-pill img {
+  width: 28px; height: 28px; border-radius: 5px; object-fit: cover; flex-shrink: 0; background: #EEF2EE;
+}
+.cfg-url-pill input {
+  border: none !important; background: transparent !important; padding: 0 !important;
+  font-size: 12px !important; color: var(--texto-suave) !important; width: 100%; outline: none;
+}
+
 .photo-slot {
   background: #FFFFFF; border: 1px solid var(--borde); border-radius: 10px; padding: 10px;
   display: flex; flex-direction: column; gap: 6px;
@@ -558,7 +567,7 @@ th { background: #F2F5F3; font-weight: 800; }
   </div>
 </section>
 
-<!-- VISTA 2: NOSOTROS (SIN BOTONES, IMAGEN DE TORRE GRANDE Y TEXTO AMPLIO) -->
+<!-- VISTA 2: NOSOTROS -->
 <section class="page-view" id="view-nosotros">
   <div class="about-section">
     <div class="about-card-shell">
@@ -765,27 +774,56 @@ th { background: #F2F5F3; font-weight: 800; }
 
     <div class="admin-panel active" id="tabCatalogo">
       <div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
-        <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada, Foto de Nosotros, Mapa y Logo (Google Drive)</div>
-        <div class="grid-2" style="align-items:end; margin-bottom:8px;">
-          <div class="field" style="margin-bottom:0;"><label>Subir portada principal</label><input type="file" accept="image/*" onchange="subirPortadaDrive(this)" /></div>
-          <div class="field" style="margin-bottom:0; display:flex; gap:6px;"><input type="text" id="cfgPortadaUrl" placeholder="URL de portada en Drive" /><button type="button" class="btn btn-green btn-sm" onclick="guardarPortadaAdmin()">Guardar</button></div>
+        <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada, Foto de Nosotros, Mapa y Logo (Subida y Guardado Automático en Drive)</div>
+
+        <div class="cfg-media-row">
+          <div class="field" style="margin-bottom:0;">
+            <label>Subir portada principal (se guarda al seleccionar)</label>
+            <input type="file" accept="image/*" onchange="subirPortadaDrive(this)" />
+          </div>
+          <div class="cfg-url-pill">
+            <img id="miniPrevPortada" alt="" style="display:none;" />
+            <input type="text" id="cfgPortadaUrl" readonly placeholder="Sin portada cargada aún" />
+          </div>
         </div>
-        <div class="grid-2" style="align-items:end; margin-bottom:8px;">
-          <div class="field" style="margin-bottom:0;"><label>Subir foto de Nosotros / Quiénes Somos</label><input type="file" accept="image/*" onchange="subirNosotrosDrive(this)" /></div>
-          <div class="field" style="margin-bottom:0; display:flex; gap:6px;"><input type="text" id="cfgNosotrosUrl" placeholder="URL de foto Nosotros en Drive" /><button type="button" class="btn btn-green btn-sm" onclick="guardarNosotrosAdmin()">Guardar</button></div>
+
+        <div class="cfg-media-row">
+          <div class="field" style="margin-bottom:0;">
+            <label>Subir foto de Nosotros / Quiénes Somos (se guarda al seleccionar)</label>
+            <input type="file" accept="image/*" onchange="subirNosotrosDrive(this)" />
+          </div>
+          <div class="cfg-url-pill">
+            <img id="miniPrevNosotros" alt="" style="display:none;" />
+            <input type="text" id="cfgNosotrosUrl" readonly placeholder="Sin foto de Nosotros cargada aún" />
+          </div>
         </div>
-        <div class="grid-2" style="align-items:end; margin-bottom:8px;">
-          <div class="field" style="margin-bottom:0;"><label>Subir imagen del mapa de ubicación</label><input type="file" accept="image/*" onchange="subirMapaDrive(this)" /></div>
-          <div class="field" style="margin-bottom:0; display:flex; gap:6px;"><input type="text" id="cfgMapaUrl" placeholder="URL de mapa en Drive" /><button type="button" class="btn btn-green btn-sm" onclick="guardarMapaAdmin()">Guardar</button></div>
+
+        <div class="cfg-media-row">
+          <div class="field" style="margin-bottom:0;">
+            <label>Subir imagen del mapa de ubicación (se guarda al seleccionar)</label>
+            <input type="file" accept="image/*" onchange="subirMapaDrive(this)" />
+          </div>
+          <div class="cfg-url-pill">
+            <img id="miniPrevMapa" alt="" style="display:none;" />
+            <input type="text" id="cfgMapaUrl" readonly placeholder="Sin imagen de mapa cargada aún" />
+          </div>
         </div>
-        <div class="grid-2" style="align-items:end;">
-          <div class="field" style="margin-bottom:0;"><label>Subir logo de marca</label><input type="file" accept="image/*" onchange="subirLogoDrive(this)" /></div>
-          <div class="field" style="margin-bottom:0; display:flex; gap:6px;"><input type="text" id="cfgLogoUrl" placeholder="URL de logo en Drive" /><button type="button" class="btn btn-green btn-sm" onclick="guardarLogoAdmin()">Guardar</button></div>
+
+        <div class="cfg-media-row" style="margin-bottom:8px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Subir logo de marca (se guarda al seleccionar)</label>
+            <input type="file" accept="image/*" onchange="subirLogoDrive(this)" />
+          </div>
+          <div class="cfg-url-pill">
+            <img id="miniPrevLogo" alt="" style="display:none;" />
+            <input type="text" id="cfgLogoUrl" readonly placeholder="Sin logo cargado aún" />
+          </div>
         </div>
+
         <div class="grid-3" style="align-items:end; margin-top:8px;">
           <div class="field" style="margin-bottom:0;"><label>Ancho del logo (px)</label><input type="number" id="cfgLogoAncho" min="60" max="600" step="1" value="220" oninput="previewLogoSize()" /></div>
           <div class="field" style="margin-bottom:0;"><label>Alto del logo (px)</label><input type="number" id="cfgLogoAlto" min="36" max="320" step="1" value="190" oninput="previewLogoSize()" /></div>
-          <div class="field" style="margin-bottom:0;"><button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="guardarLogoAdmin()">Guardar Tamaño y Logo</button></div>
+          <div class="field" style="margin-bottom:0;"><button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="guardarTamanoLogoAdmin()">Guardar Tamaño del Logo</button></div>
         </div>
         <div class="status-msg" id="msgAdminPortada"></div>
       </div>
@@ -816,7 +854,7 @@ th { background: #F2F5F3; font-weight: 800; }
           <div class="field"><label>Capacidad, peso y detalle</label><input type="text" id="prodDetalle" /></div>
         </div>
         <div class="field">
-          <label>Fotos del Producto (hasta 3)</label>
+          <label>Fotos del Producto (hasta 3 — si editas un producto existente se guardan al instante en Drive y Sheets)</label>
           <input type="file" id="prodFotosMultiples" accept="image/*" multiple onchange="subirTresFotosDeUnaVez(this)" style="margin-bottom:10px;" />
           <div class="grid-3">
             <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-in" id="badgeSlot1">PORTADA (1)</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button></div><div class="photo-slot-preview" id="prevImg1"></div><input type="hidden" id="prodImagen1" /></div>
@@ -841,586 +879,478 @@ th { background: #F2F5F3; font-weight: 800; }
 </div>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzepP9rQPfZY-jb-scgQcn1_8XAhy3V_ItO9RvowhepymOF6JZ3blXWH_eNG4vEu285/exec";
-const WA_EMPRESA = "34685221065";
-const SESSION_PIN_KEY = "talaya_admin_pin";
-const MAPS_URL_DEFAULT = "https://www.google.com/maps/place/Maceteros+Torrent+S.L/@39.4398902,-0.4835958,17z/data=!3m1!4b1!4m6!3m5!1s0xd6051aef4e1f9b3:0x217cc644bf6d2358!8m2!3d39.4398902!4d-0.4810209!16s%2Fg%2F11g735c3t0?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
-
-const RAMAS_ORDEN = ["Todos", "Cuadrados", "Gran Formato", "Jardineras", "Cónicos / Altos", "Redondos", "Pavimento y Relieves"];
-const COLORES_7 = ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Azul", "Negro"];
-const COLORES_HEX = {
-  "blanco": "#F4F4F2",
-  "gris": "#9E9E9B",
-  "beige medio": "#B9AD99",
-  "antracita": "#3A3B3C",
-  "oxido": "#8B4A2B",
-  "óxido": "#8B4A2B",
-  "acero corten": "#8B4A2B",
-  "azul": "#1B3B73",
-  "negro": "#1D1F1E",
-  "natural": "#6F4E37",
-  "cemento gris": "#9A9E9B",
-  "cemento blanco": "#E6E6E2",
-  "ocre": "#C2A166"
+const WHATSAPP_NUM = "34685221065";
+const DEFAULT_COLORS = ["Blanco", "Gris", "Beige Medio", "Antracita", "Óxido", "Azul", "Negro"];
+const COLOR_HEX = {
+  "Blanco": "#F6F7F5",
+  "Gris": "#9AA09D",
+  "Beige Medio": "#CBB99E",
+  "Antracita": "#3A3F42",
+  "Óxido": "#9E472A",
+  "Azul": "#2F5D8A",
+  "Negro": "#1E2220",
+  "Natural": "#B8A68E",
+  "Cemento gris": "#8E9390",
+  "Cemento blanco": "#E8EAE8",
+  "Ocre": "#C89B3C"
 };
 
-const COSTOS_ENVIO = {
-  "Recogida en fábrica (Torrent)": 0,
-  "Reparto Valencia": 25,
-  "Envío Nacional Paletizado": 55
-};
+const RAMAS_ORDEN = [
+  "Cuadrados",
+  "Gran Formato",
+  "Jardineras",
+  "Cónicos / Altos",
+  "Redondos",
+  "Pavimento y Relieves"
+];
 
-function getAdminPin() {
-  return (sessionStorage.getItem(SESSION_PIN_KEY) || "").trim();
+const CATALOGO_37_SEED = [
+  { id:"0001", categoria:"Cuadrados", nombre:"Boji", material:"Prefabricado de Hormigón", detalle:"Capacidad: 125 L · Peso: 51 Kg", ancho_cm:50, alto_cm:50, largo_cm:50, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0002", categoria:"Cuadrados", nombre:"Boji", material:"Prefabricado de Hormigón", detalle:"Capacidad: 64 L · Peso: 42 Kg", ancho_cm:40, alto_cm:40, largo_cm:40, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0003", categoria:"Cuadrados", nombre:"Boji", material:"Prefabricado de Hormigón", detalle:"Capacidad: 43 L · Peso: 20 Kg", ancho_cm:35, alto_cm:35, largo_cm:35, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0017", categoria:"Cuadrados", nombre:"Cubo", material:"Prefabricado de Hormigón", detalle:"Capacidad: 112 L · Peso: 45 Kg", ancho_cm:40, alto_cm:70, largo_cm:40, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0004", categoria:"Gran Formato", nombre:"Esmeralda", material:"Prefabricado de Hormigón", detalle:"Capacidad: 752 L · Peso: 340 Kg", ancho_cm:97, alto_cm:80, largo_cm:97, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:6, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0005", categoria:"Gran Formato", nombre:"Esmeralda", material:"Prefabricado de Hormigón", detalle:"Capacidad: 340 L · Peso: 125 Kg", ancho_cm:70, alto_cm:70, largo_cm:70, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0006", categoria:"Gran Formato", nombre:"Esmeralda", material:"Prefabricado de Hormigón", detalle:"Capacidad: 215 L · Peso: 86 Kg", ancho_cm:60, alto_cm:60, largo_cm:60, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0019", categoria:"Gran Formato", nombre:"Diamante", material:"Prefabricado de Hormigón", detalle:"Capacidad: 360 L · Peso: 250 Kg", ancho_cm:60, alto_cm:60, largo_cm:100, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:5, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0021", categoria:"Gran Formato", nombre:"Turquesa", material:"Prefabricado de Hormigón", detalle:"Capacidad: 1000 L · Peso: 380 Kg", ancho_cm:100, alto_cm:100, largo_cm:100, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:4, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0022", categoria:"Gran Formato", nombre:"Jaspe", material:"Prefabricado de Hormigón", detalle:"Capacidad: 600 L · Peso: 280 Kg", ancho_cm:100, alto_cm:60, largo_cm:100, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:5, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0025", categoria:"Gran Formato", nombre:"Coral", material:"Prefabricado de Hormigón", detalle:"Capacidad: 300 L · Peso: 250 Kg", ancho_cm:100, alto_cm:30, largo_cm:100, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:5, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0007", categoria:"Jardineras", nombre:"Galena", material:"Prefabricado de Hormigón", detalle:"Capacidad: 160 L · Peso: 55 Kg", ancho_cm:40, alto_cm:40, largo_cm:100, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0008", categoria:"Jardineras", nombre:"Galena", material:"Prefabricado de Hormigón", detalle:"Capacidad: 128 L · Peso: 50 Kg", ancho_cm:40, alto_cm:40, largo_cm:80, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0009", categoria:"Jardineras", nombre:"Galena", material:"Prefabricado de Hormigón", detalle:"Capacidad: 96 L · Peso: 47 Kg", ancho_cm:40, alto_cm:40, largo_cm:60, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0012", categoria:"Jardineras", nombre:"Carey", material:"Prefabricado de Hormigón", detalle:"Capacidad: 65 L · Peso: 16 Kg", ancho_cm:27, alto_cm:27, largo_cm:90, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0013", categoria:"Jardineras", nombre:"Carey", material:"Prefabricado de Hormigón", detalle:"Capacidad: 24 L · Peso: 8 Kg", ancho_cm:20, alto_cm:20, largo_cm:60, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0014", categoria:"Jardineras", nombre:"Zafiro", material:"Prefabricado de Hormigón", detalle:"Capacidad: 216 L · Peso: 70 Kg", ancho_cm:30, alto_cm:80, largo_cm:90, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0018", categoria:"Jardineras", nombre:"Caliza", material:"Prefabricado de Hormigón", detalle:"Capacidad: 108 L · Peso: 50 Kg", ancho_cm:30, alto_cm:40, largo_cm:90, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:9, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0020", categoria:"Jardineras", nombre:"Azabache", material:"Prefabricado de Hormigón", detalle:"Capacidad: 100 L · Peso: 33 Kg", ancho_cm:40, alto_cm:25, largo_cm:100, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0032", categoria:"Jardineras", nombre:"Valencia", material:"Prefabricado de Hormigón", detalle:"Capacidad: 209 L · Peso: 60 Kg", ancho_cm:45, alto_cm:50, largo_cm:93, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0033", categoria:"Jardineras", nombre:"Alicante", material:"Prefabricado de Hormigón", detalle:"Capacidad: 216 L · Peso: 40 Kg", ancho_cm:34, alto_cm:71, largo_cm:81, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0034", categoria:"Jardineras", nombre:"Castellon", material:"Prefabricado de Hormigón", detalle:"Capacidad: 134 L · Peso: 35 Kg", ancho_cm:28, alto_cm:71, largo_cm:63, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0035", categoria:"Jardineras", nombre:"Torrente", material:"Prefabricado de Hormigón", detalle:"Peso: 8 Kg", ancho_cm:20, alto_cm:20, largo_cm:84, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0010", categoria:"Cónicos / Altos", nombre:"Agata", material:"Prefabricado de Hormigón", detalle:"Boca: 60 cm · Capacidad: 378 L · Peso: 92 Kg", ancho_cm:60, alto_cm:105, largo_cm:60, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:7, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0011", categoria:"Cónicos / Altos", nombre:"Agata", material:"Prefabricado de Hormigón", detalle:"Boca: 35 cm · Capacidad: 73 L · Peso: 20 Kg", ancho_cm:35, alto_cm:60, largo_cm:35, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0026", categoria:"Cónicos / Altos", nombre:"Onix", material:"Prefabricado de Hormigón", detalle:"Diámetro: 60 cm · Capacidad: 600 L · Peso: 50 Kg", ancho_cm:60, alto_cm:92, largo_cm:60, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:7, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0027", categoria:"Cónicos / Altos", nombre:"Onix", material:"Prefabricado de Hormigón", detalle:"Diámetro: 49 cm · Capacidad: 600 L · Peso: 39 Kg", ancho_cm:49, alto_cm:70, largo_cm:49, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:9, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0028", categoria:"Cónicos / Altos", nombre:"Onix", material:"Prefabricado de Hormigón", detalle:"Diámetro: 45 cm · Capacidad: 600 L · Peso: 33 Kg", ancho_cm:45, alto_cm:53, largo_cm:45, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:9, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0015", categoria:"Redondos", nombre:"Zircon", material:"Prefabricado de Hormigón", detalle:"Diámetro: 58 cm · Capacidad: 158 L · Peso: 67 Kg", ancho_cm:58, alto_cm:60, largo_cm:58, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0016", categoria:"Redondos", nombre:"Zircon", material:"Prefabricado de Hormigón", detalle:"Diámetro: 45 cm · Capacidad: 75 L · Peso: 32 Kg", ancho_cm:45, alto_cm:47, largo_cm:45, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0023", categoria:"Redondos", nombre:"Pirita", material:"Prefabricado de Hormigón", detalle:"Diámetro: 50 cm · Capacidad: 84 L · Peso: 40 Kg", ancho_cm:50, alto_cm:43, largo_cm:50, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0024", categoria:"Redondos", nombre:"Pirita", material:"Prefabricado de Hormigón", detalle:"Diámetro: 60 cm · Capacidad: 147 L · Peso: 45 Kg", ancho_cm:60, alto_cm:52, largo_cm:60, colores:DEFAULT_COLORS, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0029", categoria:"Pavimento y Relieves", nombre:"Traviesa", material:"Prefabricado de Hormigón", detalle:"Grueso: 4,5 cm · Peso: 26 Kg", ancho_cm:26, alto_cm:4.5, largo_cm:90, colores:["Natural","Cemento gris","Cemento blanco"], costo_eur:0, precio_eur:0, stock:15, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0030", categoria:"Pavimento y Relieves", nombre:"Traviesa", material:"Prefabricado de Hormigón", detalle:"Grueso: 4 cm · Peso: 20 Kg", ancho_cm:25, alto_cm:4, largo_cm:60, colores:["Natural","Cemento gris","Cemento blanco"], costo_eur:0, precio_eur:0, stock:15, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0031", categoria:"Pavimento y Relieves", nombre:"Huella", material:"Prefabricado de Hormigón", detalle:"Peso: 33 Kg", ancho_cm:40, alto_cm:4, largo_cm:72, colores:["Ocre"], costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0036", categoria:"Pavimento y Relieves", nombre:"Caballos", material:"Prefabricado de Hormigón", detalle:"Relieve mural", ancho_cm:50, alto_cm:34, largo_cm:0, colores:["Natural","Cemento blanco"], costo_eur:0, precio_eur:0, stock:6, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true },
+  { id:"0037", categoria:"Pavimento y Relieves", nombre:"Caballos", material:"Prefabricado de Hormigón", detalle:"Relieve mural", ancho_cm:98, alto_cm:54, largo_cm:0, colores:["Natural","Cemento blanco"], costo_eur:0, precio_eur:0, stock:6, imagen_url:"", imagen_url2:"", imagen_url3:"", activo:true }
+];
+
+let productos = [];
+let configSitio = { portada_url:"", nosotros_url:"", mapa_url:"", logo_url:"", logo_ancho:220, logo_alto:190 };
+let ramaActiva = "Todas";
+let carrito = JSON.parse(localStorage.getItem("talaya_cart_v1") || "[]");
+let prodActualModal = null;
+let colorSeleccionado = "";
+let adminPin = sessionStorage.getItem("talaya_admin_pin") || "";
+let adminDataCache = null;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 }
 
-function setAdminPin(pin) {
-  if (pin) sessionStorage.setItem(SESSION_PIN_KEY, String(pin).trim());
-  else sessionStorage.removeItem(SESSION_PIN_KEY);
+function fmtEur(n) {
+  return Number(n || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+
+function normalizarUrlDrive(url) {
+  const u = String(url || "").trim();
+  if (!u) return "";
+  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1) return "https://lh3.googleusercontent.com/d/" + m1[1];
+  const m2 = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (m2 && u.includes("drive.google.com")) return "https://lh3.googleusercontent.com/d/" + m2[1];
+  return u;
+}
+
+function fotosDeProducto(p) {
+  return [p.imagen_url, p.imagen_url2, p.imagen_url3]
+    .map(normalizarUrlDrive)
+    .filter(Boolean);
 }
 
 function cambiarVista(vista) {
-  document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
-  const target = document.getElementById(`view-${vista}`);
+  document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+  const target = document.getElementById("view-" + vista);
   if (target) target.classList.add("active");
-  document.querySelectorAll(".header-nav .nav-link").forEach(btn => {
+  document.querySelectorAll(".nav-link").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.view === vista);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function postAppsScript(payloadObj) {
-  return fetch(API_URL, {
-    method: "POST",
-    redirect: "follow",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payloadObj)
-  }).then(async (res) => {
-    const txt = await res.text();
-    try {
-      return JSON.parse(txt);
-    } catch (_) {
-      throw new Error("Respuesta no válida de Apps Script. Verifica que el acceso sea 'Cualquier persona'.");
+function mostrarMsg(elId, texto, tipo) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.textContent = texto;
+  el.className = "status-msg " + (tipo || "");
+}
+
+function aplicarConfigSitio() {
+  const w = Math.max(60, Math.min(600, parseInt(configSitio.logo_ancho, 10) || 220));
+  const h = Math.max(36, Math.min(320, parseInt(configSitio.logo_alto, 10) || 190));
+  document.documentElement.style.setProperty("--logo-ancho", w + "px");
+  document.documentElement.style.setProperty("--logo-alto", h + "px");
+
+  const logoUrl = normalizarUrlDrive(configSitio.logo_url);
+  const logoSlot = document.getElementById("brandLogoSlot");
+  if (logoUrl && logoSlot) {
+    logoSlot.innerHTML = `<img class="brand-logo-img" src="${esc(logoUrl)}" alt="Talaya Garden" onerror="this.style.display='none';" />`;
+  }
+
+  const portadaUrl = normalizarUrlDrive(configSitio.portada_url);
+  const hero = document.getElementById("heroPortada");
+  const heroSvg = document.getElementById("heroSvgFallback");
+  if (hero && portadaUrl) {
+    hero.style.backgroundImage = `url("${portadaUrl}")`;
+    if (heroSvg) heroSvg.style.display = "none";
+  }
+
+  const nosotrosUrl = normalizarUrlDrive(configSitio.nosotros_url);
+  const towerSlot = document.getElementById("towerFrameSlot");
+  if (nosotrosUrl && towerSlot) {
+    towerSlot.innerHTML = `<img src="${esc(nosotrosUrl)}" alt="Talaya Garden Nosotros" />`;
+  }
+
+  const mapaUrl = normalizarUrlDrive(configSitio.mapa_url);
+  const mapImg = document.getElementById("mapImgPreview");
+  if (mapaUrl && mapImg) {
+    mapImg.src = mapaUrl;
+  }
+
+  sincronizarInputsConfigAdmin();
+}
+
+function sincronizarInputsConfigAdmin() {
+  const pairs = [
+    ["cfgPortadaUrl", "miniPrevPortada", configSitio.portada_url],
+    ["cfgNosotrosUrl", "miniPrevNosotros", configSitio.nosotros_url],
+    ["cfgMapaUrl", "miniPrevMapa", configSitio.mapa_url],
+    ["cfgLogoUrl", "miniPrevLogo", configSitio.logo_url]
+  ];
+  pairs.forEach(([inpId, imgId, rawUrl]) => {
+    const url = normalizarUrlDrive(rawUrl);
+    const inp = document.getElementById(inpId);
+    const img = document.getElementById(imgId);
+    if (inp) inp.value = url;
+    if (img) {
+      if (url) { img.src = url; img.style.display = "block"; }
+      else { img.removeAttribute("src"); img.style.display = "none"; }
     }
   });
+  const wa = document.getElementById("cfgLogoAncho");
+  const ha = document.getElementById("cfgLogoAlto");
+  if (wa) wa.value = configSitio.logo_ancho || 220;
+  if (ha) ha.value = configSitio.logo_alto || 190;
 }
 
-function postAdmin(payloadObj) {
-  const pin = getAdminPin();
-  return postAppsScript({ ...payloadObj, pin });
+function previewLogoSize() {
+  const w = Math.max(60, Math.min(600, parseInt(document.getElementById("cfgLogoAncho").value, 10) || 220));
+  const h = Math.max(36, Math.min(320, parseInt(document.getElementById("cfgLogoAlto").value, 10) || 190));
+  document.documentElement.style.setProperty("--logo-ancho", w + "px");
+  document.documentElement.style.setProperty("--logo-alto", h + "px");
 }
 
-function prepararImagenParaDrive(file, maxLado = 2048, calidad = 0.94) {
+async function apiGet(params) {
+  const qs = new URLSearchParams(params).toString();
+  const res = await fetch(`${API_URL}?${qs}`, { cache: "no-store" });
+  return res.json();
+}
+
+async function apiPost(payload) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+function leerArchivoBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado."));
-    reader.onload = () => {
-      const dataUrl = String(reader.result || "");
-      const img = new Image();
-      img.onload = () => {
-        try {
-          let w = img.naturalWidth || img.width;
-          let h = img.naturalHeight || img.height;
-          if (w > maxLado || h > maxLado) {
-            const ratio = Math.min(maxLado / w, maxLado / h);
-            w = Math.round(w * ratio);
-            h = Math.round(h * ratio);
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const esPng = file.type === "image/png";
-          const esWebp = file.type === "image/webp";
-          const outMime = esPng ? "image/png" : (esWebp ? "image/webp" : "image/jpeg");
-          const extSalida = esPng ? ".png" : (esWebp ? ".webp" : ".jpg");
-          const outDataUrl = canvas.toDataURL(outMime, calidad);
-          const base64 = outDataUrl.split(",")[1] || "";
-          const cleanName = (file.name || "imagen").replace(/\.[^.]+$/, "") + extSalida;
-          resolve({ base64, mimeType: outMime, fileName: cleanName });
-        } catch (_) {
-          resolve({
-            base64: dataUrl.split(",")[1] || "",
-            mimeType: file.type || "image/jpeg",
-            fileName: file.name || `img_${Date.now()}.jpg`
-          });
-        }
-      };
-      img.onerror = () => {
-        resolve({
-          base64: dataUrl.split(",")[1] || "",
-          mimeType: file.type || "image/jpeg",
-          fileName: file.name || `img_${Date.now()}.jpg`
-        });
-      };
-      img.src = dataUrl;
-    };
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
     reader.readAsDataURL(file);
   });
 }
 
-async function subirArchivoBase64(file, maxLado = 2048) {
-  const prep = await prepararImagenParaDrive(file, maxLado, 0.94);
-  if (!prep.base64) throw new Error("El archivo está vacío.");
-  const data = await postAppsScript({
+async function subirArchivoAutoDrive(file, claveConfig, msgId) {
+  if (!adminPin) {
+    abrirAdminAcceso();
+    throw new Error("Inicia sesión como administrador primero.");
+  }
+  mostrarMsg(msgId, `Subiendo ${file.name} a Google Drive...`, "ok");
+  const base64Data = await leerArchivoBase64(file);
+  const up = await apiPost({
     action: "subirImagen",
-    fileName: prep.fileName,
-    mimeType: prep.mimeType,
-    base64Data: prep.base64
+    pin: adminPin,
+    fileName: file.name,
+    mimeType: file.type || "image/jpeg",
+    base64Data
   });
-  if (!data.ok || !data.url) throw new Error(data.error || "No se pudo guardar la imagen en Google Drive.");
-  return data.url;
-}
+  if (!up.ok || !up.url) throw new Error(up.error || "Error al subir a Drive.");
 
-function generarSvgProducto(forma, colorBase) {
-  const f = forma || "cubo";
-  const c1 = colorBase || "#BFC5BE";
-  const cTop = "#E5E7E4";
-  const cSide = "#929A92";
-  let shape = "";
-  if (f === "jardinera") {
-    shape = `<polygon points="18,44 68,28 98,38 48,54" fill="${cTop}"/><polygon points="18,44 48,54 48,78 18,68" fill="${c1}"/><polygon points="48,54 98,38 98,62 48,78" fill="${cSide}"/>`;
-  } else if (f === "alta_rect") {
-    shape = `<polygon points="24,24 72,14 94,24 46,34" fill="${cTop}"/><polygon points="24,24 46,34 46,80 24,70" fill="${c1}"/><polygon points="46,34 94,24 94,70 46,80" fill="${cSide}"/>`;
-  } else if (f === "bajo") {
-    shape = `<polygon points="18,48 58,34 98,48 58,62" fill="${cTop}"/><polygon points="18,48 58,62 58,76 18,62" fill="${c1}"/><polygon points="58,62 98,48 98,62 58,76" fill="${cSide}"/>`;
-  } else if (f === "cubo_alto") {
-    shape = `<polygon points="34,20 76,20 88,28 46,28" fill="${cTop}"/><rect x="34" y="28" width="42" height="52" fill="${c1}"/><polygon points="76,20 88,28 88,72 76,80" fill="${cSide}"/>`;
-  } else if (f === "conico" || f === "conico_red") {
-    shape = `<polygon points="30,18 86,18 72,82 44,82" fill="${c1}"/><ellipse cx="58" cy="18" rx="28" ry="6" fill="${cTop}"/>`;
-  } else if (f === "cilindro") {
-    shape = `<rect x="30" y="26" width="56" height="52" rx="8" fill="${c1}"/><ellipse cx="58" cy="26" rx="28" ry="8" fill="${cTop}"/>`;
-  } else if (f === "bol") {
-    shape = `<path d="M26,30 Q26,80 58,80 Q90,80 90,30 Z" fill="${c1}"/><ellipse cx="58" cy="30" rx="32" ry="8" fill="${cTop}"/>`;
-  } else if (f === "traviesa") {
-    shape = `<polygon points="12,56 76,34 104,46 40,68" fill="#7D5A44"/><polygon points="12,56 40,68 40,76 12,64" fill="#5A3F2E"/>`;
-  } else if (f === "huella") {
-    shape = `<ellipse cx="56" cy="54" rx="18" ry="26" fill="#C9BC9C"/><circle cx="40" cy="26" r="6" fill="#C9BC9C"/><circle cx="52" cy="22" r="5" fill="#C9BC9C"/><circle cx="64" cy="24" r="4" fill="#C9BC9C"/>`;
-  } else if (f === "relieve") {
-    shape = `<rect x="16" y="28" width="84" height="44" rx="3" fill="#D4C7AE" stroke="#A6977A"/><path d="M36,62 Q48,34 62,48 Q74,34 84,60" fill="none" stroke="#8C7B5C" stroke-width="4" stroke-linecap="round"/>`;
-  } else {
-    shape = `<polygon points="26,30 60,18 92,30 58,42" fill="${cTop}"/><polygon points="26,30 58,42 58,78 26,66" fill="${c1}"/><polygon points="58,42 92,30 92,66 58,78" fill="${cSide}"/>`;
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 96"><rect width="116" height="96" fill="#F4F5F3"/>${shape}</svg>`;
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-
-const CATALOGO_37 = [
-  { id:"0001", categoria:"Cuadrados", nombre:"Boji", material:"Prefabricado de Hormigón", ancho_cm:50, alto_cm:50, largo_cm:50, detalle:"125 L · 51 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo", activo:true },
-  { id:"0002", categoria:"Cuadrados", nombre:"Boji", material:"Prefabricado de Hormigón", ancho_cm:40, alto_cm:40, largo_cm:40, detalle:"64 L · 42 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo", activo:true },
-  { id:"0003", categoria:"Cuadrados", nombre:"Boji", material:"Prefabricado de Hormigón", ancho_cm:35, alto_cm:35, largo_cm:35, detalle:"43 L · 20 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo", activo:true },
-  { id:"0017", categoria:"Cuadrados", nombre:"Cubo", material:"Prefabricado de Hormigón", ancho_cm:40, alto_cm:70, largo_cm:40, detalle:"112 L · 45 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo_alto", activo:true },
-
-  { id:"0004", categoria:"Gran Formato", nombre:"Esmeralda", material:"Prefabricado de Hormigón", ancho_cm:97, alto_cm:80, largo_cm:97, detalle:"752 L · 340 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:6, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo", activo:true },
-  { id:"0005", categoria:"Gran Formato", nombre:"Esmeralda", material:"Prefabricado de Hormigón", ancho_cm:70, alto_cm:70, largo_cm:70, detalle:"340 L · 125 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo", activo:true },
-  { id:"0006", categoria:"Gran Formato", nombre:"Esmeralda", material:"Prefabricado de Hormigón", ancho_cm:60, alto_cm:60, largo_cm:60, detalle:"215 L · 86 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo", activo:true },
-  { id:"0019", categoria:"Gran Formato", nombre:"Diamante", material:"Prefabricado de Hormigón", ancho_cm:60, alto_cm:60, largo_cm:100, detalle:"360 L · 250 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:5, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0021", categoria:"Gran Formato", nombre:"Turquesa", material:"Prefabricado de Hormigón", ancho_cm:100, alto_cm:100, largo_cm:100, detalle:"1000 L · 380 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:4, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cubo", activo:true },
-  { id:"0022", categoria:"Gran Formato", nombre:"Jaspe", material:"Prefabricado de Hormigón", ancho_cm:100, alto_cm:60, largo_cm:100, detalle:"600 L · 280 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:5, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"bajo", activo:true },
-  { id:"0025", categoria:"Gran Formato", nombre:"Coral", material:"Prefabricado de Hormigón", ancho_cm:100, alto_cm:30, largo_cm:100, detalle:"300 L · 250 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:5, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"bajo", activo:true },
-
-  { id:"0007", categoria:"Jardineras", nombre:"Galena", material:"Prefabricado de Hormigón", ancho_cm:40, alto_cm:40, largo_cm:100, detalle:"160 L · 55 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0008", categoria:"Jardineras", nombre:"Galena", material:"Prefabricado de Hormigón", ancho_cm:40, alto_cm:40, largo_cm:80, detalle:"128 L · 50 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0009", categoria:"Jardineras", nombre:"Galena", material:"Prefabricado de Hormigón", ancho_cm:40, alto_cm:40, largo_cm:60, detalle:"96 L · 47 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0012", categoria:"Jardineras", nombre:"Carey", material:"Prefabricado de Hormigón", ancho_cm:27, alto_cm:27, largo_cm:90, detalle:"65 L · 16 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0013", categoria:"Jardineras", nombre:"Carey", material:"Prefabricado de Hormigón", ancho_cm:20, alto_cm:20, largo_cm:60, detalle:"24 L · 8 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0014", categoria:"Jardineras", nombre:"Zafiro", material:"Prefabricado de Hormigón", ancho_cm:30, alto_cm:80, largo_cm:90, detalle:"216 L · 70 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"alta_rect", activo:true },
-  { id:"0018", categoria:"Jardineras", nombre:"Caliza", material:"Prefabricado de Hormigón", ancho_cm:30, alto_cm:40, largo_cm:90, detalle:"108 L · 50 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:9, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0020", categoria:"Jardineras", nombre:"Azabache", material:"Prefabricado de Hormigón", ancho_cm:40, alto_cm:25, largo_cm:100, detalle:"100 L · 33 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"bajo", activo:true },
-  { id:"0032", categoria:"Jardineras", nombre:"Valencia", material:"Prefabricado de Hormigón", ancho_cm:45, alto_cm:50, largo_cm:93, detalle:"209 L · 60 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-  { id:"0033", categoria:"Jardineras", nombre:"Alicante", material:"Prefabricado de Hormigón", ancho_cm:34, alto_cm:71, largo_cm:81, detalle:"216 L · 40 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"alta_rect", activo:true },
-  { id:"0034", categoria:"Jardineras", nombre:"Castellon", material:"Prefabricado de Hormigón", ancho_cm:28, alto_cm:71, largo_cm:63, detalle:"134 L · 35 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"alta_rect", activo:true },
-  { id:"0035", categoria:"Jardineras", nombre:"Torrente", material:"Prefabricado de Hormigón", ancho_cm:20, alto_cm:20, largo_cm:84, detalle:"8 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"jardinera", activo:true },
-
-  { id:"0010", categoria:"Cónicos / Altos", nombre:"Agata", material:"Prefabricado de Hormigón", ancho_cm:60, alto_cm:105, largo_cm:60, detalle:"Boca 60 cm · 378 L · 92 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:7, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"conico", activo:true },
-  { id:"0011", categoria:"Cónicos / Altos", nombre:"Agata", material:"Prefabricado de Hormigón", ancho_cm:35, alto_cm:60, largo_cm:35, detalle:"Boca 35 cm · 73 L · 20 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"conico", activo:true },
-  { id:"0026", categoria:"Cónicos / Altos", nombre:"Onix", material:"Prefabricado de Hormigón", ancho_cm:60, alto_cm:92, largo_cm:60, detalle:"Diám. 60 cm · 600 L · 50 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:7, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"conico_red", activo:true },
-  { id:"0027", categoria:"Cónicos / Altos", nombre:"Onix", material:"Prefabricado de Hormigón", ancho_cm:49, alto_cm:70, largo_cm:49, detalle:"Diám. 49 cm · 600 L · 39 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:9, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"conico_red", activo:true },
-  { id:"0028", categoria:"Cónicos / Altos", nombre:"Onix", material:"Prefabricado de Hormigón", ancho_cm:45, alto_cm:53, largo_cm:45, detalle:"Diám. 45 cm · 600 L · 33 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:9, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"conico_red", activo:true },
-
-  { id:"0015", categoria:"Redondos", nombre:"Zircon", material:"Prefabricado de Hormigón", ancho_cm:58, alto_cm:60, largo_cm:58, detalle:"Diám. 58 cm · 158 L · 67 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cilindro", activo:true },
-  { id:"0016", categoria:"Redondos", nombre:"Zircon", material:"Prefabricado de Hormigón", ancho_cm:45, alto_cm:47, largo_cm:45, detalle:"Diám. 45 cm · 75 L · 32 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:10, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"cilindro", activo:true },
-  { id:"0023", categoria:"Redondos", nombre:"Pirita", material:"Prefabricado de Hormigón", ancho_cm:50, alto_cm:43, largo_cm:50, detalle:"Diám. 50 cm · 84 L · 40 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"bol", activo:true },
-  { id:"0024", categoria:"Redondos", nombre:"Pirita", material:"Prefabricado de Hormigón", ancho_cm:60, alto_cm:52, largo_cm:60, detalle:"Diám. 60 cm · 147 L · 45 kg", colores:COLORES_7, costo_eur:0, precio_eur:0, stock:8, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"bol", activo:true },
-
-  { id:"0029", categoria:"Pavimento y Relieves", nombre:"Traviesa", material:"Prefabricado de Hormigón", ancho_cm:26, alto_cm:4.5, largo_cm:90, detalle:"Grueso 4,5 cm · 26 kg", colores:["Natural","Cemento gris","Cemento blanco"], costo_eur:0, precio_eur:0, stock:15, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"traviesa", activo:true },
-  { id:"0030", categoria:"Pavimento y Relieves", nombre:"Traviesa", material:"Prefabricado de Hormigón", ancho_cm:25, alto_cm:4, largo_cm:60, detalle:"Grueso 4 cm · 20 kg", colores:["Natural","Cemento gris","Cemento blanco"], costo_eur:0, precio_eur:0, stock:15, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"traviesa", activo:true },
-  { id:"0031", categoria:"Pavimento y Relieves", nombre:"Huella", material:"Prefabricado de Hormigón", ancho_cm:40, alto_cm:4, largo_cm:72, detalle:"33 kg", colores:["Ocre"], costo_eur:0, precio_eur:0, stock:12, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"huella", activo:true },
-  { id:"0036", categoria:"Pavimento y Relieves", nombre:"Caballos", material:"Prefabricado de Hormigón", ancho_cm:50, alto_cm:34, largo_cm:0, detalle:"Relieve mural", colores:["Natural","Cemento blanco"], costo_eur:0, precio_eur:0, stock:6, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"relieve", activo:true },
-  { id:"0037", categoria:"Pavimento y Relieves", nombre:"Caballos", material:"Prefabricado de Hormigón", ancho_cm:98, alto_cm:54, largo_cm:0, detalle:"Relieve mural", colores:["Natural","Cemento blanco"], costo_eur:0, precio_eur:0, stock:6, imagen_url:"", imagen_url2:"", imagen_url3:"", forma_svg:"relieve", activo:true }
-];
-
-let state = {
-  config: { portada_url: "", nosotros_url: "", mapa_url: "", logo_url: "", logo_ancho: "220", logo_alto: "190" },
-  productos: CATALOGO_37.slice(),
-  pedidos: [],
-  movimientos: [],
-  compras: [],
-  categoriaActiva: "Todos",
-  carrito: [],
-  prodModal: null,
-  colorSel: "",
-  editandoSoloFotos: false
-};
-
-const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-const fmtEur = n => Number(n || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-const hexColor = c => COLORES_HEX[norm(c)] || "#8E9490";
-
-function obtenerFotosProducto(p) {
-  const reales = [p.imagen_url, p.imagen_url2, p.imagen_url3]
-    .map(u => String(u || "").trim())
-    .filter(Boolean);
-  if (reales.length > 0) return reales;
-
-  const forma = p.forma_svg || "cubo";
-  const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : ["Gris", "Antracita", "Blanco"];
-  return [generarSvgProducto(forma, hexColor(cols[0]))];
-}
-
-function aplicarPortadaHero() {
-  const hero = document.getElementById("heroPortada");
-  const svgFallback = document.getElementById("heroSvgFallback");
-  if (!hero) return;
-  const url = (state.config && state.config.portada_url && String(state.config.portada_url).trim()) || "";
-  if (url) {
-    hero.style.backgroundImage = `url('${url}')`;
-    hero.style.backgroundPosition = "right 62%";
-    if (svgFallback) svgFallback.style.display = "none";
-  } else {
-    hero.style.backgroundImage = "none";
-    if (svgFallback) svgFallback.style.display = "block";
-  }
-}
-
-function aplicarFotoNosotros() {
-  const slot = document.getElementById("towerFrameSlot");
-  if (!slot) return;
-  const url = String(state.config?.nosotros_url || "").trim();
-  if (url) {
-    slot.innerHTML = `<img src="${esc(url)}" alt="Nuestra Fábrica en Torrent (Valencia)" />`;
-  }
-}
-
-function aplicarMapaContacto() {
-  const img = document.getElementById("mapImgPreview");
-  const link = document.getElementById("mapLinkBox");
-  const url = String(state.config?.mapa_url || "").trim();
-  if (img && url) img.src = url;
-  if (link) link.href = MAPS_URL_DEFAULT;
-}
-
-function aplicarLogoHeader() {
-  const slot = document.getElementById("brandLogoSlot");
-  const ancho = Math.max(60, Math.min(600, parseInt(state.config?.logo_ancho, 10) || 220));
-  const alto = Math.max(36, Math.min(320, parseInt(state.config?.logo_alto, 10) || 190));
-
-  document.documentElement.style.setProperty("--logo-ancho", ancho + "px");
-  document.documentElement.style.setProperty("--logo-alto", alto + "px");
-
-  const url = String(state.config?.logo_url || "").trim();
-  if (slot && url) {
-    slot.innerHTML = `<img class="brand-logo-img" src="${esc(url)}" alt="Talaya Garden" />`;
-  }
-}
-
-function previewLogoSize() {
-  const ancho = parseInt(document.getElementById("cfgLogoAncho")?.value, 10);
-  const alto = parseInt(document.getElementById("cfgLogoAlto")?.value, 10);
-  if (!isNaN(ancho) && ancho >= 60 && ancho <= 600) {
-    document.documentElement.style.setProperty("--logo-ancho", ancho + "px");
-  }
-  if (!isNaN(alto) && alto >= 36 && alto <= 320) {
-    document.documentElement.style.setProperty("--logo-alto", alto + "px");
-  }
-}
-
-function construirHtmlCarrusel(fotos, altTexto, idPrefix, opts = {}) {
-  const varias = fotos.length > 1;
-  const extraClass = opts.isModal ? "modal-carousel" : "";
-  const clickHandler = opts.onClickSlide ? `data-open-prod="${esc(opts.onClickSlide)}"` : "";
-
-  return `
-    <div class="ig-carousel ${extraClass}" data-ig-carousel="${esc(idPrefix)}">
-      ${varias && opts.isModal ? `<span class="ig-counter" id="cnt-${esc(idPrefix)}">1 / ${fotos.length}</span>` : ""}
-      ${varias && opts.isModal ? `<button type="button" class="ig-nav prev" aria-label="Anterior" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', -1)">‹</button>` : ""}
-      <div class="ig-track" id="trk-${esc(idPrefix)}" ${clickHandler}>
-        ${fotos.map((u, idx) => `<div class="ig-slide"><img src="${esc(u)}" alt="${esc(altTexto)} ${idx + 1}" loading="${opts.isModal ? "eager" : "lazy"}" decoding="async" /></div>`).join("")}
-      </div>
-      ${varias && opts.isModal ? `<button type="button" class="ig-nav next" aria-label="Siguiente" onclick="event.stopPropagation();moverCarrusel('${esc(idPrefix)}', 1)">›</button>` : ""}
-      ${varias ? `<div class="ig-dots" id="dots-${esc(idPrefix)}">
-        ${fotos.map((_, idx) => `<button type="button" class="ig-dot ${idx === 0 ? "active" : ""}" aria-label="Foto ${idx + 1}" onclick="event.stopPropagation();irAFotoCarrusel('${esc(idPrefix)}', ${idx})"></button>`).join("")}
-      </div>` : ""}
-    </div>`;
-}
-
-function actualizarPuntosCarrusel(idPrefix, idx) {
-  const dots = document.querySelectorAll(`#dots-${CSS.escape(idPrefix)} .ig-dot`);
-  dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-  const cnt = document.getElementById(`cnt-${idPrefix}`);
-  if (cnt && dots.length) cnt.textContent = `${idx + 1} / ${dots.length}`;
-}
-
-function irAFotoCarrusel(idPrefix, idx) {
-  const track = document.getElementById(`trk-${idPrefix}`);
-  if (!track) return;
-  const total = track.children.length;
-  if (!total) return;
-  const clamped = Math.max(0, Math.min(total - 1, idx));
-  track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
-  actualizarPuntosCarrusel(idPrefix, clamped);
-}
-
-function moverCarrusel(idPrefix, delta) {
-  const track = document.getElementById(`trk-${idPrefix}`);
-  if (!track) return;
-  const total = track.children.length;
-  if (total <= 1) return;
-  const w = track.clientWidth || 1;
-  const cur = Math.round(track.scrollLeft / w);
-  const next = (cur + delta + total) % total;
-  irAFotoCarrusel(idPrefix, next);
-}
-
-function activarCarruseles(scopeEl) {
-  const root = scopeEl || document;
-  root.querySelectorAll(".ig-track").forEach(track => {
-    if (track.dataset.bound) return;
-    track.dataset.bound = "1";
-    const idPrefix = track.id.replace(/^trk-/, "");
-
-    track.addEventListener("scroll", () => {
-      const w = track.clientWidth || 1;
-      const idx = Math.round(track.scrollLeft / w);
-      actualizarPuntosCarrusel(idPrefix, idx);
-    }, { passive: true });
-
-    let isDown = false, moved = false, startX = 0, startScroll = 0;
-    track.addEventListener("pointerdown", e => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      isDown = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
-      track.classList.add("dragging");
-    });
-    track.addEventListener("pointermove", e => {
-      if (!isDown) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) moved = true;
-      track.scrollLeft = startScroll - dx;
-    });
-    const finishDrag = () => {
-      if (!isDown) return;
-      isDown = false;
-      track.classList.remove("dragging");
-      const w = track.clientWidth || 1;
-      irAFotoCarrusel(idPrefix, Math.round(track.scrollLeft / w));
-    };
-    track.addEventListener("pointerup", finishDrag);
-    track.addEventListener("pointerleave", finishDrag);
-    track.addEventListener("click", () => {
-      if (moved) { moved = false; return; }
-      const prodId = track.dataset.openProd;
-      if (prodId) abrirProducto(prodId);
-    });
+  const saved = await apiPost({
+    action: "guardarConfig",
+    pin: adminPin,
+    config: { [claveConfig]: up.url }
   });
+  if (!saved.ok) throw new Error(saved.error || "No se pudo guardar en Config.");
+
+  configSitio = { ...configSitio, ...(saved.config || { [claveConfig]: up.url }) };
+  aplicarConfigSitio();
+  mostrarMsg(msgId, "Imagen subida a Drive y guardada automáticamente.", "ok");
+  return up.url;
 }
 
-function textoMedidasCorto(p) {
-  return `Alto ${p.alto_cm || 0} · Ancho ${p.ancho_cm || 0}${p.largo_cm ? " · Largo " + p.largo_cm : ""} cm`;
+async function subirPortadaDrive(input) {
+  if (!input.files || !input.files[0]) return;
+  try { await subirArchivoAutoDrive(input.files[0], "portada_url", "msgAdminPortada"); }
+  catch (e) { mostrarMsg("msgAdminPortada", e.message, "err"); }
+  input.value = "";
 }
 
-function fusionarProductos(remotos) {
-  const porId = new Map();
-  CATALOGO_37.forEach(base => porId.set(String(base.id), { ...base }));
-  if (Array.isArray(remotos)) {
-    remotos.forEach(srv => {
-      const prev = porId.get(String(srv.id));
-      porId.set(String(srv.id), prev ? { ...prev, ...srv } : srv);
-    });
-  }
-  return Array.from(porId.values());
+async function subirNosotrosDrive(input) {
+  if (!input.files || !input.files[0]) return;
+  try { await subirArchivoAutoDrive(input.files[0], "nosotros_url", "msgAdminPortada"); }
+  catch (e) { mostrarMsg("msgAdminPortada", e.message, "err"); }
+  input.value = "";
 }
 
-async function cargarCatalogo(nocache = false) {
+async function subirMapaDrive(input) {
+  if (!input.files || !input.files[0]) return;
+  try { await subirArchivoAutoDrive(input.files[0], "mapa_url", "msgAdminPortada"); }
+  catch (e) { mostrarMsg("msgAdminPortada", e.message, "err"); }
+  input.value = "";
+}
+
+async function subirLogoDrive(input) {
+  if (!input.files || !input.files[0]) return;
+  try { await subirArchivoAutoDrive(input.files[0], "logo_url", "msgAdminPortada"); }
+  catch (e) { mostrarMsg("msgAdminPortada", e.message, "err"); }
+  input.value = "";
+}
+
+async function guardarTamanoLogoAdmin() {
+  if (!adminPin) return abrirAdminAcceso();
+  const w = Math.max(60, Math.min(600, parseInt(document.getElementById("cfgLogoAncho").value, 10) || 220));
+  const h = Math.max(36, Math.min(320, parseInt(document.getElementById("cfgLogoAlto").value, 10) || 190));
   try {
-    const res = await fetch(`${API_URL}?action=getCatalogo${nocache ? "&nocache=1" : ""}&_t=${Date.now()}`, { cache: "no-store" });
-    const data = await res.json();
-    if (data.ok) {
-      if (data.config) state.config = { ...state.config, ...data.config };
-      state.productos = fusionarProductos(data.productos);
-    }
-  } catch (_) {}
-  aplicarPortadaHero();
-  aplicarFotoNosotros();
-  aplicarMapaContacto();
-  aplicarLogoHeader();
-  renderCategorias();
-  renderCatalogo();
-  actualizarBadge();
+    const res = await apiPost({ action: "guardarConfig", pin: adminPin, config: { logo_ancho: w, logo_alto: h } });
+    if (!res.ok) throw new Error(res.error || "Error guardando tamaño.");
+    configSitio = { ...configSitio, ...(res.config || { logo_ancho: w, logo_alto: h }) };
+    aplicarConfigSitio();
+    mostrarMsg("msgAdminPortada", `Tamaño de logo (${w}×${h} px) guardado.`, "ok");
+  } catch (e) {
+    mostrarMsg("msgAdminPortada", e.message, "err");
+  }
 }
 
-function renderCategorias() {
-  const extras = Array.from(new Set(state.productos.map(p => p.categoria || "Cuadrados")))
-    .filter(c => !RAMAS_ORDEN.includes(c));
-  const cats = [...RAMAS_ORDEN, ...extras];
-  document.getElementById("catsRow").innerHTML = cats.map(c =>
-    `<button type="button" class="qcat-btn ${c === state.categoriaActiva ? "active" : ""}" onclick="state.categoriaActiva='${esc(c)}';renderCategorias();renderCatalogo();">${esc(c)}</button>`
-  ).join("");
+async function cargarCatalogo() {
+  try {
+    const data = await apiGet({ action: "getCatalogo" });
+    if (data && data.ok) {
+      if (data.config) configSitio = { ...configSitio, ...data.config };
+      productos = Array.isArray(data.productos) && data.productos.length ? data.productos : CATALOGO_37_SEED.slice();
+    } else {
+      productos = CATALOGO_37_SEED.slice();
+    }
+  } catch (_) {
+    productos = CATALOGO_37_SEED.slice();
+  }
+  aplicarConfigSitio();
+  renderRamas();
+  renderCatalogo();
+  actualizarBadgeCarrito();
+}
+
+function renderRamas() {
+  const row = document.getElementById("catsRow");
+  const list = ["Todas", ...RAMAS_ORDEN];
+  row.innerHTML = list.map(r => `<button type="button" class="qcat-btn ${ramaActiva === r ? "active" : ""}" onclick="seleccionarRama('${esc(r)}')">${esc(r)}</button>`).join("");
+}
+
+function seleccionarRama(r) {
+  ramaActiva = r;
+  renderRamas();
+  renderCatalogo();
 }
 
 function manejarBusqueda() {
-  const raw = (document.getElementById("searchInput").value || "").trim();
-  const q = norm(raw);
-
-  if (getAdminPin() && q && state.pedidos.length > 0) {
-    const hayPedido = state.pedidos.some(p => norm(p.id_pedido).includes(q));
-    if (hayPedido) {
-      document.getElementById("modalAdmin").classList.add("open");
-      const btnPed = document.querySelectorAll(".admin-tabs .btn")[1];
-      if (btnPed) cambiarTabAdmin("tabPedidos", btnPed);
-      renderAdminTodo(q);
-      return;
-    }
-  }
-
-  cambiarVista("productos");
   renderCatalogo();
 }
 
+function buildCarouselHtml(fotos, isModal) {
+  if (!fotos.length) {
+    return `<div class="ig-carousel ${isModal ? "modal-carousel" : ""}" style="display:flex;align-items:center;justify-content:center;color:var(--texto-suave);font-size:11px;font-weight:700;">Sin foto</div>`;
+  }
+  const slides = fotos.map((u, i) => `<div class="ig-slide"><img src="${esc(u)}" alt="Foto ${i + 1}" loading="lazy" /></div>`).join("");
+  const dots = fotos.length > 1
+    ? `<div class="ig-dots">${fotos.map((_, i) => `<button type="button" class="ig-dot ${i === 0 ? "active" : ""}" onclick="event.stopPropagation();irSlide(this, ${i})"></button>`).join("")}</div>`
+    : "";
+  const nav = fotos.length > 1
+    ? `<button type="button" class="ig-nav prev" onclick="event.stopPropagation();moverSlide(this,-1)">‹</button><button type="button" class="ig-nav next" onclick="event.stopPropagation();moverSlide(this,1)">›</button><div class="ig-counter">1/${fotos.length}</div>`
+    : "";
+  return `<div class="ig-carousel ${isModal ? "modal-carousel" : ""}"><div class="ig-track" onscroll="syncDotsCarousel(this)">${slides}</div>${nav}${dots}</div>`;
+}
+
+function moverSlide(btn, dir) {
+  const wrap = btn.closest(".ig-carousel");
+  const track = wrap && wrap.querySelector(".ig-track");
+  if (!track) return;
+  const w = track.clientWidth || 1;
+  const idx = Math.round(track.scrollLeft / w) + dir;
+  const total = track.children.length;
+  const next = ((idx % total) + total) % total;
+  track.scrollTo({ left: next * w, behavior: "smooth" });
+}
+
+function irSlide(dot, idx) {
+  const wrap = dot.closest(".ig-carousel");
+  const track = wrap && wrap.querySelector(".ig-track");
+  if (!track) return;
+  track.scrollTo({ left: idx * (track.clientWidth || 1), behavior: "smooth" });
+}
+
+function syncDotsCarousel(track) {
+  const wrap = track.closest(".ig-carousel");
+  if (!wrap) return;
+  const w = track.clientWidth || 1;
+  const idx = Math.min(track.children.length - 1, Math.max(0, Math.round(track.scrollLeft / w)));
+  wrap.querySelectorAll(".ig-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+  const counter = wrap.querySelector(".ig-counter");
+  if (counter) counter.textContent = `${idx + 1}/${track.children.length}`;
+}
+
 function renderCatalogo() {
-  const q = norm(document.getElementById("searchInput").value);
-  const list = state.productos.filter(p => {
-    if (String(p.activo).toUpperCase() === "FALSE") return false;
-    if (state.categoriaActiva !== "Todos" && p.categoria !== state.categoriaActiva) return false;
-    if (!q) return true;
-    return norm(`${p.nombre} ${p.categoria} ${p.material} ${p.detalle} ${p.ancho_cm} ${p.alto_cm} ${p.largo_cm}`).includes(q);
+  const q = String((document.getElementById("searchInput") || {}).value || "").trim().toLowerCase();
+  const activos = productos.filter(p => p.activo !== false);
+  const filtrados = activos.filter(p => {
+    const matchRama = ramaActiva === "Todas" || p.categoria === ramaActiva;
+    const texto = `${p.id} ${p.nombre} ${p.categoria} ${p.detalle} ${p.ancho_cm}x${p.alto_cm}x${p.largo_cm}`.toLowerCase();
+    return matchRama && (!q || texto.includes(q));
   });
 
-  document.getElementById("catalogCountText").textContent = `${list.length} referencias mostradas · catálogo conectado a Google Sheets`;
+  document.getElementById("catalogCountText").textContent = `${filtrados.length} de ${activos.length} referencias mostradas`;
   const cont = document.getElementById("catalogGroupsContainer");
-  if (!list.length) {
-    cont.innerHTML = `<p style="color:var(--texto-suave);">No se encontraron referencias con ese filtro.</p>`;
+  if (!filtrados.length) {
+    cont.innerHTML = `<div style="background:#fff;border:1px solid var(--borde);border-radius:12px;padding:24px;text-align:center;color:var(--texto-suave);">No se encontraron productos con ese filtro.</div>`;
     return;
   }
 
-  const grupos = {};
-  list.forEach(p => {
-    const k = p.categoria || "Cuadrados";
-    if (!grupos[k]) grupos[k] = [];
-    grupos[k].push(p);
-  });
-
-  cont.innerHTML = Object.keys(grupos).map(rama => `
-    <section class="group-block">
-      <div class="group-title">${esc(rama)} <span>(${grupos[rama].length} referencias)</span></div>
-      <div class="grid-productos">
-        ${grupos[rama].map(p => {
-          const fotos = obtenerFotosProducto(p);
-          const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : COLORES_7;
-          const dots = cols.slice(0, 5).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${hexColor(c)};"></span>`).join("");
-          const stock = Number(p.stock) || 0;
-          const agotado = stock <= 0;
-          const precioTxt = Number(p.precio_eur) > 0 ? fmtEur(p.precio_eur) : "Consultar";
-
-          return `
-            <article class="p-card">
-              <div class="p-card-top" onclick="abrirProducto('${esc(p.id)}')">
-                <div class="p-thumb-carousel">
-                  ${construirHtmlCarrusel(fotos, p.nombre, `card-${p.id}`, { onClickSlide: p.id })}
-                </div>
-                <div class="p-info">
-                  <div class="p-title">${esc(p.nombre)}</div>
-                  <div class="p-dims">${esc(textoMedidasCorto(p))}</div>
-                  ${p.detalle ? `<div class="p-dims">${esc(p.detalle)}</div>` : ""}
-                  <div class="p-meta-row">
-                    <div class="p-dots">${dots}</div>
-                    <span class="p-stock ${agotado ? "out" : ""}">${agotado ? "Agotado" : `Stock: ${stock}`}</span>
-                  </div>
-                </div>
+  const ramasMostrar = ramaActiva === "Todas" ? RAMAS_ORDEN : [ramaActiva];
+  cont.innerHTML = ramasMostrar.map(rama => {
+    const items = filtrados.filter(p => p.categoria === rama);
+    if (!items.length) return "";
+    const cards = items.map(p => {
+      const fotos = fotosDeProducto(p);
+      const colores = Array.isArray(p.colores) && p.colores.length ? p.colores : DEFAULT_COLORS;
+      const dots = colores.slice(0, 6).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${COLOR_HEX[c] || "#999"}"></span>`).join("");
+      const dims = p.largo_cm ? `${p.ancho_cm} × ${p.alto_cm} × ${p.largo_cm} cm` : `${p.ancho_cm} × ${p.alto_cm} cm`;
+      const stockTxt = p.stock > 0 ? `Stock: ${p.stock}` : "Agotado";
+      return `
+        <article class="p-card">
+          <div class="p-card-top" onclick="abrirDetalleProducto('${esc(p.id)}')">
+            <div class="p-thumb-carousel">${buildCarouselHtml(fotos, false)}</div>
+            <div class="p-info">
+              <div class="p-title">${esc(p.nombre)} <span style="color:var(--texto-suave);font-weight:600;">#${esc(p.id)}</span></div>
+              <div class="p-dims">${esc(dims)}</div>
+              <div class="p-dims">${esc(p.detalle || "")}</div>
+              <div class="p-meta-row">
+                <div class="p-dots">${dots}</div>
+                <span class="p-stock ${p.stock > 0 ? "" : "out"}">${stockTxt}</span>
               </div>
-              <div class="p-footer">
-                <div class="p-price">${esc(precioTxt)}</div>
-                <div class="p-actions">
-                  <button type="button" class="btn btn-light" onclick="abrirProducto('${esc(p.id)}')">Ver</button>
-                  <button type="button" class="btn btn-green" ${agotado ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">Añadir</button>
-                </div>
-              </div>
-            </article>`;
-        }).join("")}
-      </div>
-    </section>
-  `).join("");
-
-  activarCarruseles(cont);
+            </div>
+          </div>
+          <div class="p-footer">
+            <div class="p-price">${p.precio_eur > 0 ? fmtEur(p.precio_eur) : "Consultar"}</div>
+            <div class="p-actions">
+              <button type="button" class="btn btn-light" onclick="abrirDetalleProducto('${esc(p.id)}')">Ver</button>
+              <button type="button" class="btn btn-green" ${p.stock <= 0 ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">+ Cotizar</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+    return `<div class="group-block"><div class="group-title">${esc(rama)} <span>(${items.length})</span></div><div class="grid-productos">${cards}</div></div>`;
+  }).join("");
 }
 
-function abrirProducto(id) {
-  const p = state.productos.find(x => String(x.id) === String(id));
+function abrirDetalleProducto(id) {
+  const p = productos.find(x => String(x.id) === String(id));
   if (!p) return;
-  state.prodModal = p;
-  const cols = Array.isArray(p.colores) && p.colores.length ? p.colores : COLORES_7;
-  state.colorSel = cols[0];
+  prodActualModal = p;
+  const colores = Array.isArray(p.colores) && p.colores.length ? p.colores : DEFAULT_COLORS;
+  colorSeleccionado = colores[0];
 
-  document.getElementById("mpTitulo").textContent = `${p.nombre}`;
+  document.getElementById("mpTitulo").textContent = `${p.nombre} (#${p.id})`;
   document.getElementById("mpCategoria").textContent = `${p.categoria} · ${p.material || "Prefabricado de Hormigón"}`;
-  document.getElementById("mpDims").textContent = textoMedidasCorto(p);
-  document.getElementById("mpDetalle").textContent = p.detalle || "Prefabricado de hormigón de alta calidad y resistencia.";
-  document.getElementById("mpPrecio").textContent = Number(p.precio_eur) > 0 ? fmtEur(p.precio_eur) : "Consultar precio";
-  document.getElementById("mpStock").textContent = Number(p.stock) > 0 ? `Disponible: ${p.stock} uds.` : "Sin stock disponible";
+  document.getElementById("mpDims").textContent = p.largo_cm ? `Medidas: ${p.ancho_cm} × ${p.alto_cm} × ${p.largo_cm} cm` : `Medidas: ${p.ancho_cm} × ${p.alto_cm} cm`;
+  document.getElementById("mpDetalle").textContent = p.detalle || "Acabado arquitectónico de alta resistencia.";
+  document.getElementById("mpPrecio").textContent = p.precio_eur > 0 ? fmtEur(p.precio_eur) : "Precio a cotizar";
+  document.getElementById("mpStock").textContent = p.stock > 0 ? `Disponible: ${p.stock} uds` : "Sin stock";
+  document.getElementById("mpCarouselSlot").innerHTML = buildCarouselHtml(fotosDeProducto(p), true);
 
-  const slot = document.getElementById("mpCarouselSlot");
-  slot.innerHTML = construirHtmlCarrusel(obtenerFotosProducto(p), p.nombre, "modal-prod", { isModal: true });
-  activarCarruseles(slot);
+  const chips = document.getElementById("mpColoresChips");
+  chips.innerHTML = colores.map((c, idx) => `
+    <button type="button" class="var-chip ${idx === 0 ? "active" : ""}" onclick="seleccionarColorChip(this, '${esc(c)}')">
+      <span class="c-dot" style="background:${COLOR_HEX[c] || "#999"}"></span>${esc(c)}
+    </button>
+  `).join("");
 
-  renderColoresModal(cols);
-  const btnAdd = document.getElementById("mpBtnAgregar");
-  btnAdd.disabled = Number(p.stock) <= 0;
-  btnAdd.onclick = () => {
-    agregarItemCarrito(p, state.colorSel);
+  const btn = document.getElementById("mpBtnAgregar");
+  btn.disabled = p.stock <= 0;
+  btn.onclick = () => {
+    agregarAlCarrito(p, colorSeleccionado);
     cerrarModal("modalProducto");
+    abrirCotizacion();
   };
+
   document.getElementById("modalProducto").classList.add("open");
 }
 
-function renderColoresModal(cols) {
-  document.getElementById("mpColoresChips").innerHTML = cols.map(c =>
-    `<button type="button" class="var-chip ${c === state.colorSel ? "active" : ""}" onclick="state.colorSel='${esc(c)}';renderColoresModal(${JSON.stringify(cols).replace(/"/g,'&quot;')});">
-      <span class="c-dot" style="background:${hexColor(c)};"></span><span>${esc(c)}</span>
-    </button>`
-  ).join("");
+function seleccionarColorChip(el, color) {
+  colorSeleccionado = color;
+  el.parentElement.querySelectorAll(".var-chip").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
 }
 
 function agregarRapido(id) {
-  const p = state.productos.find(x => String(x.id) === String(id));
-  if (!p || Number(p.stock) <= 0) return;
-  const col = (Array.isArray(p.colores) && p.colores[0]) || "Gris";
-  agregarItemCarrito(p, col);
+  const p = productos.find(x => String(x.id) === String(id));
+  if (!p || p.stock <= 0) return;
+  const col = (Array.isArray(p.colores) && p.colores[0]) || "Blanco";
+  agregarAlCarrito(p, col);
+  actualizarBadgeCarrito();
 }
 
-function agregarItemCarrito(p, color) {
-  const stockMax = Number(p.stock) || 0;
-  const enCarrito = state.carrito.filter(i => i.id === p.id).reduce((s, i) => s + i.cantidad, 0);
-  if (enCarrito + 1 > stockMax) {
-    alert(`Solo hay ${stockMax} unidad(es) disponible(s) de "${p.nombre}".`);
-    return;
-  }
-  const key = `${p.id}::${color}`;
-  const ex = state.carrito.find(i => i.key === key);
-  if (ex) ex.cantidad += 1;
-  else state.carrito.push({
-    key, id: p.id, nombre: `${p.nombre}`, color,
-    costo_eur: Number(p.costo_eur) || 0,
+function agregarAlCarrito(p, color) {
+  const idx = carrito.findIndex(it => it.id === p.id && it.color === color);
+  if (idx >= 0) carrito[idx].cantidad += 1;
+  else carrito.push({
+    id: p.id,
+    nombre: p.nombre,
+    color,
+    cantidad: 1,
     precio_eur: Number(p.precio_eur) || 0,
-    cantidad: 1
+    costo_eur: Number(p.costo_eur) || 0
   });
-  actualizarBadge();
+  localStorage.setItem("talaya_cart_v1", JSON.stringify(carrito));
+  actualizarBadgeCarrito();
 }
 
-function actualizarBadge() {
-  document.getElementById("cartCountBadge").textContent = state.carrito.reduce((s, i) => s + i.cantidad, 0);
+function actualizarBadgeCarrito() {
+  const total = carrito.reduce((acc, it) => acc + (it.cantidad || 1), 0);
+  const badge = document.getElementById("cartCountBadge");
+  if (badge) badge.textContent = String(total);
 }
 
 function abrirCotizacion() {
@@ -1428,716 +1358,391 @@ function abrirCotizacion() {
   document.getElementById("modalCarrito").classList.add("open");
 }
 
-function renderCarrito() {
-  const box = document.getElementById("cartItemsList");
-  const totBox = document.getElementById("cartTotalsBox");
-  if (!state.carrito.length) {
-    box.innerHTML = `<p style="color:var(--texto-suave); padding:8px 0; font-size:13px;">No tienes productos en el carrito. Puedes enviar igual tu cotización personalizada completando tus datos.</p>`;
-    totBox.innerHTML = "";
-    return;
-  }
-
-  box.innerHTML = state.carrito.map((i, idx) => `
-    <div class="cart-item">
-      <div>
-        <div style="font-weight:800;">${esc(i.nombre)}</div>
-        <div style="font-size:12px; color:var(--texto-suave);">Color: <b>${esc(i.color)}</b> · ${Number(i.precio_eur) > 0 ? esc(fmtEur(i.precio_eur)) + " c/u" : "A cotizar"}</div>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, -1)">-</button>
-        <span style="font-weight:800;">${i.cantidad}</span>
-        <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${idx}, 1)">+</button>
-      </div>
-    </div>`).join("");
-
-  const subtotal = state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0);
-  const mod = document.getElementById("cliEntrega").value;
-  const envio = COSTOS_ENVIO[mod] || 0;
-  const total = subtotal + envio;
-
-  totBox.innerHTML = `
-    <div style="display:flex; justify-content:space-between;"><span>Subtotal productos:</span><b>${fmtEur(subtotal)}</b></div>
-    <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Envío (${esc(mod)}):</span><b>${fmtEur(envio)}</b></div>
-    <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px dashed var(--borde); font-size:15px;">
-      <span><b>Total Estimado:</b></span><b style="color:var(--verde);">${fmtEur(total)}</b>
-    </div>`;
+function cambiarCantCarrito(idx, delta) {
+  if (!carrito[idx]) return;
+  carrito[idx].cantidad += delta;
+  if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
+  localStorage.setItem("talaya_cart_v1", JSON.stringify(carrito));
+  actualizarBadgeCarrito();
+  renderCarrito();
 }
 
-function cambiarCantCarrito(idx, delta) {
-  const item = state.carrito[idx];
-  if (!item) return;
-  if (delta > 0) {
-    const p = state.productos.find(x => x.id === item.id);
-    const maxSt = p ? Number(p.stock) || 0 : 99;
-    const totMismo = state.carrito.filter(c => c.id === item.id).reduce((s, c) => s + c.cantidad, 0);
-    if (totMismo + 1 > maxSt) return;
+function costoEnvioActual() {
+  const v = (document.getElementById("cliEntrega") || {}).value || "";
+  if (v.includes("25")) return 25;
+  if (v.includes("55")) return 55;
+  return 0;
+}
+
+function renderCarrito() {
+  const list = document.getElementById("cartItemsList");
+  if (!carrito.length) {
+    list.innerHTML = `<div style="padding:12px 0;color:var(--texto-suave);font-size:13px;">No hay productos en el carrito. Puedes enviar una cotización general o añadir referencias del catálogo.</div>`;
+  } else {
+    list.innerHTML = carrito.map((it, i) => `
+      <div class="cart-item">
+        <div>
+          <strong>${esc(it.nombre)}</strong> <small style="color:var(--texto-suave);">(#${esc(it.id)} · ${esc(it.color)})</small><br/>
+          <small style="color:var(--verde);font-weight:700;">${it.precio_eur > 0 ? fmtEur(it.precio_eur) + " c/u" : "A cotizar"}</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${i},-1)">-</button>
+          <span style="min-width:20px;text-align:center;font-weight:800;">${it.cantidad}</span>
+          <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${i},1)">+</button>
+        </div>
+      </div>
+    `).join("");
   }
-  item.cantidad += delta;
-  if (item.cantidad <= 0) state.carrito.splice(idx, 1);
-  actualizarBadge();
-  renderCarrito();
+
+  const sub = carrito.reduce((s, it) => s + (Number(it.precio_eur) || 0) * it.cantidad, 0);
+  const env = costoEnvioActual();
+  document.getElementById("cartTotalsBox").innerHTML = `
+    <div style="display:flex;justify-content:space-between;"><span>Subtotal mercancía:</span><strong>${fmtEur(sub)}</strong></div>
+    <div style="display:flex;justify-content:space-between;"><span>Envío estimado:</span><strong>${fmtEur(env)}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:14.5px;color:var(--verde);"><span>Total estimado:</span><strong>${fmtEur(sub + env)}</strong></div>
+  `;
 }
 
 async function enviarPedido(e) {
   e.preventDefault();
   const btn = document.getElementById("btnEnviarPedido");
-  const msg = document.getElementById("msgPedido");
-  const nombre = document.getElementById("cliNombre").value.trim();
-  const apellido = document.getElementById("cliApellido").value.trim();
+  btn.disabled = true;
+  mostrarMsg("msgPedido", "Registrando cotización...", "ok");
+
+  const nombre = `${document.getElementById("cliNombre").value.trim()} ${document.getElementById("cliApellido").value.trim()}`.trim();
   const correo = document.getElementById("cliCorreo").value.trim();
   const tel = document.getElementById("cliTelefono").value.trim();
   const entrega = document.getElementById("cliEntrega").value;
-  const dir = document.getElementById("cliDireccion").value.trim();
-  const nombreCompleto = `${nombre} ${apellido}`.trim();
-  const envioEur = COSTOS_ENVIO[entrega] || 0;
+  const dir = `Correo: ${correo} | ${document.getElementById("cliDireccion").value.trim()}`;
+  const envioEur = costoEnvioActual();
 
-  btn.disabled = true;
-  btn.textContent = "Generando cotización...";
-  let idCot = "COT-" + String(Date.now()).slice(-6);
+  let codigo = "COT-" + String(Date.now()).slice(-6);
+  try {
+    const res = await apiPost({
+      action: "crearPedido",
+      cliente_nombre: nombre,
+      cliente_telefono: tel,
+      modalidad_entrega: entrega,
+      direccion_envio: dir,
+      costo_envio_eur: envioEur,
+      items: carrito
+    });
+    if (res && res.id_pedido) codigo = res.id_pedido;
+  } catch (_) {}
 
-  if (state.carrito.length > 0) {
-    try {
-      const data = await postAppsScript({
-        action: "crearPedido",
-        cliente_nombre: nombreCompleto,
-        cliente_telefono: tel,
-        modalidad_entrega: entrega,
-        direccion_envio: `${correo}${dir ? " · " + dir : ""}`,
-        costo_envio_eur: envioEur,
-        items: state.carrito
-      });
-      if (data.ok && data.id_pedido) idCot = data.id_pedido;
-    } catch (_) {}
-  }
+  const lineas = carrito.length
+    ? carrito.map(it => `- ${it.cantidad}x ${it.nombre} (#${it.id}, ${it.color})`).join("%0A")
+    : "- Cotización general / consulta de catálogo";
+  const texto = `Hola Talaya Garden, cotización *${codigo}*%0ACliente: ${encodeURIComponent(nombre)}%0ATel: ${encodeURIComponent(tel)}%0AEntrega: ${encodeURIComponent(entrega)}%0A${lineas}`;
+  window.open(`https://wa.me/${WHATSAPP_NUM}?text=${texto}`, "_blank", "noopener,noreferrer");
 
-  const tieneItems = state.carrito.length > 0;
-  const subtotal = tieneItems ? state.carrito.reduce((s, i) => s + (i.precio_eur * i.cantidad), 0) : 0;
-  const total = subtotal + envioEur;
-  const lineas = tieneItems
-    ? state.carrito.map(i => `• ${i.cantidad}x ${i.nombre} (${i.color})${i.precio_eur > 0 ? " — " + fmtEur(i.precio_eur * i.cantidad) : ""}`).join("\n")
-    : "• Solicitud de cotización general (sin productos seleccionados del carrito).";
-
-  const texto = `Hola Talaya Garden S.L., soy ${nombreCompleto}.\nCódigo de Cotización: ${idCot}\nCorreo: ${correo}\nWhatsApp: ${tel}\n\nDetalle:\n${lineas}\n\nEnvío: ${entrega} (${fmtEur(envioEur)})${tieneItems ? "\nTotal estimado: " + fmtEur(total) : ""}${dir ? "\nNotas / Dirección: " + dir : ""}`;
-
-  window.open(`https://wa.me/${WA_EMPRESA}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
-
-  state.carrito = [];
-  document.getElementById("formPedido").reset();
-  actualizarBadge();
-  renderCarrito();
-  await cargarCatalogo(true);
-
-  msg.className = "status-msg ok";
-  msg.textContent = `Cotización ${idCot} generada y abierta en WhatsApp.`;
+  carrito = [];
+  localStorage.setItem("talaya_cart_v1", "[]");
+  actualizarBadgeCarrito();
+  mostrarMsg("msgPedido", `Cotización ${codigo} generada. Abriendo WhatsApp...`, "ok");
   btn.disabled = false;
-  btn.textContent = "Generar Código y Enviar Cotización por WhatsApp";
+  await cargarCatalogo();
+}
+
+function cerrarModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("open");
 }
 
 function abrirAdminAcceso() {
-  const savedPin = getAdminPin();
-  if (savedPin) {
-    abrirAdminDirecto();
+  if (adminPin) {
+    cargarPanelAdmin(adminPin);
     return;
   }
-  const msg = document.getElementById("msgAdminLogin");
-  if (msg) { msg.className = "status-msg"; msg.textContent = ""; }
   document.getElementById("modalAdminLogin").classList.add("open");
-  setTimeout(() => {
-    const inp = document.getElementById("adminClaveInput");
-    if (inp) inp.focus();
-  }, 80);
 }
 
 async function validarAccesoAdmin(e) {
   e.preventDefault();
+  const pin = document.getElementById("adminClaveInput").value.trim();
   const btn = document.getElementById("btnEntrarAdmin");
-  const msg = document.getElementById("msgAdminLogin");
-  const pin = (document.getElementById("adminClaveInput").value || "").trim();
-
-  if (!pin) {
-    msg.className = "status-msg err";
-    msg.textContent = "Introduce la clave de administrador.";
-    return;
-  }
-
   btn.disabled = true;
-  btn.textContent = "Verificando...";
-  msg.className = "status-msg";
-
+  mostrarMsg("msgAdminLogin", "Verificando clave...", "ok");
   try {
-    const data = await postAppsScript({ action: "verificarAdminPin", pin });
-    if (data.ok) {
-      setAdminPin(pin);
-      cerrarModal("modalAdminLogin");
-      await abrirAdminDirecto();
-      return;
-    }
-
-    const errTxt = String(data.error || "");
-    if (errTxt.includes("verificarAdminPin")) {
-      const resGet = await fetch(`${API_URL}?action=getAdminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store" });
-      const dataGet = await resGet.json();
-      if (!dataGet.ok) throw new Error(dataGet.error || "No se pudo verificar el acceso.");
-      setAdminPin(pin);
-      state.config = { ...state.config, ...(dataGet.config || {}) };
-      state.productos = fusionarProductos(dataGet.productos);
-      state.pedidos = Array.isArray(dataGet.pedidos) ? dataGet.pedidos : [];
-      state.movimientos = Array.isArray(dataGet.movimientos) ? dataGet.movimientos : [];
-      state.compras = Array.isArray(dataGet.compras) ? dataGet.compras : [];
-      cerrarModal("modalAdminLogin");
-      await abrirAdminDirecto();
-      return;
-    }
-
-    throw new Error(errTxt || "Clave de administrador incorrecta.");
+    const res = await apiPost({ action: "verificarAdminPin", pin });
+    if (!res.ok) throw new Error(res.error || "Clave incorrecta.");
+    adminPin = pin;
+    sessionStorage.setItem("talaya_admin_pin", pin);
+    cerrarModal("modalAdminLogin");
+    await cargarPanelAdmin(pin);
   } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = err.message;
+    mostrarMsg("msgAdminLogin", err.message, "err");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Entrar al Panel";
   }
 }
 
 function cerrarSesionAdmin() {
-  setAdminPin("");
+  adminPin = "";
+  adminDataCache = null;
+  sessionStorage.removeItem("talaya_admin_pin");
   cerrarModal("modalAdmin");
 }
 
-async function abrirAdminDirecto() {
+async function cargarPanelAdmin(pin) {
   document.getElementById("modalAdmin").classList.add("open");
-  renderAdminTodo();
-  await recargarAdmin();
-}
-
-async function recargarAdmin() {
-  const pin = getAdminPin();
-  if (!pin) {
-    cerrarModal("modalAdmin");
-    abrirAdminAcceso();
-    return;
-  }
   try {
-    const res = await fetch(`${API_URL}?action=getAdminData&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: "no-store" });
-    const data = await res.json();
+    const data = await apiGet({ action: "getAdminData", pin });
     if (!data.ok) {
-      if (String(data.error || "").toLowerCase().includes("clave")) {
-        setAdminPin("");
-        cerrarModal("modalAdmin");
-        abrirAdminAcceso();
-        return;
-      }
+      cerrarSesionAdmin();
       return;
     }
-    if (data.config) state.config = { ...state.config, ...data.config };
-    state.productos = fusionarProductos(data.productos);
-    state.pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
-    state.movimientos = Array.isArray(data.movimientos) ? data.movimientos : [];
-    state.compras = Array.isArray(data.compras) ? data.compras : [];
-  } catch (_) {}
-  document.getElementById("cfgPortadaUrl").value = state.config.portada_url || "";
-  document.getElementById("cfgNosotrosUrl").value = state.config.nosotros_url || "";
-  document.getElementById("cfgMapaUrl").value = state.config.mapa_url || "";
-  document.getElementById("cfgLogoUrl").value = state.config.logo_url || "";
-  document.getElementById("cfgLogoAncho").value = state.config.logo_ancho || "220";
-  document.getElementById("cfgLogoAlto").value = state.config.logo_alto || "190";
-  aplicarPortadaHero();
-  aplicarFotoNosotros();
-  aplicarMapaContacto();
-  aplicarLogoHeader();
-  renderCategorias();
-  renderCatalogo();
-  renderAdminTodo();
+    adminDataCache = data;
+    if (data.config) {
+      configSitio = { ...configSitio, ...data.config };
+      aplicarConfigSitio();
+    }
+    if (Array.isArray(data.productos) && data.productos.length) {
+      productos = data.productos;
+      renderCatalogo();
+    }
+    renderAdminTablaProductos();
+    renderAdminPedidos(data.pedidos || []);
+    renderAdminInventario(data.movimientos || []);
+    renderAdminBalance(data.pedidos || [], data.compras || []);
+  } catch (err) {
+    mostrarMsg("msgAdminPortada", "Error cargando datos admin: " + err.message, "err");
+  }
 }
 
 function cambiarTabAdmin(tabId, btn) {
   document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
   document.getElementById(tabId).classList.add("active");
-  document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-green"); b.classList.add("btn-light"); });
-  btn.classList.remove("btn-light"); btn.classList.add("btn-green");
+  btn.parentElement.querySelectorAll("button").forEach(b => {
+    b.className = "btn btn-light btn-sm";
+  });
+  btn.className = "btn btn-green btn-sm";
 }
 
-function actualizarPrevSlot(num) {
-  const url = (document.getElementById(`prodImagen${num}`).value || "").trim();
-  const box = document.getElementById(`prevImg${num}`);
-  const badge = document.getElementById(`badgeSlot${num}`);
-  if (box) {
-    box.innerHTML = url
-      ? `<img src="${esc(url)}" alt="Foto ${num}" />`
-      : `Foto ${num}${num === 1 ? " (Portada)" : " (Carrusel)"}`;
-  }
-  if (badge) {
-    if (num === 1) {
-      badge.className = "badge b-in";
-      badge.textContent = "PORTADA (1)";
-    } else {
-      badge.className = "badge b-warn";
-      badge.textContent = `FOTO ${num}`;
-    }
-  }
+function setSlotPreview(slotNum, url) {
+  const clean = normalizarUrlDrive(url);
+  document.getElementById("prodImagen" + slotNum).value = clean;
+  const prev = document.getElementById("prevImg" + slotNum);
+  prev.innerHTML = clean ? `<img src="${esc(clean)}" alt="Foto ${slotNum}" />` : `Foto ${slotNum}`;
 }
 
-function refrescarTodosLosSlots() {
-  [1, 2, 3].forEach(actualizarPrevSlot);
-}
-
-function rotarPortadaProducto(slotElegido) {
-  const urls = [
-    (document.getElementById("prodImagen1").value || "").trim(),
-    (document.getElementById("prodImagen2").value || "").trim(),
-    (document.getElementById("prodImagen3").value || "").trim()
-  ];
-  const idx = slotElegido - 1;
-  if (idx < 0 || idx >= urls.length) return;
-
-  const rotado = [...urls.slice(idx), ...urls.slice(0, idx)];
-  const noVacias = rotado.filter(Boolean);
-  const vacias = rotado.filter(u => !u);
-  const finalUrls = [...noVacias, ...vacias].slice(0, 3);
-
-  document.getElementById("prodImagen1").value = finalUrls[0] || "";
-  document.getElementById("prodImagen2").value = finalUrls[1] || "";
-  document.getElementById("prodImagen3").value = finalUrls[2] || "";
-  refrescarTodosLosSlots();
-
-  const msg = document.getElementById("msgAdminProd");
-  if (msg) {
-    msg.className = "status-msg ok";
-    msg.textContent = "Portada rotada. Pulsa 'Guardar Producto' para aplicar.";
+function rotarPortadaProducto(slot) {
+  const u1 = document.getElementById("prodImagen1").value;
+  const u2 = document.getElementById("prodImagen2").value;
+  const u3 = document.getElementById("prodImagen3").value;
+  if (slot === 2) {
+    setSlotPreview(1, u2); setSlotPreview(2, u1); setSlotPreview(3, u3);
+  } else if (slot === 3) {
+    setSlotPreview(1, u3); setSlotPreview(2, u1); setSlotPreview(3, u2);
+  } else {
+    setSlotPreview(1, u2 || u3 || u1); setSlotPreview(2, u3 || u1); setSlotPreview(3, u1);
   }
 }
 
 async function subirTresFotosDeUnaVez(input) {
-  const files = Array.from((input && input.files) || []).slice(0, 3);
-  if (!files.length) return;
-
-  const msg = document.getElementById("msgAdminProd");
-  if (msg) {
-    msg.className = "status-msg ok";
-    msg.textContent = `Subiendo ${files.length} foto(s) a Google Drive...`;
-  }
-
-  try {
-    const urlsSubidas = [];
-    for (let i = 0; i < files.length; i++) {
-      if (msg) msg.textContent = `Subiendo foto ${i + 1} de ${files.length} a Google Drive...`;
-      const url = await subirArchivoBase64(files[i], 2048);
-      urlsSubidas.push(url);
-    }
-
-    for (let i = 0; i < urlsSubidas.length; i++) {
-      document.getElementById(`prodImagen${i + 1}`).value = urlsSubidas[i];
-    }
-    refrescarTodosLosSlots();
-
-    if (msg) {
-      msg.className = "status-msg ok";
-      msg.textContent = `${urlsSubidas.length} foto(s) subidas a Drive. Usa 'Hacer Portada' para elegir la principal y pulsa 'Guardar Producto'.`;
-    }
-  } catch (err) {
-    if (msg) {
-      msg.className = "status-msg err";
-      msg.textContent = "Error subiendo fotos: " + err.message;
-    }
-  } finally {
-    input.value = "";
-  }
-}
-
-async function subirPortadaDrive(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const msg = document.getElementById("msgAdminPortada");
-  msg.className = "status-msg ok";
-  msg.textContent = "Optimizando y subiendo portada a Google Drive...";
-  try {
-    const url = await subirArchivoBase64(file, 2048);
-    document.getElementById("cfgPortadaUrl").value = url;
-    await guardarPortadaAdmin();
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
-  } finally { input.value = ""; }
-}
-
-async function guardarPortadaAdmin() {
-  const msg = document.getElementById("msgAdminPortada");
-  const url = document.getElementById("cfgPortadaUrl").value.trim();
-  try {
-    const data = await postAdmin({ action: "guardarConfig", config: { portada_url: url } });
-    if (!data.ok) throw new Error(data.error || "No se pudo guardar la portada");
-    state.config.portada_url = url;
-    aplicarPortadaHero();
-    msg.className = "status-msg ok";
-    msg.textContent = "Portada guardada en Google Drive y actualizada.";
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
-  }
-}
-
-async function subirNosotrosDrive(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const msg = document.getElementById("msgAdminPortada");
-  msg.className = "status-msg ok";
-  msg.textContent = "Subiendo foto de Nosotros a Google Drive...";
-  try {
-    const url = await subirArchivoBase64(file, 1600);
-    document.getElementById("cfgNosotrosUrl").value = url;
-    await guardarNosotrosAdmin();
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
-  } finally { input.value = ""; }
-}
-
-async function guardarNosotrosAdmin() {
-  const msg = document.getElementById("msgAdminPortada");
-  const url = document.getElementById("cfgNosotrosUrl").value.trim();
-  try {
-    const data = await postAdmin({ action: "guardarConfig", config: { nosotros_url: url } });
-    if (!data.ok) throw new Error(data.error || "No se pudo guardar la foto de Nosotros");
-    state.config.nosotros_url = url;
-    aplicarFotoNosotros();
-    msg.className = "status-msg ok";
-    msg.textContent = "Foto de Nosotros / Quiénes Somos guardada y actualizada.";
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
-  }
-}
-
-async function subirMapaDrive(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const msg = document.getElementById("msgAdminPortada");
-  msg.className = "status-msg ok";
-  msg.textContent = "Subiendo imagen del mapa a Google Drive...";
-  try {
-    const url = await subirArchivoBase64(file, 1600);
-    document.getElementById("cfgMapaUrl").value = url;
-    await guardarMapaAdmin();
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
-  } finally { input.value = ""; }
-}
-
-async function guardarMapaAdmin() {
-  const msg = document.getElementById("msgAdminPortada");
-  const url = document.getElementById("cfgMapaUrl").value.trim();
-  try {
-    const data = await postAdmin({ action: "guardarConfig", config: { mapa_url: url } });
-    if (!data.ok) throw new Error(data.error || "No se pudo guardar la imagen del mapa");
-    state.config.mapa_url = url;
-    aplicarMapaContacto();
-    msg.className = "status-msg ok";
-    msg.textContent = "Imagen del mapa guardada y actualizada.";
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
-  }
-}
-
-async function subirLogoDrive(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const msg = document.getElementById("msgAdminPortada");
-  msg.className = "status-msg ok";
-  msg.textContent = "Subiendo logo a Google Drive...";
-  try {
-    const url = await subirArchivoBase64(file, 1024);
-    document.getElementById("cfgLogoUrl").value = url;
-    await guardarLogoAdmin();
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
-  } finally { input.value = ""; }
-}
-
-async function guardarLogoAdmin() {
-  const msg = document.getElementById("msgAdminPortada");
-  const url = document.getElementById("cfgLogoUrl").value.trim();
-  const anchoVal = Math.max(60, Math.min(600, parseInt(document.getElementById("cfgLogoAncho").value, 10) || 220));
-  const altoVal = Math.max(36, Math.min(320, parseInt(document.getElementById("cfgLogoAlto").value, 10) || 190));
-
-  try {
-    const data = await postAdmin({
-      action: "guardarConfig",
-      config: {
-        logo_url: url,
-        logo_ancho: String(anchoVal),
-        logo_alto: String(altoVal)
-      }
+  const files = Array.from(input.files || []).slice(0, 3);
+  if (!files.length || !adminPin) return;
+  mostrarMsg("msgAdminProd", "Subiendo fotos a Google Drive...", "ok");
+  const urls = [
+    document.getElementById("prodImagen1").value,
+    document.getElementById("prodImagen2").value,
+    document.getElementById("prodImagen3").value
+  ];
+  for (let i = 0; i < files.length; i++) {
+    const b64 = await leerArchivoBase64(files[i]);
+    const up = await apiPost({
+      action: "subirImagen",
+      pin: adminPin,
+      fileName: files[i].name,
+      mimeType: files[i].type || "image/jpeg",
+      base64Data: b64
     });
-    if (!data.ok) throw new Error(data.error || "No se pudo guardar el logo");
-    state.config.logo_url = url;
-    state.config.logo_ancho = String(anchoVal);
-    state.config.logo_alto = String(altoVal);
-    aplicarLogoHeader();
-    msg.className = "status-msg ok";
-    msg.textContent = `Logo y tamaño (${anchoVal}×${altoVal} px) guardados y actualizados.`;
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
+    if (up.ok && up.url) {
+      urls[i] = up.url;
+      setSlotPreview(i + 1, up.url);
+    }
   }
-}
-
-function renderAdminTodo(filtroPedido = "") {
-  document.getElementById("adminProdBody").innerHTML = state.productos.map(p => {
-    const costo = Number(p.costo_eur) || 0;
-    const venta = Number(p.precio_eur) || 0;
-    const margen = venta - costo;
-    const numFotos = [p.imagen_url, p.imagen_url2, p.imagen_url3].filter(u => String(u || "").trim()).length;
-    return `
-      <tr>
-        <td><b>${esc(p.id)}</b></td>
-        <td><b>${esc(p.nombre)}</b><br/><small style="color:var(--texto-suave);">${esc(p.categoria)}</small></td>
-        <td>${p.ancho_cm || 0}×${p.alto_cm || 0}×${p.largo_cm || 0} cm</td>
-        <td>${numFotos > 0 ? `${numFotos}/3` : "SVG"}</td>
-        <td>${fmtEur(costo)}</td>
-        <td><b>${fmtEur(venta)}</b></td>
-        <td style="font-weight:800; color:${margen >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(margen)}</td>
-        <td><b>${Number(p.stock) || 0}</b></td>
-        <td style="white-space:nowrap;">
-          <button class="btn btn-green btn-sm" onclick="editarSoloFotosAdmin('${esc(p.id)}')">Solo Fotos</button>
-          <button class="btn btn-light btn-sm" onclick="editarProdAdmin('${esc(p.id)}')">Editar</button>
-          <button class="btn btn-danger btn-sm" onclick="eliminarProdAdmin('${esc(p.id)}')">Eliminar</button>
-        </td>
-      </tr>`;
-  }).join("");
-
-  const fp = norm(filtroPedido);
-  const pedidosMostrar = fp
-    ? state.pedidos.filter(p => norm(`${p.id_pedido} ${p.cliente_nombre} ${p.cliente_telefono}`).includes(fp))
-    : state.pedidos;
-
-  document.getElementById("adminPedBody").innerHTML = pedidosMostrar.length
-    ? pedidosMostrar.map(p => {
-        const est = String(p.estado || "PENDIENTE").toUpperCase();
-        return `
-          <tr>
-            <td><b>${esc(p.id_pedido)}</b></td>
-            <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
-            <td><b>${esc(p.cliente_nombre)}</b><br/><small>${esc(p.cliente_telefono)}</small></td>
-            <td><b>${esc(p.modalidad_entrega)}</b> (${fmtEur(p.costo_envio_eur)})<br/><small>${esc(p.direccion_envio)}</small></td>
-            <td>${esc(p.detalle_items)}</td>
-            <td><b>${fmtEur(p.total_eur)}</b></td>
-            <td>
-              <select style="padding:4px 6px; border-radius:6px; font-size:11.5px; margin-bottom:4px;" onchange="cambiarEstadoPedido('${esc(p.id_pedido)}', this.value)">
-                ${["PENDIENTE", "EN PREPARACION", "ENVIADO", "ENTREGADO", "CANCELADO"].map(s => `<option value="${s}" ${est === s ? "selected" : ""}>${s}</option>`).join("")}
-              </select>
-              <button class="btn btn-danger btn-sm" onclick="eliminarPedidoAdmin('${esc(p.id_pedido)}')">Eliminar</button>
-            </td>
-          </tr>`;
-      }).join("")
-    : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin cotizaciones/pedidos registrados todavía.</td></tr>`;
-
-  const totalUnidades = state.productos.reduce((s, p) => s + Math.max(0, Number(p.stock) || 0), 0);
-  const bajoStock = state.productos.filter(p => (Number(p.stock) || 0) <= 5).length;
-  const valorCostoInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.costo_eur) || 0)), 0);
-  const valorVentaInv = state.productos.reduce((s, p) => s + (Math.max(0, Number(p.stock) || 0) * (Number(p.precio_eur) || 0)), 0);
-
-  document.getElementById("invKpiGrid").innerHTML = `
-    <div class="kpi-card"><div class="kpi-lbl">Unidades en Stock</div><div class="kpi-val">${totalUnidades}</div><div class="kpi-sub">${state.productos.length} modelos activos</div></div>
-    <div class="kpi-card"><div class="kpi-lbl">Stock Bajo (≤5 uds.)</div><div class="kpi-val ${bajoStock > 0 ? "red" : "green"}">${bajoStock}</div><div class="kpi-sub">Revisar reposición</div></div>
-    <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Costo)</div><div class="kpi-val">${fmtEur(valorCostoInv)}</div><div class="kpi-sub">Capital inmovilizado</div></div>
-    <div class="kpi-card"><div class="kpi-lbl">Valor Inventario (Venta)</div><div class="kpi-val green">${fmtEur(valorVentaInv)}</div><div class="kpi-sub">Potencial de facturación</div></div>`;
-
-  document.getElementById("adminMovBody").innerHTML = state.movimientos.length
-    ? state.movimientos.map(m => {
-        const isIn = String(m.tipo || "").toUpperCase() === "DEBE";
-        return `
-          <tr>
-            <td>${esc(new Date(m.fecha).toLocaleDateString("es-ES"))}</td>
-            <td><b>${esc(m.ref_id)}</b></td>
-            <td>${esc(m.producto_nombre)}</td>
-            <td><span class="badge ${isIn ? "b-in" : "b-out"}">${isIn ? "+ DEBE" : "- HABER"}</span></td>
-            <td><b>${m.cantidad}</b></td>
-            <td>${m.stock_anterior} → <b>${m.stock_nuevo}</b></td>
-            <td>${esc(m.motivo)}</td>
-          </tr>`;
-      }).join("")
-    : `<tr><td colspan="7" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin movimientos registrados aún.</td></tr>`;
-
-  const pedidosActivos = state.pedidos.filter(p => String(p.estado || "").toUpperCase() !== "CANCELADO");
-  const ingresosVentas = pedidosActivos.reduce((s, p) => s + (Number(p.total_eur) || 0), 0);
-  const totalEnvios = pedidosActivos.reduce((s, p) => s + (Number(p.costo_envio_eur) || 0), 0);
-  const costoVendido = pedidosActivos.reduce((s, p) => s + (Number(p.costo_mercancia_eur) || 0), 0);
-  const gananciaNeta = ingresosVentas - costoVendido;
-  const inversionTotal = state.compras.reduce((s, c) => s + (Number(c.inversion_total_eur) || 0), 0);
-
-  document.getElementById("balKpiGrid").innerHTML = `
-    <div class="kpi-card"><div class="kpi-lbl">Ingresos Totales</div><div class="kpi-val">${fmtEur(ingresosVentas)}</div><div class="kpi-sub">${pedidosActivos.length} cotización(es) · Envíos: ${fmtEur(totalEnvios)}</div></div>
-    <div class="kpi-card"><div class="kpi-lbl">Costo Mercancía Vendida</div><div class="kpi-val">${fmtEur(costoVendido)}</div><div class="kpi-sub">Inversión en lotes: ${fmtEur(inversionTotal)}</div></div>
-    <div class="kpi-card"><div class="kpi-lbl">Ganancia Neta Estimada</div><div class="kpi-val ${gananciaNeta >= 0 ? "green" : "red"}">${fmtEur(gananciaNeta)}</div><div class="kpi-sub">Ingresos menos costo</div></div>`;
-
-  document.getElementById("balVentasBody").innerHTML = pedidosActivos.length
-    ? pedidosActivos.map(p => {
-        const ing = Number(p.total_eur) || 0;
-        const cost = Number(p.costo_mercancia_eur) || 0;
-        const gan = ing - cost;
-        return `
-          <tr>
-            <td><b>${esc(p.id_pedido)}</b></td>
-            <td>${esc(new Date(p.fecha).toLocaleDateString("es-ES"))}</td>
-            <td>${esc(p.cliente_nombre)}</td>
-            <td>${fmtEur(p.costo_envio_eur)}</td>
-            <td>${fmtEur(ing)}</td>
-            <td>${fmtEur(cost)}</td>
-            <td style="font-weight:800; color:${gan >= 0 ? "var(--exito)" : "var(--peligro)"};">${fmtEur(gan)}</td>
-            <td><span class="badge b-warn">${esc(p.estado)}</span></td>
-          </tr>`;
-      }).join("")
-    : `<tr><td colspan="8" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin ventas registradas todavía.</td></tr>`;
-
-  document.getElementById("balComprasBody").innerHTML = state.compras.length
-    ? state.compras.map(c => `
-        <tr>
-          <td>${esc(new Date(c.fecha).toLocaleDateString("es-ES"))}</td>
-          <td><b>${esc(c.tipo_lote)}</b></td>
-          <td>${esc(c.producto_nombre)}</td>
-          <td><b>${c.unidades}</b></td>
-          <td>${fmtEur(c.costo_unitario_eur)}</td>
-          <td><b>${fmtEur(c.inversion_total_eur)}</b></td>
-        </tr>`).join("")
-    : `<tr><td colspan="6" style="text-align:center; color:var(--texto-suave); padding:14px;">Sin lotes registrados todavía.</td></tr>`;
-}
-
-function editarSoloFotosAdmin(id) {
-  const p = state.productos.find(x => String(x.id) === String(id));
-  if (!p) return;
-  state.editandoSoloFotos = true;
-  document.getElementById("modoEditorLabel").textContent = `Editando Fotos de: ${p.nombre} (${p.id})`;
-  document.getElementById("soloFotosBadge").style.display = "inline-block";
-  editarProdAdmin(id);
-  const multiInput = document.getElementById("prodFotosMultiples");
-  if (multiInput) multiInput.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function editarProdAdmin(id) {
-  const p = state.productos.find(x => String(x.id) === String(id));
-  if (!p) return;
-  if (!state.editandoSoloFotos) {
-    document.getElementById("modoEditorLabel").textContent = `Editando Producto: ${p.nombre} (${p.id})`;
-    document.getElementById("soloFotosBadge").style.display = "none";
+  const idExistente = document.getElementById("prodId").value.trim();
+  if (idExistente && productos.some(p => String(p.id) === idExistente)) {
+    await guardarProductoAdmin(true);
+  } else {
+    mostrarMsg("msgAdminProd", "Fotos listas. Pulsa Guardar Producto para crearlo.", "ok");
   }
+  input.value = "";
+}
+
+function editarProductoAdmin(id) {
+  const p = productos.find(x => String(x.id) === String(id));
+  if (!p) return;
   document.getElementById("prodId").value = p.id;
   document.getElementById("prodCategoria").value = p.categoria || "Cuadrados";
   document.getElementById("prodNombre").value = p.nombre || "";
-  document.getElementById("prodMaterial").value = p.material || "";
+  document.getElementById("prodMaterial").value = p.material || "Prefabricado de Hormigón";
   document.getElementById("prodAncho").value = p.ancho_cm || 0;
   document.getElementById("prodAlto").value = p.alto_cm || 0;
   document.getElementById("prodLargo").value = p.largo_cm || 0;
   document.getElementById("prodCosto").value = p.costo_eur || 0;
   document.getElementById("prodPrecio").value = p.precio_eur || 0;
   document.getElementById("prodStock").value = p.stock || 0;
-  document.getElementById("prodColores").value = (p.colores || []).join(", ");
+  document.getElementById("prodColores").value = (p.colores || DEFAULT_COLORS).join(", ");
   document.getElementById("prodDetalle").value = p.detalle || "";
-  document.getElementById("prodImagen1").value = p.imagen_url || "";
-  document.getElementById("prodImagen2").value = p.imagen_url2 || "";
-  document.getElementById("prodImagen3").value = p.imagen_url3 || "";
-  refrescarTodosLosSlots();
+  setSlotPreview(1, p.imagen_url);
+  setSlotPreview(2, p.imagen_url2);
+  setSlotPreview(3, p.imagen_url3);
+  document.getElementById("soloFotosBadge").style.display = "inline-block";
+  document.getElementById("editorProductoBox").scrollIntoView({ behavior: "smooth" });
 }
 
 function limpiarFormProd() {
-  state.editandoSoloFotos = false;
-  document.getElementById("modoEditorLabel").textContent = "Nuevo Producto / Edición";
+  ["prodId","prodNombre","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("prodMaterial").value = "Prefabricado de Hormigón";
+  document.getElementById("prodColores").value = DEFAULT_COLORS.join(", ");
+  setSlotPreview(1, ""); setSlotPreview(2, ""); setSlotPreview(3, "");
   document.getElementById("soloFotosBadge").style.display = "none";
-  ["prodId","prodNombre","prodMaterial","prodAncho","prodAlto","prodLargo","prodCosto","prodPrecio","prodStock","prodDetalle","prodImagen1","prodImagen2","prodImagen3"]
-    .forEach(id => document.getElementById(id).value = "");
-  document.getElementById("prodColores").value = "Blanco, Gris, Beige Medio, Antracita, Óxido, Azul, Negro";
-  refrescarTodosLosSlots();
 }
 
-async function guardarProductoAdmin() {
-  const msg = document.getElementById("msgAdminProd");
-  const idVal = document.getElementById("prodId").value.trim();
-  const original = idVal ? state.productos.find(x => String(x.id) === idVal) : null;
-
-  const prod = state.editandoSoloFotos && original
-    ? {
-        ...original,
-        imagen_url: document.getElementById("prodImagen1").value.trim(),
-        imagen_url2: document.getElementById("prodImagen2").value.trim(),
-        imagen_url3: document.getElementById("prodImagen3").value.trim(),
-        activo: true
-      }
-    : {
-        id: idVal,
-        categoria: document.getElementById("prodCategoria").value,
-        nombre: document.getElementById("prodNombre").value.trim(),
-        material: document.getElementById("prodMaterial").value.trim(),
-        ancho_cm: parseFloat(document.getElementById("prodAncho").value) || 0,
-        alto_cm: parseFloat(document.getElementById("prodAlto").value) || 0,
-        largo_cm: parseFloat(document.getElementById("prodLargo").value) || 0,
-        costo_eur: parseFloat(document.getElementById("prodCosto").value) || 0,
-        precio_eur: parseFloat(document.getElementById("prodPrecio").value) || 0,
-        stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
-        colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
-        detalle: document.getElementById("prodDetalle").value.trim(),
-        imagen_url: document.getElementById("prodImagen1").value.trim(),
-        imagen_url2: document.getElementById("prodImagen2").value.trim(),
-        imagen_url3: document.getElementById("prodImagen3").value.trim(),
-        activo: true
-      };
-
-  if (!prod.nombre) {
-    msg.className = "status-msg err";
-    msg.textContent = "Escribe el nombre del producto.";
+async function guardarProductoAdmin(silencioso) {
+  if (!adminPin) return abrirAdminAcceso();
+  const producto = {
+    id: document.getElementById("prodId").value.trim(),
+    categoria: document.getElementById("prodCategoria").value,
+    nombre: document.getElementById("prodNombre").value.trim(),
+    material: document.getElementById("prodMaterial").value.trim(),
+    ancho_cm: Number(document.getElementById("prodAncho").value) || 0,
+    alto_cm: Number(document.getElementById("prodAlto").value) || 0,
+    largo_cm: Number(document.getElementById("prodLargo").value) || 0,
+    costo_eur: Number(document.getElementById("prodCosto").value) || 0,
+    precio_eur: Number(document.getElementById("prodPrecio").value) || 0,
+    stock: parseInt(document.getElementById("prodStock").value, 10) || 0,
+    colores: document.getElementById("prodColores").value.split(",").map(s => s.trim()).filter(Boolean),
+    detalle: document.getElementById("prodDetalle").value.trim(),
+    imagen_url: document.getElementById("prodImagen1").value.trim(),
+    imagen_url2: document.getElementById("prodImagen2").value.trim(),
+    imagen_url3: document.getElementById("prodImagen3").value.trim(),
+    activo: true
+  };
+  if (!producto.nombre) {
+    mostrarMsg("msgAdminProd", "El nombre del modelo es obligatorio.", "err");
     return;
   }
   try {
-    const data = await postAdmin({ action: "guardarProducto", producto: prod });
-    if (!data.ok) throw new Error(data.error || "No se pudo guardar");
-    msg.className = "status-msg ok";
-    msg.textContent = `Producto guardado (${data.id}). Todos los demás productos se mantienen intactos.`;
-    limpiarFormProd();
-    await recargarAdmin();
-  } catch (err) {
-    msg.className = "status-msg err";
-    msg.textContent = "Error: " + err.message;
+    const res = await apiPost({ action: "guardarProducto", pin: adminPin, producto });
+    if (!res.ok) throw new Error(res.error || "Error guardando producto.");
+    mostrarMsg("msgAdminProd", silencioso ? "Fotos guardadas en Google Sheets." : `Producto ${res.id} guardado.`, "ok");
+    await cargarPanelAdmin(adminPin);
+  } catch (e) {
+    mostrarMsg("msgAdminProd", e.message, "err");
   }
 }
 
-async function eliminarProdAdmin(id) {
-  if (!confirm(`¿Eliminar el producto "${id}"?`)) return;
-  try {
-    const data = await postAdmin({ action: "eliminarProducto", id });
-    if (!data.ok) throw new Error(data.error || "No se pudo eliminar");
-    await recargarAdmin();
-  } catch (err) {
-    alert("Error eliminando producto: " + err.message);
-  }
+async function eliminarProductoAdmin(id) {
+  if (!adminPin || !confirm(`¿Eliminar producto #${id}?`)) return;
+  await apiPost({ action: "eliminarProducto", pin: adminPin, id });
+  await cargarPanelAdmin(adminPin);
 }
 
-async function cambiarEstadoPedido(idPedido, nuevoEstado) {
-  try {
-    const data = await postAdmin({ action: "actualizarEstadoPedido", id_pedido: idPedido, estado: nuevoEstado });
-    if (!data.ok) throw new Error(data.error || "No se pudo actualizar");
-    await recargarAdmin();
-  } catch (err) {
-    alert("Error actualizando pedido: " + err.message);
-  }
+function renderAdminTablaProductos() {
+  const tb = document.getElementById("adminProdBody");
+  tb.innerHTML = productos.map(p => {
+    const fotos = fotosDeProducto(p).length;
+    const margen = p.precio_eur > 0 ? (((p.precio_eur - p.costo_eur) / p.precio_eur) * 100).toFixed(0) + "%" : "-";
+    return `
+      <tr>
+        <td><strong>${esc(p.id)}</strong></td>
+        <td>${esc(p.nombre)}<br/><small style="color:var(--texto-suave);">${esc(p.categoria)}</small></td>
+        <td>${p.ancho_cm}×${p.alto_cm}${p.largo_cm ? "×" + p.largo_cm : ""}</td>
+        <td>${fotos}/3</td>
+        <td>${fmtEur(p.costo_eur)}</td>
+        <td>${fmtEur(p.precio_eur)}</td>
+        <td>${margen}</td>
+        <td><strong>${p.stock}</strong></td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-light btn-sm" onclick="editarProductoAdmin('${esc(p.id)}')">Editar</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="eliminarProductoAdmin('${esc(p.id)}')">Borrar</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
 }
 
-async function eliminarPedidoAdmin(idPedido) {
-  if (!confirm(`¿Eliminar la cotización/pedido ${idPedido}? Se restaurará el stock.`)) return;
-  try {
-    const data = await postAdmin({ action: "eliminarPedido", id_pedido: idPedido });
-    if (!data.ok) throw new Error(data.error || "No se pudo eliminar");
-    await recargarAdmin();
-  } catch (err) {
-    alert("Error eliminando pedido: " + err.message);
-  }
+function renderAdminPedidos(pedidos) {
+  const tb = document.getElementById("adminPedBody");
+  tb.innerHTML = pedidos.map(p => `
+    <tr>
+      <td><strong>${esc(p.id_pedido)}</strong></td>
+      <td>${esc(String(p.fecha || "").slice(0, 10))}</td>
+      <td>${esc(p.cliente_nombre)}<br/><small>${esc(p.cliente_telefono)}</small></td>
+      <td>${esc(p.modalidad_entrega)}</td>
+      <td style="max-width:260px;">${esc(p.detalle_items)}</td>
+      <td><strong>${fmtEur(p.total_eur)}</strong></td>
+      <td>
+        <select onchange="cambiarEstadoPedidoAdmin('${esc(p.id_pedido)}', this.value)">
+          ${["PENDIENTE","CONFIRMADO","ENTREGADO","CANCELADO"].map(st => `<option value="${st}" ${p.estado===st?"selected":""}>${st}</option>`).join("")}
+        </select>
+      </td>
+    </tr>
+  `).join("");
 }
 
-function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
+async function cambiarEstadoPedidoAdmin(idPedido, estado) {
+  if (!adminPin) return;
+  await apiPost({ action: "actualizarEstadoPedido", pin: adminPin, id_pedido: idPedido, estado });
+  await cargarPanelAdmin(adminPin);
+}
 
-window.addEventListener("resize", aplicarPortadaHero);
-refrescarTodosLosSlots();
-cargarCatalogo();
+function renderAdminInventario(movs) {
+  const entradas = movs.filter(m => m.tipo === "DEBE").reduce((s, m) => s + m.cantidad, 0);
+  const salidas = movs.filter(m => m.tipo === "HABER").reduce((s, m) => s + m.cantidad, 0);
+  const stockTotal = productos.reduce((s, p) => s + (Number(p.stock) || 0), 0);
+  document.getElementById("invKpiGrid").innerHTML = `
+    <div class="kpi-card"><div class="kpi-lbl">Stock Total</div><div class="kpi-val">${stockTotal}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Entradas (DEBE)</div><div class="kpi-val green">+${entradas}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Salidas (HABER)</div><div class="kpi-val red">-${salidas}</div></div>
+  `;
+  document.getElementById("adminMovBody").innerHTML = movs.slice().reverse().map(m => `
+    <tr>
+      <td>${esc(String(m.fecha || "").slice(0, 10))}</td>
+      <td>${esc(m.ref_id)}</td>
+      <td>${esc(m.producto_nombre)}</td>
+      <td><span class="badge ${m.tipo==="DEBE"?"b-in":"b-out"}">${esc(m.tipo)}</span></td>
+      <td>${m.cantidad}</td>
+      <td>${m.stock_anterior} → <strong>${m.stock_nuevo}</strong></td>
+      <td>${esc(m.motivo)}</td>
+    </tr>
+  `).join("");
+}
+
+function renderAdminBalance(pedidos, compras) {
+  const validos = pedidos.filter(p => String(p.estado).toUpperCase() !== "CANCELADO");
+  const ingresos = validos.reduce((s, p) => s + (Number(p.total_eur) || 0), 0);
+  const costos = validos.reduce((s, p) => s + (Number(p.costo_mercancia_eur) || 0) + (Number(p.costo_envio_eur) || 0), 0);
+  const ganancia = ingresos - costos;
+  const inversion = compras.reduce((s, c) => s + (Number(c.inversion_total_eur) || 0), 0);
+
+  document.getElementById("balKpiGrid").innerHTML = `
+    <div class="kpi-card"><div class="kpi-lbl">Ingresos Cotizados</div><div class="kpi-val">${fmtEur(ingresos)}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Costos Asociados</div><div class="kpi-val red">${fmtEur(costos)}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Ganancia Estimada</div><div class="kpi-val ${ganancia>=0?"green":"red"}">${fmtEur(ganancia)}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Inversión en Compras</div><div class="kpi-val">${fmtEur(inversion)}</div></div>
+  `;
+
+  document.getElementById("balVentasBody").innerHTML = validos.map(p => {
+    const c = (Number(p.costo_mercancia_eur) || 0) + (Number(p.costo_envio_eur) || 0);
+    const g = (Number(p.total_eur) || 0) - c;
+    return `<tr><td>${esc(p.id_pedido)}</td><td>${esc(String(p.fecha||"").slice(0,10))}</td><td>${esc(p.cliente_nombre)}</td><td>${fmtEur(p.costo_envio_eur)}</td><td>${fmtEur(p.total_eur)}</td><td>${fmtEur(c)}</td><td style="color:${g>=0?"var(--exito)":"var(--peligro)"};font-weight:800;">${fmtEur(g)}</td><td>${esc(p.estado)}</td></tr>`;
+  }).join("");
+
+  document.getElementById("balComprasBody").innerHTML = compras.map(c => `
+    <tr><td>${esc(String(c.fecha||"").slice(0,10))}</td><td>${esc(c.tipo_lote)}</td><td>${esc(c.producto_nombre)}</td><td>${c.unidades}</td><td>${fmtEur(c.costo_unitario_eur)}</td><td><strong>${fmtEur(c.inversion_total_eur)}</strong></td></tr>
+  `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  cargarCatalogo();
+  if (adminPin) cargarPanelAdmin(adminPin);
+});
 </script>
 </body>
 </html>
