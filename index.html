@@ -53,13 +53,32 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   border-radius: 6px;
 }
 
-.header-search { flex: 1; max-width: 480px; min-width: 210px; position: relative; }
+.header-search { flex: 1; max-width: 480px; min-width: 220px; position: relative; }
 .header-search input {
   width: 100%; padding: 10px 38px 10px 16px; border-radius: 999px;
-  border: 1px solid var(--borde); background: #F5F6F5; font-size: 13px; color: var(--texto); outline: none;
+  border: 1px solid var(--borde); background: var(--blanco); font-size: 13px; color: var(--texto); outline: none;
 }
-.header-search input:focus { background: var(--blanco); border-color: var(--verde); }
+.header-search input:focus { background: var(--blanco); border-color: var(--verde); box-shadow: 0 0 0 3px rgba(54, 91, 56, 0.08); }
 .header-search svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); pointer-events: none; }
+
+.products-search-bar {
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+}
+.products-search-inner {
+  max-width: var(--ancho-page);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.products-search-inner .header-search {
+  max-width: 560px;
+  width: 100%;
+}
 
 .header-utils { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .header-phone {
@@ -456,21 +475,12 @@ th { background: #F2F5F3; font-weight: 800; }
       </div>
     </div>
 
-    <div class="header-search">
-      <input type="text" id="searchInput" placeholder="Buscar modelo, medidas o rama..." oninput="manejarBusqueda()" />
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-    </div>
-
     <div class="header-utils">
       <button type="button" class="btn btn-green btn-sm" onclick="abrirCotizacion()">Cotizar</button>
       <a class="header-phone" href="https://wa.me/34685221065" target="_blank" rel="noopener noreferrer">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>685 221 065</span>
       </a>
-      <button type="button" class="btn-inv-header" onclick="abrirAdminAcceso()" title="Abrir Panel de Administración e Inventario">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        Inventario
-      </button>
       <button type="button" class="icon-btn" onclick="abrirCotizacion()" title="Ver carrito y cotizar" aria-label="Carrito">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
         <span class="cart-badge" id="cartCountBadge">0</span>
@@ -562,7 +572,6 @@ th { background: #F2F5F3; font-weight: 800; }
             <rect x="0" y="410" width="480" height="90" fill="#DFDFDD"/>
           </svg>
         </div>
-        <div class="tower-caption">Nuestra Fábrica en Torrent (Valencia)</div>
       </div>
 
       <div class="about-text">
@@ -586,6 +595,15 @@ th { background: #F2F5F3; font-weight: 800; }
 
 <!-- VISTA 3: PRODUCTOS -->
 <section class="page-view" id="view-productos">
+  <div class="products-search-bar">
+    <div class="products-search-inner">
+      <div class="header-search">
+        <input type="text" id="searchInput" placeholder="Buscar modelo, medidas o rama..." oninput="manejarBusqueda()" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </div>
+      <span style="font-size:12.5px; color:var(--texto-suave); font-weight:600;">Filtra por nombre, medidas (cm) o categoría</span>
+    </div>
+  </div>
   <div class="quick-cats-bar">
     <div class="quick-cats-inner" id="catsRow"></div>
   </div>
