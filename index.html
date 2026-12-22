@@ -156,7 +156,7 @@ body.theme-dark .zoom-thumb {
 .hero-desc { font-size: 14px; color: rgba(255,255,255,0.92); line-height: 1.55; margin-bottom: 22px; }
 .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* NUESTRAS COLECCIONES (CARRUSEL DE 3 MOSAICOS PANORÁMICOS) */
+/* NUESTRAS COLECCIONES (3 MOSAICOS APILADOS VERTICALMENTE) */
 .collections-section {
   max-width: var(--ancho-page); margin: 24px auto 0; padding: 0 24px;
 }
@@ -164,19 +164,20 @@ body.theme-dark .zoom-thumb {
 .collections-heading {
   font-size: 20px; font-weight: 800; color: var(--texto); margin-bottom: 12px; letter-spacing: -0.2px;
 }
+.collections-stack {
+  display: flex; flex-direction: column; gap: 16px;
+}
 .collections-mosaic-card {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
   overflow: hidden; position: relative;
   box-shadow: 0 2px 10px rgba(0,0,0,0.03);
 }
-.collections-carousel-wrap {
-  width: 100%; aspect-ratio: 1800 / 500; min-height: 150px; max-height: 360px; position: relative;
-}
 .collections-mosaic-img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
+  width: 100%; height: auto; aspect-ratio: 1800 / 500; min-height: 150px; max-height: 360px;
+  object-fit: cover; object-position: center; display: block;
 }
 .collections-mosaic-placeholder {
-  width: 100%; height: 100%; min-height: 170px; padding: 28px 20px;
+  min-height: 170px; padding: 28px 20px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   background: rgba(120,132,124,0.08); color: var(--texto-suave); text-align: center;
 }
@@ -470,14 +471,29 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
     </div>
   </div>
 
-  <!-- MOSAICO: NUESTRAS COLECCIONES (CARRUSEL DE 3 MOSAICOS) -->
+  <!-- MOSAICOS: NUESTRAS COLECCIONES (3 APILADOS VERTICALMENTE) -->
   <div class="collections-section" id="seccionColecciones">
     <h2 class="collections-heading">Nuestras Colecciones</h2>
-    <div class="collections-mosaic-card">
-      <div class="collections-carousel-wrap" id="collectionsCarouselSlot">
+    <div class="collections-stack">
+      <div class="collections-mosaic-card" id="collectionsCard1">
+        <img id="collectionsMosaicImg" class="collections-mosaic-img" alt="Nuestras Colecciones — Mosaico 1" style="display:none;" />
         <div id="collectionsMosaicPlaceholder" class="collections-mosaic-placeholder">
-          <strong>Mosaico panorámico de Nuestras Colecciones</strong>
-          <span style="font-size:12.5px;">Adjunta hasta 3 imágenes largas en el Panel Administrativo → Catálogo y Precios → Nuestras Colecciones.</span>
+          <strong>Mosaico 1 — Nuestras Colecciones</strong>
+          <span style="font-size:12.5px;">Adjunta la imagen larga en el Panel Administrativo → Catálogo y Precios → Mosaico 1.</span>
+        </div>
+      </div>
+      <div class="collections-mosaic-card" id="collectionsCard2">
+        <img id="collectionsMosaicImg2" class="collections-mosaic-img" alt="Nuestras Colecciones — Mosaico 2" style="display:none;" />
+        <div id="collectionsMosaicPlaceholder2" class="collections-mosaic-placeholder">
+          <strong>Mosaico 2 — Nuestras Colecciones</strong>
+          <span style="font-size:12.5px;">Adjunta la imagen larga en el Panel Administrativo → Catálogo y Precios → Mosaico 2.</span>
+        </div>
+      </div>
+      <div class="collections-mosaic-card" id="collectionsCard3">
+        <img id="collectionsMosaicImg3" class="collections-mosaic-img" alt="Nuestras Colecciones — Mosaico 3" style="display:none;" />
+        <div id="collectionsMosaicPlaceholder3" class="collections-mosaic-placeholder">
+          <strong>Mosaico 3 — Nuestras Colecciones</strong>
+          <span style="font-size:12.5px;">Adjunta la imagen larga en el Panel Administrativo → Catálogo y Precios → Mosaico 3.</span>
         </div>
       </div>
     </div>
@@ -883,37 +899,27 @@ async function setTemaFondoAdmin(modo) {
   }
 }
 
-function renderColeccionesCarrusel() {
-  const slot = document.getElementById("collectionsCarouselSlot");
-  if (!slot) return;
-  const fotos = [
-    configSitio.colecciones_url,
-    configSitio.colecciones_url2,
-    configSitio.colecciones_url3
-  ].map(normalizarUrlDrive).filter(Boolean);
-
-  if (!fotos.length) {
-    slot.innerHTML = `
-      <div id="collectionsMosaicPlaceholder" class="collections-mosaic-placeholder">
-        <strong>Mosaico panorámico de Nuestras Colecciones</strong>
-        <span style="font-size:12.5px;">Adjunta hasta 3 imágenes largas en el Panel Administrativo → Catálogo y Precios → Nuestras Colecciones.</span>
-      </div>
-    `;
-    return;
-  }
-
-  const slides = fotos.map((u, i) => `
-    <div class="ig-slide">
-      <img class="collections-mosaic-img" src="${esc(u)}" alt="Nuestras Colecciones — Mosaico ${i + 1}" />
-    </div>
-  `).join("");
-  const dots = fotos.length > 1
-    ? `<div class="ig-dots">${fotos.map((_, i) => `<button type="button" class="ig-dot ${i === 0 ? "active" : ""}" onclick="event.stopPropagation();irSlide(this, ${i})"></button>`).join("")}</div>`
-    : "";
-  const nav = fotos.length > 1
-    ? `<button type="button" class="ig-nav prev" onclick="event.stopPropagation();moverSlide(this,-1)">‹</button><button type="button" class="ig-nav next" onclick="event.stopPropagation();moverSlide(this,1)">›</button><div class="ig-counter">1/${fotos.length}</div>`
-    : "";
-  slot.innerHTML = `<div class="ig-carousel"><div class="ig-track" onscroll="syncDotsCarousel(this)">${slides}</div>${nav}${dots}</div>`;
+function aplicarMosaicosColecciones() {
+  const slots = [
+    { url: configSitio.colecciones_url, imgId: "collectionsMosaicImg", phId: "collectionsMosaicPlaceholder" },
+    { url: configSitio.colecciones_url2, imgId: "collectionsMosaicImg2", phId: "collectionsMosaicPlaceholder2" },
+    { url: configSitio.colecciones_url3, imgId: "collectionsMosaicImg3", phId: "collectionsMosaicPlaceholder3" }
+  ];
+  slots.forEach(({ url, imgId, phId }) => {
+    const clean = normalizarUrlDrive(url);
+    const img = document.getElementById(imgId);
+    const ph = document.getElementById(phId);
+    if (!img || !ph) return;
+    if (clean) {
+      img.src = clean;
+      img.style.display = "block";
+      ph.style.display = "none";
+    } else {
+      img.removeAttribute("src");
+      img.style.display = "none";
+      ph.style.display = "flex";
+    }
+  });
 }
 
 function aplicarConfigSitio() {
@@ -939,7 +945,7 @@ function aplicarConfigSitio() {
     if (heroSvg) heroSvg.style.display = "none";
   }
 
-  renderColeccionesCarrusel();
+  aplicarMosaicosColecciones();
 
   const nosotrosUrl = normalizarUrlDrive(configSitio.nosotros_url);
   const towerSlot = document.getElementById("towerFrameSlot");
