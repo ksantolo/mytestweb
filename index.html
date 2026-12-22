@@ -27,7 +27,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 html { scroll-behavior: smooth; }
-body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 60px; }
+body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 48px; }
 
 /* HEADER SUPERIOR BLANCO EN UNA SOLA FILA */
 .site-header {
@@ -82,22 +82,22 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 }
 
 .header-utils { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; }
-.header-phone {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
-  color: var(--texto); text-decoration: none; white-space: nowrap;
+.whatsapp-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 999px;
+  background: #EAF4EC; color: var(--verde-hover);
+  border: 1px solid #C6DEC9; font-size: 13px; font-weight: 800;
+  text-decoration: none; white-space: nowrap; transition: background 0.15s;
 }
-.header-phone:hover { color: var(--verde); }
-.icon-btn {
-  background: transparent; border: none; color: var(--verde); cursor: pointer;
-  position: relative; display: inline-flex; align-items: center; justify-content: center;
-  padding: 6px; border-radius: 8px;
+.whatsapp-pill:hover { background: #DCECDF; }
+
+.cart-pill-btn {
+  background: var(--verde-pill); color: #FFFFFF; border: none;
+  border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap;
+  transition: background 0.15s;
 }
-.icon-btn:hover { background: #EDF3ED; }
-.cart-badge {
-  position: absolute; top: 0; right: -2px; background: var(--verde); color: #FFFFFF;
-  font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px;
-  display: flex; align-items: center; justify-content: center; padding: 0 4px;
-}
+.cart-pill-btn:hover { background: var(--verde-hover); }
 
 .header-nav { background: transparent; margin-right: auto; }
 .header-nav-inner {
@@ -183,8 +183,6 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-green { background: var(--verde-pill); color: #FFFFFF; }
 .btn-green:hover { background: var(--verde-hover); }
-.btn-outline-white { background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.68); }
-.btn-outline-white:hover { background: rgba(255,255,255,0.22); }
 .btn-light { background: #F1F3F2; color: var(--texto); border: 1px solid var(--borde); }
 .btn-light:hover { background: #E5E9E6; }
 .btn-danger { background: #FDECEF; color: var(--peligro); }
@@ -257,62 +255,72 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 .qcat-btn:hover { border-color: var(--verde); color: var(--verde); }
 .qcat-btn.active { background: var(--verde-pill); color: #FFFFFF; border-color: var(--verde-pill); }
 
-/* CONTENEDOR Y GRILLA POR RAMAS */
+/* CONTENEDOR Y GRILLA AMPLIA (2 PRODUCTOS POR FILA) */
 .container { max-width: var(--ancho-page); margin: 24px auto; padding: 0 24px; }
 @media (max-width: 600px) { .container { padding: 0 14px; } }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .section-title { font-size: 21px; font-weight: 800; color: var(--texto); }
 .section-sub { font-size: 12.5px; color: var(--texto-suave); margin-top: 2px; }
 
-.group-block { margin-bottom: 28px; }
+.group-block { margin-bottom: 32px; }
 .group-title {
-  font-size: 12.5px; font-weight: 800; color: #4B554E; letter-spacing: 0.4px;
-  text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 800; color: #4B554E; letter-spacing: 0.4px;
+  text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
 }
 .group-title span { font-weight: 600; color: var(--texto-suave); text-transform: none; }
 
-.grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 1120px) { .grid-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .grid-productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
-@media (max-width: 460px) { .grid-productos { grid-template-columns: 1fr; } }
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+@media (max-width: 760px) {
+  .grid-productos { grid-template-columns: 1fr; gap: 14px; }
+}
 
-/* TARJETA COMPACTA */
+/* TARJETA AMPLIA DE PRODUCTO */
 .p-card {
-  background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
   overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
   transition: box-shadow 0.2s, transform 0.15s, border-color 0.15s;
 }
-.p-card:hover { box-shadow: 0 8px 22px rgba(24, 32, 26, 0.08); transform: translateY(-2px); border-color: #C7D4C8; }
+.p-card:hover { box-shadow: 0 10px 26px rgba(24, 32, 26, 0.09); transform: translateY(-2px); border-color: #C7D4C8; }
 
 .p-card-top {
-  display: flex; gap: 11px; padding: 12px; align-items: flex-start; cursor: pointer;
+  display: flex; gap: 18px; padding: 18px; align-items: center; cursor: pointer;
+}
+@media (max-width: 480px) {
+  .p-card-top { flex-direction: column; align-items: stretch; }
 }
 .p-thumb-carousel {
-  width: 88px; height: 88px; flex-shrink: 0; border-radius: 8px;
+  width: 170px; height: 170px; flex-shrink: 0; border-radius: 10px;
   background: #F4F5F3; border: 1px solid #EAECE9; position: relative; overflow: hidden;
+}
+@media (max-width: 480px) {
+  .p-thumb-carousel { width: 100%; height: 210px; }
 }
 .p-thumb-carousel .ig-track { height: 100%; }
 .p-thumb-carousel .ig-slide img { width: 100%; height: 100%; object-fit: cover; }
-.p-thumb-carousel .ig-dots { bottom: 4px; padding: 2px 5px; gap: 3px; }
-.p-thumb-carousel .ig-dot { width: 4px; height: 4px; }
-.p-thumb-carousel .ig-dot.active { width: 9px; }
+.p-thumb-carousel .ig-dots { bottom: 6px; padding: 3px 6px; gap: 4px; }
+.p-thumb-carousel .ig-dot { width: 5px; height: 5px; }
+.p-thumb-carousel .ig-dot.active { width: 11px; }
 
-.p-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.p-title { font-size: 13px; font-weight: 800; color: var(--texto); line-height: 1.25; }
-.p-dims { font-size: 11px; color: var(--texto-suave); line-height: 1.32; }
-.p-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
-.p-dots { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-.c-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); display: inline-block; }
-.p-stock { font-size: 10.5px; font-weight: 800; color: var(--verde); white-space: nowrap; }
+.p-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.p-title { font-size: 17px; font-weight: 800; color: var(--texto); line-height: 1.25; }
+.p-dims { font-size: 13px; color: var(--texto-suave); line-height: 1.4; }
+.p-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.p-dots { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.c-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); display: inline-block; }
+.p-stock { font-size: 12px; font-weight: 800; color: var(--verde); white-space: nowrap; }
 .p-stock.out { color: var(--peligro); }
 
 .p-footer {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 0 12px 11px; border-top: 1px solid #F2F4F2; padding-top: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 18px 14px; border-top: 1px solid #F2F4F2;
 }
-.p-price { font-size: 14px; font-weight: 800; color: var(--texto); }
-.p-actions { display: flex; gap: 6px; }
-.p-actions .btn { padding: 6px 9px; font-size: 11px; border-radius: 7px; }
+.p-price { font-size: 17px; font-weight: 800; color: var(--texto); }
+.p-actions { display: flex; gap: 8px; }
+.p-actions .btn { padding: 8px 13px; font-size: 12.5px; border-radius: 8px; }
 
 /* CARRUSEL */
 .ig-carousel {
@@ -371,12 +379,6 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; pointer-events: none;
 }
 @media (hover: none) { .ig-nav { display: none; } }
-
-/* FOOTER */
-.footer-box {
-  max-width: var(--ancho-page); margin: 32px auto 0; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
-  padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-}
 
 /* MODALES */
 .modal-backdrop {
@@ -498,14 +500,19 @@ th { background: #F2F5F3; font-weight: 800; }
     </nav>
 
     <div class="header-utils">
-      <button type="button" class="btn btn-green btn-sm" onclick="abrirCotizacion()">Cotizar</button>
-      <a class="header-phone" href="https://wa.me/34685221065" target="_blank" rel="noopener noreferrer">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <a
+        class="whatsapp-pill"
+        href="https://wa.me/34685221065?text=Hola%2C%20buen%20d%C3%ADa%2C%20estaba%20en%20su%20portal%20y%20deseo%20comunicarme%20con%20ustedes%20referente%20a%20sus%20productos%20y%20servicios."
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Escribir por WhatsApp"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <span>685 221 065</span>
       </a>
-      <button type="button" class="icon-btn" onclick="abrirCotizacion()" title="Ver carrito y cotizar" aria-label="Carrito">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-        <span class="cart-badge" id="cartCountBadge">0</span>
+      <button type="button" class="cart-pill-btn" onclick="abrirCotizacion()" aria-label="Carrito">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span id="cartLabelText">Carrito (0 productos)</span>
       </button>
     </div>
   </div>
@@ -532,11 +539,10 @@ th { background: #F2F5F3; font-weight: 800; }
         <h1 class="hero-title">TALAYA GARDEN S.L.</h1>
         <div class="hero-sub">Maceteros y Prefabricados de Hormigón</div>
         <p class="hero-desc">
-          Fabricación de maceteros, jardineras y piezas arquitectónicas de hormigón en Torrent (Valencia). Solicita tu cotización con o sin productos del carrito.
+          Fabricación de maceteros, jardineras y piezas arquitectónicas de hormigón en Torrent (Valencia).
         </p>
         <div class="hero-btns">
           <button type="button" class="btn btn-green" onclick="cambiarVista('productos')">Ver Productos</button>
-          <button type="button" class="btn btn-outline-white" onclick="abrirCotizacion()">Solicitar Cotización</button>
         </div>
       </div>
     </div>
@@ -626,7 +632,6 @@ th { background: #F2F5F3; font-weight: 800; }
         <h2 class="section-title">Productos por Ramas y Familias</h2>
         <p class="section-sub" id="catalogCountText">37 referencias cargadas desde Google Sheets</p>
       </div>
-      <button type="button" class="btn btn-green btn-sm" onclick="abrirCotizacion()">Cotizar selección</button>
     </div>
     <div id="catalogGroupsContainer"></div>
   </main>
@@ -640,7 +645,6 @@ th { background: #F2F5F3; font-weight: 800; }
         <h2 class="section-title">Contacto y Ubicación</h2>
         <p class="section-sub">Atención directa para pedidos, transporte paletizado y cotizaciones a medida.</p>
       </div>
-      <button type="button" class="btn btn-green" onclick="abrirCotizacion()">Cotizar ahora</button>
     </div>
     <div class="contact-grid">
       <aside class="contact-card" id="contacto">
@@ -651,7 +655,7 @@ th { background: #F2F5F3; font-weight: 800; }
         </div>
         <div class="contact-row">
           <strong>WhatsApp:</strong>
-          <a href="https://wa.me/34685221065" target="_blank" rel="noopener noreferrer">+34 685 221 065</a>
+          <a href="https://wa.me/34685221065?text=Hola%2C%20buen%20d%C3%ADa%2C%20estaba%20en%20su%20portal%20y%20deseo%20comunicarme%20con%20ustedes%20referente%20a%20sus%20productos%20y%20servicios." target="_blank" rel="noopener noreferrer">+34 685 221 065</a>
         </div>
         <div class="contact-row" style="margin-bottom:0;">
           <strong>Correo:</strong>
@@ -667,7 +671,7 @@ th { background: #F2F5F3; font-weight: 800; }
           rel="noopener noreferrer"
           title="Abrir ubicación en Google Maps"
         >
-          <img id="mapImgPreview" src="Captura de pantalla 2026-12-21 a la(s) 7.15.33 p.m..jpg" alt="Mapa de ubicación Maceteros Torrent S.L. / Talaya Garden" />
+          <img id="mapImgPreview" alt="Mapa de ubicación Maceteros Torrent S.L. / Talaya Garden" />
         </a>
         <div class="map-cta-bar">
           <span style="font-size:12.5px; color:var(--texto-suave); font-weight:600;">Polígono Masía del Juez, Torrent (Valencia)</span>
@@ -683,17 +687,6 @@ th { background: #F2F5F3; font-weight: 800; }
   </div>
 </section>
 
-<footer class="footer-box">
-  <div>
-    <h3 style="font-size:15px; font-weight:800; margin-bottom:4px;">TALAYA GARDEN S.L.</h3>
-    <p style="font-size:12.5px; color:var(--texto-suave);">Carrer dels Albarders, 5 (Polígono Masía del Juez), 46900 / 46909 Torrent, Valencia · WhatsApp: 685 221 065 · juanvicentetalaya@gmail.com</p>
-  </div>
-  <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <button type="button" class="btn btn-light btn-sm" onclick="abrirCotizacion()">Cotizar</button>
-    <a class="btn btn-green btn-sm" href="https://wa.me/34685221065" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</footer>
-
 <!-- MODAL DETALLE DE PRODUCTO -->
 <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
   <div class="modal-box">
@@ -707,15 +700,15 @@ th { background: #F2F5F3; font-weight: 800; }
     <div class="field"><label>Selecciona Color / Acabado</label><div class="var-chips" id="mpColoresChips"></div></div>
     <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
       <div><div style="font-size:22px; font-weight:800;" id="mpPrecio"></div><small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small></div>
-      <button type="button" class="btn btn-green" id="mpBtnAgregar" style="padding:11px 18px;">Añadir al carrito</button>
+      <button type="button" class="btn btn-green" id="mpBtnAgregar" style="padding:11px 18px;">Añadir a carrito</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL COTIZACIÓN -->
+<!-- MODAL COTIZACIÓN / CARRITO -->
 <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
   <div class="modal-box cart-box">
-    <div class="modal-head"><h3>Solicitar Cotización — Talaya Garden S.L.</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button></div>
+    <div class="modal-head"><h3>Carrito y Cotización — Talaya Garden S.L.</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button></div>
     <div id="cartItemsList"></div>
     <div id="cartTotalsBox" style="margin-top:10px; padding:10px; background:#F6F8F6; border-radius:10px; font-size:13px;"></div>
     <form id="formPedido" style="margin-top:14px;" onsubmit="enviarPedido(event)">
@@ -736,7 +729,7 @@ th { background: #F2F5F3; font-weight: 800; }
         </select>
       </div>
       <div class="field"><label>Dirección o notas de cotización (opcional)</label><textarea id="cliDireccion" rows="2" placeholder="Indica cantidades adicionales, medidas o dirección..."></textarea></div>
-      <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">Generar Código y Enviar Cotización por WhatsApp</button>
+      <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">Generar Código y Enviar Pedido por WhatsApp</button>
       <div class="status-msg" id="msgPedido"></div>
     </form>
   </div>
@@ -1275,7 +1268,7 @@ function renderCatalogo() {
             <div class="p-price">${p.precio_eur > 0 ? fmtEur(p.precio_eur) : "Consultar"}</div>
             <div class="p-actions">
               <button type="button" class="btn btn-light" onclick="abrirDetalleProducto('${esc(p.id)}')">Ver</button>
-              <button type="button" class="btn btn-green" ${p.stock <= 0 ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">+ Cotizar</button>
+              <button type="button" class="btn btn-green" ${p.stock <= 0 ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">Añadir a carrito</button>
             </div>
           </div>
         </article>
@@ -1349,8 +1342,10 @@ function agregarAlCarrito(p, color) {
 
 function actualizarBadgeCarrito() {
   const total = carrito.reduce((acc, it) => acc + (it.cantidad || 1), 0);
-  const badge = document.getElementById("cartCountBadge");
-  if (badge) badge.textContent = String(total);
+  const label = document.getElementById("cartLabelText");
+  if (label) {
+    label.textContent = `Carrito (${total} ${total === 1 ? "producto" : "productos"})`;
+  }
 }
 
 function abrirCotizacion() {
