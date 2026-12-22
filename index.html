@@ -156,7 +156,7 @@ body.theme-dark .zoom-thumb {
 .hero-desc { font-size: 14px; color: rgba(255,255,255,0.92); line-height: 1.55; margin-bottom: 22px; }
 .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* NUESTRAS COLECCIONES (MOSAICO PANORÁMICO EN INICIO) */
+/* NUESTRAS COLECCIONES (CARRUSEL DE 3 MOSAICOS PANORÁMICOS) */
 .collections-section {
   max-width: var(--ancho-page); margin: 24px auto 0; padding: 0 24px;
 }
@@ -166,15 +166,17 @@ body.theme-dark .zoom-thumb {
 }
 .collections-mosaic-card {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
-  overflow: hidden; position: relative; cursor: pointer;
+  overflow: hidden; position: relative;
   box-shadow: 0 2px 10px rgba(0,0,0,0.03);
 }
+.collections-carousel-wrap {
+  width: 100%; aspect-ratio: 1800 / 500; min-height: 150px; max-height: 360px; position: relative;
+}
 .collections-mosaic-img {
-  width: 100%; height: auto; aspect-ratio: 1800 / 500; min-height: 150px; max-height: 360px;
-  object-fit: cover; object-position: center; display: block;
+  width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
 }
 .collections-mosaic-placeholder {
-  min-height: 170px; padding: 28px 20px;
+  width: 100%; height: 100%; min-height: 170px; padding: 28px 20px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   background: rgba(120,132,124,0.08); color: var(--texto-suave); text-align: center;
 }
@@ -206,18 +208,21 @@ body.theme-dark .zoom-thumb {
 .about-section { max-width: var(--ancho-page); margin: 24px auto; padding: 0 20px; min-width: 0; }
 .about-card-shell {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px;
-  padding: 28px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px; align-items: start; min-width: 0; max-width: 100%;
+  padding: 28px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px; align-items: stretch; min-width: 0; max-width: 100%;
 }
 @media (max-width: 1020px) {
   .about-section { padding: 0 12px; margin: 16px auto; }
-  .about-card-shell { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 18px; }
+  .about-card-shell { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 18px; align-items: start; }
 }
 .tower-frame {
   border-radius: 14px; overflow: hidden; border: 1px solid var(--borde);
-  background: #EAEAEA; width: 100%; aspect-ratio: 4 / 3.4; display: flex; align-items: center; justify-content: center;
+  background: #EAEAEA; width: 100%; height: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center;
+}
+@media (max-width: 1020px) {
+  .tower-frame { height: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
 }
 .tower-frame img, .tower-frame svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-.about-text { min-width: 0; }
+.about-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 .about-text h2 { font-size: 26px; font-weight: 800; color: var(--texto); margin-bottom: 14px; }
 .about-text p { font-size: 16px; color: var(--texto); line-height: 1.7; margin-bottom: 14px; opacity: 0.92; }
 @media (max-width: 600px) {
@@ -238,7 +243,8 @@ body.theme-dark .zoom-thumb {
 .contact-row strong { display: block; font-size: 12px; text-transform: uppercase; margin-bottom: 2px; }
 .contact-row a { color: var(--verde); font-weight: 700; text-decoration: none; }
 .map-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.map-link-box { position: relative; display: block; width: 100%; height: 340px; overflow: hidden; }
+.map-link-box { position: relative; display: block; width: 100%; flex: 1; min-height: 340px; overflow: hidden; }
+@media (max-width: 900px) { .map-link-box { flex: none; height: 340px; } }
 .map-link-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .map-cta-bar { padding: 12px 16px; background: var(--blanco); border-top: 1px solid var(--borde); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
@@ -464,14 +470,15 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
     </div>
   </div>
 
-  <!-- MOSAICO: NUESTRAS COLECCIONES -->
+  <!-- MOSAICO: NUESTRAS COLECCIONES (CARRUSEL DE 3 MOSAICOS) -->
   <div class="collections-section" id="seccionColecciones">
     <h2 class="collections-heading">Nuestras Colecciones</h2>
-    <div class="collections-mosaic-card" onclick="cambiarVista('productos')" title="Explorar colecciones en el catálogo">
-      <img id="collectionsMosaicImg" class="collections-mosaic-img" alt="Nuestras Colecciones — Talaya Garden S.L." style="display:none;" />
-      <div id="collectionsMosaicPlaceholder" class="collections-mosaic-placeholder">
-        <strong>Mosaico panorámico de Nuestras Colecciones</strong>
-        <span style="font-size:12.5px;">Adjunta la imagen larga en el Panel Administrativo → Catálogo y Precios → Nuestras Colecciones.</span>
+    <div class="collections-mosaic-card">
+      <div class="collections-carousel-wrap" id="collectionsCarouselSlot">
+        <div id="collectionsMosaicPlaceholder" class="collections-mosaic-placeholder">
+          <strong>Mosaico panorámico de Nuestras Colecciones</strong>
+          <span style="font-size:12.5px;">Adjunta hasta 3 imágenes largas en el Panel Administrativo → Catálogo y Precios → Nuestras Colecciones.</span>
+        </div>
       </div>
     </div>
   </div>
@@ -656,15 +663,23 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
 
     <div class="admin-panel active" id="tabCatalogo">
       <div style="background:rgba(54,91,56,0.08); padding:12px 14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
-        <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada, Nuestras Colecciones, Nosotros, Mapa, Logo, Fondo y AVIF</div>
+        <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada, Nuestras Colecciones (3 mosaicos), Nosotros, Mapa, Logo, Fondo y AVIF</div>
 
         <div class="cfg-media-row">
           <div class="field" style="margin-bottom:0;"><label>Portada principal</label><input type="file" accept="image/*" onchange="subirPortadaDrive(this)" /></div>
           <div class="cfg-url-pill"><img id="miniPrevPortada" alt="" style="display:none;" /><input type="text" id="cfgPortadaUrl" readonly placeholder="Sin portada cargada aún" /></div>
         </div>
         <div class="cfg-media-row">
-          <div class="field" style="margin-bottom:0;"><label>Nuestras Colecciones (imagen larga)</label><input type="file" accept="image/*" onchange="subirColeccionesDrive(this)" /></div>
-          <div class="cfg-url-pill"><img id="miniPrevColecciones" alt="" style="display:none;" /><input type="text" id="cfgColeccionesUrl" readonly placeholder="Sin mosaico de colecciones cargado" /></div>
+          <div class="field" style="margin-bottom:0;"><label>Nuestras Colecciones — Mosaico 1 (imagen larga)</label><input type="file" accept="image/*" onchange="subirColeccionesDrive(this, 1)" /></div>
+          <div class="cfg-url-pill"><img id="miniPrevColecciones" alt="" style="display:none;" /><input type="text" id="cfgColeccionesUrl" readonly placeholder="Sin mosaico 1 cargado" /></div>
+        </div>
+        <div class="cfg-media-row">
+          <div class="field" style="margin-bottom:0;"><label>Nuestras Colecciones — Mosaico 2 (imagen larga)</label><input type="file" accept="image/*" onchange="subirColeccionesDrive(this, 2)" /></div>
+          <div class="cfg-url-pill"><img id="miniPrevColecciones2" alt="" style="display:none;" /><input type="text" id="cfgColeccionesUrl2" readonly placeholder="Sin mosaico 2 cargado" /></div>
+        </div>
+        <div class="cfg-media-row">
+          <div class="field" style="margin-bottom:0;"><label>Nuestras Colecciones — Mosaico 3 (imagen larga)</label><input type="file" accept="image/*" onchange="subirColeccionesDrive(this, 3)" /></div>
+          <div class="cfg-url-pill"><img id="miniPrevColecciones3" alt="" style="display:none;" /><input type="text" id="cfgColeccionesUrl3" readonly placeholder="Sin mosaico 3 cargado" /></div>
         </div>
         <div class="cfg-media-row">
           <div class="field" style="margin-bottom:0;"><label>Foto de Nosotros</label><input type="file" accept="image/*" onchange="subirNosotrosDrive(this)" /></div>
@@ -781,7 +796,7 @@ const RAMAS_ORDEN = [
 ];
 
 let productos = [];
-let configSitio = { portada_url:"", colecciones_url:"", nosotros_url:"", mapa_url:"", logo_url:"", logo_ancho:220, logo_alto:190, tema_fondo:"blanco" };
+let configSitio = { portada_url:"", colecciones_url:"", colecciones_url2:"", colecciones_url3:"", nosotros_url:"", mapa_url:"", logo_url:"", logo_ancho:220, logo_alto:190, tema_fondo:"blanco" };
 let ramaActiva = "Todas";
 let carrito = JSON.parse(localStorage.getItem("talaya_cart_v1") || "[]");
 let prodActualModal = null;
@@ -868,6 +883,39 @@ async function setTemaFondoAdmin(modo) {
   }
 }
 
+function renderColeccionesCarrusel() {
+  const slot = document.getElementById("collectionsCarouselSlot");
+  if (!slot) return;
+  const fotos = [
+    configSitio.colecciones_url,
+    configSitio.colecciones_url2,
+    configSitio.colecciones_url3
+  ].map(normalizarUrlDrive).filter(Boolean);
+
+  if (!fotos.length) {
+    slot.innerHTML = `
+      <div id="collectionsMosaicPlaceholder" class="collections-mosaic-placeholder">
+        <strong>Mosaico panorámico de Nuestras Colecciones</strong>
+        <span style="font-size:12.5px;">Adjunta hasta 3 imágenes largas en el Panel Administrativo → Catálogo y Precios → Nuestras Colecciones.</span>
+      </div>
+    `;
+    return;
+  }
+
+  const slides = fotos.map((u, i) => `
+    <div class="ig-slide">
+      <img class="collections-mosaic-img" src="${esc(u)}" alt="Nuestras Colecciones — Mosaico ${i + 1}" />
+    </div>
+  `).join("");
+  const dots = fotos.length > 1
+    ? `<div class="ig-dots">${fotos.map((_, i) => `<button type="button" class="ig-dot ${i === 0 ? "active" : ""}" onclick="event.stopPropagation();irSlide(this, ${i})"></button>`).join("")}</div>`
+    : "";
+  const nav = fotos.length > 1
+    ? `<button type="button" class="ig-nav prev" onclick="event.stopPropagation();moverSlide(this,-1)">‹</button><button type="button" class="ig-nav next" onclick="event.stopPropagation();moverSlide(this,1)">›</button><div class="ig-counter">1/${fotos.length}</div>`
+    : "";
+  slot.innerHTML = `<div class="ig-carousel"><div class="ig-track" onscroll="syncDotsCarousel(this)">${slides}</div>${nav}${dots}</div>`;
+}
+
 function aplicarConfigSitio() {
   temaFondo = (configSitio.tema_fondo === "negro") ? "negro" : "blanco";
   aplicarTemaFondo();
@@ -891,20 +939,7 @@ function aplicarConfigSitio() {
     if (heroSvg) heroSvg.style.display = "none";
   }
 
-  const coleccionesUrl = normalizarUrlDrive(configSitio.colecciones_url);
-  const colImg = document.getElementById("collectionsMosaicImg");
-  const colPlaceholder = document.getElementById("collectionsMosaicPlaceholder");
-  if (colImg && colPlaceholder) {
-    if (coleccionesUrl) {
-      colImg.src = coleccionesUrl;
-      colImg.style.display = "block";
-      colPlaceholder.style.display = "none";
-    } else {
-      colImg.removeAttribute("src");
-      colImg.style.display = "none";
-      colPlaceholder.style.display = "flex";
-    }
-  }
+  renderColeccionesCarrusel();
 
   const nosotrosUrl = normalizarUrlDrive(configSitio.nosotros_url);
   const towerSlot = document.getElementById("towerFrameSlot");
@@ -925,6 +960,8 @@ function sincronizarInputsConfigAdmin() {
   const pairs = [
     ["cfgPortadaUrl", "miniPrevPortada", configSitio.portada_url],
     ["cfgColeccionesUrl", "miniPrevColecciones", configSitio.colecciones_url],
+    ["cfgColeccionesUrl2", "miniPrevColecciones2", configSitio.colecciones_url2],
+    ["cfgColeccionesUrl3", "miniPrevColecciones3", configSitio.colecciones_url3],
     ["cfgNosotrosUrl", "miniPrevNosotros", configSitio.nosotros_url],
     ["cfgMapaUrl", "miniPrevMapa", configSitio.mapa_url],
     ["cfgLogoUrl", "miniPrevLogo", configSitio.logo_url]
@@ -1063,9 +1100,10 @@ async function subirPortadaDrive(input) {
   input.value = "";
 }
 
-async function subirColeccionesDrive(input) {
+async function subirColeccionesDrive(input, slot) {
   if (!input.files || !input.files[0]) return;
-  try { await subirArchivoAutoDrive(input.files[0], "colecciones_url", "msgAdminPortada"); }
+  const clave = slot === 2 ? "colecciones_url2" : slot === 3 ? "colecciones_url3" : "colecciones_url";
+  try { await subirArchivoAutoDrive(input.files[0], clave, "msgAdminPortada"); }
   catch (e) { mostrarMsg("msgAdminPortada", e.message, "err"); }
   input.value = "";
 }
