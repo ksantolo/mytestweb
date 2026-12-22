@@ -25,11 +25,40 @@
   --logo-alto: 190px;
 }
 
+body.theme-dark {
+  --fondo: #0D0F0E;
+  --blanco: #161917;
+  --crema: #1B1F1C;
+  --crema-borde: #2D332E;
+  --texto: #F2F5F3;
+  --texto-suave: #A8B2AC;
+  --borde: #2A302B;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 html { scroll-behavior: smooth; }
-body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 48px; }
+body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding-bottom: 48px; transition: background 0.18s, color 0.18s; }
 
-/* HEADER SUPERIOR BLANCO EN UNA SOLA FILA */
+body.theme-dark .site-header,
+body.theme-dark .products-search-bar,
+body.theme-dark .map-card,
+body.theme-dark .modal-box {
+  background: var(--blanco);
+}
+body.theme-dark .header-search input,
+body.theme-dark .field input,
+body.theme-dark .field select,
+body.theme-dark .field textarea {
+  background: #111412;
+  color: var(--texto);
+  border-color: var(--borde);
+}
+body.theme-dark .p-thumb-carousel {
+  background: #1E2320;
+  border-color: var(--borde);
+}
+
+/* HEADER SUPERIOR */
 .site-header {
   background: var(--blanco);
   border-bottom: 1px solid var(--borde);
@@ -59,27 +88,15 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   width: 100%; padding: 10px 38px 10px 16px; border-radius: 999px;
   border: 1px solid var(--borde); background: var(--blanco); font-size: 13px; color: var(--texto); outline: none;
 }
-.header-search input:focus { background: var(--blanco); border-color: var(--verde); box-shadow: 0 0 0 3px rgba(54, 91, 56, 0.08); }
+.header-search input:focus { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(54, 91, 56, 0.08); }
 .header-search svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); pointer-events: none; }
 
-.products-search-bar {
-  background: var(--blanco);
-  border-bottom: 1px solid var(--borde);
-}
+.products-search-bar { background: var(--blanco); border-bottom: 1px solid var(--borde); }
 .products-search-inner {
-  max-width: var(--ancho-page);
-  margin: 0 auto;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  max-width: var(--ancho-page); margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
-.products-search-inner .header-search {
-  max-width: 560px;
-  width: 100%;
-}
+.products-search-inner .header-search { max-width: 560px; width: 100%; }
 
 .header-utils { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; }
 .whatsapp-pill {
@@ -95,72 +112,45 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
   background: var(--verde-pill); color: #FFFFFF; border: none;
   border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 800;
   display: inline-flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap;
-  transition: background 0.15s;
 }
 .cart-pill-btn:hover { background: var(--verde-hover); }
 
 .header-nav { background: transparent; margin-right: auto; }
-.header-nav-inner {
-  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
-}
+.header-nav-inner { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .nav-link {
   background: transparent; border: none; cursor: pointer;
   padding: 8px 2px; font-size: 13.5px; font-weight: 700; color: var(--texto-suave);
   text-decoration: none; white-space: nowrap; border-bottom: 2.5px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
 }
 .nav-link:hover, .nav-link.active { color: var(--verde); border-bottom-color: var(--verde); }
 @media (max-width: 820px) {
   .header-top { padding: 8px 14px; gap: 10px; }
-  .header-nav { order: 3; width: 100%; border-top: 1px solid #F0F2F0; padding-top: 4px; }
+  .header-nav { order: 3; width: 100%; border-top: 1px solid var(--borde); padding-top: 4px; }
   .header-nav-inner { gap: 18px; }
 }
 
-/* VISTAS POR PESTAÑAS */
 .page-view { display: none; }
 .page-view.active { display: block; animation: fadeView 0.18s ease; }
 @keyframes fadeView { from { opacity: 0.4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
 /* HERO */
 .hero-wrap {
-  position: relative;
-  overflow: hidden;
-  color: #FFFFFF;
-  background-color: #2B4E2D;
-  background-size: cover;
-  background-position: right 62%;
-  min-height: 360px;
-  display: flex;
-  align-items: center;
+  position: relative; overflow: hidden; color: #FFFFFF;
+  background-color: #2B4E2D; background-size: cover; background-position: right 62%;
+  min-height: 360px; display: flex; align-items: center;
 }
-.hero-bg-svg {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;
-}
+.hero-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
 .hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(39, 66, 41, 0.96) 0%,
-    rgba(39, 66, 41, 0.88) 42%,
-    rgba(24, 38, 26, 0.22) 68%,
-    rgba(24, 38, 26, 0.06) 100%
-  );
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(39,66,41,0.96) 0%, rgba(39,66,41,0.88) 42%, rgba(24,38,26,0.22) 68%, rgba(24,38,26,0.06) 100%);
 }
-.hero-inner {
-  max-width: var(--ancho-page); width: 100%; margin: 0 auto; padding: 48px 24px;
-  position: relative; z-index: 2;
-}
+.hero-inner { max-width: var(--ancho-page); width: 100%; margin: 0 auto; padding: 48px 24px; position: relative; z-index: 2; }
 .hero-content { max-width: 540px; }
-.hero-title { font-size: 38px; font-weight: 800; line-height: 1.1; margin-bottom: 6px; letter-spacing: 0.3px; text-shadow: 0 2px 12px rgba(0,0,0,0.28); }
+.hero-title { font-size: 38px; font-weight: 800; line-height: 1.1; margin-bottom: 6px; }
 .hero-sub { font-size: 20px; font-weight: 600; color: #EAF2EA; margin-bottom: 12px; }
-@media (max-width: 600px) { .hero-title { font-size: 27px; } .hero-sub { font-size: 16px; } }
-.hero-desc { font-size: 14px; color: rgba(255,255,255,0.92); line-height: 1.55; margin-bottom: 22px; text-shadow: 0 1px 8px rgba(0,0,0,0.25); }
+.hero-desc { font-size: 14px; color: rgba(255,255,255,0.92); line-height: 1.55; margin-bottom: 22px; }
 .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* RESUMEN DE INICIO */
 .home-highlights {
   max-width: var(--ancho-page); margin: 24px auto; padding: 0 24px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
@@ -173,46 +163,33 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 .highlight-card h3 { font-size: 16px; font-weight: 800; color: var(--texto); }
 .highlight-card p { font-size: 13px; color: var(--texto-suave); line-height: 1.5; }
 
-/* BOTONES */
 .btn {
   border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 700;
   cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  transition: background 0.15s, transform 0.12s, opacity 0.15s;
 }
-.btn:active { transform: scale(0.98); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-green { background: var(--verde-pill); color: #FFFFFF; }
 .btn-green:hover { background: var(--verde-hover); }
-.btn-light { background: #F1F3F2; color: var(--texto); border: 1px solid var(--borde); }
-.btn-light:hover { background: #E5E9E6; }
+.btn-light { background: rgba(120,132,124,0.16); color: var(--texto); border: 1px solid var(--borde); }
 .btn-danger { background: #FDECEF; color: var(--peligro); }
 .btn-sm { padding: 6px 10px; font-size: 11.5px; }
 
-/* SECCIÓN NOSOTROS / QUIÉNES SOMOS CON TORRE GRANDE */
-.about-section {
-  max-width: var(--ancho-page); margin: 28px auto; padding: 0 24px;
-}
+/* NOSOTROS */
+.about-section { max-width: var(--ancho-page); margin: 28px auto; padding: 0 24px; }
 .about-card-shell {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px;
   padding: 32px; display: grid; grid-template-columns: minmax(340px, 480px) 1fr; gap: 36px; align-items: start;
 }
 @media (max-width: 1020px) { .about-card-shell { grid-template-columns: 1fr; padding: 20px; gap: 22px; } }
-.tower-card { text-align: center; }
 .tower-frame {
   border-radius: 14px; overflow: hidden; border: 1px solid var(--borde);
   background: #EAEAEA; min-height: 420px; aspect-ratio: 4 / 4.2; display: flex; align-items: center; justify-content: center;
 }
-@media (max-width: 640px) { .tower-frame { min-height: 290px; aspect-ratio: 4 / 3.4; } }
 .tower-frame img, .tower-frame svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-text h2 { font-size: 28px; font-weight: 800; color: var(--texto); margin-bottom: 16px; }
+.about-text p { font-size: 17px; color: var(--texto); line-height: 1.72; margin-bottom: 16px; opacity: 0.92; }
 
-.about-text h2 { font-size: 28px; font-weight: 800; color: var(--texto); margin-bottom: 16px; letter-spacing: -0.2px; }
-.about-text p { font-size: 17px; color: #2F3632; line-height: 1.72; margin-bottom: 16px; }
-@media (max-width: 640px) {
-  .about-text h2 { font-size: 23px; }
-  .about-text p { font-size: 15.5px; line-height: 1.65; }
-}
-
-/* SECCIÓN CONTACTO + MAPA CLICABLE */
+/* CONTACTO */
 .contact-view-wrap { max-width: var(--ancho-page); margin: 28px auto; padding: 0 24px; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: stretch; }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
@@ -222,88 +199,51 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 }
 .contact-card h3 { font-size: 13px; font-weight: 800; letter-spacing: 0.6px; color: var(--verde-hover); margin-bottom: 16px; }
 .contact-row { margin-bottom: 16px; line-height: 1.6; }
-.contact-row strong { display: block; font-size: 12px; color: #2D3530; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px; }
+.contact-row strong { display: block; font-size: 12px; text-transform: uppercase; margin-bottom: 2px; }
 .contact-row a { color: var(--verde); font-weight: 700; text-decoration: none; }
-.contact-row a:hover { text-decoration: underline; }
+.map-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.map-link-box { position: relative; display: block; width: 100%; height: 360px; overflow: hidden; }
+.map-link-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.map-cta-bar { padding: 12px 16px; background: var(--blanco); border-top: 1px solid var(--borde); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
-.map-card {
-  background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden;
-  display: flex; flex-direction: column;
-}
-.map-link-box {
-  position: relative; display: block; width: 100%; height: 360px; overflow: hidden; text-decoration: none;
-}
-.map-link-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
-.map-link-box:hover img { transform: scale(1.02); }
-.map-cta-bar {
-  padding: 12px 16px; background: var(--blanco); border-top: 1px solid var(--borde);
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-}
-
-/* BARRA DE RAMAS */
+/* RAMAS */
 .quick-cats-bar { background: var(--fondo); border-bottom: 1px solid var(--borde); }
-.quick-cats-inner {
-  max-width: var(--ancho-page); margin: 0 auto; padding: 14px 24px;
-  display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none;
-}
+.quick-cats-inner { max-width: var(--ancho-page); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none; }
 .quick-cats-inner::-webkit-scrollbar { display: none; }
 .qcat-btn {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 999px;
-  padding: 8px 16px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave);
-  cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  padding: 8px 16px; font-size: 12.5px; font-weight: 700; color: var(--texto-suave); cursor: pointer; white-space: nowrap;
 }
-.qcat-btn:hover { border-color: var(--verde); color: var(--verde); }
 .qcat-btn.active { background: var(--verde-pill); color: #FFFFFF; border-color: var(--verde-pill); }
 
-/* CONTENEDOR Y GRILLA AMPLIA (2 PRODUCTOS POR FILA) */
+/* CATÁLOGO CUADRADO 2 POR FILA */
 .container { max-width: var(--ancho-page); margin: 24px auto; padding: 0 24px; }
 @media (max-width: 600px) { .container { padding: 0 14px; } }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .section-title { font-size: 21px; font-weight: 800; color: var(--texto); }
 .section-sub { font-size: 12.5px; color: var(--texto-suave); margin-top: 2px; }
-
 .group-block { margin-bottom: 32px; }
-.group-title {
-  font-size: 13px; font-weight: 800; color: #4B554E; letter-spacing: 0.4px;
-  text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
-}
-.group-title span { font-weight: 600; color: var(--texto-suave); text-transform: none; }
+.group-title { font-size: 13px; font-weight: 800; color: var(--texto-suave); letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 14px; }
 
-.grid-productos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-@media (max-width: 760px) {
-  .grid-productos { grid-template-columns: 1fr; gap: 14px; }
-}
+.grid-productos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 760px) { .grid-productos { grid-template-columns: 1fr; gap: 14px; } }
 
-/* TARJETA AMPLIA DE PRODUCTO */
 .p-card {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
   overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
   transition: box-shadow 0.2s, transform 0.15s, border-color 0.15s;
 }
-.p-card:hover { box-shadow: 0 10px 26px rgba(24, 32, 26, 0.09); transform: translateY(-2px); border-color: #C7D4C8; }
+.p-card:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.12); transform: translateY(-2px); border-color: var(--verde); }
+.p-card-top { display: flex; gap: 18px; padding: 16px; align-items: center; cursor: pointer; }
+@media (max-width: 520px) { .p-card-top { flex-direction: column; align-items: stretch; } }
 
-.p-card-top {
-  display: flex; gap: 18px; padding: 18px; align-items: center; cursor: pointer;
-}
-@media (max-width: 480px) {
-  .p-card-top { flex-direction: column; align-items: stretch; }
-}
 .p-thumb-carousel {
-  width: 170px; height: 170px; flex-shrink: 0; border-radius: 10px;
-  background: #F4F5F3; border: 1px solid #EAECE9; position: relative; overflow: hidden;
+  width: 196px; height: 196px; aspect-ratio: 1 / 1; flex-shrink: 0; border-radius: 12px;
+  background: #ECEEEB; border: 1px solid var(--borde); position: relative; overflow: hidden;
 }
-@media (max-width: 480px) {
-  .p-thumb-carousel { width: 100%; height: 210px; }
-}
+@media (max-width: 520px) { .p-thumb-carousel { width: 100%; height: auto; aspect-ratio: 1 / 1; } }
 .p-thumb-carousel .ig-track { height: 100%; }
-.p-thumb-carousel .ig-slide img { width: 100%; height: 100%; object-fit: cover; }
-.p-thumb-carousel .ig-dots { bottom: 6px; padding: 3px 6px; gap: 4px; }
-.p-thumb-carousel .ig-dot { width: 5px; height: 5px; }
-.p-thumb-carousel .ig-dot.active { width: 11px; }
+.p-thumb-carousel .ig-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
 
 .p-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .p-title { font-size: 17px; font-weight: 800; color: var(--texto); line-height: 1.25; }
@@ -315,81 +255,30 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 .p-stock.out { color: var(--peligro); }
 
 .p-footer {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 18px 14px; border-top: 1px solid #F2F4F2;
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  padding: 12px 16px 14px; border-top: 1px solid var(--borde);
 }
-.p-price { font-size: 17px; font-weight: 800; color: var(--texto); }
-.p-actions { display: flex; gap: 8px; }
-.p-actions .btn { padding: 8px 13px; font-size: 12.5px; border-radius: 8px; }
+.p-footer .btn { padding: 9px 16px; font-size: 13px; border-radius: 8px; }
 
 /* CARRUSEL */
-.ig-carousel {
-  width: 100%; aspect-ratio: 4 / 3; background: #F3F4F3; position: relative; overflow: hidden;
-}
-.ig-carousel.modal-carousel {
-  width: 100%; aspect-ratio: 16 / 10; min-height: 300px; max-height: 480px;
-  border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--borde); background: #F7F8F7;
-}
-@media (max-width: 760px) {
-  .ig-carousel.modal-carousel { aspect-ratio: 4 / 3; min-height: 220px; max-height: 340px; }
-}
-.ig-track {
-  display: flex; gap: 0; width: 100%; height: 100%;
-  overflow-x: auto; scroll-snap-type: x mandatory;
-  scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; cursor: grab;
-}
-.ig-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.ig-carousel { width: 100%; height: 100%; position: relative; overflow: hidden; }
+.ig-carousel.modal-carousel { width: 100%; aspect-ratio: 1 / 1; max-height: 440px; border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--borde); }
+.ig-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .ig-track::-webkit-scrollbar { display: none; }
-.ig-slide {
-  flex: 0 0 100%; width: 100%; height: 100%;
-  scroll-snap-align: center; scroll-snap-stop: always;
-  display: flex; align-items: center; justify-content: center;
-}
-.ig-slide img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center;
-  display: block; user-select: none; -webkit-user-drag: none;
-}
-.ig-carousel.modal-carousel .ig-slide img { object-fit: contain; background: #F7F8F7; }
-.ig-dots {
-  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 5px; z-index: 4;
-  background: rgba(20, 24, 22, 0.36); backdrop-filter: blur(4px);
-  padding: 4px 8px; border-radius: 999px;
-}
-.ig-dot {
-  width: 6px; height: 6px; border-radius: 999px; border: none; padding: 0;
-  background: rgba(255, 255, 255, 0.52); cursor: pointer; transition: all 0.2s ease;
-}
+.ig-slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; }
+.ig-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ig-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 4; background: rgba(20,24,22,0.4); padding: 4px 8px; border-radius: 999px; }
+.ig-dot { width: 6px; height: 6px; border-radius: 999px; border: none; background: rgba(255,255,255,0.52); cursor: pointer; }
 .ig-dot.active { width: 14px; background: #FFFFFF; }
-.ig-nav {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
-  width: 32px; height: 32px; border-radius: 50%; border: none;
-  background: rgba(24, 28, 26, 0.56); color: #FFFFFF; font-size: 18px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
-  opacity: 0; transition: opacity 0.18s, background 0.15s;
-}
-.ig-carousel:hover .ig-nav, .ig-carousel.modal-carousel .ig-nav { opacity: 1; }
-.ig-nav:hover { background: var(--verde); }
+.ig-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(24,28,26,0.56); color: #FFFFFF; font-size: 18px; font-weight: 800; cursor: pointer; }
 .ig-nav.prev { left: 10px; }
 .ig-nav.next { right: 10px; }
-.ig-counter {
-  position: absolute; top: 8px; left: 8px; z-index: 4;
-  background: rgba(20, 24, 22, 0.65); color: #FFFFFF;
-  font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; pointer-events: none;
-}
-@media (hover: none) { .ig-nav { display: none; } }
+.ig-counter { position: absolute; top: 8px; left: 8px; z-index: 4; background: rgba(20,24,22,0.65); color: #FFFFFF; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
 
 /* MODALES */
-.modal-backdrop {
-  position: fixed; inset: 0; background: rgba(20, 24, 22, 0.56);
-  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; overflow-y: auto;
-}
+.modal-backdrop { position: fixed; inset: 0; background: rgba(20,24,22,0.62); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; overflow-y: auto; }
 .modal-backdrop.open { display: flex; }
-.modal-box {
-  background: var(--blanco); border-radius: 16px; width: 100%; max-width: 860px;
-  max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.22);
-}
+.modal-box { background: var(--blanco); border-radius: 16px; width: 100%; max-width: 860px; max-height: 92vh; overflow-y: auto; padding: 24px; border: 1px solid var(--borde); }
 .modal-box.login-box { max-width: 420px; }
 .modal-box.cart-box { max-width: 620px; }
 .modal-box.wide { max-width: 1300px; width: 96vw; }
@@ -397,23 +286,21 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 .modal-head h3 { font-size: 18px; font-weight: 800; }
 
 .var-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.var-chip {
-  border: 1.5px solid var(--borde); background: #F8F9F8; color: var(--texto);
-  border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
-}
+.var-chip { border: 1.5px solid var(--borde); background: transparent; color: var(--texto); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .var-chip.active { background: var(--verde); color: #FFFFFF; border-color: var(--verde); }
 
 .field { margin-bottom: 11px; }
 .field label { display: block; font-size: 12px; font-weight: 700; color: var(--texto-suave); margin-bottom: 4px; }
-.field input, .field select, .field textarea {
-  width: 100%; padding: 8px 11px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; background: #FAFBFA;
-}
+.field input, .field select, .field textarea { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1.5px solid var(--borde); font-size: 13px; background: var(--blanco); color: var(--texto); }
+
+.phone-es-wrap { display: flex; align-items: center; border: 1.5px solid var(--borde); border-radius: 8px; overflow: hidden; background: var(--blanco); }
+.phone-es-prefix { padding: 8px 11px; font-size: 13px; font-weight: 800; color: var(--texto); background: rgba(54,91,56,0.12); border-right: 1px solid var(--borde); user-select: none; }
+.phone-es-wrap input { border: none !important; background: transparent !important; border-radius: 0 !important; flex: 1; }
 
 .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
-.qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: #F1F3F2; font-weight: 800; cursor: pointer; }
+.qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--borde); background: transparent; color: var(--texto); font-weight: 800; cursor: pointer; }
 
-/* PANEL ADMIN */
+/* ADMIN */
 .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .admin-panel { display: none; }
 .admin-panel.active { display: block; }
@@ -421,44 +308,27 @@ body { background: var(--fondo); color: var(--texto); min-height: 100vh; padding
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
 
-.cfg-media-row {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; margin-bottom: 10px;
-}
+.cfg-media-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; margin-bottom: 10px; }
 @media (max-width: 720px) { .cfg-media-row { grid-template-columns: 1fr; } }
-.cfg-url-pill {
-  display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CFD9D1;
-  border-radius: 8px; padding: 6px 10px; min-height: 38px;
-}
-.cfg-url-pill img {
-  width: 28px; height: 28px; border-radius: 5px; object-fit: cover; flex-shrink: 0; background: #EEF2EE;
-}
-.cfg-url-pill input {
-  border: none !important; background: transparent !important; padding: 0 !important;
-  font-size: 12px !important; color: var(--texto-suave) !important; width: 100%; outline: none;
-}
+.cfg-url-pill { display: flex; align-items: center; gap: 8px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; min-height: 38px; }
+.cfg-url-pill img { width: 28px; height: 28px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
+.cfg-url-pill input { border: none !important; background: transparent !important; padding: 0 !important; font-size: 12px !important; color: var(--texto-suave) !important; width: 100%; outline: none; }
 
-.photo-slot {
-  background: #FFFFFF; border: 1px solid var(--borde); border-radius: 10px; padding: 10px;
-  display: flex; flex-direction: column; gap: 6px;
-}
-.photo-slot-preview {
-  width: 100%; height: 120px; border-radius: 7px; background: #F2F4F2; overflow: hidden;
-  display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texto-suave);
-}
+.photo-slot { background: var(--blanco); border: 1px solid var(--borde); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.photo-slot-preview { width: 100%; aspect-ratio: 1 / 1; border-radius: 7px; background: rgba(120,132,124,0.12); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texto-suave); }
 .photo-slot-preview img { width: 100%; height: 100%; object-fit: cover; }
 
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.kpi-card { background: #F8FAF8; border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
+.kpi-card { background: rgba(120,132,124,0.08); border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
 .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--texto-suave); }
 .kpi-val { font-size: 21px; font-weight: 800; color: var(--texto); margin-top: 4px; }
 .kpi-val.green { color: var(--exito); }
 .kpi-val.red { color: var(--peligro); }
-.kpi-sub { font-size: 11px; color: var(--texto-suave); margin-top: 2px; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--borde); text-align: left; }
-th { background: #F2F5F3; font-weight: 800; }
+th { background: rgba(120,132,124,0.12); font-weight: 800; }
 .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
 .b-in { background: #E7F7EF; color: var(--exito); }
 .b-out { background: #FDECEF; color: var(--peligro); }
@@ -470,7 +340,6 @@ th { background: #F2F5F3; font-weight: 800; }
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="site-header" id="inicio">
   <div class="header-top">
     <div class="brand" onclick="abrirAdminAcceso()" title="Clic para acceder al Panel Administrativo">
@@ -505,12 +374,11 @@ th { background: #F2F5F3; font-weight: 800; }
         href="https://wa.me/34685221065?text=Hola%2C%20buen%20d%C3%ADa%2C%20estaba%20en%20su%20portal%20y%20deseo%20comunicarme%20con%20ustedes%20referente%20a%20sus%20productos%20y%20servicios."
         target="_blank"
         rel="noopener noreferrer"
-        title="Escribir por WhatsApp"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <span>685 221 065</span>
       </a>
-      <button type="button" class="cart-pill-btn" onclick="abrirCotizacion()" aria-label="Carrito">
+      <button type="button" class="cart-pill-btn" onclick="abrirCotizacion()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
         <span id="cartLabelText">Carrito (0 productos)</span>
       </button>
@@ -521,14 +389,10 @@ th { background: #F2F5F3; font-weight: 800; }
 <!-- VISTA 1: INICIO -->
 <section class="page-view active" id="view-inicio">
   <div class="hero-wrap" id="heroPortada">
-    <svg class="hero-bg-svg" id="heroSvgFallback" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <svg class="hero-bg-svg" id="heroSvgFallback" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8FAEB8"/><stop offset="55%" stop-color="#C9D8DE"/><stop offset="100%" stop-color="#E7E1D6"/>
-        </linearGradient>
-        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#A8A196"/><stop offset="100%" stop-color="#7D766D"/>
-        </linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8FAEB8"/><stop offset="100%" stop-color="#E7E1D6"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A8A196"/><stop offset="100%" stop-color="#7D766D"/></linearGradient>
       </defs>
       <rect width="1440" height="230" fill="url(#sky)"/>
       <polygon points="0,230 1440,230 1440,360 0,360" fill="url(#floor)"/>
@@ -538,9 +402,7 @@ th { background: #F2F5F3; font-weight: 800; }
       <div class="hero-content">
         <h1 class="hero-title">TALAYA GARDEN S.L.</h1>
         <div class="hero-sub">Maceteros y Prefabricados de Hormigón</div>
-        <p class="hero-desc">
-          Fabricación de maceteros, jardineras y piezas arquitectónicas de hormigón en Torrent (Valencia).
-        </p>
+        <p class="hero-desc">Fabricación de maceteros, jardineras y piezas arquitectónicas de hormigón en Torrent (Valencia).</p>
         <div class="hero-btns">
           <button type="button" class="btn btn-green" onclick="cambiarVista('productos')">Ver Productos</button>
         </div>
@@ -550,24 +412,15 @@ th { background: #F2F5F3; font-weight: 800; }
 
   <div class="home-highlights">
     <div class="highlight-card">
-      <div>
-        <h3>Nosotros</h3>
-        <p>Conoce nuestra trayectoria en prefabricados de hormigón y nuestra fábrica en Torrent (Valencia).</p>
-      </div>
+      <div><h3>Nosotros</h3><p>Conoce nuestra trayectoria en prefabricados de hormigón y nuestra fábrica en Torrent (Valencia).</p></div>
       <button type="button" class="btn btn-light btn-sm" onclick="cambiarVista('nosotros')">Ir a Nosotros</button>
     </div>
     <div class="highlight-card">
-      <div>
-        <h3>Catálogo de Productos</h3>
-        <p>37 referencias organizadas por ramas con medidas reales, colores y disponibilidad de stock.</p>
-      </div>
+      <div><h3>Catálogo de Productos</h3><p>37 referencias organizadas por ramas con medidas reales, colores y disponibilidad de stock.</p></div>
       <button type="button" class="btn btn-green btn-sm" onclick="cambiarVista('productos')">Explorar Catálogo</button>
     </div>
     <div class="highlight-card">
-      <div>
-        <h3>Contacto y Ubicación</h3>
-        <p>Carrer dels Albarders, 5 (Polígono Masía del Juez), Torrent, Valencia · WhatsApp 685 221 065.</p>
-      </div>
+      <div><h3>Contacto y Ubicación</h3><p>Carrer dels Albarders, 5 (Polígono Masía del Juez), Torrent, Valencia · WhatsApp 685 221 065.</p></div>
       <button type="button" class="btn btn-light btn-sm" onclick="cambiarVista('contacto')">Ver Contacto</button>
     </div>
   </div>
@@ -577,36 +430,14 @@ th { background: #F2F5F3; font-weight: 800; }
 <section class="page-view" id="view-nosotros">
   <div class="about-section">
     <div class="about-card-shell">
-      <div class="tower-card">
-        <div class="tower-frame" id="towerFrameSlot">
-          <svg viewBox="0 0 480 500" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-label="Torre de Torrent en blanco y negro">
-            <defs>
-              <linearGradient id="skyBW" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#C8CCCE"/><stop offset="65%" stop-color="#E4E6E7"/><stop offset="100%" stop-color="#F2F2F2"/>
-              </linearGradient>
-            </defs>
-            <rect width="480" height="500" fill="url(#skyBW)"/>
-            <polygon points="140,105 272,78 272,415 140,415" fill="#C2C2C0"/>
-            <polygon points="272,78 355,108 355,415 272,415" fill="#747573"/>
-            <rect x="0" y="410" width="480" height="90" fill="#DFDFDD"/>
-          </svg>
-        </div>
+      <div class="tower-frame" id="towerFrameSlot">
+        <svg viewBox="0 0 480 500" width="100%" height="100%"><rect width="480" height="500" fill="#D5D8DA"/></svg>
       </div>
-
       <div class="about-text">
         <h2>Quiénes Somos — Talaya Garden S.L.</h2>
-        <p id="aboutTextP1">
-          Nos dedicamos al diseño y la fabricación de maceteros y prefabricados de hormigón pensados para perdurar. Nuestro compromiso nace de una premisa clara: ofrecer productos de máxima calidad y resistencia, resultado de la investigación continua de los materiales, dosificaciones y componentes necesarios para superar los estándares más exigentes.
-        </p>
-        <p>
-          Cada pieza que sale de nuestras instalaciones combina solidez estructural con un diseño cuidado y versátil, capaz de integrarse con naturalidad tanto en proyectos residenciales y terrazas privadas como en grandes espacios urbanos, hoteleros o corporativos.
-        </p>
-        <p>
-          Día a día, nuestro trabajo es reconocido por arquitectos, paisajistas, interioristas y profesionales del sector a nivel nacional e internacional, quienes confían plenamente en la durabilidad, los acabados y las prestaciones técnicas de nuestros fabricados.
-        </p>
-        <p>
-          Más allá del producto, creemos en el valor de las personas. Por eso ofrecemos un servicio totalmente personalizado, cercano y ameno, acompañando a cada cliente desde la elección de medidas y formatos hasta el asesoramiento final, asegurando siempre el mejor trato posible y soluciones adaptadas a cada proyecto.
-        </p>
+        <p>Nos dedicamos al diseño y la fabricación de maceteros y prefabricados de hormigón pensados para perdurar. Nuestro compromiso nace de una premisa clara: ofrecer productos de máxima calidad y resistencia.</p>
+        <p>Cada pieza combina solidez estructural con un diseño cuidado y versátil, apto para proyectos residenciales, terrazas privadas, espacios urbanos, hoteleros o corporativos.</p>
+        <p>Acompañamos a arquitectos, paisajistas y clientes finales con asesoramiento cercano desde la elección de medidas y acabados hasta la entrega.</p>
       </div>
     </div>
   </div>
@@ -623,9 +454,7 @@ th { background: #F2F5F3; font-weight: 800; }
       <span style="font-size:12.5px; color:var(--texto-suave); font-weight:600;">Filtra por nombre, medidas (cm) o categoría</span>
     </div>
   </div>
-  <div class="quick-cats-bar">
-    <div class="quick-cats-inner" id="catsRow"></div>
-  </div>
+  <div class="quick-cats-bar"><div class="quick-cats-inner" id="catsRow"></div></div>
   <main class="container" id="catalogo">
     <div class="section-head">
       <div>
@@ -640,77 +469,49 @@ th { background: #F2F5F3; font-weight: 800; }
 <!-- VISTA 4: CONTACTO -->
 <section class="page-view" id="view-contacto">
   <div class="contact-view-wrap">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">Contacto y Ubicación</h2>
-        <p class="section-sub">Atención directa para pedidos, transporte paletizado y cotizaciones a medida.</p>
-      </div>
-    </div>
     <div class="contact-grid">
-      <aside class="contact-card" id="contacto">
+      <aside class="contact-card">
         <h3>DATOS DE CONTACTO</h3>
-        <div class="contact-row">
-          <strong>Dirección / Ubicación:</strong>
-          Carrer dels Albarders, 5 (Polígono Masía del Juez), 46900 / 46909 Torrent, Valencia, España.
-        </div>
-        <div class="contact-row">
-          <strong>WhatsApp:</strong>
-          <a href="https://wa.me/34685221065?text=Hola%2C%20buen%20d%C3%ADa%2C%20estaba%20en%20su%20portal%20y%20deseo%20comunicarme%20con%20ustedes%20referente%20a%20sus%20productos%20y%20servicios." target="_blank" rel="noopener noreferrer">+34 685 221 065</a>
-        </div>
-        <div class="contact-row" style="margin-bottom:0;">
-          <strong>Correo:</strong>
-          <a href="mailto:juanvicentetalaya@gmail.com">juanvicentetalaya@gmail.com</a>
-        </div>
+        <div class="contact-row"><strong>Dirección:</strong> Carrer dels Albarders, 5 (Polígono Masía del Juez), 46900 / 46909 Torrent, Valencia, España.</div>
+        <div class="contact-row"><strong>WhatsApp:</strong> <a href="https://wa.me/34685221065?text=Hola%2C%20buen%20d%C3%ADa%2C%20estaba%20en%20su%20portal%20y%20deseo%20comunicarme%20con%20ustedes%20referente%20a%20sus%20productos%20y%20servicios." target="_blank" rel="noopener noreferrer">+34 685 221 065</a></div>
+        <div class="contact-row" style="margin-bottom:0;"><strong>Correo:</strong> <a href="mailto:juanvicentetalaya@gmail.com">juanvicentetalaya@gmail.com</a></div>
       </aside>
       <div class="map-card">
-        <a
-          class="map-link-box"
-          id="mapLinkBox"
-          href="https://www.google.com/maps/place/Maceteros+Torrent+S.L/@39.4398902,-0.4835958,17z/data=!3m1!4b1!4m6!3m5!1s0xd6051aef4e1f9b3:0x217cc644bf6d2358!8m2!3d39.4398902!4d-0.4810209!16s%2Fg%2F11g735c3t0?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Abrir ubicación en Google Maps"
-        >
-          <img id="mapImgPreview" alt="Mapa de ubicación Maceteros Torrent S.L. / Talaya Garden" />
+        <a class="map-link-box" id="mapLinkBox" href="https://www.google.com/maps/place/Maceteros+Torrent+S.L/@39.4398902,-0.4835958,17z" target="_blank" rel="noopener noreferrer">
+          <img id="mapImgPreview" alt="Mapa de ubicación Talaya Garden" />
         </a>
         <div class="map-cta-bar">
           <span style="font-size:12.5px; color:var(--texto-suave); font-weight:600;">Polígono Masía del Juez, Torrent (Valencia)</span>
-          <a
-            class="btn btn-green btn-sm"
-            href="https://www.google.com/maps/place/Maceteros+Torrent+S.L/@39.4398902,-0.4835958,17z/data=!3m1!4b1!4m6!3m5!1s0xd6051aef4e1f9b3:0x217cc644bf6d2358!8m2!3d39.4398902!4d-0.4810209!16s%2Fg%2F11g735c3t0?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Abrir en Google Maps</a>
+          <a class="btn btn-green btn-sm" href="https://www.google.com/maps/place/Maceteros+Torrent+S.L/@39.4398902,-0.4835958,17z" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- MODAL DETALLE DE PRODUCTO -->
+<!-- MODAL DETALLE -->
 <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
   <div class="modal-box">
     <div class="modal-head">
-      <div><h3 id="mpTitulo"></h3><small style="color:var(--texto-suave); font-weight:600;" id="mpCategoria"></small></div>
+      <div><h3 id="mpTitulo"></h3><small style="color:var(--texto-suave);" id="mpCategoria"></small></div>
       <button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalProducto')">✕</button>
     </div>
     <div id="mpCarouselSlot"></div>
-    <div id="mpDims" style="display:inline-block; font-size:12px; color:var(--verde); font-weight:700; background:#F0F4F1; padding:5px 10px; border-radius:6px; margin-bottom:10px;"></div>
+    <div id="mpDims" style="display:inline-block; font-size:12px; color:var(--verde); font-weight:700; margin-bottom:10px;"></div>
     <p id="mpDetalle" style="font-size:13.5px; color:var(--texto-suave); line-height:1.55; margin-bottom:14px;"></p>
     <div class="field"><label>Selecciona Color / Acabado</label><div class="var-chips" id="mpColoresChips"></div></div>
     <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
-      <div><div style="font-size:22px; font-weight:800;" id="mpPrecio"></div><small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small></div>
+      <small id="mpStock" style="color:var(--texto-suave); font-weight:700;"></small>
       <button type="button" class="btn btn-green" id="mpBtnAgregar" style="padding:11px 18px;">Añadir a carrito</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL COTIZACIÓN / CARRITO -->
+<!-- MODAL COTIZACIÓN -->
 <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
   <div class="modal-box cart-box">
     <div class="modal-head"><h3>Carrito y Cotización — Talaya Garden S.L.</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button></div>
     <div id="cartItemsList"></div>
-    <div id="cartTotalsBox" style="margin-top:10px; padding:10px; background:#F6F8F6; border-radius:10px; font-size:13px;"></div>
     <form id="formPedido" style="margin-top:14px;" onsubmit="enviarPedido(event)">
       <div class="grid-2">
         <div class="field"><label>Nombre *</label><input type="text" id="cliNombre" required placeholder="Ej. Juan" /></div>
@@ -718,19 +519,29 @@ th { background: #F2F5F3; font-weight: 800; }
       </div>
       <div class="grid-2">
         <div class="field"><label>Correo electrónico *</label><input type="email" id="cliCorreo" required placeholder="cliente@empresa.com" /></div>
-        <div class="field"><label>Número de WhatsApp *</label><input type="tel" id="cliTelefono" required placeholder="+34 600 000 000" /></div>
+        <div class="field">
+          <label>Número de WhatsApp (España) *</label>
+          <div class="phone-es-wrap">
+            <span class="phone-es-prefix">+34</span>
+            <input type="tel" id="cliTelefono" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" required placeholder="600000000" oninput="this.value = this.value.replace(/\D/g,'').slice(0,9)" />
+          </div>
+        </div>
       </div>
       <div class="field">
         <label>Modalidad de Entrega / Envío *</label>
-        <select id="cliEntrega" onchange="renderCarrito()">
-          <option value="Recogida en fábrica (Torrent)">Recogida en fábrica (Torrent, Valencia) — 0,00 €</option>
-          <option value="Reparto Valencia">Reparto a domicilio en Valencia — 25,00 €</option>
-          <option value="Envío Nacional Paletizado">Envío Nacional Especializado — 55,00 €</option>
+        <select id="cliEntrega">
+          <option value="Recogida en fábrica (Torrent)">Recogida en fábrica (Torrent, Valencia)</option>
+          <option value="Reparto Valencia">Reparto a domicilio en Valencia</option>
+          <option value="Envío Nacional Paletizado">Envío Nacional Especializado</option>
         </select>
       </div>
       <div class="field"><label>Dirección o notas de cotización (opcional)</label><textarea id="cliDireccion" rows="2" placeholder="Indica cantidades adicionales, medidas o dirección..."></textarea></div>
-      <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">Generar Código y Enviar Pedido por WhatsApp</button>
+      <button type="submit" class="btn btn-green" id="btnEnviarPedido" style="width:100%; padding:12px;">Generar Cotización</button>
       <div class="status-msg" id="msgPedido"></div>
+      <div id="cotizacionContactoBox" style="display:none; margin-top:12px; padding:12px; border-radius:10px; border:1px solid var(--borde); background:rgba(54,91,56,0.08);">
+        <div style="font-size:12.5px; font-weight:700; margin-bottom:8px;" id="cotizacionResumenTxt"></div>
+        <a id="btnWhatsappClienteManual" class="btn btn-green" style="width:100%;" target="_blank" rel="noopener noreferrer">Enviar primer contacto al cliente por WhatsApp</a>
+      </div>
     </form>
   </div>
 </div>
@@ -739,9 +550,9 @@ th { background: #F2F5F3; font-weight: 800; }
 <div class="modal-backdrop" id="modalAdminLogin" onclick="if(event.target.id==='modalAdminLogin')cerrarModal('modalAdminLogin')">
   <div class="modal-box login-box">
     <div class="modal-head"><h3>Acceso Administrador</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalAdminLogin')">✕</button></div>
-    <form id="formAdminLogin" onsubmit="validarAccesoAdmin(event)" autocomplete="on">
-      <div class="field"><label for="adminUsuario">Usuario</label><input type="text" id="adminUsuario" autocomplete="username" value="admin@talayagarden.es" /></div>
-      <div class="field"><label for="adminClaveInput">Clave de Administrador</label><input type="password" id="adminClaveInput" autocomplete="current-password" value="TALAYA2026" required /></div>
+    <form id="formAdminLogin" onsubmit="validarAccesoAdmin(event)">
+      <div class="field"><label for="adminUsuario">Usuario</label><input type="text" id="adminUsuario" value="admin@talayagarden.es" /></div>
+      <div class="field"><label for="adminClaveInput">Clave de Administrador</label><input type="password" id="adminClaveInput" value="TALAYA2026" required /></div>
       <button type="submit" class="btn btn-green" id="btnEntrarAdmin" style="width:100%;">Entrar al Panel</button>
       <div class="status-msg" id="msgAdminLogin"></div>
     </form>
@@ -766,64 +577,54 @@ th { background: #F2F5F3; font-weight: 800; }
     </div>
 
     <div class="admin-panel active" id="tabCatalogo">
-      <div style="background:#EEF3EF; padding:12px 14px; border-radius:12px; border:1px solid #C9D8CC; margin-bottom:14px;">
-        <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada, Foto de Nosotros, Mapa y Logo (Subida y Guardado Automático en Drive)</div>
+      <div style="background:rgba(54,91,56,0.08); padding:12px 14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
+        <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada, Nosotros, Mapa, Logo, Fondo y AVIF</div>
 
         <div class="cfg-media-row">
-          <div class="field" style="margin-bottom:0;">
-            <label>Subir portada principal (se guarda al seleccionar)</label>
-            <input type="file" accept="image/*" onchange="subirPortadaDrive(this)" />
-          </div>
-          <div class="cfg-url-pill">
-            <img id="miniPrevPortada" alt="" style="display:none;" />
-            <input type="text" id="cfgPortadaUrl" readonly placeholder="Sin portada cargada aún" />
-          </div>
+          <div class="field" style="margin-bottom:0;"><label>Portada principal</label><input type="file" accept="image/*" onchange="subirPortadaDrive(this)" /></div>
+          <div class="cfg-url-pill"><img id="miniPrevPortada" alt="" style="display:none;" /><input type="text" id="cfgPortadaUrl" readonly placeholder="Sin portada cargada aún" /></div>
         </div>
-
         <div class="cfg-media-row">
-          <div class="field" style="margin-bottom:0;">
-            <label>Subir foto de Nosotros / Quiénes Somos (se guarda al seleccionar)</label>
-            <input type="file" accept="image/*" onchange="subirNosotrosDrive(this)" />
-          </div>
-          <div class="cfg-url-pill">
-            <img id="miniPrevNosotros" alt="" style="display:none;" />
-            <input type="text" id="cfgNosotrosUrl" readonly placeholder="Sin foto de Nosotros cargada aún" />
-          </div>
+          <div class="field" style="margin-bottom:0;"><label>Foto de Nosotros</label><input type="file" accept="image/*" onchange="subirNosotrosDrive(this)" /></div>
+          <div class="cfg-url-pill"><img id="miniPrevNosotros" alt="" style="display:none;" /><input type="text" id="cfgNosotrosUrl" readonly placeholder="Sin foto de Nosotros" /></div>
         </div>
-
         <div class="cfg-media-row">
-          <div class="field" style="margin-bottom:0;">
-            <label>Subir imagen del mapa de ubicación (se guarda al seleccionar)</label>
-            <input type="file" accept="image/*" onchange="subirMapaDrive(this)" />
-          </div>
-          <div class="cfg-url-pill">
-            <img id="miniPrevMapa" alt="" style="display:none;" />
-            <input type="text" id="cfgMapaUrl" readonly placeholder="Sin imagen de mapa cargada aún" />
-          </div>
+          <div class="field" style="margin-bottom:0;"><label>Imagen de mapa</label><input type="file" accept="image/*" onchange="subirMapaDrive(this)" /></div>
+          <div class="cfg-url-pill"><img id="miniPrevMapa" alt="" style="display:none;" /><input type="text" id="cfgMapaUrl" readonly placeholder="Sin imagen de mapa" /></div>
         </div>
-
-        <div class="cfg-media-row" style="margin-bottom:8px;">
-          <div class="field" style="margin-bottom:0;">
-            <label>Subir logo de marca (se guarda al seleccionar)</label>
-            <input type="file" accept="image/*" onchange="subirLogoDrive(this)" />
-          </div>
-          <div class="cfg-url-pill">
-            <img id="miniPrevLogo" alt="" style="display:none;" />
-            <input type="text" id="cfgLogoUrl" readonly placeholder="Sin logo cargado aún" />
-          </div>
+        <div class="cfg-media-row">
+          <div class="field" style="margin-bottom:0;"><label>Logo de marca</label><input type="file" accept="image/*" onchange="subirLogoDrive(this)" /></div>
+          <div class="cfg-url-pill"><img id="miniPrevLogo" alt="" style="display:none;" /><input type="text" id="cfgLogoUrl" readonly placeholder="Sin logo cargado" /></div>
         </div>
 
         <div class="grid-3" style="align-items:end; margin-top:8px;">
-          <div class="field" style="margin-bottom:0;"><label>Ancho del logo (px)</label><input type="number" id="cfgLogoAncho" min="60" max="600" step="1" value="220" oninput="previewLogoSize()" /></div>
-          <div class="field" style="margin-bottom:0;"><label>Alto del logo (px)</label><input type="number" id="cfgLogoAlto" min="36" max="320" step="1" value="190" oninput="previewLogoSize()" /></div>
-          <div class="field" style="margin-bottom:0;"><button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="guardarTamanoLogoAdmin()">Guardar Tamaño del Logo</button></div>
+          <div class="field" style="margin-bottom:0;"><label>Ancho logo (px)</label><input type="number" id="cfgLogoAncho" min="60" max="600" value="220" oninput="previewLogoSize()" /></div>
+          <div class="field" style="margin-bottom:0;"><label>Alto logo (px)</label><input type="number" id="cfgLogoAlto" min="36" max="320" value="190" oninput="previewLogoSize()" /></div>
+          <div class="field" style="margin-bottom:0;"><button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="guardarTamanoLogoAdmin()">Guardar Tamaño Logo</button></div>
+        </div>
+
+        <div class="grid-3" style="align-items:end; margin-top:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Fondo de la página</label>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-light btn-sm" style="flex:1;" onclick="setTemaFondoAdmin('blanco')">Blanco</button>
+              <button type="button" class="btn btn-light btn-sm" style="flex:1;" onclick="setTemaFondoAdmin('negro')">Negro</button>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Conversión automática</label>
+            <button type="button" class="btn btn-green btn-sm" style="width:100%;" id="btnToggleAvif" onclick="toggleModoAvif()">Convertir todo a AVIF: ACTIVO</button>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <small style="color:var(--texto-suave); font-weight:600;">Calidad 0.92 (respaldo WebP si el navegador no codifica AVIF)</small>
+          </div>
         </div>
         <div class="status-msg" id="msgAdminPortada"></div>
       </div>
 
-      <div id="editorProductoBox" style="background:#F8FAF8; padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <strong id="modoEditorLabel" style="font-size:13.5px; color:var(--verde);">Nuevo Producto / Edición</strong>
+      <div id="editorProductoBox" style="background:rgba(120,132,124,0.06); padding:14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <strong style="font-size:13.5px; color:var(--verde);">Nuevo Producto / Edición</strong>
           <span id="soloFotosBadge" class="badge b-warn" style="display:none;">Modo Edición de Fotos</span>
         </div>
         <div class="grid-2">
@@ -847,12 +648,12 @@ th { background: #F2F5F3; font-weight: 800; }
           <div class="field"><label>Capacidad, peso y detalle</label><input type="text" id="prodDetalle" /></div>
         </div>
         <div class="field">
-          <label>Fotos del Producto (hasta 3 — si editas un producto existente se guardan al instante en Drive y Sheets)</label>
+          <label>Fotos del Producto (hasta 3)</label>
           <input type="file" id="prodFotosMultiples" accept="image/*" multiple onchange="subirTresFotosDeUnaVez(this)" style="margin-bottom:10px;" />
           <div class="grid-3">
-            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-in" id="badgeSlot1">PORTADA (1)</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button></div><div class="photo-slot-preview" id="prevImg1"></div><input type="hidden" id="prodImagen1" /></div>
-            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-warn" id="badgeSlot2">FOTO 2</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(2)">Hacer Portada</button></div><div class="photo-slot-preview" id="prevImg2"></div><input type="hidden" id="prodImagen2" /></div>
-            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-warn" id="badgeSlot3">FOTO 3</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(3)">Hacer Portada</button></div><div class="photo-slot-preview" id="prevImg3"></div><input type="hidden" id="prodImagen3" /></div>
+            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-in">PORTADA (1)</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(1)">Rotar</button></div><div class="photo-slot-preview" id="prevImg1"></div><input type="hidden" id="prodImagen1" /></div>
+            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-warn">FOTO 2</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(2)">Portada</button></div><div class="photo-slot-preview" id="prevImg2"></div><input type="hidden" id="prodImagen2" /></div>
+            <div class="photo-slot"><div style="display:flex; justify-content:space-between;"><span class="badge b-warn">FOTO 3</span><button type="button" class="btn btn-light btn-sm" onclick="rotarPortadaProducto(3)">Portada</button></div><div class="photo-slot-preview" id="prevImg3"></div><input type="hidden" id="prodImagen3" /></div>
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -938,13 +739,14 @@ const CATALOGO_37_SEED = [
 ];
 
 let productos = [];
-let configSitio = { portada_url:"", nosotros_url:"", mapa_url:"", logo_url:"", logo_ancho:220, logo_alto:190 };
+let configSitio = { portada_url:"", nosotros_url:"", mapa_url:"", logo_url:"", logo_ancho:220, logo_alto:190, tema_fondo:"blanco" };
 let ramaActiva = "Todas";
 let carrito = JSON.parse(localStorage.getItem("talaya_cart_v1") || "[]");
 let prodActualModal = null;
 let colorSeleccionado = "";
 let adminPin = sessionStorage.getItem("talaya_admin_pin") || "";
-let adminDataCache = null;
+let convertirTodoAvif = true;
+let temaFondo = "blanco";
 
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -987,7 +789,41 @@ function mostrarMsg(elId, texto, tipo) {
   el.className = "status-msg " + (tipo || "");
 }
 
+function aplicarTemaFondo() {
+  document.body.classList.toggle("theme-dark", temaFondo === "negro");
+}
+
+function toggleModoAvif() {
+  convertirTodoAvif = !convertirTodoAvif;
+  const btn = document.getElementById("btnToggleAvif");
+  if (btn) {
+    btn.textContent = convertirTodoAvif
+      ? "Convertir todo a AVIF: ACTIVO"
+      : "Convertir todo a AVIF: DESACTIVADO";
+  }
+}
+
+async function setTemaFondoAdmin(modo) {
+  temaFondo = modo === "negro" ? "negro" : "blanco";
+  aplicarTemaFondo();
+  if (!adminPin) return;
+  try {
+    const res = await apiPost({
+      action: "guardarConfig",
+      pin: adminPin,
+      config: { tema_fondo: temaFondo }
+    });
+    if (res && res.config) configSitio = { ...configSitio, ...res.config };
+    mostrarMsg("msgAdminPortada", `Fondo ${temaFondo === "negro" ? "negro" : "blanco"} guardado.`, "ok");
+  } catch (e) {
+    mostrarMsg("msgAdminPortada", e.message, "err");
+  }
+}
+
 function aplicarConfigSitio() {
+  temaFondo = (configSitio.tema_fondo === "negro") ? "negro" : "blanco";
+  aplicarTemaFondo();
+
   const w = Math.max(60, Math.min(600, parseInt(configSitio.logo_ancho, 10) || 220));
   const h = Math.max(36, Math.min(320, parseInt(configSitio.logo_alto, 10) || 190));
   document.documentElement.style.setProperty("--logo-ancho", w + "px");
@@ -1076,19 +912,70 @@ function leerArchivoBase64(file) {
   });
 }
 
+function canvasToBlob(canvas, type, quality) {
+  return new Promise(resolve => canvas.toBlob(b => resolve(b), type, quality));
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result || ""));
+    r.onerror = () => reject(new Error("Error leyendo imagen convertida."));
+    r.readAsDataURL(blob);
+  });
+}
+
+async function prepararImagenParaSubir(file) {
+  const originalDataUrl = await leerArchivoBase64(file);
+  if (!convertirTodoAvif) {
+    return { fileName: file.name, mimeType: file.type || "image/jpeg", base64Data: originalDataUrl };
+  }
+
+  try {
+    const img = new Image();
+    img.src = originalDataUrl;
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+    });
+
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth || img.width;
+    canvas.height = img.naturalHeight || img.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+
+    let blob = await canvasToBlob(canvas, "image/avif", 0.92);
+    let mime = "image/avif";
+    let ext = ".avif";
+
+    if (!blob || blob.type !== "image/avif") {
+      blob = await canvasToBlob(canvas, "image/webp", 0.94);
+      mime = (blob && blob.type) || "image/webp";
+      ext = mime.includes("webp") ? ".webp" : ".jpg";
+    }
+
+    const baseName = String(file.name || "imagen").replace(/\.[^.]+$/, "");
+    const dataUrl = await blobToDataUrl(blob);
+    return { fileName: `${baseName}${ext}`, mimeType: mime, base64Data: dataUrl };
+  } catch (_) {
+    return { fileName: file.name, mimeType: file.type || "image/jpeg", base64Data: originalDataUrl };
+  }
+}
+
 async function subirArchivoAutoDrive(file, claveConfig, msgId) {
   if (!adminPin) {
     abrirAdminAcceso();
     throw new Error("Inicia sesión como administrador primero.");
   }
-  mostrarMsg(msgId, `Subiendo ${file.name} a Google Drive...`, "ok");
-  const base64Data = await leerArchivoBase64(file);
+  mostrarMsg(msgId, `Preparando y subiendo ${file.name} a Drive...`, "ok");
+  const prep = await prepararImagenParaSubir(file);
   const up = await apiPost({
     action: "subirImagen",
     pin: adminPin,
-    fileName: file.name,
-    mimeType: file.type || "image/jpeg",
-    base64Data
+    fileName: prep.fileName,
+    mimeType: prep.mimeType,
+    base64Data: prep.base64Data
   });
   if (!up.ok || !up.url) throw new Error(up.error || "Error al subir a Drive.");
 
@@ -1101,7 +988,7 @@ async function subirArchivoAutoDrive(file, claveConfig, msgId) {
 
   configSitio = { ...configSitio, ...(saved.config || { [claveConfig]: up.url }) };
   aplicarConfigSitio();
-  mostrarMsg(msgId, "Imagen subida a Drive y guardada automáticamente.", "ok");
+  mostrarMsg(msgId, `Subida (${prep.mimeType}) y guardada en Drive.`, "ok");
   return up.url;
 }
 
@@ -1236,7 +1123,7 @@ function renderCatalogo() {
   document.getElementById("catalogCountText").textContent = `${filtrados.length} de ${activos.length} referencias mostradas`;
   const cont = document.getElementById("catalogGroupsContainer");
   if (!filtrados.length) {
-    cont.innerHTML = `<div style="background:#fff;border:1px solid var(--borde);border-radius:12px;padding:24px;text-align:center;color:var(--texto-suave);">No se encontraron productos con ese filtro.</div>`;
+    cont.innerHTML = `<div style="background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:24px;text-align:center;color:var(--texto-suave);">No se encontraron productos con ese filtro.</div>`;
     return;
   }
 
@@ -1247,7 +1134,7 @@ function renderCatalogo() {
     const cards = items.map(p => {
       const fotos = fotosDeProducto(p);
       const colores = Array.isArray(p.colores) && p.colores.length ? p.colores : DEFAULT_COLORS;
-      const dots = colores.slice(0, 6).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${COLOR_HEX[c] || "#999"}"></span>`).join("");
+      const dots = colores.slice(0, 7).map(c => `<span class="c-dot" title="${esc(c)}" style="background:${COLOR_HEX[c] || "#999"}"></span>`).join("");
       const dims = p.largo_cm ? `${p.ancho_cm} × ${p.alto_cm} × ${p.largo_cm} cm` : `${p.ancho_cm} × ${p.alto_cm} cm`;
       const stockTxt = p.stock > 0 ? `Stock: ${p.stock}` : "Agotado";
       return `
@@ -1265,11 +1152,7 @@ function renderCatalogo() {
             </div>
           </div>
           <div class="p-footer">
-            <div class="p-price">${p.precio_eur > 0 ? fmtEur(p.precio_eur) : "Consultar"}</div>
-            <div class="p-actions">
-              <button type="button" class="btn btn-light" onclick="abrirDetalleProducto('${esc(p.id)}')">Ver</button>
-              <button type="button" class="btn btn-green" ${p.stock <= 0 ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">Añadir a carrito</button>
-            </div>
+            <button type="button" class="btn btn-green" ${p.stock <= 0 ? "disabled" : ""} onclick="agregarRapido('${esc(p.id)}')">Añadir a carrito</button>
           </div>
         </article>
       `;
@@ -1289,7 +1172,6 @@ function abrirDetalleProducto(id) {
   document.getElementById("mpCategoria").textContent = `${p.categoria} · ${p.material || "Prefabricado de Hormigón"}`;
   document.getElementById("mpDims").textContent = p.largo_cm ? `Medidas: ${p.ancho_cm} × ${p.alto_cm} × ${p.largo_cm} cm` : `Medidas: ${p.ancho_cm} × ${p.alto_cm} cm`;
   document.getElementById("mpDetalle").textContent = p.detalle || "Acabado arquitectónico de alta resistencia.";
-  document.getElementById("mpPrecio").textContent = p.precio_eur > 0 ? fmtEur(p.precio_eur) : "Precio a cotizar";
   document.getElementById("mpStock").textContent = p.stock > 0 ? `Disponible: ${p.stock} uds` : "Sin stock";
   document.getElementById("mpCarouselSlot").innerHTML = buildCarouselHtml(fotosDeProducto(p), true);
 
@@ -1372,13 +1254,12 @@ function costoEnvioActual() {
 function renderCarrito() {
   const list = document.getElementById("cartItemsList");
   if (!carrito.length) {
-    list.innerHTML = `<div style="padding:12px 0;color:var(--texto-suave);font-size:13px;">No hay productos en el carrito. Puedes enviar una cotización general o añadir referencias del catálogo.</div>`;
+    list.innerHTML = `<div style="padding:12px 0;color:var(--texto-suave);font-size:13px;">No hay productos en el carrito. Puedes generar una cotización general o añadir referencias del catálogo.</div>`;
   } else {
     list.innerHTML = carrito.map((it, i) => `
       <div class="cart-item">
         <div>
-          <strong>${esc(it.nombre)}</strong> <small style="color:var(--texto-suave);">(#${esc(it.id)} · ${esc(it.color)})</small><br/>
-          <small style="color:var(--verde);font-weight:700;">${it.precio_eur > 0 ? fmtEur(it.precio_eur) + " c/u" : "A cotizar"}</small>
+          <strong>${esc(it.nombre)}</strong> <small style="color:var(--texto-suave);">(#${esc(it.id)} · ${esc(it.color)})</small>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="qty-btn" onclick="cambiarCantCarrito(${i},-1)">-</button>
@@ -1388,53 +1269,72 @@ function renderCarrito() {
       </div>
     `).join("");
   }
-
-  const sub = carrito.reduce((s, it) => s + (Number(it.precio_eur) || 0) * it.cantidad, 0);
-  const env = costoEnvioActual();
-  document.getElementById("cartTotalsBox").innerHTML = `
-    <div style="display:flex;justify-content:space-between;"><span>Subtotal mercancía:</span><strong>${fmtEur(sub)}</strong></div>
-    <div style="display:flex;justify-content:space-between;"><span>Envío estimado:</span><strong>${fmtEur(env)}</strong></div>
-    <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:14.5px;color:var(--verde);"><span>Total estimado:</span><strong>${fmtEur(sub + env)}</strong></div>
-  `;
 }
 
 async function enviarPedido(e) {
   e.preventDefault();
   const btn = document.getElementById("btnEnviarPedido");
+  const digitosEs = document.getElementById("cliTelefono").value.replace(/\D/g, "").slice(0, 9);
+  if (digitosEs.length !== 9) {
+    mostrarMsg("msgPedido", "Introduce un número español válido de 9 dígitos tras +34.", "err");
+    return;
+  }
+
   btn.disabled = true;
   mostrarMsg("msgPedido", "Registrando cotización...", "ok");
 
-  const nombre = `${document.getElementById("cliNombre").value.trim()} ${document.getElementById("cliApellido").value.trim()}`.trim();
+  const nombreSolo = document.getElementById("cliNombre").value.trim();
+  const nombreCompleto = `${nombreSolo} ${document.getElementById("cliApellido").value.trim()}`.trim();
   const correo = document.getElementById("cliCorreo").value.trim();
-  const tel = document.getElementById("cliTelefono").value.trim();
+  const telE164 = "34" + digitosEs;
   const entrega = document.getElementById("cliEntrega").value;
   const dir = `Correo: ${correo} | ${document.getElementById("cliDireccion").value.trim()}`;
   const envioEur = costoEnvioActual();
+  const itemsSnapshot = carrito.slice();
 
   let codigo = "COT-" + String(Date.now()).slice(-6);
   try {
     const res = await apiPost({
       action: "crearPedido",
-      cliente_nombre: nombre,
-      cliente_telefono: tel,
+      cliente_nombre: nombreCompleto,
+      cliente_telefono: "+34 " + digitosEs,
       modalidad_entrega: entrega,
       direccion_envio: dir,
       costo_envio_eur: envioEur,
-      items: carrito
+      items: itemsSnapshot
     });
     if (res && res.id_pedido) codigo = res.id_pedido;
   } catch (_) {}
 
-  const lineas = carrito.length
-    ? carrito.map(it => `- ${it.cantidad}x ${it.nombre} (#${it.id}, ${it.color})`).join("%0A")
-    : "- Cotización general / consulta de catálogo";
-  const texto = `Hola Talaya Garden, cotización *${codigo}*%0ACliente: ${encodeURIComponent(nombre)}%0ATel: ${encodeURIComponent(tel)}%0AEntrega: ${encodeURIComponent(entrega)}%0A${lineas}`;
-  window.open(`https://wa.me/${WHATSAPP_NUM}?text=${texto}`, "_blank", "noopener,noreferrer");
+  const resumenProductos = itemsSnapshot.length
+    ? itemsSnapshot.map(it => `${it.cantidad}x ${it.nombre} (#${it.id}, ${it.color})`).join(", ")
+    : "consulta general de nuestro catálogo";
+
+  const entregaTexto = entrega.toLowerCase().includes("recogida")
+    ? "para retirar en sede (Torrent, Valencia)"
+    : `bajo la modalidad ${entrega}`;
+
+  const mensajeCordial =
+    `Hola ${nombreCompleto}, nos comunicamos contigo referente a la cotización número ${codigo}, ` +
+    `la cual incluía ${resumenProductos}; indicaste que sería ${entregaTexto}. ` +
+    `Quedamos a tu disposición para confirmar disponibilidad, plazos y resolver cualquier consulta.`;
+
+  const waUrl = `https://wa.me/${telE164}?text=${encodeURIComponent(mensajeCordial)}`;
+
+  const box = document.getElementById("cotizacionContactoBox");
+  const btnWa = document.getElementById("btnWhatsappClienteManual");
+  const resTxt = document.getElementById("cotizacionResumenTxt");
+  if (box && btnWa && resTxt) {
+    resTxt.textContent = `Cotización ${codigo} guardada para +34 ${digitosEs}. No se abrió WhatsApp automáticamente; usa el botón para iniciar el contacto:`;
+    btnWa.href = waUrl;
+    box.style.display = "block";
+  }
 
   carrito = [];
   localStorage.setItem("talaya_cart_v1", "[]");
   actualizarBadgeCarrito();
-  mostrarMsg("msgPedido", `Cotización ${codigo} generada. Abriendo WhatsApp...`, "ok");
+  renderCarrito();
+  mostrarMsg("msgPedido", `Cotización ${codigo} registrada correctamente.`, "ok");
   btn.disabled = false;
   await cargarCatalogo();
 }
@@ -1474,7 +1374,6 @@ async function validarAccesoAdmin(e) {
 
 function cerrarSesionAdmin() {
   adminPin = "";
-  adminDataCache = null;
   sessionStorage.removeItem("talaya_admin_pin");
   cerrarModal("modalAdmin");
 }
@@ -1487,7 +1386,6 @@ async function cargarPanelAdmin(pin) {
       cerrarSesionAdmin();
       return;
     }
-    adminDataCache = data;
     if (data.config) {
       configSitio = { ...configSitio, ...data.config };
       aplicarConfigSitio();
@@ -1537,23 +1435,17 @@ function rotarPortadaProducto(slot) {
 async function subirTresFotosDeUnaVez(input) {
   const files = Array.from(input.files || []).slice(0, 3);
   if (!files.length || !adminPin) return;
-  mostrarMsg("msgAdminProd", "Subiendo fotos a Google Drive...", "ok");
-  const urls = [
-    document.getElementById("prodImagen1").value,
-    document.getElementById("prodImagen2").value,
-    document.getElementById("prodImagen3").value
-  ];
+  mostrarMsg("msgAdminProd", "Convirtiendo y subiendo fotos a Drive...", "ok");
   for (let i = 0; i < files.length; i++) {
-    const b64 = await leerArchivoBase64(files[i]);
+    const prep = await prepararImagenParaSubir(files[i]);
     const up = await apiPost({
       action: "subirImagen",
       pin: adminPin,
-      fileName: files[i].name,
-      mimeType: files[i].type || "image/jpeg",
-      base64Data: b64
+      fileName: prep.fileName,
+      mimeType: prep.mimeType,
+      base64Data: prep.base64Data
     });
     if (up.ok && up.url) {
-      urls[i] = up.url;
       setSlotPreview(i + 1, up.url);
     }
   }
