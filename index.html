@@ -228,6 +228,11 @@ body.theme-dark .zoom-thumb {
   border-radius: 14px; overflow: hidden; border: 1px solid var(--borde);
   background: #EAEAEA; width: 100%; height: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center;
 }
+@media (min-width: 1021px) {
+  .about-card-shell { align-items: stretch; }
+  .tower-frame { height: 100%; min-height: 100%; aspect-ratio: auto; }
+  .tower-frame img { width: 100%; height: 100%; object-fit: cover; }
+}
 @media (max-width: 1020px) {
   .tower-frame { height: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
 }
@@ -254,6 +259,10 @@ body.theme-dark .zoom-thumb {
 .contact-row a { color: var(--verde); font-weight: 700; text-decoration: none; }
 .map-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .map-link-box { position: relative; display: block; width: 100%; flex: 1; min-height: 340px; overflow: hidden; }
+@media (min-width: 901px) {
+  .map-link-box { flex: 1 1 auto; min-height: 0; height: auto; }
+  .map-link-box img { width: 100%; height: 100%; object-fit: cover; }
+}
 @media (max-width: 900px) { .map-link-box { flex: none; height: 340px; } }
 .map-link-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .map-cta-bar { padding: 12px 16px; background: var(--blanco); border-top: 1px solid var(--borde); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -533,6 +542,7 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
       </div>
       <div class="about-text">
         <h2>Quiénes Somos — Talaya Garden S.L.</h2>
+        <p>Especialistas en prefabricados de hormigón y diseño de maceteros para toda la vida.</p>
         <p>Nos dedicamos al diseño y la fabricación de maceteros y prefabricados de hormigón pensados para perdurar. Nuestro compromiso nace de una premisa clara: ofrecer productos de máxima calidad y resistencia.</p>
         <p>Cada pieza combina solidez estructural con un diseño cuidado y versátil, apto para proyectos residenciales, terrazas privadas, espacios urbanos, hoteleros o corporativos.</p>
         <p>Acompañamos a arquitectos, paisajistas y clientes finales con asesoramiento cercano desde la elección de medidas y acabados hasta la entrega.</p>
