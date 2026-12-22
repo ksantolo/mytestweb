@@ -156,7 +156,7 @@ body.theme-dark .zoom-thumb {
 .hero-desc { font-size: 14px; color: rgba(255,255,255,0.92); line-height: 1.55; margin-bottom: 22px; }
 .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* NUESTRAS COLECCIONES (3 MOSAICOS APILADOS VERTICALMENTE + DESPLAZAMIENTO LATERAL EN MÓVIL) */
+/* NUESTRAS COLECCIONES */
 .collections-section {
   max-width: var(--ancho-page); margin: 24px auto 0; padding: 0 24px;
 }
@@ -218,23 +218,24 @@ body.theme-dark .zoom-thumb {
 .about-section { max-width: var(--ancho-page); margin: 24px auto; padding: 0 20px; min-width: 0; }
 .about-card-shell {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px;
-  padding: 28px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px; align-items: stretch; min-width: 0; max-width: 100%;
+  padding: 28px; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 32px; align-items: stretch; min-width: 0; max-width: 100%;
+}
+@media (min-width: 1021px) {
+  .about-card-shell { min-height: calc(100vh - 156px); align-items: stretch; }
+  .tower-frame { width: 100%; height: 100%; min-height: 100%; aspect-ratio: auto; }
+  .tower-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text { justify-content: space-between; padding: 8px 0; }
+  .about-text h2 { font-size: 32px; }
+  .about-text p { font-size: 18.5px; line-height: 1.8; }
 }
 @media (max-width: 1020px) {
   .about-section { padding: 0 12px; margin: 16px auto; }
   .about-card-shell { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 18px; align-items: start; }
+  .tower-frame { height: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
 }
 .tower-frame {
   border-radius: 14px; overflow: hidden; border: 1px solid var(--borde);
-  background: #EAEAEA; width: 100%; height: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center;
-}
-@media (min-width: 1021px) {
-  .about-card-shell { align-items: stretch; }
-  .tower-frame { height: 100%; min-height: 100%; aspect-ratio: auto; }
-  .tower-frame img { width: 100%; height: 100%; object-fit: cover; }
-}
-@media (max-width: 1020px) {
-  .tower-frame { height: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
+  background: #EAEAEA; width: 100%; display: flex; align-items: center; justify-content: center;
 }
 .tower-frame img, .tower-frame svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .about-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -247,8 +248,16 @@ body.theme-dark .zoom-thumb {
 
 /* CONTACTO */
 .contact-view-wrap { max-width: var(--ancho-page); margin: 24px auto; padding: 0 20px; }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: stretch; }
-@media (max-width: 900px) { .contact-view-wrap { padding: 0 12px; } .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 24px; align-items: stretch; }
+@media (min-width: 901px) {
+  .contact-grid { min-height: calc(100vh - 156px); align-items: stretch; }
+  .contact-card { height: 100%; justify-content: space-evenly; padding: 34px; }
+  .contact-row { font-size: 16px; }
+  .map-card { height: 100%; }
+  .map-link-box { flex: 1 1 auto; height: 100%; min-height: 0; }
+  .map-link-box img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 900px) { .contact-view-wrap { padding: 0 12px; } .contact-grid { grid-template-columns: minmax(0, 1fr); } .map-link-box { flex: none; height: 340px; } }
 .contact-card {
   background: var(--crema); border: 1px solid var(--crema-borde); border-radius: 14px;
   padding: 26px; font-size: 14.5px; color: var(--texto); display: flex; flex-direction: column; justify-content: center; min-width: 0;
@@ -259,11 +268,6 @@ body.theme-dark .zoom-thumb {
 .contact-row a { color: var(--verde); font-weight: 700; text-decoration: none; }
 .map-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .map-link-box { position: relative; display: block; width: 100%; flex: 1; min-height: 340px; overflow: hidden; }
-@media (min-width: 901px) {
-  .map-link-box { flex: 1 1 auto; min-height: 0; height: auto; }
-  .map-link-box img { width: 100%; height: 100%; object-fit: cover; }
-}
-@media (max-width: 900px) { .map-link-box { flex: none; height: 340px; } }
 .map-link-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .map-cta-bar { padding: 12px 16px; background: var(--blanco); border-top: 1px solid var(--borde); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
@@ -335,7 +339,7 @@ body.theme-dark .zoom-thumb {
 .ig-nav.next { right: 10px; }
 .ig-counter { position: absolute; top: 8px; left: 8px; z-index: 4; background: rgba(20,24,22,0.65); color: #FFFFFF; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
 
-/* ZOOM + CARRUSEL MULTI-FOTO (3 A 10+) */
+/* ZOOM + CARRUSEL MULTI-FOTO */
 .zoom-stage {
   position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 460px;
   border-radius: 12px; overflow: hidden; border: 1px solid var(--borde);
@@ -489,7 +493,7 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
     </div>
   </div>
 
-  <!-- MOSAICOS: NUESTRAS COLECCIONES (3 APILADOS VERTICALMENTE + DESPLAZAMIENTO LATERAL EN MÓVIL) -->
+  <!-- MOSAICOS: NUESTRAS COLECCIONES -->
   <div class="collections-section" id="seccionColecciones">
     <h2 class="collections-heading">Nuestras Colecciones</h2>
     <div class="collections-stack">
@@ -597,7 +601,7 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
   </div>
 </section>
 
-<!-- MODAL DETALLE + ZOOM + CARRUSEL MULTI-FOTO -->
+<!-- MODALES -->
 <div class="modal-backdrop" id="modalProducto" onclick="if(event.target.id==='modalProducto')cerrarModal('modalProducto')">
   <div class="modal-box">
     <div class="modal-head">
@@ -615,7 +619,6 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
   </div>
 </div>
 
-<!-- MODAL COTIZACIÓN -->
 <div class="modal-backdrop" id="modalCarrito" onclick="if(event.target.id==='modalCarrito')cerrarModal('modalCarrito')">
   <div class="modal-box cart-box">
     <div class="modal-head"><h3>Carrito y Cotización — Talaya Garden S.L.</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalCarrito')">✕</button></div>
@@ -650,7 +653,6 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
   </div>
 </div>
 
-<!-- MODAL PEQUEÑO DE CONFIRMACIÓN -->
 <div class="modal-backdrop" id="modalCotizacionOk" onclick="if(event.target.id==='modalCotizacionOk')cerrarModal('modalCotizacionOk')">
   <div class="modal-box confirm-box">
     <div class="modal-head">
@@ -666,7 +668,6 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
   </div>
 </div>
 
-<!-- MODAL LOGIN ADMIN -->
 <div class="modal-backdrop" id="modalAdminLogin" onclick="if(event.target.id==='modalAdminLogin')cerrarModal('modalAdminLogin')">
   <div class="modal-box login-box">
     <div class="modal-head"><h3>Acceso Administrador</h3><button class="btn btn-light btn-sm" type="button" onclick="cerrarModal('modalAdminLogin')">✕</button></div>
@@ -679,7 +680,6 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
   </div>
 </div>
 
-<!-- MODAL PANEL ADMIN -->
 <div class="modal-backdrop" id="modalAdmin">
   <div class="modal-box wide">
     <div class="modal-head">
@@ -699,7 +699,6 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
     <div class="admin-panel active" id="tabCatalogo">
       <div style="background:rgba(54,91,56,0.08); padding:12px 14px; border-radius:12px; border:1px solid var(--borde); margin-bottom:14px;">
         <div style="font-size:13px; font-weight:800; color:var(--verde); margin-bottom:8px;">Portada, Nuestras Colecciones (3 mosaicos), Nosotros, Mapa, Logo, Fondo y AVIF</div>
-
         <div class="cfg-media-row">
           <div class="field" style="margin-bottom:0;"><label>Portada principal</label><input type="file" accept="image/*" onchange="subirPortadaDrive(this)" /></div>
           <div class="cfg-url-pill"><img id="miniPrevPortada" alt="" style="display:none;" /><input type="text" id="cfgPortadaUrl" readonly placeholder="Sin portada cargada aún" /></div>
@@ -728,13 +727,11 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
           <div class="field" style="margin-bottom:0;"><label>Logo de marca</label><input type="file" accept="image/*" onchange="subirLogoDrive(this)" /></div>
           <div class="cfg-url-pill"><img id="miniPrevLogo" alt="" style="display:none;" /><input type="text" id="cfgLogoUrl" readonly placeholder="Sin logo cargado" /></div>
         </div>
-
         <div class="grid-3" style="align-items:end; margin-top:8px;">
           <div class="field" style="margin-bottom:0;"><label>Ancho logo (px)</label><input type="number" id="cfgLogoAncho" min="60" max="600" value="220" oninput="previewLogoSize()" /></div>
           <div class="field" style="margin-bottom:0;"><label>Alto logo (px)</label><input type="number" id="cfgLogoAlto" min="36" max="320" value="190" oninput="previewLogoSize()" /></div>
           <div class="field" style="margin-bottom:0;"><button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="guardarTamanoLogoAdmin()">Guardar Tamaño Logo</button></div>
         </div>
-
         <div class="grid-3" style="align-items:end; margin-top:10px;">
           <div class="field" style="margin-bottom:0;">
             <label>Fondo de la página</label>
@@ -747,9 +744,7 @@ th { background: rgba(120,132,124,0.12); font-weight: 800; }
             <label>Conversión automática</label>
             <button type="button" class="btn btn-green btn-sm" style="width:100%;" id="btnToggleAvif" onclick="toggleModoAvif()">Convertir todo a AVIF: ACTIVO</button>
           </div>
-          <div class="field" style="margin-bottom:0;">
-            <small style="color:var(--texto-suave); font-weight:600;">Calidad 0.92 (respaldo WebP si el navegador no codifica AVIF)</small>
-          </div>
+          <div class="field" style="margin-bottom:0;"><small style="color:var(--texto-suave); font-weight:600;">Calidad 0.92 (respaldo WebP si el navegador no codifica AVIF)</small></div>
         </div>
         <div class="status-msg" id="msgAdminPortada"></div>
       </div>
