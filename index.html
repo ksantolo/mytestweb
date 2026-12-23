@@ -9,9 +9,9 @@
   <title>QUEEN Sport Shop by Rebeca Porto — Catálogo</title>
   <style>
     :root {
-      --primario: #58C8D2;
+      --primario: #000000;
       --fondo: #FFFFFF;
-      --acento: #2A7E87;
+      --acento: #000000;
       --texto: #231E33;
       --texto-suave: #665E80;
       --blanco: #FFFFFF;
@@ -26,21 +26,21 @@
     .topbar {
       background: linear-gradient(135deg, var(--primario), var(--acento));
       color: var(--blanco); padding: 12px 18px; position: sticky; top: 0; z-index: 40;
-      box-shadow: 0 4px 18px rgba(42, 126, 135, 0.22);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
     }
     .topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand-logo {
-      width: auto; min-width: 0; max-width: none; height: auto; padding: 0; border-radius: 0;
-      background: transparent; border: none;
-      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; overflow: visible; flex-shrink: 0;
+      width: 72px; height: 72px; padding: 0; border-radius: 50%;
+      background: transparent; border: 2px solid rgba(255, 255, 255, 0.75);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; overflow: hidden; flex-shrink: 0;
     }
     .brand-logo img {
-      width: auto; height: 144px; max-height: 144px; max-width: 340px;
-      object-fit: contain; display: block; border-radius: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center; display: block; border-radius: 50%;
     }
     @media (max-width: 600px) {
-      .brand-logo img { height: 96px; max-height: 96px; max-width: 210px; }
+      .brand-logo { width: 48px; height: 48px; }
     }
     .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer; }
     .brand-sub { font-size: 12px; opacity: 0.94; }
@@ -190,7 +190,7 @@
       cursor: pointer; transition: all 0.12s ease; display: inline-flex; align-items: center; gap: 5px;
     }
     .var-chip-btn:hover { border-color: var(--primario); }
-    .var-chip-btn.active { background: var(--primario); color: #163C40; border-color: var(--acento); }
+    .var-chip-btn.active { background: var(--primario); color: #FFFFFF; border-color: var(--acento); }
     .var-chip-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0; }
 
     .color-builder-box { background: #FFFFFF; border: 1.5px solid var(--borde); border-radius: 12px; padding: 11px; margin-top: 4px; }
@@ -213,7 +213,7 @@
       position: relative; width: 78px; background: #FAFDFD; border: 1.5px solid var(--borde);
       border-radius: 10px; padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
-    .gallery-builder-card.editing { border-color: var(--acento); box-shadow: 0 2px 8px rgba(42, 126, 135, 0.22); }
+    .gallery-builder-card.editing { border-color: var(--acento); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22); }
     .gallery-builder-card img { width: 68px; height: 84px; object-fit: contain; border-radius: 6px; background: #FFFFFF; cursor: pointer; }
     .gallery-builder-btns { display: flex; gap: 3px; width: 100%; justify-content: center; }
     .gallery-builder-btns button {
@@ -266,7 +266,7 @@
     .li-viewport img { pointer-events: none; user-select: none; }
     .li-grid-overlay, .li-center-crosshair { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
     .li-grid-overlay {
-      background-image: linear-gradient(to right, rgba(42,126,135,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(42,126,135,0.28) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(0,0,0,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.28) 1px, transparent 1px);
       background-size: 33.333% 33.333%;
     }
     .li-center-crosshair::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(31, 138, 91, 0.75); }
@@ -814,14 +814,14 @@
             <div class="field" style="margin-bottom: 4px;">
               <label>Barra 1: Color Principal de Marca</label>
               <div class="color-bar-row">
-                <input type="color" id="cfgColorPrimarioPicker" value="#58C8D2" oninput="sincronizarColorPrimario(this.value)" />
-                <input type="text" id="cfgColorPrimario" value="#58C8D2" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" />
+                <input type="color" id="cfgColorPrimarioPicker" value="#000000" oninput="sincronizarColorPrimario(this.value)" />
+                <input type="text" id="cfgColorPrimario" value="#000000" maxlength="7" oninput="sincronizarColorPrimarioHex(this.value)" />
               </div>
               <div class="color-presets">
+                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#000000')"><span class="swatch-dot" style="background:#000000;"></span>Negro</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#58C8D2')"><span class="swatch-dot" style="background:#58C8D2;"></span>Queen Turquesa</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#2A7E87')"><span class="swatch-dot" style="background:#2A7E87;"></span>Aqua Profundo</button>
                 <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#E26DA5')"><span class="swatch-dot" style="background:#E26DA5;"></span>Rosa Logo</button>
-                <button type="button" class="color-swatch-btn" onclick="sincronizarColorPrimario('#F49A3E')"><span class="swatch-dot" style="background:#F49A3E;"></span>Ámbar Logo</button>
               </div>
             </div>
             <div class="field" style="margin-bottom: 4px;">
@@ -837,7 +837,7 @@
               </div>
             </div>
           </div>
-          <input type="hidden" id="cfgColorAcento" value="#2A7E87" />
+          <input type="hidden" id="cfgColorAcento" value="#000000" />
         </div>
 
         <div class="admin-grid-2">
@@ -1033,7 +1033,7 @@
     </div>
   </div>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbx7Swy1Iho8RpnIJr9FxD_Wsjc5C2LrDP9Tvt_RPJOTVLYFpHaqTxwdKkJm_IMA_cPo/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbypUAibaWd7UuyYPMcmBoaLOFx2IEpQEYFlcZooxESNBd7dW9ZYx4G_pSg-0qdqcVGs/exec";
 
     const DEFAULT_WHATSAPP = "584242932960";
     const DEFAULT_WHATSAPP_MSG = "Hola ,vengo del portal web quisiera informacion sobre una prendas.";
@@ -1091,9 +1091,9 @@
         entregas_linea: DEFAULT_ENTREGAS_LINEA,
         ubicacion_texto: DEFAULT_UBICACION_TEXTO,
         ubicacion_url: DEFAULT_UBICACION_URL,
-        color_primario: "#58C8D2",
+        color_primario: "#000000",
         color_fondo: "#FFFFFF",
-        color_acento: "#2A7E87",
+        color_acento: "#000000",
         estado_tienda: "ACTIVO",
         ultima_actualizacion: "",
         metodos_pago: DEFAULT_PAGOS.slice(),
@@ -1156,7 +1156,7 @@
     function validarHexColor(hex) { const c = String(hex || "").trim(); return /^#[0-9A-Fa-f]{6}$/.test(c) ? c.toUpperCase() : null; }
 
     function oscurecerHex(hex, factor) {
-      const clean = validarHexColor(hex) || "#58C8D2";
+      const clean = validarHexColor(hex) || "#000000";
       const r = Math.max(0, Math.min(255, Math.round(parseInt(clean.slice(1, 3), 16) * factor)));
       const g = Math.max(0, Math.min(255, Math.round(parseInt(clean.slice(3, 5), 16) * factor)));
       const b = Math.max(0, Math.min(255, Math.round(parseInt(clean.slice(5, 7), 16) * factor)));
@@ -1170,21 +1170,16 @@
     }
 
     function resolverColoresSeguros(cfg) {
-      const primarioServer = validarHexColor(cfg && cfg.color_primario);
-      const fondoServer = validarHexColor(cfg && cfg.color_fondo);
-      const acentoServer = validarHexColor(cfg && cfg.color_acento);
-      const colorPrimario = (!primarioServer || primarioServer === "#000000") ? "#58C8D2" : primarioServer;
-      const colorFondo = (!fondoServer || fondoServer === "#000000") ? "#FFFFFF" : fondoServer;
-      const colorAcento = (!acentoServer || acentoServer === "#000000")
-        ? (colorPrimario === "#58C8D2" ? "#2A7E87" : oscurecerHex(colorPrimario, 0.72))
-        : acentoServer;
+      const colorPrimario = validarHexColor(cfg && cfg.color_primario) || "#000000";
+      const colorFondo = validarHexColor(cfg && cfg.color_fondo) || "#FFFFFF";
+      const colorAcento = validarHexColor(cfg && cfg.color_acento) || colorPrimario;
       return { colorPrimario, colorFondo, colorAcento };
     }
 
     function aplicarColoresBase(primario, fondo, acento) {
-      const p = validarHexColor(primario) || "#58C8D2";
+      const p = validarHexColor(primario) || "#000000";
       const f = validarHexColor(fondo) || "#FFFFFF";
-      const a = validarHexColor(acento) || (p === "#58C8D2" ? "#2A7E87" : oscurecerHex(p, 0.72));
+      const a = validarHexColor(acento) || p;
       const claro = esColorClaro(f);
 
       state.config.color_primario = p; state.config.color_fondo = f; state.config.color_acento = a;
@@ -1197,7 +1192,7 @@
 
     function sincronizarColorPrimario(val) {
       const hex = validarHexColor(val); if (!hex) return;
-      const ac = hex === "#58C8D2" ? "#2A7E87" : oscurecerHex(hex, 0.72);
+      const ac = hex === "#000000" ? "#000000" : oscurecerHex(hex, 0.72);
       document.getElementById("cfgColorPrimarioPicker").value = hex;
       document.getElementById("cfgColorPrimario").value = hex;
       document.getElementById("cfgColorAcento").value = ac;
@@ -1296,10 +1291,10 @@
       const itemsHtml = String(pedido.detalle_items || "").split(/\s*\|\s*/).filter(Boolean).map(it => `<div class="item-linea">• ${escapeHtml(it)}</div>`).join("");
       const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><title>Recibo ${escapeHtml(pedido.id_pedido || "")}</title>
       <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FFFFFF;color:#1F1B1D;margin:0;padding:24px 16px;}
-      .wrap{max-width:460px;margin:0 auto;}.head{text-align:center;padding-bottom:14px;border-bottom:1.5px solid #2A7E87;}
-      .brand{font-size:22px;font-weight:800;color:#2A7E87;}.badge-id{display:inline-block;margin-top:10px;background:#2A7E87;color:#FFFFFF;font-size:12.5px;font-weight:800;padding:5px 16px;border-radius:999px;}
+      .wrap{max-width:460px;margin:0 auto;}.head{text-align:center;padding-bottom:14px;border-bottom:1.5px solid #000000;}
+      .brand{font-size:22px;font-weight:800;color:#000000;}.badge-id{display:inline-block;margin-top:10px;background:#000000;color:#FFFFFF;font-size:12.5px;font-weight:800;padding:5px 16px;border-radius:999px;}
       .dato{font-size:13.5px;margin:6px 0;}.sep{border:none;border-top:1px solid #E2EEF1;margin:14px 0;}.item-linea{font-size:13.5px;font-weight:700;margin-bottom:6px;}
-      .btn-print{background:#2A7E87;color:#FFFFFF;border:none;border-radius:10px;padding:11px 24px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:16px;}
+      .btn-print{background:#000000;color:#FFFFFF;border:none;border-radius:10px;padding:11px 24px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:16px;}
       @media print{.btn-print{display:none;}}</style></head><body><div class="wrap">
       <div class="head"><div class="brand">${escapeHtml(tienda)}</div><div class="badge-id">RECIBO: ${escapeHtml(pedido.id_pedido || "")}</div></div>
       <div class="dato"><b>Fecha:</b> ${escapeHtml(formatearFechaHora(pedido.fecha))}</div>
@@ -1478,7 +1473,7 @@
       const c = document.getElementById("mixtoInputsContainer"); if (!c) return;
       const totalUsd = totales ? totales.totalUsd : calcularTotalesCarrito().totalUsd;
       const ex = {}; c.querySelectorAll("input[data-mixto-method]").forEach(i => { ex[i.dataset.mixtoMethod] = i.value; });
-      c.innerHTML = METODOS_MIXTO_BASE.map((m, idx) => `<div class="mixto-row"><label for="mixtoInput_${idx}">${escapeHtml(m)}</label><input type="number" step="0.01" min="0" id="mixtoInput_${idx}" data-mixto-method="${escapeHtml(m)}" value="${escapeHtml(ex[m] || "")}" oninput="actualizarResumenPagoMixto()" /></div>`).join("");
+      c.innerHTML = METODOS_MIXTO_BASE.map((m, idx) => `<div class="mixto-row"><label for="mixtoInput_${idx}">${escapeHtml(m)}</label><input type="number" step="0.01" min="0" id="mixtoInput_${idx}" data-mixto-method="${escapeHtml(m)}" value="${escapeHtml(ex[m] || "")}" placeholder="0.00" oninput="actualizarResumenPagoMixto()" /></div>`).join("");
       const first = c.querySelector("input[data-mixto-method]"); if (first && first.value === "" && totalUsd > 0) first.value = totalUsd.toFixed(2);
       actualizarResumenPagoMixto(totales);
     }
@@ -1752,8 +1747,9 @@
     function cambiarTabAdmin(id, btn) { document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active")); document.getElementById(id).classList.add("active"); document.querySelectorAll(".admin-tabs .btn").forEach(b => { b.classList.remove("btn-primary"); b.classList.add("btn-soft"); }); if (btn) { btn.classList.remove("btn-soft"); btn.classList.add("btn-primary"); } }
 
     async function guardarConfigAdmin() {
-      const p = validarHexColor(document.getElementById("cfgColorPrimario").value) || "#58C8D2", f = validarHexColor(document.getElementById("cfgColorFondo").value) || "#FFFFFF";
-      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "guardarConfig", pin: state.adminPin, config: { ...state.config, tasa_bcv: parseFloat(document.getElementById("cfgTasaBcv").value), nombre_tienda: document.getElementById("cfgNombreTienda").value.trim(), tiktok_url: document.getElementById("cfgTiktokUrl").value.trim(), ubicacion_texto: document.getElementById("cfgUbicacionTexto").value.trim(), logo_url: document.getElementById("cfgLogoUrl").value.trim(), portada_url: document.getElementById("cfgPortadaUrl").value.trim(), color_primario: p, color_fondo: f, color_acento: p === "#58C8D2" ? "#2A7E87" : oscurecerHex(p, 0.72), metodos_pago: Array.from(document.querySelectorAll('input[name="cfgPagoItem"]:checked')).map(el => el.value), pago_mixto_activo: document.getElementById("chkPagoMixtoActivo").checked, lugares_entrega: Array.from(document.querySelectorAll('input[name="cfgEntregaItem"]:checked')).map(el => el.value), categorias_orden: syncCategoriasOrdenState() } }) });
+      const p = validarHexColor(document.getElementById("cfgColorPrimario").value) || "#000000", f = validarHexColor(document.getElementById("cfgColorFondo").value) || "#FFFFFF";
+      const ac = p === "#000000" ? "#000000" : oscurecerHex(p, 0.72);
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "guardarConfig", pin: state.adminPin, config: { ...state.config, tasa_bcv: parseFloat(document.getElementById("cfgTasaBcv").value), nombre_tienda: document.getElementById("cfgNombreTienda").value.trim(), tiktok_url: document.getElementById("cfgTiktokUrl").value.trim(), ubicacion_texto: document.getElementById("cfgUbicacionTexto").value.trim(), logo_url: document.getElementById("cfgLogoUrl").value.trim(), portada_url: document.getElementById("cfgPortadaUrl").value.trim(), color_primario: p, color_fondo: f, color_acento: ac, metodos_pago: Array.from(document.querySelectorAll('input[name="cfgPagoItem"]:checked')).map(el => el.value), pago_mixto_activo: document.getElementById("chkPagoMixtoActivo").checked, lugares_entrega: Array.from(document.querySelectorAll('input[name="cfgEntregaItem"]:checked')).map(el => el.value), categorias_orden: syncCategoriasOrdenState() } }) });
       const data = await res.json(); const el = document.getElementById("msgAdminCfg"); el.className = data.ok ? "status-msg ok" : "status-msg err"; el.textContent = data.ok ? "Guardado." : data.error; if (data.ok) await recargarTodoAdmin();
     }
 
@@ -1782,7 +1778,7 @@
     async function aplicarRecorteLinkedInYSubir() {
       if (!liCropState.src) return;
       const vp = document.getElementById("liCropViewport"), w = vp.clientWidth || 245, h = vp.clientHeight || 326, r = 900 / w;
-      const blob = await new Promise((resolve, reject) => { const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => { const c = document.createElement("canvas"); c.width = 900; c.height = 1200; const ctx = c.getContext("2d"); ctx.fillStyle = liCropState.bg === "AUTO" ? "#58C8D2" : liCropState.bg; ctx.fillRect(0, 0, 900, 1200); const { rw, rh } = obtenerDimensionesRotadas(), b = calcularEscalaBaseEnCaja(w, h), dw = rw * b * liCropState.scale * r, dh = rh * b * liCropState.scale * r; ctx.save(); ctx.translate((w / 2 + liCropState.offsetX) * r, (h / 2 + liCropState.offsetY) * r); ctx.rotate((liCropState.rotation * Math.PI) / 180); if (liCropState.flipH) ctx.scale(-1, 1); if (liCropState.brightness !== 100) ctx.filter = `brightness(${liCropState.brightness}%)`; ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh); ctx.restore(); c.toBlob(b => b ? resolve(b) : reject(new Error("Error recortando")), "image/jpeg", 0.92); }; img.onerror = () => reject(new Error("Sube la foto directo desde tu equipo.")); img.src = liCropState.src; });
+      const blob = await new Promise((resolve, reject) => { const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => { const c = document.createElement("canvas"); c.width = 900; c.height = 1200; const ctx = c.getContext("2d"); ctx.fillStyle = liCropState.bg === "AUTO" ? "#000000" : liCropState.bg; ctx.fillRect(0, 0, 900, 1200); const { rw, rh } = obtenerDimensionesRotadas(), b = calcularEscalaBaseEnCaja(w, h), dw = rw * b * liCropState.scale * r, dh = rh * b * liCropState.scale * r; ctx.save(); ctx.translate((w / 2 + liCropState.offsetX) * r, (h / 2 + liCropState.offsetY) * r); ctx.rotate((liCropState.rotation * Math.PI) / 180); if (liCropState.flipH) ctx.scale(-1, 1); if (liCropState.brightness !== 100) ctx.filter = `brightness(${liCropState.brightness}%)`; ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh); ctx.restore(); c.toBlob(b => b ? resolve(b) : reject(new Error("Error recortando")), "image/jpeg", 0.92); }; img.onerror = () => reject(new Error("Sube la foto directo desde tu equipo.")); img.src = liCropState.src; });
       const u = await subirImagenBase64ADrive(new File([blob], `recorte_${Date.now()}.jpg`, { type: "image/jpeg" }));
       const t = state.cropTarget;
       if (t.type === "gallery" && t.index >= 0) { state.galeriaConstructor[t.index] = u; renderGaleriaConstructor(); }
