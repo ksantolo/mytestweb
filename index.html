@@ -365,7 +365,7 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="modalPin"><div class="modal-box" style="max-width:380px;"><div class="modal-head"><h3>PIN</h3><button class="btn btn-soft" type="button" onclick="cerrarModal('modalPin')">✕</button></div><form onsubmit="loginAdmin(event)"><div class="field"><input type="password" id="adminPinInput" required placeholder="PIN" /></div><button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button><div class="status-msg" id="msgPin"></div></form></div></div>
+  <div class="modal-backdrop" id="modalPin"><div class="modal-box" style="max-width:380px;"><div class="modal-head"><h3>PIN</h3><button class="btn btn-soft" type="button" onclick="cerrarModal('modalPin')">✕</button></div><form onsubmit="loginAdmin(event)"><div class="field"><input type="password" id="adminPinInput" required placeholder="PIN" autocomplete="off" /></div><button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button><div class="status-msg" id="msgPin"></div></form></div></div>
 
   <div class="modal-backdrop" id="modalAdmin">
     <div class="modal-box wide">
@@ -485,6 +485,7 @@
     const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     const limpiarAmp = s => String(s ?? "").replace(/\s*&\s*/g," ").replace(/\s{2,}/g," ").trim();
     const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+    const safeUrl = (u, fb) => { const s = String(u || "").trim(); return /^https?:\/\//i.test(s) ? s : fb; };
     const fmtBs = m => "Bs. " + (Number(m) || 0).toLocaleString("es-VE", { minimumFractionDigits:2, maximumFractionDigits:2 });
     const fmtUsd = m => "$" + (Number(m) || 0).toFixed(2);
     const fmtFecha = v => { const d = new Date(v); if (!v || isNaN(d)) return String(v || ""); let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()} ${String(h).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} ${ap}`; };
@@ -493,7 +494,10 @@
     const esClaro = h => { const c = hexOk(h) || "#FFFFFF"; return (0.2126*parseInt(c.slice(1,3),16)+0.7152*parseInt(c.slice(3,5),16)+0.0722*parseInt(c.slice(5,7),16))/255 > 0.62; };
     const apiPost = payload => fetch(API_URL, { method:"POST", body:JSON.stringify(payload) }).then(r => r.json());
     const apiGet = qs => fetch(`${API_URL}?${qs}&_t=${Date.now()}`, { cache:"no-store" }).then(r => r.json());
-    const cerrarModal = id => document.getElementById(id).classList.remove("open");
+    function cerrarModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "modalAdmin") state.adminPin = "";
+    }
 
     function aplicarColoresBase(p, f, a) {
       p = hexOk(p) || "#000000"; f = hexOk(f) || "#FFFFFF"; a = hexOk(a) || p;
@@ -553,9 +557,9 @@
     const getTallas = p => { const arr = Array.isArray(p?.tallas)?p.tallas:(typeof p?.tallas==="string"?p.tallas.split(/[,|;\n]+/):[]); const seen = new Set(); return arr.map(x=>String(x||"").trim()).filter(x=>x && !seen.has(norm(x)) && seen.add(norm(x))); };
     const tallaAgotada = (p,t) => !p || Number(p.stock||0)<=0 || (p.tallas_agotadas||[]).map(norm).includes(norm(t));
     const varAgotada = (p,v) => !p || Number(p.stock||0)<=0 || (p.variantes_agotadas||[]).map(x=>norm(limpiarAmp(x))).includes(norm(limpiarAmp(v)));
-    const mapaFotosVar = p => { const m = {}; if (p?.variantes_fotos && typeof p.variantes_fotos==="object") Object.entries(p.variantes_fotos).forEach(([k,u])=>{ if(limpiarAmp(k)&&u) m[norm(limpiarAmp(k))]=String(u).trim(); }); return m; };
-    const getGaleria = p => [...new Set([p?.imagen_url, ...(p?.galeria||[]), p?.imagen_url2, p?.imagen_url3].map(u=>String(u||"").trim()).filter(Boolean))];
-    const imgVariante = (p,v) => mapaFotosVar(p)[norm(limpiarAmp(v))] || String(p?.imagen_url||"").trim();
+    const mapaFotosVar = p => { const m = {}; if (p?.variantes_fotos && typeof p.variantes_fotos==="object") Object.entries(p.variantes_fotos).forEach(([k,u])=>{ const su=safeUrl(u,""); if(limpiarAmp(k)&&su) m[norm(limpiarAmp(k))]=su; }); return m; };
+    const getGaleria = p => [...new Set([p?.imagen_url, ...(p?.galeria||[]), p?.imagen_url2, p?.imagen_url3].map(u=>safeUrl(u,"")).filter(Boolean))];
+    const imgVariante = (p,v) => mapaFotosVar(p)[norm(limpiarAmp(v))] || safeUrl(p?.imagen_url,"");
 
     function actualizarEtiquetaTargetRecorte() {
       const t = state.cropTarget;
@@ -660,7 +664,7 @@
         if (!data.ok) throw new Error(data.error);
         if (data.config) {
           const c = data.config;
-          state.config = { ...state.config, ...c, tasa_bcv:Number(c.tasa_bcv)||937, whatsapp_numero:(c.whatsapp_numero||DEFAULTS.wa).replace(/\D/g,"")||DEFAULTS.wa, tiktok_url:String(c.tiktok_url||"").trim()||DEFAULTS.tt, metodos_pago:c.metodos_pago?.length?c.metodos_pago:DEFAULTS.pagos.slice(), lugares_entrega:c.lugares_entrega?.length?c.lugares_entrega:DEFAULTS.entregas.slice(), categorias_orden:c.categorias_orden||[] };
+          state.config = { ...state.config, ...c, tasa_bcv:Number(c.tasa_bcv)||937, whatsapp_numero:(c.whatsapp_numero||DEFAULTS.wa).replace(/\D/g,"")||DEFAULTS.wa, tiktok_url:safeUrl(c.tiktok_url,DEFAULTS.tt), instagram_url:safeUrl(c.instagram_url,DEFAULTS.ig), ubicacion_url:safeUrl(c.ubicacion_url,DEFAULTS.ubUrl), metodos_pago:c.metodos_pago?.length?c.metodos_pago:DEFAULTS.pagos.slice(), lugares_entrega:c.lugares_entrega?.length?c.lugares_entrega:DEFAULTS.entregas.slice(), categorias_orden:c.categorias_orden||[] };
         }
         state.productos = data.productos || [];
         syncCats(); aplicarColoresBase(state.config.color_primario, state.config.color_fondo, state.config.color_acento);
@@ -671,14 +675,16 @@
     function renderHeaderYConfig() {
       const cfg = state.config, t = cfg.nombre_tienda;
       document.title = `${t} — Catálogo`; brandTitle.textContent = t; brandSub.textContent = cfg.subtitulo_tienda;
-      entregasLineaPublica.textContent = cfg.entregas_linea; ubicacionMapaLink.href = cfg.ubicacion_url || DEFAULTS.ubUrl;
+      entregasLineaPublica.textContent = cfg.entregas_linea; ubicacionMapaLink.href = safeUrl(cfg.ubicacion_url, DEFAULTS.ubUrl);
       tasaPill.textContent = `BCV: ${fmtBs(cfg.tasa_bcv)}`;
-      brandLogo.innerHTML = cfg.logo_url ? `<img src="${escapeHtml(cfg.logo_url)}" alt="${escapeHtml(t)}"/>` : "RP";
-      portadaBox.style.display = cfg.portada_url ? "block" : "none"; if (cfg.portada_url) portadaImg.src = cfg.portada_url;
+      const logoSrc = safeUrl(cfg.logo_url, "");
+      brandLogo.innerHTML = logoSrc ? `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(t)}"/>` : "RP";
+      const portadaSrc = safeUrl(cfg.portada_url, "");
+      portadaBox.style.display = portadaSrc ? "block" : "none"; if (portadaSrc) portadaImg.src = portadaSrc;
       const wa = waLink(cfg.whatsapp_numero, cfg.whatsapp_mensaje_default);
       fabWhatsApp.href = headerWhatsApp.href = wa; headerWaText.textContent = fmtTel(cfg.whatsapp_numero);
-      footerIgLink.href = fabInstagram.href = cfg.instagram_url || DEFAULTS.ig;
-      footerTtLink.href = cfg.tiktok_url || DEFAULTS.tt;
+      footerIgLink.href = fabInstagram.href = safeUrl(cfg.instagram_url, DEFAULTS.ig);
+      footerTtLink.href = safeUrl(cfg.tiktok_url, DEFAULTS.tt);
       const pausada = String(cfg.estado_tienda).toUpperCase() === "PAUSADO";
       bannerPausa.style.display = pausada ? "block" : "none";
       btnEstadoTienda.textContent = `Estado: ${pausada ? "PAUSADO" : "ACTIVO"}`;
@@ -809,8 +815,8 @@
     function limpiarPedidoManual() { state.pedidoManualItems=[]; manualIncluyeDelivery.checked=false; toggleDeliveryManual(); renderPedidoManual(); }
     async function confirmarPedidoManual() { if(!state.pedidoManualItems.length) return; const inc=manualIncluyeDelivery.checked, del=inc?(parseFloat(manualDeliveryUsd.value)||0):0; const d=await apiPost({action:"crearPedidoManual",pin:state.adminPin,modalidad_entrega:manualModalidadEntrega.value,metodo_pago:manualMetodoPago.value,incluye_delivery:inc,monto_delivery_usd:del,items:state.pedidoManualItems.map(i=>({id:i.id,variante:i.variante,talla:i.talla||"",cantidad:i.cantidad}))}); if(d.ok){ limpiarPedidoManual(); abrirReciboPedido({...d,cliente_nombre:"Venta Manual",cliente_telefono:"",estado:"COMPLETADO"}); await recargarTodoAdmin(); } else { msgPedidoManual.className="status-msg err"; msgPedidoManual.textContent=d.error; } }
 
-    function abrirModalPin() { adminPinInput.value=""; msgPin.className="status-msg"; modalPin.classList.add("open"); }
-    async function loginAdmin(e) { e.preventDefault(); const pin=adminPinInput.value.trim(), d=await apiGet(`action=getAdminData&pin=${encodeURIComponent(pin)}`); if(!d.ok){ msgPin.className="status-msg err"; msgPin.textContent=d.error; return; } state.adminPin=pin; hidratarDatosAdmin(d); cerrarModal("modalPin"); modalAdmin.classList.add("open"); }
+    function abrirModalPin() { state.adminPin=""; adminPinInput.value=""; msgPin.className="status-msg"; modalPin.classList.add("open"); }
+    async function loginAdmin(e) { e.preventDefault(); const pin=adminPinInput.value.trim(), d=await apiGet(`action=getAdminData&pin=${encodeURIComponent(pin)}`); if(!d.ok){ msgPin.className="status-msg err"; msgPin.textContent=d.error; return; } state.adminPin=pin; adminPinInput.value=""; hidratarDatosAdmin(d); cerrarModal("modalPin"); modalAdmin.classList.add("open"); }
     function hidratarDatosAdmin(d) {
       if(d.config) state.config={...state.config,...d.config};
       state.productos=d.productos||[]; state.pedidos=d.pedidos||[]; state.movimientos=d.movimientos||[]; state.compras=d.compras||[];
@@ -822,11 +828,11 @@
     function renderChecklistsConfigAdmin() { chkPagoMixtoActivo.checked=Boolean(state.config.pago_mixto_activo); cfgPagosChecklist.innerHTML=(state.config.metodos_pago||DEFAULTS.pagos).map(m=>`<span class="opt-pill-wrap"><label class="opt-pill-check"><input type="checkbox" name="cfgPagoItem" value="${escapeHtml(m)}" checked/><span>${escapeHtml(m)}</span></label><button type="button" class="opt-pill-del" onclick="delOpt('pago','${escapeHtml(m)}')">✕</button></span>`).join(""); cfgEntregasChecklist.innerHTML=(state.config.lugares_entrega||DEFAULTS.entregas).map(e=>`<span class="opt-pill-wrap"><label class="opt-pill-check"><input type="checkbox" name="cfgEntregaItem" value="${escapeHtml(e)}" checked/><span>${escapeHtml(e)}</span></label><button type="button" class="opt-pill-del" onclick="delOpt('entrega','${escapeHtml(e)}')">✕</button></span>`).join(""); }
     function agregarOpcionConfig(tipo) { const inp=tipo==="pago"?nuevoMetodoPagoInput:nuevoLugarEntregaInput, v=limpiarAmp(inp.value); if(!v) return; const k=tipo==="pago"?"metodos_pago":"lugares_entrega"; if(!state.config[k].includes(v)) state.config[k].push(v); inp.value=""; renderChecklistsConfigAdmin(); }
     function delOpt(tipo,v) { const k=tipo==="pago"?"metodos_pago":"lugares_entrega"; state.config[k]=state.config[k].filter(x=>norm(x)!==norm(v)); renderChecklistsConfigAdmin(); }
-    const previsualizarLogoAdmin = u => brandLogo.innerHTML = u.trim() ? `<img src="${escapeHtml(u.trim())}"/>` : "RP";
+    const previsualizarLogoAdmin = u => { const s=safeUrl(u,""); brandLogo.innerHTML = s ? `<img src="${escapeHtml(s)}"/>` : "RP"; };
     function cambiarTabAdmin(id, btn) { document.querySelectorAll(".admin-panel").forEach(p=>p.classList.remove("active")); document.getElementById(id).classList.add("active"); document.querySelectorAll(".admin-tabs .btn").forEach(b=>{ b.classList.remove("btn-primary"); b.classList.add("btn-soft"); }); btn?.classList.replace("btn-soft","btn-primary"); }
     async function guardarConfigAdmin() {
       const p=hexOk(cfgColorPrimario.value)||"#000000", f=hexOk(cfgColorFondo.value)||"#FFFFFF", ac=p==="#000000"?"#000000":oscurecerHex(p,0.72);
-      const d=await apiPost({action:"guardarConfig",pin:state.adminPin,config:{...state.config,tasa_bcv:parseFloat(cfgTasaBcv.value),nombre_tienda:cfgNombreTienda.value.trim(),tiktok_url:cfgTiktokUrl.value.trim(),ubicacion_texto:cfgUbicacionTexto.value.trim(),logo_url:cfgLogoUrl.value.trim(),portada_url:cfgPortadaUrl.value.trim(),color_primario:p,color_fondo:f,color_acento:ac,metodos_pago:[...document.querySelectorAll('input[name="cfgPagoItem"]:checked')].map(e=>e.value),pago_mixto_activo:chkPagoMixtoActivo.checked,lugares_entrega:[...document.querySelectorAll('input[name="cfgEntregaItem"]:checked')].map(e=>e.value),categorias_orden:syncCats()}});
+      const d=await apiPost({action:"guardarConfig",pin:state.adminPin,config:{...state.config,tasa_bcv:parseFloat(cfgTasaBcv.value),nombre_tienda:cfgNombreTienda.value.trim(),tiktok_url:safeUrl(cfgTiktokUrl.value,""),ubicacion_texto:cfgUbicacionTexto.value.trim(),logo_url:safeUrl(cfgLogoUrl.value,""),portada_url:safeUrl(cfgPortadaUrl.value,""),color_primario:p,color_fondo:f,color_acento:ac,metodos_pago:[...document.querySelectorAll('input[name="cfgPagoItem"]:checked')].map(e=>e.value),pago_mixto_activo:chkPagoMixtoActivo.checked,lugares_entrega:[...document.querySelectorAll('input[name="cfgEntregaItem"]:checked')].map(e=>e.value),categorias_orden:syncCats()}});
       msgAdminCfg.className=d.ok?"status-msg ok":"status-msg err"; msgAdminCfg.textContent=d.ok?"Guardado.":d.error; if(d.ok) await recargarTodoAdmin();
     }
     async function toggleEstadoTiendaAdmin() { await apiPost({action:"guardarConfig",pin:state.adminPin,config:{...state.config,estado_tienda:String(state.config.estado_tienda).toUpperCase()==="PAUSADO"?"ACTIVO":"PAUSADO"}}); await recargarTodoAdmin(); }
@@ -835,7 +841,7 @@
 
     function cambiarModoPreview(m) { btnModeCropper.classList.toggle("active",m!=="devices"); btnModeDevices.classList.toggle("active",m==="devices"); panelLiCropper.style.display=m==="devices"?"none":"flex"; panelLiDevices.style.display=m==="devices"?"block":"none"; m==="devices"?actualizarVistaPreviaDispositivos():renderLiViewport(); }
     function cargarImagenEnEditorLinkedIn(url, reset) {
-      const c=String(url||"").trim(); if(!c){ liCropState.src=""; liCropImg.style.display="none"; liEmptyPlaceholder.style.display="flex"; return; }
+      const c=safeUrl(url,""); if(!c){ liCropState.src=""; liCropImg.style.display="none"; liEmptyPlaceholder.style.display="flex"; return; }
       liCropState.src=c; liEmptyPlaceholder.style.display="none"; liDragHint.style.display="block";
       ["liZoomSlider","btnLiZoomOut","btnLiZoomIn","btnLiEncajar","btnLiLlenar","btnLiTop","btnLiBottom","btnLiCentrarTodo","btnLiRotLeft","btnLiFlipH","liBrightnessSlider","btnLiGuardarRecorte"].forEach(id=>document.getElementById(id).disabled=false);
       const pr=new Image(); pr.crossOrigin="anonymous"; pr.onload=()=>{ liCropState.naturalWidth=pr.naturalWidth||800; liCropState.naturalHeight=pr.naturalHeight||1066; liCropImg.crossOrigin="anonymous"; liCropImg.src=c; liCropImg.style.display="block"; if(reset){ liCropState.rotation=0; liCropState.flipH=false; liCropState.brightness=100; aplicarPresetEncuadre("cover"); } else renderLiViewport(); }; pr.onerror=()=>{ liCropImg.removeAttribute("crossOrigin"); liCropImg.src=c; liCropImg.style.display="block"; renderLiViewport(); }; pr.src=c;
@@ -881,13 +887,13 @@
     async function guardarProductoAdmin() {
       const idVal=prodId.value.trim(), ex=idVal?state.productos.find(x=>String(x.id)===String(idVal)):null, varFotos={}, nombres=[];
       state.coloresConstructor.forEach(c=>{ const n=limpiarAmp(c.nombre); if(n){ nombres.push(n); if(c.foto) varFotos[n]=c.foto; } });
-      const imgMain=prodImagenUrl.value.trim()||state.coloresConstructor.find(c=>c.foto)?.foto||state.galeriaConstructor[0]||"";
+      const imgMain=safeUrl(prodImagenUrl.value,"")||state.coloresConstructor.find(c=>c.foto)?.foto||state.galeriaConstructor[0]||"";
       const d=await apiPost({action:"guardarProducto",pin:state.adminPin,producto:{id:idVal,categoria:prodCategoria.value,nombre:prodNombre.value.trim(),detalle:prodDetalle.value.trim(),opciones:nombres.join(", "),variantes_fotos:varFotos,variantes_agotadas:ex?.variantes_agotadas||[],tallas:prodTallas.value.split(/[,|;\n]+/).map(t=>t.trim()).filter(Boolean),tallas_agotadas:ex?.tallas_agotadas||[],precio_usd:parseFloat(prodPrecioUsd.value),promo_divisas_usd:parseFloat(prodPromoUsd.value)||0,costo_unitario_usd:parseFloat(prodCostoUsd.value)||0,stock:parseInt(prodStock.value,10)||0,imagen_url:imgMain,galeria:state.galeriaConstructor.filter(u=>u&&u!==imgMain),activo:ex?(String(ex.activo).toUpperCase()!=="FALSE"):true}});
       msgAdminProd.className=d.ok?"status-msg ok":"status-msg err"; msgAdminProd.textContent=d.ok?`Guardado (${d.id}).`:d.error; if(d.ok){ limpiarFormProducto(); await recargarTodoAdmin(); }
     }
     async function eliminarProductoAdmin(id) { if(confirm(`¿Eliminar "${id}"?`)){ await apiPost({action:"eliminarProducto",pin:state.adminPin,id}); await recargarTodoAdmin(); } }
     function poblarFiltrosUbicacionAdmin() { const locs=[...new Set([...(state.config.lugares_entrega||[]),...state.pedidos.map(p=>tipoEnvioBase(p.modalidad_entrega))])]; pedidosUbicacionFilter.innerHTML=`<option value="">Todas las entregas</option>`+locs.map(l=>`<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join(""); }
-    function filtrarPedidosAdmin() { const q=norm(pedidosSearchInput.value), loc=pedidosUbicacionFilter.value; btnLimpiarPedidosSearch.style.display=q?"inline-flex":"none"; const list=state.pedidos.filter(p=>(!loc||norm(p.modalidad_entrega).includes(norm(loc)))&&(!q||norm(`${p.id_pedido} ${p.cliente_nombre} ${p.detalle_items} ${p.estado}`).includes(q))); adminPedidosBody.innerHTML=list.map(p=>{ const est=estNorm(p.estado), wa=waLink(p.cliente_telefono,`Hola ${limpiarAmp(p.cliente_nombre||"cliente")}, el estatus de tu pedido ${p.id_pedido} es: ${ETIQUETAS_ESTADO[est]||est}.`); return `<tr><td><b>${escapeHtml(p.id_pedido)}</b></td><td>${escapeHtml(fmtFecha(p.fecha))}</td><td><b>${escapeHtml(p.cliente_nombre)}</b><br/><button type="button" class="btn-receipt-mini" onclick="abrirReciboPorId('${escapeHtml(p.id_pedido)}')">Recibo</button>${wa?` <a class="btn-wa-status" href="${escapeHtml(wa)}" target="_blank">WA</a>`:""}</td><td><b>${fmtUsd(p.total_usd)}</b><br/><small>${escapeHtml(fmtBs(p.total_bs))}</small></td><td>${escapeHtml(p.detalle_items)}</td><td>${badgeEst(est)} <select onchange="cambiarEstadoPedidoAdmin('${escapeHtml(p.id_pedido)}',this.value)">${ESTADOS_ORDEN.map(s=>`<option value="${s}" ${est===s?"selected":""}>${escapeHtml(ETIQUETAS_ESTADO[s])}</option>`).join("")}</select> <button class="btn btn-danger btn-sm" onclick="eliminarPedidoAdmin('${escapeHtml(p.id_pedido)}')">✕</button></td></tr>`; }).join(""); }
+    function filtrarPedidosAdmin() { const q=norm(pedidosSearchInput.value), loc=pedidosUbicacionFilter.value; btnLimpiarPedidosSearch.style.display=q?"inline-flex":"none"; const list=state.pedidos.filter(p=>(!loc||norm(p.modalidad_entrega).includes(norm(loc)))&&(!q||norm(`${p.id_pedido} ${p.cliente_nombre} ${p.detalle_items} ${p.estado}`).includes(q))); adminPedidosBody.innerHTML=list.map(p=>{ const est=estNorm(p.estado), wa=waLink(p.cliente_telefono,`Hola ${limpiarAmp(p.cliente_nombre||"cliente")}, el estatus de tu pedido ${p.id_pedido} es: ${ETIQUETAS_ESTADO[est]||est}.`); return `<tr><td><b>${escapeHtml(p.id_pedido)}</b></td><td>${escapeHtml(fmtFecha(p.fecha))}</td><td><b>${escapeHtml(p.cliente_nombre)}</b><br/><button type="button" class="btn-receipt-mini" onclick="abrirReciboPorId('${escapeHtml(p.id_pedido)}')">Recibo</button>${wa?` <a class="btn-wa-status" href="${escapeHtml(wa)}" target="_blank" rel="noopener noreferrer">WA</a>`:""}</td><td><b>${fmtUsd(p.total_usd)}</b><br/><small>${escapeHtml(fmtBs(p.total_bs))}</small></td><td>${escapeHtml(p.detalle_items)}</td><td>${badgeEst(est)} <select onchange="cambiarEstadoPedidoAdmin('${escapeHtml(p.id_pedido)}',this.value)">${ESTADOS_ORDEN.map(s=>`<option value="${s}" ${est===s?"selected":""}>${escapeHtml(ETIQUETAS_ESTADO[s])}</option>`).join("")}</select> <button class="btn btn-danger btn-sm" onclick="eliminarPedidoAdmin('${escapeHtml(p.id_pedido)}')">✕</button></td></tr>`; }).join(""); }
     function limpiarBusquedaPedidos() { pedidosSearchInput.value=""; filtrarPedidosAdmin(); }
     async function cambiarEstadoPedidoAdmin(id,estado) { await apiPost({action:"actualizarEstadoPedido",pin:state.adminPin,id_pedido:id,estado}); await recargarTodoAdmin(); }
     async function eliminarPedidoAdmin(id) { if(confirm(`¿Eliminar pedido ${id}?`)){ await apiPost({action:"eliminarPedido",pin:state.adminPin,id_pedido:id}); await recargarTodoAdmin(); } }
